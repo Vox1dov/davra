@@ -42,7 +42,7 @@
       cancel: "Bekor qilish", play_bot: "🤖 Bot bilan o'ynash", opp_found: "RAQIB TOPILDI", starting: "O'yin boshlanmoqda",
       with_you: "Siz", vs_friends: "Do'st bilan yoki bot bilan",
       s_effects: "Ovoz effektlari", s_music: "Fon musiqasi", s_music_d: "Menyuda yengil musiqa, o'yin paytida o'chadi", s_vibe: "Vibratsiya",
-      s_board: "Taxta rangi", s_lang: "Til", wins: "G'alaba", draws: "Durang", losses: "Mag'lubiyat", history: "O'yinlar tarixi",
+      s_board: "Taxta rangi", s_pcs: "Shashka toshlari", pc_std: "Oddiy", pc_p1: "Klassik", pc_p2: "Marmar", pc_p3: "Oltin", s_lang: "Til", wins: "G'alaba", draws: "Durang", losses: "Mag'lubiyat", history: "O'yinlar tarixi",
       net_lost: "Internet uzildi. Qayta ulanmoqda…", net_retry: "Qayta ulanish", net_back: "Aloqa tiklandi", net_offline: "Internet yo'q. Ulanishni tekshiring",
       load_err: "Ulanib bo'lmadi. Internetni tekshirib, ilovani qayta oching.",
       tagline: "Online telegram o'yinlari", hero_sub: "Do'stlar bilan qiziqarli o'yinlar. Pul yo'q, faqat o'yin va kulgi.",
@@ -70,7 +70,7 @@
       games_wins: "{p} ta o'yin, {w} ta yutuq · {r}%", recent: "So'nggi o'yinlar", no_games: "Hali o'yin o'ynamadingiz",
       win: "Yutdi", loss: "Yutqazdi", draw: "Durang", you: "Siz", moves: "{n} yurish", since: "{d} dan beri o'ynaydi",
       settings: "Sozlamalar", language: "Til", theme: "Mavzu", light: "Yorug'", dark: "Qorong'i", board: "Taxta rangi",
-      b_green: "Yashil", b_wood: "Yog'och", b_blue: "Ko'k", sound: "Ovoz effektlari", on: "Yoqilgan", off: "O'chirilgan",
+      b_green: "Yashil", b_wood: "Yog'och", b_blue: "Ko'k", b_marble: "Marmar", b_rishton: "Rishton", sound: "Ovoz effektlari", on: "Yoqilgan", off: "O'chirilgan",
       notify: "Navbatim kelganda bot xabar bersin", write_admin: "✉️ Adminga yozish (muammo yoki taklif)",
       wait_opponent: "Raqib kutilmoqda", share_code: "Do'stingizga kodni yuboring yoki havolani ulashing:",
       invite: "📨 Do'stni taklif qilish", copy: "Nusxalash", copied: "Nusxalandi",
@@ -131,7 +131,7 @@
       d_durak_is: "Durak: {name}", d_place: "{n}-o'rin", d_cards_left: "Qolgan kartalar",
       t_yours: "Sizning navbatingiz", t_theirs: "Raqib navbati", t_timeout: "Vaqt tugadi", t_timeout_opp: "Raqib vaqtida yurmadi", t_timeout_you: "Siz vaqtida yurmadingiz",
       d_cant_beat: "Bu karta bilan yopib bo'lmaydi", d_look: "Stolni ko'rish", d_pick_card: "Avval qo'lingizdan karta tanlang",
-      exit_q: "Xonadan chiqasizmi? O'yin to'xtaydi va siz durak hisoblanasiz.", sound_on: "Ovoz yoqildi", sound_off: "Ovoz o'chirildi", g_108: "108", g_108_d: "Kartalardan birinchi bo'lib quting.",
+      exit_q: "Xonadan chiqasizmi? O'yin to'xtaydi va siz durak hisoblanasiz.", gmus_on: "Musiqa yoqildi", gmus_off: "Musiqa o'chirildi", sound_on: "Ovoz yoqildi", sound_off: "Ovoz o'chirildi", g_108: "108", g_108_d: "Kartalardan birinchi bo'lib quting.",
       cards_title: "Karta o'yinlari",
       f_1v1: "1 ga 1", f_3p: "3 kishilik", f_2v2: "2 ga 2", f_222: "2:2:2 (jamoalar)", rules: "Qoidalar",
       r_five: "Qo'lda 5 ta karta", r_five_d: "Har kimga 5 tadan karta. 5 ta bir mast navbatsiz yuradi, Moskva va 4 konca bu variantda yo'q",
@@ -202,7 +202,7 @@
       cancel: "Отмена", play_bot: "🤖 Играть с ботом", opp_found: "СОПЕРНИК НАЙДЕН", starting: "Игра начинается",
       with_you: "Вы", vs_friends: "С другом или с ботом",
       s_effects: "Звуковые эффекты", s_music: "Фоновая музыка", s_music_d: "Лёгкая музыка в меню, в игре выключается", s_vibe: "Вибрация",
-      s_board: "Цвет доски", s_lang: "Язык", wins: "Победы", draws: "Ничьи", losses: "Поражения", history: "История игр",
+      s_board: "Цвет доски", s_pcs: "Шашки", pc_std: "Обычные", pc_p1: "Классика", pc_p2: "Мрамор", pc_p3: "Золото", s_lang: "Язык", wins: "Победы", draws: "Ничьи", losses: "Поражения", history: "История игр",
       net_lost: "Нет связи. Переподключаемся…", net_retry: "Повторить", net_back: "Связь восстановлена", net_offline: "Нет интернета. Проверьте подключение",
       load_err: "Не удалось подключиться. Проверьте интернет и откройте приложение заново.",
       tagline: "Онлайн-игры в Telegram", hero_sub: "Интересные игры с друзьями. Без денег, только игра и веселье.",
@@ -230,7 +230,7 @@
       games_wins: "{p} игр, {w} побед · {r}%", recent: "Последние игры", no_games: "Вы ещё не играли",
       win: "Победа", loss: "Поражение", draw: "Ничья", you: "Вы", moves: "{n} ходов", since: "играет с {d}",
       settings: "Настройки", language: "Язык", theme: "Тема", light: "Светлая", dark: "Тёмная", board: "Цвет доски",
-      b_green: "Зелёная", b_wood: "Дерево", b_blue: "Синяя", sound: "Звуки", on: "Вкл", off: "Выкл",
+      b_green: "Зелёная", b_wood: "Дерево", b_blue: "Синяя", b_marble: "Мрамор", b_rishton: "Риштан", sound: "Звуки", on: "Вкл", off: "Выкл",
       notify: "Сообщать, когда мой ход", write_admin: "✉️ Написать админу (проблема или идея)",
       wait_opponent: "Ждём соперника", share_code: "Отправьте другу код или поделитесь ссылкой:",
       invite: "📨 Пригласить друга", copy: "Копировать", copied: "Скопировано",
@@ -291,7 +291,7 @@
       d_durak_is: "Дурак: {name}", d_place: "{n}-е место", d_cards_left: "Оставшиеся карты",
       t_yours: "Ваш ход", t_theirs: "Ход соперника", t_timeout: "Время вышло", t_timeout_opp: "Соперник не сходил вовремя", t_timeout_you: "Вы не сходили вовремя",
       d_cant_beat: "Этой картой не побить", d_look: "Посмотреть стол", d_pick_card: "Сначала выберите карту из руки",
-      exit_q: "Выйти из комнаты? Игра остановится, и вы будете считаться дураком.", sound_on: "Звук включён", sound_off: "Звук выключен", g_108: "108", g_108_d: "Избавьтесь от карт первым.",
+      exit_q: "Выйти из комнаты? Игра остановится, и вы будете считаться дураком.", sound_on: "Звук включён", sound_off: "Звук выключен", gmus_on: "Музыка включена", gmus_off: "Музыка выключена", g_108: "108", g_108_d: "Избавьтесь от карт первым.",
       cards_title: "Карточные игры",
       f_1v1: "1 на 1", f_3p: "На троих", f_2v2: "2 на 2", f_222: "2:2:2 (команды)", rules: "Правила",
       r_five: "5 карт в руке", r_five_d: "Каждому по 5 карт. 5 одной масти ходят вне очереди, Москвы и 4 концов нет",
@@ -355,6 +355,7 @@
   };
 
   // ---------------- holat ----------------
+  const PCS = ["std", "p1", "p2", "p3"]; // shashka tosh to'plamlari (rasmlar: /static/checkers/<nom>_{w,b,kw,kb}.webp)
   const S = {
     lang: localStorage.getItem("lang") || "uz",
     theme: "dark",
@@ -362,7 +363,9 @@
     music: localStorage.getItem("music") === "1",
     vol: Math.max(0, Math.min(1, parseFloat(localStorage.getItem("vol") || "0.8"))),
     quick: { game: localStorage.getItem("quickGame") || "durak" },
-    boardStyle: localStorage.getItem("board") || "green",
+    boardStyle: localStorage.getItem("board") || "marble",
+    pcStyle: localStorage.getItem("pcs") || "p3",
+    gMusic: localStorage.getItem("gmus") !== "0",
     sound: localStorage.getItem("sound") !== "0",
     tab: "home",
     me: null, record: null, botUsername: "",
@@ -439,7 +442,8 @@
   // yozib olingan tovushlar (Kenney, CC0)
   const SAMPLE_NAMES = ["move1", "move2", "move3", "capture", "bell", "notify", "card", "slide", "take",
     "cplace1", "cplace2", "cplace3", "cslide1", "cslide2", "cshove", "cfan", "shuffle",
-    "pball1", "pball2", "pball3", "pcue1", "pcue2", "prail1", "prail2", "ppocket1", "ppocket2", "win"];
+    "pball1", "pball2", "pball3", "pcue1", "pcue2", "prail1", "prail2", "ppocket1", "ppocket2", "win",
+    "smove1", "smove2", "smove3", "scap1", "scap2", "scap3", "scapx", "sstart", "ssel", "lose"];
   const samples = {};
   let samplesLoading = false;
   function loadSamples(a) {
@@ -501,6 +505,17 @@
       const mv = () => "move" + (1 + (moveN++ % 3));
       if (kind === "move" && play(a, mv(), t)) return;
       if (kind === "capture" && play(a, "capture", t)) return;
+      // shashka (Pixabay: chess pieces / domino pieces / board start / place something)
+      if (kind === "smove" && play(a, "smove" + (1 + (moveN++ % 3)), t)) return;
+      if (kind === "scap" && play(a, "scap" + (1 + (moveN++ % 3)), t)) return;
+      if (kind === "scapx" && play(a, "scapx", t)) return;
+      if (kind === "sstart") { play(a, "sstart", t); return; } // namuna hali yuklanmagan bo'lsa jim
+      if (kind === "ssel" && play(a, "ssel", t)) return;
+      if (kind === "sking" && play(a, "bell", t, 0.8)) return; // damka: faqat qo'ng'iroq (yurish ovozi allaqachon chalingan)
+      if (kind === "sking") kind = "check";
+      if (kind === "smove") kind = "move";
+      if (kind === "scap" || kind === "scapx") kind = "capture";
+      if (kind === "ssel") kind = "tap";
       if (kind === "check" && samples.bell && play(a, mv(), t)) { play(a, "bell", t + 0.04, 0.45); return; }
       if (kind === "card" && play(a, moveN++ % 2 ? "card" : "slide", t)) return;
       if (kind === "take" && play(a, "take", t)) return;
@@ -509,6 +524,7 @@
       if (kind === "win") confetti();
       // mukofot tovushi (Pixabay): g'alaba va kunlik bonus/vazifa
       if ((kind === "win" || kind === "reward") && play(a, "win", t, 0.8)) return;
+      if (kind === "lose" && play(a, "lose", t)) return; // yutqazish (Pixabay: floraphonic "Violin lose 4")
       if (kind === "reward") kind = "notify";
       if (kind === "notify" && play(a, "notify", t, 0.7)) return;
       if (kind === "cplace" && play(a, "cplace" + (1 + (moveN++ % 3)), t)) return;
@@ -551,6 +567,7 @@
     toast(T(S.sound ? "sound_on" : "sound_off"));
     haptic("light");
     if (S.sound) sfx("cplace");
+    Music.update();
   });
 
   // ---------------- fon musiqasi (o'zimiz sintez qilamiz, mualliflik huquqisiz) ----------------
@@ -625,36 +642,67 @@
   })();
 
   // bilyard zali muhiti: faqat bilyard xonasida, juda past ovozda, "Musiqa" sozlamasi yoqilganda
+  // o'yin xonasi fon ovozi: bilyardda zal muhiti ("Musiqa" sozlamasi bilan),
+  // shashkada sokin pianino (xona tepasidagi ♪ tugmasi bilan o'chadi, boshida yoqiq)
+  const AMB_TRACKS = {
+    pool: { url: "/static/music/amb.mp3?v=1", gain: 0.16, on: () => S.music },
+    shashka: { url: "/static/music/shashka.mp3?v=1", gain: 0.1, on: () => S.gMusic && S.room.status === "playing" }, // faqat o'yin ketayotganda
+  };
   const Amb = (() => {
-    let buf = null, loading = false, src = null, g = null;
-    function want() { return S.music && S.sound && S.room && S.room.game === "pool" && !document.hidden; }
-    function start() {
-      if (src) return;
+    const bufs = {}, loading = {};
+    let src = null, g = null, cur = null;
+    function wantKey() {
+      const k = S.room && S.room.game;
+      const t = AMB_TRACKS[k];
+      return t && S.sound && !document.hidden && t.on() ? k : null;
+    }
+    function start(k) {
+      if (src && cur === k) return;
+      if (src) stop();
       const a = actx();
       if (a.state === "suspended") return;
-      if (!buf) {
-        if (!loading) {
-          loading = true;
-          fetch("/static/music/amb.mp3?v=1").then((r) => r.arrayBuffer())
+      const t = AMB_TRACKS[k];
+      if (!bufs[k]) {
+        if (!loading[k]) {
+          loading[k] = true;
+          fetch(t.url).then((r) => r.arrayBuffer())
             .then((b) => new Promise((res, rej) => { const p = a.decodeAudioData(b, res, rej); if (p && p.then) p.then(res, rej); }))
-            .then((b) => { buf = b; update(); }).catch(() => { loading = false; });
+            .then((b) => { bufs[k] = b; update(); }).catch(() => { loading[k] = false; });
         }
         return;
       }
+      const buf = bufs[k];
       g = a.createGain(); g.gain.value = 0.0001; g.connect(master);
       src = a.createBufferSource(); src.buffer = buf; src.loop = true;
       src.loopStart = 0.03; src.loopEnd = buf.duration - 0.03; // mp3 chetidagi bo'shliqni chetlab o'tish
-      src.connect(g); src.start();
-      g.gain.setTargetAtTime(0.16, a.currentTime, 0.8);
+      src.connect(g); src.start(); cur = k;
+      g.gain.setTargetAtTime(t.gain, a.currentTime, 0.8);
     }
     function stop() {
       if (!src) return;
-      const s0 = src, g0 = g; src = null; g = null;
+      const s0 = src, g0 = g; src = null; g = null; cur = null;
       try { g0.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.25); setTimeout(() => { try { s0.stop(); } catch (e) {} }, 1200); } catch (e) {}
     }
-    function update() { try { want() ? start() : stop(); } catch (e) {} }
+    function update() { try { const k = wantKey(); k ? start(k) : stop(); } catch (e) {} }
     return { update };
   })();
+
+  // xona tepasidagi musiqa tugmasi (hozircha shashkada)
+  const ICON_MUS_ON = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/></svg>`;
+  const ICON_MUS_OFF = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/><path d="M3 3l18 18"/></svg>`;
+  function musBtn() {
+    return `<button class="icon-btn snd ${S.gMusic ? "" : "off"}" data-gmus aria-label="music">${S.gMusic ? ICON_MUS_ON : ICON_MUS_OFF}</button>`;
+  }
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest && e.target.closest("[data-gmus]");
+    if (!b) return;
+    S.gMusic = !S.gMusic;
+    localStorage.setItem("gmus", S.gMusic ? "1" : "0");
+    document.querySelectorAll("[data-gmus]").forEach((x) => { x.classList.toggle("off", !S.gMusic); x.innerHTML = S.gMusic ? ICON_MUS_ON : ICON_MUS_OFF; });
+    toast(T(S.gMusic ? "gmus_on" : "gmus_off"));
+    haptic("light");
+    Amb.update();
+  });
 
   function confetti() {
     const box = document.createElement("div");
@@ -687,6 +735,9 @@
     root.classList.add("dark");
     root.classList.toggle("board-wood", S.boardStyle === "wood");
     root.classList.toggle("board-blue", S.boardStyle === "blue");
+    root.classList.toggle("board-marble", S.boardStyle === "marble");
+    root.classList.toggle("board-rishton", S.boardStyle === "rishton");
+    PCS.forEach((x) => root.classList.toggle("pcs-" + x, S.pcStyle === x && x !== "std"));
     if (tg && tg.setHeaderColor) {
       try { tg.setHeaderColor("#0a0b0d"); tg.setBackgroundColor("#0a0b0d"); tg.setBottomBarColor && tg.setBottomBarColor("#0a0b0d"); } catch (e) {}
     }
@@ -1354,7 +1405,9 @@
         <div class="li" style="flex-wrap:wrap"><span class="ico">${SET_ICO.lang}</span><span class="t grow">${T("s_lang")}</span>
           <div class="seg" id="set-lang"><button data-v="uz" class="${S.lang === "uz" ? "on" : ""}">O'zbekcha</button><button data-v="ru" class="${S.lang === "ru" ? "on" : ""}">Русский</button></div></div>
         <div class="li" style="flex-wrap:wrap"><span class="ico">${SET_ICO.board}</span><span class="t grow">${T("s_board")}</span>
-          <div class="seg" id="set-board">${["green", "wood", "blue"].map((b) => `<button data-v="${b}" class="${S.boardStyle === b ? "on" : ""}">${T("b_" + b)}</button>`).join("")}</div></div>
+          <div class="bpicks" id="set-board">${["green", "wood", "marble", "rishton", "blue"].map((b) => `<button data-v="${b}" class="bpick ${S.boardStyle === b ? "on" : ""}"><i class="bmini bm-${b}"><b class="l"></b><b class="d"></b><b class="d"></b><b class="l"></b></i><span>${T("b_" + b)}</span></button>`).join("")}</div></div>
+        <div class="li" style="flex-wrap:wrap"><span class="ico">${SET_ICO.board}</span><span class="t grow">${T("s_pcs")}</span>
+          <div class="bpicks" id="set-pcs">${PCS.map((x) => `<button data-v="${x}" class="bpick ${S.pcStyle === x ? "on" : ""}"><i class="pmini pcs-${x}"><span class="piece w"></span><span class="piece b"></span></i><span>${T("pc_" + x)}</span></button>`).join("")}</div></div>
         ${S.botUsername ? `<div class="li" data-act id="write-admin" style="cursor:pointer"><span class="ico">${SET_ICO.msg}</span><span class="t grow">${T("write_admin")}</span>${ICON.chev}</div>` : ""}
       </div>`;
 
@@ -1363,6 +1416,7 @@
       api("/me/settings", { method: "POST", body: { lang: S.lang } }).catch(() => {});
       applyTheme(); drawAccount();
     }));
+    view.querySelectorAll("#set-pcs button").forEach((b) => (b.onclick = () => { S.pcStyle = b.dataset.v; localStorage.setItem("pcs", S.pcStyle); applyTheme(); drawAccount(); haptic(); }));
     view.querySelectorAll("#set-board button").forEach((b) => (b.onclick = () => { S.boardStyle = b.dataset.v; localStorage.setItem("board", S.boardStyle); applyTheme(); drawAccount(); }));
     $("#set-sound").onclick = () => { S.sound = !S.sound; localStorage.setItem("sound", S.sound ? "1" : "0"); drawAccount(); Music.update(); if (S.sound) sfx("notify"); };
     $("#set-vol").oninput = (e) => { S.vol = e.target.value / 100; localStorage.setItem("vol", S.vol); if (master) master.gain.value = S.vol; };
@@ -1478,17 +1532,77 @@
     const prev = S.room;
     const prevMoves = prev && prev.state ? prev.state.last_move : null;
     S.room = room;
+    // o'yin boshlanishi: doskaga toshlar terilgan ovoz
+    if (room.status === "playing" && room.state && !room.state.last_move && S.shStart !== room.code) { S.shStart = room.code; sfxAt("sstart", 150); }
     const lm = room.state && room.state.last_move;
     if (lm && JSON.stringify(lm) !== JSON.stringify(prevMoves)) {
       S.selected = [];
-      sfx(lm.captured.length ? "capture" : "move"); haptic(lm.captured.length ? "medium" : "light");
+      // yurish animatsiyasi: tosh yo'l bo'ylab siljiydi, urilganlar so'nadi (tovush har qadamda)
+      if (prev && prev.code === room.code && prev.state && prev.state.board) S.shAnim = { path: lm.path, captured: lm.captured, prev: prev.state.board };
+      else { sfx(lm.captured.length ? "scap" : "smove"); }
+      haptic(lm.captured.length ? "medium" : "light");
     }
     if (prev && prev.status !== "finished" && room.status === "finished") {
       const won = room.state && room.state.winner === room.you;
-      sfx(won ? "win" : "lose");
+      // oxirgi yurish ko'rinib bo'lgach natija va ovoz
+      const steps = S.shAnim ? S.shAnim.path.length - 1 : 0;
+      const wait = steps ? steps * 230 + 650 : 0;
+      S.shResAt = Date.now() + wait;
+      sfxAt(won ? "win" : "lose", wait);
       try { tg && tg.HapticFeedback && tg.HapticFeedback.notificationOccurred(won ? "success" : "error"); } catch (e) {}
     }
     render();
+  }
+
+  // urilgan toshlar: kichik toshlar qatori
+  function shCaps(n, color) {
+    if (!n) return T("captured", { n: 0 });
+    return `<span class="shcaps">${'<i class="' + color + '"></i>'.repeat(Math.min(n, 12))}<b>${n}</b></span>`;
+  }
+
+  // shashka yurish animatsiyasi (Web Animations): tosh har bir katakdan o'tadi
+  function shAnimate(a, board) {
+    const bd = $("#board"); if (!bd) return;
+    const cell = (p) => bd.querySelector(`.sq[data-r="${p[0]}"][data-c="${p[1]}"]`);
+    const end = a.path[a.path.length - 1], from = a.path[0];
+    const endSq = cell(end), pc = endSq && endSq.querySelector(".piece");
+    if (!pc) return;
+    const jump = a.captured.length > 0, STEP = jump ? 230 : 210;
+    const er = endSq.getBoundingClientRect();
+    const off = (p) => { const r = cell(p).getBoundingClientRect(); return [r.left - er.left, r.top - er.top]; };
+    const wasKing = a.prev[from[0]][from[1]] === a.prev[from[0]][from[1]].toUpperCase();
+    const nowKing = board[end[0]][end[1]] === board[end[0]][end[1]].toUpperCase();
+    // urilgan toshlarni vaqtincha qoldiramiz, keyin so'ndiramiz
+    const ghosts = a.captured.map((c, i) => {
+      const ch = a.prev[c[0]][c[1]], sq = cell(c);
+      if (!sq || ch === ".") return null;
+      const g = document.createElement("span");
+      g.className = `piece ghost ${ch.toLowerCase()} ${ch === ch.toUpperCase() ? "king" : ""}`;
+      sq.appendChild(g);
+      g.animate([{ opacity: 1, transform: "scale(1)" }, { opacity: 0, transform: "scale(.55)" }],
+        { duration: 220, delay: STEP * (i + 0.55), easing: "ease-in", fill: "forwards" }).onfinish = () => g.remove();
+      return g;
+    });
+    if (wasKing !== nowKing) pc.classList.remove("king");
+    endSq.style.overflow = "visible"; endSq.style.zIndex = 5;
+    const n = a.path.length - 1, frames = [];
+    a.path.forEach((p, i) => {
+      const [x, y] = off(p);
+      if (i > 0 && jump) { const [px, py] = off(a.path[i - 1]); frames.push({ transform: `translate(${(x + px) / 2}px, ${(y + py) / 2}px) scale(1.14)`, offset: (i - 0.5) / n }); }
+      frames.push({ transform: `translate(${x}px, ${y}px) scale(1)`, offset: i / n });
+    });
+    const anim = pc.animate(frames, { duration: STEP * n, easing: "ease-in-out" });
+    // har sakrashda tosh urilish ovozi; ketma-ket urishda oxirgisi kuchliroq
+    for (let i = 1; i <= n; i++) sfxAt(!jump ? "smove" : n > 1 && i === n ? "scapx" : "scap", STEP * i - 20);
+    anim.onfinish = anim.oncancel = () => {
+      endSq.style.overflow = ""; endSq.style.zIndex = "";
+      ghosts.forEach((g) => g && g.remove());
+      if (nowKing && !wasKing) {
+        pc.classList.add("king");
+        pc.animate([{ transform: "scale(1)" }, { transform: "scale(1.25)" }, { transform: "scale(1)" }], { duration: 380, easing: "ease-out" });
+        sfx("sking"); haptic("medium");
+      }
+    };
   }
 
   function myMoves() {
@@ -1519,8 +1633,17 @@
         haptic(); renderRoom(); return;
       }
     }
-    if (moves.some((m) => sqKey(m.path[0]) === sqKey(tapped))) { S.selected = [tapped]; haptic(); }
-    else S.selected = [];
+    if (moves.some((m) => sqKey(m.path[0]) === sqKey(tapped))) { S.selected = [tapped]; haptic(); sfx("ssel"); }
+    else {
+      S.selected = [];
+      // o'z toshi, lekin yura olmaydi: tosh silkinadi (urish majburiy bo'lsa uradiganlari yaltiraydi)
+      const pc = S.room.state.board[r][c];
+      if (pc !== "." && pc.toLowerCase() === S.room.you) {
+        const el = document.querySelector(`#board .sq[data-r="${r}"][data-c="${c}"] .piece`);
+        if (el) el.animate([{ transform: "translateX(0)" }, { transform: "translateX(-4px)" }, { transform: "translateX(4px)" }, { transform: "translateX(-2px)" }, { transform: "translateX(0)" }], { duration: 260 });
+        haptic("light");
+      }
+    }
     renderRoom();
   }
 
@@ -1544,8 +1667,8 @@
       const isMe = p.color === r.you;
       return `<div class="player-bar ${turn ? "turn" : ""}">${avatarHtml(p.name, p.photo_url, "", p.is_bot)}
         <div class="grow"><div class="pname">${isMe ? T("you") : esc(p.name)}${!p.is_bot && !isMe && online.has(p.user_id) ? '<span class="dot-online"></span>' : ""}</div>
-          <div class="small muted">${st ? T("captured", { n: st.captured[p.color] }) : ""}</div></div>
-        <span class="chip ${color}"></span></div>`;
+          <div class="small muted">${st ? shCaps(st.captured[p.color], p.color === "w" ? "b" : "w") : ""}</div></div>
+        <span class="chip pc ${color}"></span></div>`;
     };
 
     let status = "";
@@ -1558,7 +1681,7 @@
     const head = `<div class="room-top"><button class="icon-btn" id="back">‹</button>
       <div class="grow"><div class="title">${T("g_shashka")}${r.vs_bot ? ` <span class="muted small">· ${T("vs_bot_short")}</span>` : ""}</div>
         <div class="small muted">${r.code}</div></div>
-      ${!r.vs_bot && r.status !== "finished" ? `<button class="icon-btn" id="share">📨</button>` : ""}${soundBtn()}</div>`;
+      ${!r.vs_bot && r.status !== "finished" ? `<button class="icon-btn" id="share">📨</button>` : ""}${musBtn()}${soundBtn()}</div>`;
 
     if (r.status === "waiting") {
       view.innerHTML = head + `<div class="card waiting-box">
@@ -1576,14 +1699,15 @@
       return;
     }
 
-    // taxta
+    // taxta: har katak alohida ma'lumot (keyin faqat o'zgarganlari yangilanadi — jimirlamasin)
     const moves = myMoves();
     const sel = S.selected;
     const movable = new Set(moves.map((m) => sqKey(m.path[0])));
+    const mustCap = moves.some((m) => m.captured.length);
     const targets = new Set();
     if (sel.length && moves.length) moves.filter((m) => samePrefix(m.path, sel)).forEach((m) => m.path[sel.length] && targets.add(sqKey(m.path[sel.length])));
     const last = new Set(st && st.last_move ? st.last_move.path.map(sqKey) : []);
-    let cells = "";
+    const cells = [];
     for (let i = 0; i < 8; i++) {
       for (let j = 0; j < 8; j++) {
         const rr = flip ? 7 - i : i, cc = flip ? 7 - j : j;
@@ -1595,17 +1719,51 @@
           const color = pc.toLowerCase();
           const king = pc === pc.toUpperCase();
           const isSel = sel.length && sqKey(sel[0]) === k;
-          piece = `<span class="piece ${color} ${king ? "king" : ""} ${isSel ? "sel" : ""} ${!sel.length && movable.has(k) && moves.some((m) => m.captured.length) ? "can" : ""}"></span>`;
+          piece = `piece ${color}${king ? " king" : ""}${isSel ? " sel" : ""}${!sel.length && mustCap && movable.has(k) ? " can" : ""}`;
         }
-        cells += `<div class="sq ${dark ? "d" : "l"} ${last.has(k) ? "last" : ""} ${targets.has(k) ? "target" : ""}" data-r="${rr}" data-c="${cc}">${piece}</div>`;
+        // tekstura doskada har katak rasmning boshqa joyidan olinadi (kataklar bir xil ko'rinmasin)
+        const h = (rr * 37 + cc * 61 + rr * cc * 13) % 97;
+        cells.push({ cls: `sq ${dark ? "d" : "l"}${last.has(k) ? " last" : ""}${targets.has(k) ? " target" : ""}`, style: `--tx:${(h * 7) % 100}%;--ty:${(h * 13) % 100}%`, rr, cc, piece });
       }
     }
 
-    view.innerHTML = head + bar(opp, opp ? opp.color : (r.you === "w" ? "b" : "w")) +
-      `<div class="status-line">${status}</div><div class="board" id="board">${cells}</div>` +
-      bar(me, r.you) +
-      (r.status === "playing" ? `<button class="btn danger" id="resign" style="margin-top:6px">${T("resign")}</button>` : "") +
-      (r.status === "finished" ? resultOverlay(r) : "");
+    // natija oynasi oxirgi yurish animatsiyasi tugagach chiqadi
+    const showRes = r.status === "finished" && (!S.shResAt || Date.now() >= S.shResAt);
+    if (r.status === "finished" && !showRes) setTimeout(() => { if (S.room === r) renderRoom(); }, Math.max(50, S.shResAt - Date.now()));
+    const parts = {
+      head,
+      opp: bar(opp, opp ? opp.color : (r.you === "w" ? "b" : "w")),
+      st: status,
+      me: bar(me, r.you),
+      act: r.status === "playing" ? `<button class="btn danger" id="resign" style="margin-top:6px">${T("resign")}</button>` : "",
+      res: showRes ? resultOverlay(r) : "",
+    };
+    const key = "sh:" + r.code;
+    const bd = $("#board");
+    if (S._shKey === key && bd && bd.children.length === 64 && S._shFlip === flip) {
+      // yamash: faqat o'zgargan qismlar
+      const P = S._shParts;
+      for (const id of ["head", "opp", "st", "me", "act", "res"]) {
+        if (P[id] !== parts[id]) { const el = $("#sh-" + id); if (el) el.innerHTML = parts[id]; }
+      }
+      cells.forEach((c, i) => {
+        const el = bd.children[i], o = S._shCells[i];
+        if (o.cls !== c.cls) el.className = c.cls;
+        if (o.piece !== c.piece) {
+          let pe = el.querySelector(".piece:not(.ghost)");
+          if (!c.piece) { pe && pe.remove(); }
+          else if (!pe) { pe = document.createElement("span"); pe.className = c.piece; el.appendChild(pe); }
+          else pe.className = c.piece;
+        }
+      });
+    } else {
+      const cellsHtml = cells.map((c) => `<div class="${c.cls}" style="${c.style}" data-r="${c.rr}" data-c="${c.cc}">${c.piece ? `<span class="${c.piece}"></span>` : ""}</div>`).join("");
+      view.innerHTML = `<div id="sh-head">${parts.head}</div><div id="sh-opp">${parts.opp}</div><div class="status-line" id="sh-st">${parts.st}</div>
+        <div class="board" id="board">${cellsHtml}</div><div id="sh-me">${parts.me}</div><div id="sh-act">${parts.act}</div><div id="sh-res">${parts.res}</div>`;
+    }
+    S._shKey = key; S._shFlip = flip; S._shParts = parts; S._shCells = cells;
+
+    if (S.shAnim) { const a = S.shAnim; S.shAnim = null; shAnimate(a, st.board); }
 
     $("#back").onclick = goBack;
     $("#share") && ($("#share").onclick = shareRoom);
@@ -1737,7 +1895,7 @@
     const head = `<div class="room-top"><button class="icon-btn" id="back">‹</button>
       <div class="grow"><div class="title">${T("g_" + r.game)} <span class="muted small">· ${r.vs_bot ? T("vs_bot_short") : T("f_" + r.fmt)}</span></div>
         <div class="small muted">${r.code}</div></div>
-      ${!r.vs_bot && r.status !== "finished" ? `<button class="icon-btn" id="share">📨</button>` : ""}${soundBtn()}</div>`;
+      ${!r.vs_bot && r.status !== "finished" ? `<button class="icon-btn" id="share">📨</button>` : ""}${musBtn()}${soundBtn()}</div>`;
 
     if (r.status === "waiting") {
       const cap = r.capacity;

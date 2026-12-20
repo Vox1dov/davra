@@ -568,7 +568,9 @@ class RoomManager:
             return await self._card_bot_turn(room)
         if room.game_type == "chess":
             return await self._chess_bot_turn(room)
-        await asyncio.sleep(0.7)  # bot "o'ylayotgandek" ko'rinsin
+        # bot "o'ylayotgandek" ko'rinsin; o'yinchi yurishining animatsiyasi tugashini ham kutamiz
+        lm = getattr(room.game, "last_move", None) if room.game else None
+        await asyncio.sleep(0.7 + 0.23 * max(0, len(lm.path) - 2) if lm else 0.7)
         async with room.lock:
             if room.status != "playing" or not room.game:
                 return
