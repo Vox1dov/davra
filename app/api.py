@@ -8,6 +8,7 @@ from collections import defaultdict, deque
 
 from fastapi import APIRouter, Depends, Header, HTTPException, WebSocket, WebSocketDisconnect
 from pydantic import BaseModel
+from starlette.websockets import WebSocketDisconnected
 
 from . import bot as botmod
 from . import daily, db
@@ -295,7 +296,7 @@ async def room_socket(ws: WebSocket, code: str):
             except RoomError as e:
                 await ws.send_json({"type": "error", "message": str(e)})
                 await ws.send_json({"type": "room", "room": room.to_json(uid)})
-    except WebSocketDisconnect:
+    except (WebSocketDisconnect, WebSocketDisconnected):  # mijoz ketgan: oddiy holat, xato emas
         pass
     except Exception:
         log.exception("WebSocket xatosi (xona %s, foydalanuvchi %s)", code, uid)
