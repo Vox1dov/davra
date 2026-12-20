@@ -1,0 +1,102 @@
+from app.checkers import Game, apply_move, best_move, initial_board, legal_moves
+
+
+def empty():
+    return [["." for _ in range(8)] for _ in range(8)]
+
+
+def paths(moves):
+    return sorted(tuple(tuple(p) for p in m.path) for m in moves)
+
+
+def test_initial_position():
+    b = initial_board()
+    assert sum(r.count("w") for r in b) == 12
+    assert sum(r.count("b") for r in b) == 12
+    assert len(legal_moves(b, "w")) == 7
+
+
+def test_capture_is_mandatory():
+    b = empty()
+    b[5][2] = "w"
+    b[4][3] = "b"
+    b[6][7] = "w"
+    moves = legal_moves(b, "w")
+    assert paths(moves) == [((5, 2), (3, 4))]
+
+
+def test_man_captures_backwards():
+    b = empty()
+    b[3][4] = "w"
+    b[4][3] = "b"
+    moves = legal_moves(b, "w")
+    assert paths(moves) == [((3, 4), (5, 2))]
+
+
+def test_multi_jump():
+    b = empty()
+    b[7][0] = "w"
+    b[6][1] = "b"
+    b[4][3] = "b"
+    moves = legal_moves(b, "w")
+    assert paths(moves) == [((7, 0), (5, 2), (3, 4))]
+    assert len(moves[0].captured) == 2
+
+
+def test_promotion_mid_capture_continues_as_king():
+    b = empty()
+    # oq dona 2,1 dan 1,2 ni urib 0,3 ga tushadi -> damka bo'ladi
+    # va damka sifatida 2,5 ni urib davom etadi
+    b[2][1] = "w"
+    b[1][2] = "b"
+    b[2][5] = "b"
+    moves = legal_moves(b, "w")
+    longest = max(moves, key=lambda m: len(m.captured))
+    assert len(longest.captured) == 2
+    result = apply_move(b, longest)
+    er, ec = longest.path[-1]
+    assert result[er][ec] == "W"
+
+
+def test_flying_king_moves_and_captures():
+    b = empty()
+    b[7][0] = "W"
+    b[3][4] = "b"
+    moves = legal_moves(b, "w")
+    # damka uzoqdan uradi va 2,5 / 1,6 / 0,7 ga tusha oladi
+    assert paths(moves) == [((7, 0), (0, 7)), ((7, 0), (1, 6)), ((7, 0), (2, 5))]
+
+
+def test_king_must_land_where_capture_continues():
+    b = empty()
+    b[7][0] = "W"
+    b[5][2] = "b"
+    b[2][3] = "b"  # 3,4 ga tushsa, bu donani urish mumkin
+    moves = legal_moves(b, "w")
+    first_landings = {m.path[1] for m in moves}
+    assert first_landings == {(3, 4)}
+    assert all(len(m.captured) == 2 for m in moves)
+
+
+def test_no_moves_loses():
+    g = Game()
+    g.board = empty()
+    g.board[7][0] = "w"
+    g.board[6][1] = "b"
+    g.board[5][2] = "b"
+    g.board[0][1] = "b"
+    g.turn = "b"
+    # oq dona qamalgan: 6,1 band, urib tushadigan 5,2 ham band
+    m = g.find_move([(0, 1), (1, 0)])
+    g.play(m)
+    assert g.winner == "b"  # oqning yurishi yo'q
+
+
+def test_bot_returns_legal_move():
+    g = Game()
+    for _ in range(10):
+        if g.winner:
+            break
+        m = best_move(g.board, g.turn, "medium")
+        assert g.find_move(m.path) is not None
+        g.play(m)

@@ -1,0 +1,100 @@
+"""Bot matnlari: o'zbekcha va ruscha."""
+
+TEXTS = {
+    "uz": {
+        "welcome": "Salom, {name}! 🎲 <b>Davra</b>ga xush kelibsiz: bu yerda do'stlar bilan onlayn o'yinlar o'ynaysiz. "
+                   "Pul yo'q, faqat o'yin va kulgi.\n\nPastdagi tugmani bosing, stol yozing va do'stlaringizni chaqiring.",
+        "help": "🎲 <b>Davra</b>: Online telegram o'yinlari.\n\n"
+                "O'ynash uchun \"O'ynash\" tugmasini bosing yoki guruhda /start_game yozing. "
+                "Do'stlaringizga havolani yuboring, ular bosib kiradi.\n"
+                "Yolg'iz bo'lsangiz, bot raqib bilan o'ynang.\n"
+                "Navbat haqidagi xabarlarni sozlamalarda o'chirish mumkin.\n\n"
+                "Pul yo'q, faqat o'yin va kulgi.\nIzoh yoki taklif bo'lsa: /izoh",
+        "btn_play": "🎲 O'ynash",
+        "btn_group": "👥 Rasmiy guruh",
+        "btn_channel": "📢 Kanal",
+        "btn_feedback": "✏️ Izoh yoki taklif yozish",
+        "btn_settings": "⚙️ Sozlamalar",
+        "feedback_hint": "👇 Izoh yoki taklif bo'lsa, pastdagi tugmani bosing.",
+        "feedback_ask": "Nima haqida yozmoqchisiz?",
+        "fb_problem": "⚠️ Muammo",
+        "fb_idea": "💬 Taklif yoki fikr",
+        "cancel": "Bekor qilish",
+        "fb_write_problem": "Muammoni batafsil yozing. Skrinshot ham yuborishingiz mumkin.",
+        "fb_write_idea": "Taklif yoki fikringizni yozing.",
+        "fb_thanks": "Rahmat! Xabaringiz adminga yuborildi. 🙏",
+        "fb_cancelled": "Bekor qilindi.",
+        "settings": "⚙️ <b>Sozlamalar</b>\n\n🌐 Til: {lang}\n🔔 Navbat kelganda xabar: {notify}",
+        "lang_name": "🇺🇿 O'zbekcha",
+        "on": "yoqilgan",
+        "off": "o'chirilgan",
+        "btn_lang": "🌐 Tilni o'zgartirish · Язык",
+        "btn_notify_off": "🔕 Navbat xabarini o'chirish",
+        "btn_notify_on": "🔔 Navbat xabarini yoqish",
+        "choose_lang": "Tilni tanlang · Выберите язык",
+        "your_turn": "♟ Navbatingiz keldi! {game}, xona <code>{code}</code>.",
+        "btn_enter_room": "🎲 Xonaga kirish",
+        "room_invite": "🎲 Sizni xonaga taklif qilishdi: {game}, xona <code>{code}</code>.",
+        "room_open": "🎲 <b>Yangi ochiq xona!</b> {game}\nXona egasi: {owner}\nXona kodi: <code>{code}</code>\n\n"
+                     "O'ynamoqchi bo'lsangiz, pastdagi tugmani bosing yoki kodni ilovada kiriting.",
+        "group_only": "Bu buyruq guruhda ishlaydi. Bu yerda \"O'ynash\" tugmasini bosing.",
+        "no_webapp": "Mini App manzili hali sozlanmagan (WEBAPP_URL).",
+        "cmd_start": "O'yinni boshlash",
+        "cmd_help": "Yordam va qoidalar",
+        "cmd_izoh": "Izoh yoki taklif yozish",
+        "cmd_settings": "Sozlamalar: til va xabarlar",
+        "cmd_start_game": "Guruhda o'yin xonasini ochish",
+        "game_shashka": "Shashka",
+    },
+    "ru": {
+        "welcome": "Привет, {name}! 🎲 Добро пожаловать в <b>Davra</b>: здесь вы играете с друзьями в онлайн-игры. "
+                   "Без денег, только игра и веселье.\n\nНажмите кнопку ниже, создайте стол и позовите друзей.",
+        "help": "🎲 <b>Davra</b>: онлайн-игры в Telegram.\n\n"
+                "Чтобы играть, нажмите «Играть» или напишите /start_game в группе. "
+                "Отправьте друзьям ссылку, они войдут по ней.\n"
+                "Если вы один, играйте с ботом.\n"
+                "Уведомления о ходе можно отключить в настройках.\n\n"
+                "Без денег, только игра и веселье.\nОтзыв или предложение: /izoh",
+        "btn_play": "🎲 Играть",
+        "btn_group": "👥 Официальная группа",
+        "btn_channel": "📢 Канал",
+        "btn_feedback": "✏️ Написать отзыв",
+        "btn_settings": "⚙️ Настройки",
+        "feedback_hint": "👇 Есть отзыв или предложение? Нажмите кнопку ниже.",
+        "feedback_ask": "О чём хотите написать?",
+        "fb_problem": "⚠️ Проблема",
+        "fb_idea": "💬 Предложение",
+        "cancel": "Отмена",
+        "fb_write_problem": "Опишите проблему подробно. Можно приложить скриншот.",
+        "fb_write_idea": "Напишите ваше предложение или мнение.",
+        "fb_thanks": "Спасибо! Сообщение отправлено администратору. 🙏",
+        "fb_cancelled": "Отменено.",
+        "settings": "⚙️ <b>Настройки</b>\n\n🌐 Язык: {lang}\n🔔 Уведомление о ходе: {notify}",
+        "lang_name": "🇷🇺 Русский",
+        "on": "включено",
+        "off": "выключено",
+        "btn_lang": "🌐 Til · Сменить язык",
+        "btn_notify_off": "🔕 Выключить уведомления о ходе",
+        "btn_notify_on": "🔔 Включить уведомления о ходе",
+        "choose_lang": "Tilni tanlang · Выберите язык",
+        "your_turn": "♟ Ваш ход! {game}, комната <code>{code}</code>.",
+        "btn_enter_room": "🎲 Войти в комнату",
+        "room_invite": "🎲 Вас пригласили в комнату: {game}, комната <code>{code}</code>.",
+        "room_open": "🎲 <b>Новая открытая комната!</b> {game}\nВладелец: {owner}\nКод комнаты: <code>{code}</code>\n\n"
+                     "Хотите играть? Нажмите кнопку ниже или введите код в приложении.",
+        "group_only": "Эта команда работает в группе. Здесь нажмите «Играть».",
+        "no_webapp": "Адрес Mini App ещё не настроен (WEBAPP_URL).",
+        "cmd_start": "Начать игру",
+        "cmd_help": "Помощь и правила",
+        "cmd_izoh": "Написать отзыв",
+        "cmd_settings": "Настройки: язык и уведомления",
+        "cmd_start_game": "Открыть игровую комнату в группе",
+        "game_shashka": "Шашки",
+    },
+}
+
+
+def t(lang: str | None, key: str, **kwargs) -> str:
+    table = TEXTS.get(lang or "uz", TEXTS["uz"])
+    text = table.get(key) or TEXTS["uz"].get(key, key)
+    return text.format(**kwargs) if kwargs else text

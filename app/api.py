@@ -1,0 +1,156 @@
+"""Mini App uchun REST API va WebSocket."""
+from __future__ import annotations
+
+from fastapi import APIRouter, Depends, Header, HTTPException, WebSocket, WebSocketDisconnect
+from pydantic import BaseModel
+
+from . import bot as botmod
+from . import db
+from .auth import validate_init_data
+from .rooms import RoomError, manager
+
+router = APIRouter(prefix="/api")
+
+
+async def current_user(x_init_data: str = Header(default="")) -> dict:
+    user = validate_init_data(x_init_data)
+    if not user:
+        raise HTTPException(401, "Telegram orqali oching")
+    existing = await db.get_user(user["id"])
+    lang = existing["lang"] if existing else ("ru" if str(user.get("language_code", "")).startswith("ru") else "uz")
+    await db.upsert_user(user["id"], user.get("first_name", ""), user.get("last_name", ""),
+                         user.get("username", ""), user.get("photo_url", ""), lang=lang)
+    return user
+
+
+def room_error(e: RoomError):
+    raise HTTPException(400, str(e))
+
+
+class SettingsIn(BaseModel):
+    lang: str | None = None
+    notify: bool | None = None
+
+
+class RoomIn(BaseModel):
+    game: str = "shashka"
+    vs_bot: bool = False
+    level: str = "medium"
+    visibility: str = "private"
+
+
+@router.get("/me")
+async def me(user: dict = Depends(current_user)):
+    row = await db.get_user(user["id"])
+    return {
+        "user": row,
+        "record": await db.user_record(user["id"]),
+        "bot_username": botmod.BOT_USERNAME,
+    }
+
+
+@router.post("/me/settings")
+async def save_settings(body: SettingsIn, user: dict = Depends(current_user)):
+    fields = {}
+    if body.lang in ("uz", "ru"):
+        fields["lang"] = body.lang
+    if body.notify is not None:
+        fields["notify"] = int(body.notify)
+    await db.update_user(user["id"], **fields)
+    return await db.get_user(user["id"])
+
+
+@router.get("/stats")
+async def stats(user: dict = Depends(current_user)):
+    return await db.user_stats(user["id"])
+
+
+@router.get("/leaderboard")
+async def leaderboard(period: str = "today", user: dict = Depends(current_user)):
+    rows = await db.leaderboard("today" if period == "today" else "all")
+    my_place = next((i + 1 for i, r in enumerate(rows) if r["id"] == user["id"]), None)
+    return {"rows": rows, "my_place": my_place}
+
+
+@router.post("/rooms")
+async def create_room(body: RoomIn, user: dict = Depends(current_user)):
+    try:
+        room = await manager.create(user, body.game, body.vs_bot, body.level, body.visibility)
+    except RoomError as e:
+        room_error(e)
+    return room.to_json(user["id"])
+
+
+@router.get("/rooms/open")
+async def open_rooms(user: dict = Depends(current_user)):
+    return [r.summary(user["id"]) for r in manager.open_rooms()]
+
+
+@router.get("/rooms/mine")
+async def my_rooms(user: dict = Depends(current_user)):
+    return [r.summary(user["id"]) for r in manager.user_rooms(user["id"])]
+
+
+@router.post("/rooms/{code}/join")
+async def join_room(code: str, user: dict = Depends(current_user)):
+    try:
+        room = await manager.join(code, user)
+    except RoomError as e:
+        room_error(e)
+    return room.to_json(user["id"])
+
+
+@router.delete("/rooms/{code}")
+async def hide_room(code: str, user: dict = Depends(current_user)):
+    try:
+        manager.hide(code, user["id"])
+    except RoomError as e:
+        room_error(e)
+    return {"ok": True}
+
+
+ws_router = APIRouter()
+
+
+@ws_router.websocket("/ws/{code}")
+async def room_socket(ws: WebSocket, code: str):
+    await ws.accept()
+    # initData birinchi xabarda keladi (URL'da qolib ketmasligi uchun)
+    try:
+        hello = await ws.receive_json()
+    except Exception:
+        await ws.close(code=4400)
+        return
+    user = validate_init_data(str(hello.get("init_data", "")))
+    if not user:
+        await ws.send_json({"type": "error", "message": "auth"})
+        await ws.close(code=4401)
+        return
+    try:
+        room = manager.get(code)
+    except RoomError as e:
+        await ws.send_json({"type": "error", "message": str(e)})
+        await ws.close(code=4404)
+        return
+    uid = user["id"]
+    await manager.connect(room, uid, ws)
+    try:
+        while True:
+            msg = await ws.receive_json()
+            kind = msg.get("type")
+            try:
+                if kind == "move":
+                    await manager.move(room.code, uid, msg.get("path") or [])
+                elif kind == "resign":
+                    await manager.resign(room.code, uid)
+                elif kind == "ping":
+                    await ws.send_json({"type": "pong"})
+            except RoomError as e:
+                await ws.send_json({"type": "error", "message": str(e)})
+                await ws.send_json({"type": "room", "room": room.to_json(uid)})
+    except WebSocketDisconnect:
+        pass
+    except Exception:
+        pass
+    finally:
+        await manager.disconnect(room, uid, ws)
