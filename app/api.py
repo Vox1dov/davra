@@ -11,7 +11,10 @@ from pydantic import BaseModel
 from . import bot as botmod
 from . import db
 from .auth import validate_init_data
+from .matchmaking import Matchmaker
 from .rooms import RoomError, manager
+
+matcher = Matchmaker(manager)
 
 router = APIRouter(prefix="/api")
 log = logging.getLogger("davra.api")
@@ -45,13 +48,16 @@ async def current_user(x_init_data: str = Header(default="")) -> dict:
     sig = (user.get("first_name", ""), user.get("last_name", ""), user.get("username", ""), user.get("photo_url", ""))
     cached = _seen.get(user["id"])
     if cached and cached[1] == sig and time.monotonic() - cached[0] < 600:
+        matcher.touch(user["id"])
         return user
     existing = await db.get_user(user["id"])
     lang = existing["lang"] if existing else ("ru" if str(user.get("language_code", "")).startswith("ru") else "uz")
     await db.upsert_user(user["id"], user.get("first_name", ""), user.get("last_name", ""),
                          user.get("username", ""), user.get("photo_url", ""), lang=lang)
     _seen[user["id"]] = (time.monotonic(), sig)
+    matcher.touch(user["id"])
     return user
+
 
 
 def room_error(e: RoomError):
@@ -117,6 +123,36 @@ async def create_room(body: RoomIn, user: dict = Depends(current_user)):
     return room.to_json(user["id"])
 
 
+class QuickIn(BaseModel):
+    game: str = "durak"
+    time: str | None = None
+
+
+@router.get("/lobby")
+async def lobby(user: dict = Depends(current_user)):
+    return matcher.lobby()
+
+
+@router.post("/quick")
+async def quick_search(body: QuickIn, user: dict = Depends(current_user)):
+    if not rate_ok(f"quick{user['id']}", 20, 60):
+        raise HTTPException(429, "Juda tez. Biroz kuting")
+    try:
+        return await matcher.search(user, body.game, {"time": body.time})
+    except RoomError as e:
+        room_error(e)
+
+
+@router.get("/quick")
+async def quick_poll(user: dict = Depends(current_user)):
+    return await matcher.poll(user["id"])
+
+
+@router.delete("/quick")
+async def quick_cancel(user: dict = Depends(current_user)):
+    return await matcher.cancel(user["id"])
+
+
 @router.get("/rooms/open")
 async def open_rooms(user: dict = Depends(current_user)):
     return [r.summary(user["id"]) for r in manager.open_rooms()]
@@ -169,6 +205,7 @@ async def room_socket(ws: WebSocket, code: str):
         await ws.close(code=4404)
         return
     uid = user["id"]
+    matcher.touch(uid)
     await manager.connect(room, uid, ws)
     try:
         while True:

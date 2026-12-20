@@ -186,13 +186,15 @@ async def user_stats(user_id: int) -> dict:
         per_game: dict[tuple[str, int], dict] = {}
         for r in rows:
             key = (r["game"], r["vs_bot"])
-            s = per_game.setdefault(key, {"game": r["game"], "vs_bot": bool(r["vs_bot"]), "played": 0, "won": 0})
+            s = per_game.setdefault(key, {"game": r["game"], "vs_bot": bool(r["vs_bot"]), "played": 0, "won": 0, "lost": 0})
             s["played"] += 1
             s["won"] += r["result"] == "win"
+            s["lost"] += r["result"] == "loss"
         people = [s for s in per_game.values() if not s["vs_bot"]]
         bots = [s for s in per_game.values() if s["vs_bot"]]
         played = sum(s["played"] for s in people)
         won = sum(s["won"] for s in people)
+        lost = sum(s["lost"] for s in people)
 
         cur = await db.execute(
             """SELECT g.id, g.game, g.vs_bot, g.moves, g.finished_at FROM game_players gp
@@ -211,7 +213,7 @@ async def user_stats(user_id: int) -> dict:
                 "finished_at": g["finished_at"], "result": mine["result"] if mine else "",
                 "players": players,
             })
-        return {"played": played, "won": won, "people": people, "bots": bots, "recent": recent}
+        return {"played": played, "won": won, "lost": lost, "people": people, "bots": bots, "recent": recent}
 
 
 def _today_start() -> int:

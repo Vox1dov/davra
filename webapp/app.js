@@ -8,7 +8,19 @@
   // ---------------- tarjimalar ----------------
   const I18N = {
     uz: {
-      tab_rooms: "Xonalar", tab_home: "Bosh sahifa", tab_rating: "Reyting", tab_account: "Akkaunt",
+      tab_rooms: "Xonalar", tab_home: "Bosh sahifa", tab_rating: "Reyting", tab_account: "Profil",
+      hello: "Xush kelibsiz", quick_lbl: "Tezkor o'yin", quick_title: "Raqib topib beramiz", play: "O'ynash",
+      quick_wait: "O'rtacha kutish: {s} soniya", quick_online: "Hozir onlayn: {n}", quick_first: "Birinchi bo'lib navbatga turing",
+      continue: "Davom ettirish", games_h: "O'yinlar", st_your_turn: "SIZNING NAVBATINGIZ", st_opp_turn: "RAQIB NAVBATI", st_waiting: "RAQIB KUTILMOQDA",
+      gs_durak: "2–6 kishi", gs_chess: "1 ga 1 · vaqt bilan", gs_shashka: "Rus shashkasi", gs_bura: "4 karta · 2–6 kishi", gs_k108: "2–6 kishi",
+      q_chess: "Shaxmat · 10 daq", searching: "Raqib qidirilmoqda…", search_note: "Raqib topilishi bilan o'yin o'zi boshlanadi",
+      search_long: "Hozir bu o'yinda navbat bo'sh. Bot bilan o'ynab turishingiz mumkin — qidiruv to'xtaydi.",
+      cancel: "Bekor qilish", play_bot: "🤖 Bot bilan o'ynash", opp_found: "RAQIB TOPILDI", starting: "O'yin boshlanmoqda",
+      with_you: "Siz", vs_friends: "Do'st bilan yoki bot bilan",
+      s_effects: "Ovoz effektlari", s_music: "Fon musiqasi", s_music_d: "Menyuda yengil musiqa, o'yin paytida o'chadi", s_vibe: "Vibratsiya",
+      s_board: "Taxta rangi", s_lang: "Til", wins: "G'alaba", draws: "Durang", losses: "Mag'lubiyat", history: "O'yinlar tarixi",
+      net_lost: "Internet uzildi. Qayta ulanmoqda…", net_retry: "Qayta ulanish", net_back: "Aloqa tiklandi", net_offline: "Internet yo'q. Ulanishni tekshiring",
+      load_err: "Ulanib bo'lmadi. Internetni tekshirib, ilovani qayta oching.",
       tagline: "Online telegram o'yinlari", hero_sub: "Do'stlar bilan qiziqarli o'yinlar. Pul yo'q, faqat o'yin va kulgi.",
       hero_title: "Do'stlar yig'ildi, stol tayyor", join_by_code: "Kod bilan kirish", room_code: "Xona kodi", enter: "Kirish",
       choose_game: "O'yin turini tanlang", soon: "Tez kunda", ready: "Tayyor",
@@ -126,7 +138,19 @@
     
     },
     ru: {
-      tab_rooms: "Комнаты", tab_home: "Главная", tab_rating: "Рейтинг", tab_account: "Аккаунт",
+      tab_rooms: "Комнаты", tab_home: "Главная", tab_rating: "Рейтинг", tab_account: "Профиль",
+      hello: "Добро пожаловать", quick_lbl: "Быстрая игра", quick_title: "Найдём соперника", play: "Играть",
+      quick_wait: "Среднее ожидание: {s} сек", quick_online: "Сейчас онлайн: {n}", quick_first: "Встаньте в очередь первым",
+      continue: "Продолжить", games_h: "Игры", st_your_turn: "ВАШ ХОД", st_opp_turn: "ХОД СОПЕРНИКА", st_waiting: "ЖДЁМ СОПЕРНИКА",
+      gs_durak: "2–6 игроков", gs_chess: "1 на 1 · с часами", gs_shashka: "Русские шашки", gs_bura: "4 карты · 2–6 игроков", gs_k108: "2–6 игроков",
+      q_chess: "Шахматы · 10 мин", searching: "Ищем соперника…", search_note: "Игра начнётся, как только найдётся соперник",
+      search_long: "Сейчас в этой игре никого нет. Можно сыграть с ботом — поиск остановится.",
+      cancel: "Отмена", play_bot: "🤖 Играть с ботом", opp_found: "СОПЕРНИК НАЙДЕН", starting: "Игра начинается",
+      with_you: "Вы", vs_friends: "С другом или с ботом",
+      s_effects: "Звуковые эффекты", s_music: "Фоновая музыка", s_music_d: "Лёгкая музыка в меню, в игре выключается", s_vibe: "Вибрация",
+      s_board: "Цвет доски", s_lang: "Язык", wins: "Победы", draws: "Ничьи", losses: "Поражения", history: "История игр",
+      net_lost: "Нет связи. Переподключаемся…", net_retry: "Повторить", net_back: "Связь восстановлена", net_offline: "Нет интернета. Проверьте подключение",
+      load_err: "Не удалось подключиться. Проверьте интернет и откройте приложение заново.",
       tagline: "Онлайн-игры в Telegram", hero_sub: "Интересные игры с друзьями. Без денег, только игра и веселье.",
       hero_title: "Друзья собрались, стол готов", join_by_code: "Вход по коду", room_code: "Код комнаты", enter: "Войти",
       choose_game: "Выберите игру", soon: "Скоро", ready: "Готово",
@@ -249,7 +273,11 @@
   // ---------------- holat ----------------
   const S = {
     lang: localStorage.getItem("lang") || "uz",
-    theme: localStorage.getItem("theme") || (tg && tg.colorScheme === "dark" ? "dark" : "light"),
+    theme: "dark",
+    vibe: localStorage.getItem("vibe") !== "0",
+    music: localStorage.getItem("music") === "1",
+    vol: Math.max(0, Math.min(1, parseFloat(localStorage.getItem("vol") || "0.8"))),
+    quick: { game: localStorage.getItem("quickGame") || "durak" },
     boardStyle: localStorage.getItem("board") || "green",
     sound: localStorage.getItem("sound") !== "0",
     tab: "home",
@@ -303,6 +331,7 @@
   }
 
   function haptic(kind = "light") {
+    if (!S.vibe) return;
     try { tg && tg.HapticFeedback && tg.HapticFeedback.impactOccurred(kind); } catch (e) {}
   }
 
@@ -311,7 +340,7 @@
   function actx() {
     if (!audioCtx) {
       audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      master = audioCtx.createGain(); master.gain.value = 0.8;
+      master = audioCtx.createGain(); master.gain.value = S.vol;
       const comp = audioCtx.createDynamicsCompressor();
       master.connect(comp); comp.connect(audioCtx.destination);
     }
@@ -387,6 +416,8 @@
       if (kind === "card" && play(a, moveN++ % 2 ? "card" : "slide", t)) return;
       if (kind === "take" && play(a, "take", t)) return;
       if (kind === "tap" && play(a, "move3", t, 0.4)) return;
+      if (kind === "click") { knock(a, t, { freq: 3400, q: 2, gain: 0.12, dur: 0.018, thump: 0 }); return; }
+      if (kind === "win") confetti();
       if (kind === "notify" && play(a, "notify", t, 0.7)) return;
       if (kind === "cplace" && play(a, "cplace" + (1 + (moveN++ % 3)), t)) return;
       if (kind === "cdeal" && play(a, "cslide" + (1 + (moveN++ % 2)), t, 0.7)) return;
@@ -430,13 +461,79 @@
     if (S.sound) sfx("cplace");
   });
 
+  // ---------------- fon musiqasi (o'zimiz sintez qilamiz, mualliflik huquqisiz) ----------------
+  // Yumshoq ambient akkordlar: faqat menyuda, o'yin paytida o'chadi.
+  const Music = (() => {
+    let bus = null, timer = null, step = 0;
+    const CH = [[220, 277.18, 329.63, 415.3], [174.61, 220, 261.63, 329.63], [196, 246.94, 293.66, 369.99], [164.81, 207.65, 246.94, 329.63]];
+    function want() { return S.music && S.sound && !S.room && !document.hidden; }
+    function chord() {
+      const a = actx(), t = a.currentTime + 0.05, notes = CH[step++ % CH.length];
+      notes.forEach((f, i) => {
+        const o = a.createOscillator(), g = a.createGain();
+        o.type = i === 0 ? "triangle" : "sine"; o.frequency.value = i === 0 ? f / 2 : f;
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(i === 0 ? 0.05 : 0.022, t + 1.6);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 6.2);
+        o.connect(g); g.connect(bus); o.start(t); o.stop(t + 6.4);
+      });
+      // yengil "qo'ng'iroqcha" ohang
+      const o = a.createOscillator(), g = a.createGain();
+      o.type = "sine"; o.frequency.value = notes[1 + (step % 3)] * 2;
+      g.gain.setValueAtTime(0.0001, t + 2); g.gain.exponentialRampToValueAtTime(0.018, t + 2.05); g.gain.exponentialRampToValueAtTime(0.0001, t + 4);
+      o.connect(g); g.connect(bus); o.start(t + 2); o.stop(t + 4.1);
+    }
+    function start() {
+      if (timer) return;
+      const a = actx();
+      if (a.state === "suspended") return; // foydalanuvchi bosmaguncha brauzer ruxsat bermaydi
+      if (!bus) { bus = a.createGain(); bus.connect(master); }
+      bus.gain.cancelScheduledValues(a.currentTime); bus.gain.setTargetAtTime(1, a.currentTime, 0.4);
+      chord(); timer = setInterval(chord, 5000);
+    }
+    function stop() {
+      if (!timer) return;
+      clearInterval(timer); timer = null;
+      if (bus && audioCtx) bus.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.3);
+    }
+    function update() { try { want() ? start() : stop(); } catch (e) {} }
+    document.addEventListener("visibilitychange", update);
+    return { update };
+  })();
+
+  function confetti() {
+    const box = document.createElement("div");
+    box.className = "confetti";
+    const cols = ["#f3d58c", "#d6a84e", "#ffffff", "#5b8cff", "#3ccf8e"];
+    for (let i = 0; i < 70; i++) {
+      const c = document.createElement("i");
+      c.style.left = Math.random() * 100 + "%";
+      c.style.background = cols[i % cols.length];
+      c.style.animationDuration = 1.8 + Math.random() * 1.6 + "s";
+      c.style.animationDelay = Math.random() * 0.5 + "s";
+      c.style.setProperty("--rot", (Math.random() * 720 - 360) + "deg");
+      c.style.setProperty("--dx", (Math.random() * 120 - 60) + "px");
+      box.appendChild(c);
+    }
+    document.body.appendChild(box);
+    setTimeout(() => box.remove(), 4200);
+  }
+
+  // har bir tugma bosilganda yengil "tik" (o'yin ichidagi kartalar/katakchalar bundan mustasno)
+  document.addEventListener("pointerdown", (e) => {
+    const b = e.target.closest && e.target.closest(".btn, .game, .seg button, .qsel button, .resume, .li[data-act], #tabbar button, .link");
+    if (!b || b.disabled) return;
+    try { const a = actx(); if (a.state === "suspended") a.resume().then(() => Music.update()); } catch (er) {}
+    sfx("click");
+  }, { passive: true });
+
   function applyTheme() {
     const root = document.documentElement;
-    root.classList.toggle("dark", S.theme === "dark");
+    root.classList.add("dark");
     root.classList.toggle("board-wood", S.boardStyle === "wood");
     root.classList.toggle("board-blue", S.boardStyle === "blue");
     if (tg && tg.setHeaderColor) {
-      try { tg.setHeaderColor(S.theme === "dark" ? "#0f1714" : "#edf2ef"); tg.setBackgroundColor(S.theme === "dark" ? "#0f1714" : "#edf2ef"); } catch (e) {}
+      try { tg.setHeaderColor("#0a0b0d"); tg.setBackgroundColor("#0a0b0d"); tg.setBottomBarColor && tg.setBottomBarColor("#0a0b0d"); } catch (e) {}
     }
     document.querySelectorAll("[data-i18n]").forEach((el) => (el.textContent = T(el.dataset.i18n)));
   }
@@ -459,26 +556,50 @@
   function render() {
     applyTheme();
     if (tg && tg.BackButton) {
-      if (S.room || S.tab === "create" || S.tab === "cards") { tg.BackButton.show(); } else { tg.BackButton.hide(); }
+      if (S.room || S.tab === "create" || S.tab === "cards" || S.tab === "search") { tg.BackButton.show(); } else { tg.BackButton.hide(); }
     }
     $("#app").classList.toggle("in-room", !!S.room);
+    const viewKey = S.room ? "room:" + S.room.code : S.tab;
+    if (viewKey !== S._viewKey) {
+      S._viewKey = viewKey;
+      view.classList.remove("enter"); void view.offsetWidth; view.classList.add("enter");
+      window.scrollTo(0, 0);
+    }
+    const inGame = !!(S.room && S.room.status === "playing");
+    try {
+      if (tg) {
+        if (inGame) { tg.enableClosingConfirmation && tg.enableClosingConfirmation(); tg.disableVerticalSwipes && tg.disableVerticalSwipes(); }
+        else { tg.disableClosingConfirmation && tg.disableClosingConfirmation(); if (!S.room) tg.enableVerticalSwipes && tg.enableVerticalSwipes(); }
+      }
+    } catch (e) {}
+    Music.update();
     if (S.room) return renderRoom();
-    ({ home: renderHome, rooms: renderRooms, rating: renderRating, account: renderAccount, create: renderCreate, cards: renderCards }[S.tab] || renderHome)();
+    ({ home: renderHome, rooms: renderRooms, rating: renderRating, account: renderAccount, create: renderCreate, cards: renderCards, search: renderSearch }[S.tab] || renderHome)();
   }
 
   function goBack() {
     if (S.room) { closeRoom(); S.tab = S.tab === "create" ? "home" : S.tab; render(); refreshBadge(); return; }
-    if (S.tab === "create" && (S.create.game === "bura" || S.create.game === "k108" || S.create.game === "durak")) { S.tab = "cards"; render(); return; }
+    if (S.tab === "search") { cancelSearch(); return; }
     if (S.tab === "create" || S.tab === "cards") { setTab("home"); }
   }
   if (tg && tg.BackButton) tg.BackButton.onClick(goBack);
 
   // ---------------- bosh sahifa ----------------
-  const GAMES = [
-    { id: "shashka", ico: "⚫", ready: true },
-    { id: "cards", ico: "🃏", ready: true }, { id: "domino", ico: "🁫" }, { id: "chess", ico: "♞", ready: true }, { id: "narda", ico: "🎲" },
-    { id: "words", ico: "💬" }, { id: "party", ico: "🕵️" }, { id: "eco", ico: "🏘️" },
-  ];
+  const ICON = {
+    durak: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c3 4 7 6.5 7 10a4 4 0 0 1-6.2 3.3L14 21h-4l1.2-5.7A4 4 0 0 1 5 12c0-3.5 4-6 7-10z"/></svg>`,
+    chess: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 3h6l-1 3 3 2-1 4h2v3H6v-3h2L7 8l3-2z"/><rect x="5" y="17" width="14" height="4" rx="1"/></svg>`,
+    shashka: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/></svg>`,
+    bura: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="5" width="11" height="15" rx="2"/><path d="M9 3.5l9 2.4a2 2 0 0 1 1.4 2.4L16.6 19"/></svg>`,
+    k108: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M8 9v6M11.5 9h3v6h-3zM11.5 12h3" stroke-linecap="round"/></svg>`,
+    star: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z"/></svg>`,
+    play: `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>`,
+    chev: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>`,
+  };
+  const GAMES = ["durak", "chess", "shashka", "bura", "k108"];
+  const QUICK = [{ game: "durak" }, { game: "chess", time: "10+0" }, { game: "shashka" }, { game: "bura" }, { game: "k108" }];
+  const CARD_SET = new Set(["bura", "k108", "durak"]);
+  // eski nom: karta sahifasidagi ro'yxat
+  const GAMES_OLD = GAMES;
 
   function codeJoinHtml() {
     return `<div class="row"><input class="input" id="code-input" maxlength="6" placeholder="${T("room_code")}" autocomplete="off">
@@ -492,33 +613,165 @@
     inp.onkeydown = (e) => { if (e.key === "Enter") go(); };
   }
 
+  function userName(u) { return u ? [u.first_name, u.last_name].filter(Boolean).join(" ") : ""; }
+
   function renderHome() {
+    const u = S.me || {};
+    const name = userName(u) || "…";
+    const q = S.quick.game;
+    const lobby = S.lobby || {};
+    const wait = (lobby.avg_wait || {})[q];
+    const sub = wait != null ? T("quick_wait", { s: Math.max(1, wait) }) : lobby.online ? T("quick_online", { n: lobby.online }) : "";
     view.innerHTML = `
-      <div class="hero">
-        <svg class="hero-ring" viewBox="0 0 100 100" aria-hidden="true">
-          ${Array.from({ length: 10 }, (_, i) => { const a = (i / 10) * Math.PI * 2; return `<circle cx="${50 + 34 * Math.cos(a)}" cy="${50 + 34 * Math.sin(a)}" r="7" fill="${i % 3 === 0 ? "#e9a23b" : "rgba(255,255,255,.22)"}"/>`; }).join("")}
-        </svg>
-        <h1>Davra</h1>
-        <p>${T("tagline")}</p>
-        <p class="small">${T("hero_sub")}</p>
+      <div class="home-top">
+        ${avatarHtml(name, u.photo_url, "gold")}
+        <div class="grow"><div class="hello">${T("hello")}</div><div class="name ell">${esc(name)}</div></div>
+        <span class="chip gold">${ICON.star}<span class="num">${u.rating ?? "—"}</span></span>
       </div>
-      <h2>${T("join_by_code")}</h2>
-      ${codeJoinHtml()}
-      <h2>${T("choose_game")}</h2>
-      <div class="stack">
-        ${GAMES.map((g) => `
-          <button class="card game-card ${g.ready ? "" : "soon"}" data-game="${g.id}">
-            <span class="gico">${g.ico}</span>
-            <span class="grow"><div class="gtitle">${T("g_" + g.id)}</div><div class="gdesc">${T("g_" + g.id + "_d")}</div></span>
-            <span class="pill ${g.ready ? "ok" : ""}">${g.ready ? T("ready") : T("soon")}</span>
-          </button>`).join("")}
-      </div>`;
+      <div class="hero">
+        <svg class="deco" viewBox="0 0 140 140" aria-hidden="true"><g opacity=".92"><rect x="58" y="22" width="54" height="76" rx="7" fill="#e9e5dc" transform="rotate(14 85 60)"/><rect x="34" y="30" width="54" height="76" rx="7" fill="#fff" transform="rotate(-6 61 68)"/><text x="44" y="56" font-family="Georgia" font-size="20" font-weight="700" fill="#c8323a" transform="rotate(-6 61 68)">A</text><text x="64" y="98" font-family="Georgia" font-size="30" fill="#c8323a" transform="rotate(-6 61 68)">♥&#xFE0E;</text></g></svg>
+        <div class="lbl">${T("quick_lbl")}</div>
+        <h1>${T("quick_title")}</h1>
+        <div class="sub">${sub}</div>
+        <div class="qsel">${QUICK.map((x) => `<button data-q="${x.game}" class="${x.game === q ? "on" : ""}">${x.game === "chess" ? T("q_chess") : T("g_" + x.game)}</button>`).join("")}</div>
+        <button class="btn" id="quick-play">${ICON.play}${T("play")}</button>
+      </div>
+      <div id="resume"></div>
+      <div class="sec"><h3>${T("games_h")}</h3><button class="link" id="code-toggle">${T("join_by_code")}</button></div>
+      <div class="codebox" id="codebox" hidden>${codeJoinHtml()}<div style="height:12px"></div></div>
+      <div class="games">${GAMES.map((g) => {
+        const n = (lobby.playing || {})[g] || 0;
+        return `<button class="game" data-game="${g}"><div class="gi">${ICON[g]}</div><div class="gt">${T("g_" + g)}</div><div class="gs">${T("gs_" + g)}</div>${n ? `<div class="pl"><i></i>${n}</div>` : ""}</button>`;
+      }).join("")}</div>`;
     bindCodeJoin();
+    $("#code-toggle").onclick = () => { const b = $("#codebox"); b.hidden = !b.hidden; if (!b.hidden) $("#code-input").focus(); };
+    view.querySelectorAll("[data-q]").forEach((b) => (b.onclick = () => { S.quick.game = b.dataset.q; localStorage.setItem("quickGame", S.quick.game); haptic(); renderHome(); }));
+    $("#quick-play").onclick = () => startSearch();
     view.querySelectorAll("[data-game]").forEach((b) => (b.onclick = () => {
-      if (b.dataset.game === "shashka" || b.dataset.game === "chess") { S.create.game = b.dataset.game; S.create.fmt = "1v1"; S.tab = "create"; render(); }
-      else if (b.dataset.game === "cards") { S.tab = "cards"; render(); }
-      else toast(T("soon_toast"));
+      const g = b.dataset.game;
+      S.create.game = g;
+      if (!FORMATS[g].includes(S.create.fmt)) S.create.fmt = "1v1";
+      S.tab = "create"; render();
     }));
+    loadHomeData();
+  }
+
+  async function loadHomeData() {
+    try {
+      const [lobby, mine] = await Promise.all([api("/lobby"), api("/rooms/mine")]);
+      if (S.tab !== "home" || S.room) return;
+      const changed = JSON.stringify(lobby) !== JSON.stringify(S.lobby);
+      S.lobby = lobby;
+      const active = mine.filter((r) => r.status === "playing" || (r.status === "waiting" && !r.vs_bot)).slice(0, 3);
+      const box = $("#resume");
+      if (changed) { renderHome(); return; }
+      if (!box) return;
+      box.innerHTML = active.length ? `<div class="sec"><h3>${T("continue")}</h3></div>` + active.map((r) => {
+        const tag = r.status === "waiting" ? T("st_waiting") : r.your_turn ? T("st_your_turn") : T("st_opp_turn");
+        return `<button class="resume ${r.your_turn ? "turn" : ""}" data-open="${r.code}"><div class="gi" style="width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--card3);color:var(--accent)">${ICON[r.game] || ""}</div>
+          <div class="grow"><div style="font-weight:700">${T("g_" + r.game)}${r.vs_bot ? ` <span class="muted small">· ${T("vs_bot_short")}</span>` : ""}</div><div class="tag">${tag} · ${r.code}</div></div>${ICON.chev}</button>`;
+      }).join("") : "";
+      box.querySelectorAll("[data-open]").forEach((el) => (el.onclick = () => joinRoom(el.dataset.open)));
+    } catch (e) { /* bosh sahifa ma'lumotisiz ham ishlaydi */ }
+  }
+
+  // ---------------- tezkor o'yin: raqib qidirish ----------------
+  async function startSearch() {
+    const q = QUICK.find((x) => x.game === S.quick.game) || QUICK[0];
+    S.search = { game: q.game, time: q.time, since: Date.now(), active: true };
+    S.tab = "search"; render();
+    sfx("click");
+    try {
+      const res = await api("/quick", { method: "POST", body: { game: q.game, time: q.time || null } });
+      if (!S.search || !S.search.active) return;
+      if (res.status === "matched") return matched(res.room);
+      if (res.since) S.search.since = Math.min(Date.now(), res.since + ((S.lobby && S.lobby._skew) || 0));
+      pollSearch();
+    } catch (e) { toast(e.message); S.search = null; setTab("home"); }
+  }
+
+  function pollSearch() {
+    clearTimeout(S.searchTimer);
+    S.searchTimer = setTimeout(async () => {
+      if (!S.search || !S.search.active || S.tab !== "search") return;
+      try {
+        const res = await api("/quick");
+        if (!S.search || !S.search.active) return;
+        if (res.status === "matched") return matched(res.room);
+        if (res.status === "none") {  // navbatdan tushib qolgan (masalan, tarmoq uzilgan) - qaytadan
+          const q = await api("/quick", { method: "POST", body: { game: S.search.game, time: S.search.time || null } });
+          if (q.status === "matched") return matched(q.room);
+        }
+      } catch (e) { /* tarmoq: keyingi urinish */ }
+      pollSearch();
+    }, 1500);
+  }
+
+  async function cancelSearch(toBot) {
+    const g = S.search && S.search.game;
+    if (S.search) S.search.active = false;
+    clearTimeout(S.searchTimer); clearInterval(S.searchTick);
+    try {
+      const res = await api("/quick", { method: "DELETE" });
+      if (res.status === "matched") { S.search = null; return matched(res.room); }
+    } catch (e) {}
+    S.search = null;
+    if (toBot && g) {
+      try { const room = await api("/rooms", { method: "POST", body: { game: g, vs_bot: true, level: "medium", rules: S.rulesBy[g] || null } }); openRoom(room); return; }
+      catch (e) { toast(e.message); }
+    }
+    setTab("home");
+  }
+
+  function renderSearch() {
+    const sr = S.search;
+    if (!sr) { S.tab = "home"; return renderHome(); }
+    const u = S.me || {};
+    const tl = sr.game === "chess" ? T("q_chess") : T("g_" + sr.game);
+    view.innerHTML = `<div class="search">
+      <div class="radar"><div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div><div class="sweep"></div><div class="pulse"></div>
+        ${avatarHtml(userName(u), u.photo_url, "lg gold")}</div>
+      <h2>${T("searching")}</h2>
+      <div class="timer num" id="s-timer">0:00</div>
+      <div class="pills"><span class="chip">${ICON[sr.game] ? `<span style="width:14px;height:14px;display:inline-flex;color:var(--accent)">${ICON[sr.game]}</span>` : ""}${tl}</span><span class="chip">${T("one_v_one")}</span></div>
+      <div class="note" id="s-note">${T("search_note")}</div>
+      <div class="acts"><button class="btn secondary" id="s-bot" hidden>${T("play_bot")}</button><button class="btn secondary" id="s-cancel" style="background:transparent">${T("cancel")}</button></div>
+    </div>`;
+    $("#s-cancel").onclick = () => cancelSearch();
+    $("#s-bot").onclick = () => cancelSearch(true);
+    clearInterval(S.searchTick);
+    const tick = () => {
+      if (!S.search || S.tab !== "search") { clearInterval(S.searchTick); return; }
+      const sec = Math.max(0, Math.floor((Date.now() - S.search.since) / 1000));
+      const el = $("#s-timer"); if (el) el.textContent = `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`;
+      if (sec >= 20) { const b = $("#s-bot"); if (b && b.hidden) { b.hidden = false; $("#s-note").textContent = T("search_long"); } }
+    };
+    tick(); S.searchTick = setInterval(tick, 500);
+  }
+
+  function matched(room) {
+    if (S.search) S.search.active = false;
+    clearTimeout(S.searchTimer); clearInterval(S.searchTick);
+    S.search = null;
+    const me = room.players.find((p) => S.me && p.user_id === S.me.id) || {};
+    const opp = room.players.find((p) => p !== me) || {};
+    const el = document.createElement("div");
+    el.id = "vs";
+    el.innerHTML = `<div class="lbl">${T("opp_found")}</div>
+      <div class="pair"><div class="pp">${avatarHtml(me.name, me.photo_url, "lg gold")}<div class="nm">${T("with_you")}</div></div>
+      <div class="x">VS</div><div class="pp">${avatarHtml(opp.name, opp.photo_url, "lg", opp.is_bot)}<div class="nm ell">${esc(opp.name || "?")}</div></div></div>
+      <div class="count num" id="vs-n">3</div><div class="muted small" style="margin-top:10px">${T("starting")}</div>`;
+    document.body.appendChild(el);
+    haptic("heavy"); sfx("notify");
+    S.tab = "home";
+    openRoom(room);
+    let n = 3;
+    const step = setInterval(() => {
+      n -= 1;
+      const c = $("#vs-n");
+      if (n <= 0 || !c) { clearInterval(step); el.remove(); sfx("shuffle"); return; }
+      c.textContent = n; c.style.animation = "none"; void c.offsetWidth; c.style.animation = ""; sfx("click"); haptic("light");
+    }, 550);
   }
 
   const FORMATS = { shashka: ["1v1"], chess: ["1v1"], bura: ["1v1", "3p", "2v2", "222"], k108: ["1v1", "3p", "4p", "5p", "6p"], durak: ["1v1", "3p", "4p", "5p", "6p"] };
@@ -742,35 +995,56 @@
     return `${fmtDate(ts)}, ${p(d.getHours())}:${p(d.getMinutes())}`;
   }
 
+  const SET_ICO = {
+    snd: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4z"/></svg>`,
+    music: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 17V5l11-2v12" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="15.5" r="2.5"/></svg>`,
+    vibe: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="3" width="8" height="18" rx="2"/><path d="M4 8v8M20 8v8"/></svg>`,
+    bell: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></svg>`,
+    lang: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>`,
+    board: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h8v8H4zM12 12h8v8h-8z"/><path d="M4 4h16v16H4z" fill="none" stroke="currentColor" stroke-width="2"/></svg>`,
+    msg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H8l-4 4z"/></svg>`,
+  };
+
   async function renderAccount() {
-    view.innerHTML = `<div class="empty">…</div>`;
-    let me, stats;
-    try { [me, stats] = await Promise.all([api("/me"), api("/stats")]); } catch (e) { view.innerHTML = `<div class="card empty">${esc(e.message)}</div>`; return; }
+    if (!S.accData) view.innerHTML = `<div class="empty">…</div>`;
+    else drawAccount();
+    try {
+      const [me, stats] = await Promise.all([api("/me"), api("/stats")]);
+      S.me = me.user; S.botUsername = me.bot_username; S.accData = stats;
+    } catch (e) { if (!S.accData) view.innerHTML = `<div class="card empty">${esc(e.message)}</div>`; return; }
     if (S.tab !== "account" || S.room) return;
-    S.me = me.user; S.botUsername = me.bot_username;
-    const u = S.me;
-    const name = [u.first_name, u.last_name].filter(Boolean).join(" ");
+    drawAccount();
+  }
+
+  function drawAccount() {
+    const stats = S.accData, u = S.me || {};
+    const name = userName(u);
     const rate = stats.played ? Math.round((stats.won / stats.played) * 100) : 0;
-    const bars = (list) => list.map((s) => {
-      const r = s.played ? Math.round((s.won / s.played) * 100) : 0;
-      return `<div style="margin-top:12px"><b>${s.vs_bot ? "🤖 " : ""}${T("g_" + s.game)}</b>
-        <div class="small muted">${T("games_wins", { p: s.played, w: s.won, r })}</div><div class="bar"><i style="width:${r}%"></i></div></div>`;
+    const bars = (list) => list.map((st) => {
+      const r = st.played ? Math.round((st.won / st.played) * 100) : 0;
+      return `<div style="margin-top:12px"><b>${st.vs_bot ? "🤖 " : ""}${T("g_" + st.game)}</b>
+        <div class="small muted">${T("games_wins", { p: st.played, w: st.won, r })}</div><div class="bar"><i style="width:${r}%"></i></div></div>`;
     }).join("");
+    const sw = (id, on) => `<button class="switch ${on ? "on" : ""}" id="${id}" aria-pressed="${on}"></button>`;
     view.innerHTML = `
       <div class="card row" style="gap:14px">
-        ${avatarHtml(name, u.photo_url, "lg")}
-        <div class="grow"><div style="font-size:22px;font-weight:800">${esc(name)}</div>
-          ${u.username ? `<div class="muted">@${esc(u.username)}</div>` : ""}
-          <div class="small muted">${T("since", { d: fmtDate(u.created_at) })}</div></div>
+        ${avatarHtml(name, u.photo_url, "lg gold")}
+        <div class="grow"><div style="font-size:21px;font-weight:800" class="ell">${esc(name)}</div>
+          ${u.username ? `<div class="muted small">@${esc(u.username)}</div>` : ""}
+          <div class="row" style="gap:6px;margin-top:8px"><span class="chip gold">${ICON.star}<span class="num">${u.rating ?? "—"}</span></span>
+          <span class="small muted">${T("since", { d: fmtDate(u.created_at) })}</span></div></div>
       </div>
-      <div class="card stats3" style="margin-top:12px">
-        <div><div class="num">${stats.played}</div><div class="small muted">${T("played")}</div></div>
-        <div><div class="num blue">${stats.won}</div><div class="small muted">${T("won")}</div></div>
-        <div><div class="num">${rate}%</div><div class="small muted">${T("winrate")}</div></div>
+      <div class="card row" style="margin-top:10px;gap:16px">
+        <div class="wr" style="background:conic-gradient(var(--primary) ${rate * 3.6}deg, var(--card3) 0)"><div class="num">${rate}%</div></div>
+        <div class="stats3 grow">
+          <div><div class="num">${stats.played}</div><div class="tiny muted">${T("played")}</div></div>
+          <div><div class="num win-t">${stats.won}</div><div class="tiny muted">${T("wins")}</div></div>
+          <div><div class="num">${stats.lost != null ? stats.lost : "—"}</div><div class="tiny muted">${T("losses")}</div></div>
+        </div>
       </div>
       ${stats.people.length ? `<h2>${T("by_game")}</h2><div class="card">${bars(stats.people)}</div>` : ""}
       ${stats.bots.length ? `<h2>${T("bot_games")}</h2><div class="card">${bars(stats.bots)}</div>` : ""}
-      <h2>${T("recent")}</h2>
+      <h2>${T("history")}</h2>
       <div class="card" style="padding:4px 16px">
         ${stats.recent.length ? stats.recent.map((g) => `
           <div class="hist">
@@ -781,39 +1055,37 @@
           </div>`).join("") : `<div class="empty">${T("no_games")}</div>`}
       </div>
       <h2>${T("settings")}</h2>
-      <div class="card stack">
-        <div><div class="small muted">${T("language")}</div><div class="seg" id="set-lang" style="margin-top:6px">
-          <button data-v="uz" class="${S.lang === "uz" ? "on" : ""}">🇺🇿 O'zbekcha</button>
-          <button data-v="ru" class="${S.lang === "ru" ? "on" : ""}">🇷🇺 Русский</button></div></div>
-        <div><div class="small muted">${T("theme")}</div><div class="seg" id="set-theme" style="margin-top:6px">
-          <button data-v="light" class="${S.theme === "light" ? "on" : ""}">${T("light")}</button>
-          <button data-v="dark" class="${S.theme === "dark" ? "on" : ""}">${T("dark")}</button></div></div>
-        <div><div class="small muted">${T("board")}</div><div class="seg" id="set-board" style="margin-top:6px">
-          ${["green", "wood", "blue"].map((b) => `<button data-v="${b}" class="${S.boardStyle === b ? "on" : ""}">${T("b_" + b)}</button>`).join("")}</div></div>
-        <div><div class="small muted">${T("sound")}</div><div class="seg" id="set-sound" style="margin-top:6px">
-          <button data-v="1" class="${S.sound ? "on" : ""}">${T("on")}</button>
-          <button data-v="0" class="${!S.sound ? "on" : ""}">${T("off")}</button></div></div>
-        <div class="row" style="padding-top:6px"><span class="grow">${T("notify")}</span><button class="switch ${u.notify ? "on" : ""}" id="set-notify"></button></div>
-      </div>
-      <div style="height:14px"></div>
-      ${S.botUsername ? `<button class="btn secondary" id="write-admin">${T("write_admin")}</button>` : ""}`;
+      <div class="list">
+        <div class="li" style="flex-wrap:wrap"><span class="ico">${SET_ICO.snd}</span><span class="t grow">${T("s_effects")}</span>${sw("set-sound", S.sound)}
+          <input type="range" class="vol" id="set-vol" min="0" max="100" value="${Math.round(S.vol * 100)}" ${S.sound ? "" : "disabled"}></div>
+        <div class="li"><span class="ico">${SET_ICO.music}</span><div class="grow"><div class="t">${T("s_music")}</div><div class="tiny muted">${T("s_music_d")}</div></div>${sw("set-music", S.music)}</div>
+        <div class="li"><span class="ico">${SET_ICO.vibe}</span><span class="t grow">${T("s_vibe")}</span>${sw("set-vibe", S.vibe)}</div>
+        <div class="li"><span class="ico">${SET_ICO.bell}</span><span class="t grow">${T("notify")}</span>${sw("set-notify", !!u.notify)}</div>
+        <div class="li" style="flex-wrap:wrap"><span class="ico">${SET_ICO.lang}</span><span class="t grow">${T("s_lang")}</span>
+          <div class="seg" id="set-lang"><button data-v="uz" class="${S.lang === "uz" ? "on" : ""}">O'zbekcha</button><button data-v="ru" class="${S.lang === "ru" ? "on" : ""}">Русский</button></div></div>
+        <div class="li" style="flex-wrap:wrap"><span class="ico">${SET_ICO.board}</span><span class="t grow">${T("s_board")}</span>
+          <div class="seg" id="set-board">${["green", "wood", "blue"].map((b) => `<button data-v="${b}" class="${S.boardStyle === b ? "on" : ""}">${T("b_" + b)}</button>`).join("")}</div></div>
+        ${S.botUsername ? `<div class="li" data-act id="write-admin" style="cursor:pointer"><span class="ico">${SET_ICO.msg}</span><span class="t grow">${T("write_admin")}</span>${ICON.chev}</div>` : ""}
+      </div>`;
 
-    view.querySelectorAll("#set-lang button").forEach((b) => (b.onclick = async () => {
+    view.querySelectorAll("#set-lang button").forEach((b) => (b.onclick = () => {
       S.lang = b.dataset.v; localStorage.setItem("lang", S.lang);
       api("/me/settings", { method: "POST", body: { lang: S.lang } }).catch(() => {});
-      renderAccount(); applyTheme();
+      applyTheme(); drawAccount();
     }));
-    view.querySelectorAll("#set-theme button").forEach((b) => (b.onclick = () => { S.theme = b.dataset.v; localStorage.setItem("theme", S.theme); renderAccount(); }));
-    view.querySelectorAll("#set-board button").forEach((b) => (b.onclick = () => { S.boardStyle = b.dataset.v; localStorage.setItem("board", S.boardStyle); renderAccount(); }));
-    view.querySelectorAll("#set-sound button").forEach((b) => (b.onclick = () => { S.sound = b.dataset.v === "1"; localStorage.setItem("sound", b.dataset.v); renderAccount(); sfx("notify"); }));
+    view.querySelectorAll("#set-board button").forEach((b) => (b.onclick = () => { S.boardStyle = b.dataset.v; localStorage.setItem("board", S.boardStyle); applyTheme(); drawAccount(); }));
+    $("#set-sound").onclick = () => { S.sound = !S.sound; localStorage.setItem("sound", S.sound ? "1" : "0"); drawAccount(); Music.update(); if (S.sound) sfx("notify"); };
+    $("#set-vol").oninput = (e) => { S.vol = e.target.value / 100; localStorage.setItem("vol", S.vol); if (master) master.gain.value = S.vol; };
+    $("#set-vol").onchange = () => sfx("cplace");
+    $("#set-music").onclick = () => { S.music = !S.music; localStorage.setItem("music", S.music ? "1" : "0"); if (S.music && !S.sound) { S.sound = true; localStorage.setItem("sound", "1"); } drawAccount(); try { actx().resume().then(() => Music.update()); } catch (e) {} };
+    $("#set-vibe").onclick = () => { S.vibe = !S.vibe; localStorage.setItem("vibe", S.vibe ? "1" : "0"); drawAccount(); haptic("medium"); };
     $("#set-notify").onclick = async (e) => {
-      const on = !e.target.classList.contains("on");
-      e.target.classList.toggle("on", on);
-      try { await api("/me/settings", { method: "POST", body: { notify: on } }); } catch (err) { toast(err.message); }
+      const on = !e.currentTarget.classList.contains("on");
+      e.currentTarget.classList.toggle("on", on);
+      try { const nu = await api("/me/settings", { method: "POST", body: { notify: on } }); S.me = nu; } catch (err) { toast(err.message); }
     };
     const wa = $("#write-admin");
     if (wa) wa.onclick = () => openTgLink(`https://t.me/${S.botUsername}?start=izoh`);
-    applyTheme();
   }
 
   function openTgLink(url) {
@@ -838,7 +1110,7 @@
   function closeRoom() {
     if (S.ws) { S.wsCode = null; try { S.ws.close(); } catch (e) {} }
     S.ws = null; S.room = null; S.selected = [];
-    clearTimeout(S.reconnectTimer);
+    clearTimeout(S.reconnectTimer); S.wsFails = 0; netbar(false);
     clearInterval(S.clockTimer); S.clockTimer = null;
     S.cSel = null; S.cView = null; S.cPending = null; S.promo = null; S.cHideResult = false;
     S.dBubbles = {}; S.dGhost = null; S.dNew = null; S.dHandNew = null; S.dHideResult = false;
@@ -854,16 +1126,31 @@
     ws.onopen = () => ws.send(JSON.stringify({ init_data: initData() }));
     ws.onmessage = (ev) => {
       const msg = JSON.parse(ev.data);
+      if (S.wsFails) { S.wsFails = 0; netbar(false); toast(T("net_back")); }
       if (msg.type === "room") onRoomUpdate(msg.room);
       else if (msg.type === "error") { toast(msg.message === "auth" ? T("open_in_tg") : msg.message); S.selected = []; }
     };
     ws.onclose = () => {
+      if (S.ws !== ws) return;
       if (S.wsCode === code && S.room && S.room.code === code) {
-        toast(T("net_error"));
-        S.reconnectTimer = setTimeout(() => { if (S.wsCode === code) connectWs(code); }, 2000);
+        S.wsFails = (S.wsFails || 0) + 1;
+        netbar(true);
+        const wait = Math.min(8000, 1000 * 2 ** (S.wsFails - 1));
+        clearTimeout(S.reconnectTimer);
+        S.reconnectTimer = setTimeout(() => { if (S.wsCode === code) connectWs(code); }, wait);
       }
     };
   }
+
+  function netbar(show) {
+    const el = $("#netbar");
+    if (!show) { el.hidden = true; return; }
+    el.hidden = false;
+    el.innerHTML = `<span class="spin"></span><span class="grow">${navigator.onLine === false ? T("net_offline") : T("net_lost")}</span><button id="net-retry">${T("net_retry")}</button>`;
+    $("#net-retry").onclick = () => { if (S.wsCode) { clearTimeout(S.reconnectTimer); S.wsFails = 1; connectWs(S.wsCode); } };
+  }
+  window.addEventListener("online", () => { if (S.wsCode && S.wsFails) { clearTimeout(S.reconnectTimer); connectWs(S.wsCode); } });
+  window.addEventListener("offline", () => { if (S.wsCode) netbar(true); });
 
   // ---------------- navbat taymeri (barcha o'yinlar) ----------------
   function timerTick() {
@@ -2229,21 +2516,42 @@
   // ---------------- ishga tushirish ----------------
   document.querySelectorAll("#tabbar button").forEach((b) => (b.onclick = () => setTab(b.dataset.tab)));
 
+  function splashDone() {
+    const sp = $("#splash");
+    const wait = Math.max(0, 550 - (Date.now() - BOOT_T));
+    setTimeout(() => { sp.classList.add("hide"); setTimeout(() => sp.remove(), 400); }, wait);
+  }
+  function splashErr(text) {
+    const er = $("#splash-err");
+    $("#splash .load").style.display = "none";
+    er.hidden = false; er.innerHTML = `${esc(text)}<div style="margin-top:14px"><button class="btn small" onclick="location.reload()">${T("net_retry")}</button></div>`;
+  }
+  const BOOT_T = Date.now();
+
   async function boot() {
     applyTheme();
+    try { tg && tg.expand && tg.expand(); } catch (e) {}
     if (!initData()) {
       view.innerHTML = `<div class="card empty" style="margin-top:40px">📱 ${T("open_in_tg")}</div>`;
       $("#tabbar").style.display = "none";
+      splashDone();
       return;
     }
+    let me = null;
+    for (let i = 0; i < 3 && !me; i++) {
+      try { me = await api("/me"); }
+      catch (e) { if (/auth|Telegram/i.test(e.message)) { splashErr(e.message); return; } await new Promise((r) => setTimeout(r, 800 * (i + 1))); }
+    }
+    if (!me) { splashErr(T("load_err")); return; }
     try {
-      const me = await api("/me");
       S.me = me.user; S.record = me.record; S.botUsername = me.bot_username;
       if (!localStorage.getItem("lang") && me.user.lang) S.lang = me.user.lang;
       const av = $("#tab-avatar");
       if (S.me.photo_url) av.innerHTML = `<img src="${esc(S.me.photo_url)}" alt="">`;
       else av.textContent = (S.me.first_name || "?")[0].toUpperCase();
+      api("/lobby").then((l) => { S.lobby = l; }).catch(() => {});
     } catch (e) { toast(e.message); }
+    splashDone();
     const params = new URLSearchParams(location.search);
     const start = (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) || params.get("room") || "";
     const code = start.replace(/^room_/, "").toUpperCase();
@@ -2251,5 +2559,6 @@
     refreshBadge();
     if (code) joinRoom(code);
   }
+  setInterval(() => { if (S.tab === "home" && !S.room && !document.hidden) loadHomeData(); }, 15000);
   boot();
 })();
