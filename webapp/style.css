@@ -801,10 +801,10 @@ html:has(.pool) body::after { content: ""; position: fixed; inset: 0; z-index: -
 :root.pcs-p1 .board .piece.b, .pmini.pcs-p1 .piece.b { --pc: url("/static/checkers/p1_b.webp?v=1"); }
 :root.pcs-p1 .board .piece.w.king { --pc: url("/static/checkers/p1_kw.webp?v=1"); }
 :root.pcs-p1 .board .piece.b.king { --pc: url("/static/checkers/p1_kb.webp?v=1"); }
-:root.pcs-p2 .board .piece.w, .pmini.pcs-p2 .piece.w { --pc: url("/static/checkers/p2_w.webp?v=1"); }
-:root.pcs-p2 .board .piece.b, .pmini.pcs-p2 .piece.b { --pc: url("/static/checkers/p2_b.webp?v=1"); }
-:root.pcs-p2 .board .piece.w.king { --pc: url("/static/checkers/p2_kw.webp?v=1"); }
-:root.pcs-p2 .board .piece.b.king { --pc: url("/static/checkers/p2_kb.webp?v=1"); }
+:root.pcs-p2 .board .piece.w, .pmini.pcs-p2 .piece.w { --pc: url("/static/checkers/p2_w.webp?v=2"); }
+:root.pcs-p2 .board .piece.b, .pmini.pcs-p2 .piece.b { --pc: url("/static/checkers/p2_b.webp?v=2"); }
+:root.pcs-p2 .board .piece.w.king { --pc: url("/static/checkers/p2_kw.webp?v=2"); }
+:root.pcs-p2 .board .piece.b.king { --pc: url("/static/checkers/p2_kb.webp?v=2"); }
 .pmini { position: relative; width: 40px; height: 40px; display: block; }
 .pmini .piece { position: absolute; width: 26px !important; height: 26px !important; }
 .pmini .piece.w { left: 0; top: 0; } .pmini .piece.b { right: 0; bottom: 0; z-index: 2; }
