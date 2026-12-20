@@ -13,7 +13,7 @@ from aiogram.fsm.context import FSMContext
 from aiogram.fsm.state import State, StatesGroup
 from aiogram.types import (BotCommand, BotCommandScopeAllGroupChats, BotCommandScopeAllPrivateChats, BotCommandScopeChat,
                            CallbackQuery, InlineKeyboardButton, InlineKeyboardMarkup, KeyboardButton,
-                           FSInputFile, MenuButtonWebApp, Message, ReplyKeyboardMarkup, ReplyKeyboardRemove,
+                           FSInputFile, MenuButtonCommands, MenuButtonWebApp, Message, ReplyKeyboardMarkup, ReplyKeyboardRemove,
                            WebAppInfo)
 
 from . import config, db
@@ -113,8 +113,10 @@ async def cmd_start(message: Message, command: CommandObject, state: FSMContext)
         return
     name = html.escape(message.from_user.first_name or "")
     kb = play_keyboard(lang)
+    if kb and is_admin(message):  # admin uchun panelga tezkor kirish
+        kb.inline_keyboard.append([InlineKeyboardButton(text="🛠 Admin paneli", callback_data="adm:open")])
     await drop_old_keyboard(message)
-    await set_menu_button(message.bot, message.chat.id, lang)
+    await set_menu_button(message.bot, message.chat.id, lang, admin=is_admin(message))
     await send_welcome(message, t(lang, "welcome", name=name), kb)
 
 
@@ -127,11 +129,14 @@ async def drop_old_keyboard(message: Message):
         pass
 
 
-async def set_menu_button(bot: Bot, chat_id: int, lang: str):
+async def set_menu_button(bot: Bot, chat_id: int, lang: str, admin: bool = False):
     url = webapp_url()
     if not url:
         return
     try:
+        if admin:  # adminda "Menu" buyruqlar ro'yxatini ochadi (/admin, /xabar ...)
+            await bot.set_chat_menu_button(chat_id=chat_id, menu_button=MenuButtonCommands())
+            return
         await bot.set_chat_menu_button(chat_id=chat_id, menu_button=MenuButtonWebApp(
             text=t(lang, "menu_play"), web_app=WebAppInfo(url=url)))
     except Exception:
@@ -214,6 +219,9 @@ async def cb_admin(cb: CallbackQuery):
         return
     await cb.answer()
     what = cb.data.split(":", 1)[1]
+    if what == "open":  # xush kelibsiz xabaridan: panelni yangi xabar qilib ochamiz
+        await cb.message.answer(await admin_home_text(), reply_markup=admin_keyboard())
+        return
     back = InlineKeyboardMarkup(inline_keyboard=[[InlineKeyboardButton(text="‹ Orqaga", callback_data="adm:home")]])
     if what == "home":
         text, kb = await admin_home_text(), admin_keyboard()
@@ -550,5 +558,6 @@ async def setup_commands(bot: Bot):
                  BotCommand(command="settings", description=t("uz", "cmd_settings"))]
         try:
             await bot.set_my_commands(admin, scope=BotCommandScopeChat(chat_id=config.ADMIN_ID))
+            await set_menu_button(bot, config.ADMIN_ID, "uz", admin=True)
         except Exception:
             log.warning("Admin buyruqlarini o'rnatib bo'lmadi (admin botga hali yozmagan)")
