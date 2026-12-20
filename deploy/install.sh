@@ -74,6 +74,7 @@ PORT=8000
 DEV_MODE=0
 EOF
 chown -R davra:davra "$APP_DIR"
+git config --global --add safe.directory "$APP_DIR" 2>/dev/null || true
 chmod 600 "$APP_DIR/.env"
 
 echo ">>> Doimiy ishlash xizmati (systemd)..."
