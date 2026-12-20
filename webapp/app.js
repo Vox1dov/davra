@@ -511,6 +511,8 @@
       if (kind === "scapx" && play(a, "scapx", t)) return;
       if (kind === "sstart") { play(a, "sstart", t); return; } // namuna hali yuklanmagan bo'lsa jim
       if (kind === "ssel" && play(a, "ssel", t)) return;
+      if (kind === "sking" && play(a, "bell", t, 0.8)) return; // damka: faqat qo'ng'iroq (yurish ovozi allaqachon chalingan)
+      if (kind === "sking") kind = "check";
       if (kind === "smove") kind = "move";
       if (kind === "scap" || kind === "scapx") kind = "capture";
       if (kind === "ssel") kind = "tap";
@@ -1593,7 +1595,7 @@
       if (nowKing && !wasKing) {
         pc.classList.add("king");
         pc.animate([{ transform: "scale(1)" }, { transform: "scale(1.25)" }, { transform: "scale(1)" }], { duration: 380, easing: "ease-out" });
-        sfx("check"); haptic("medium");
+        sfx("sking"); haptic("medium");
       }
     };
   }
