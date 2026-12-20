@@ -711,3 +711,8 @@ input[type=range].vol::-webkit-slider-thumb { -webkit-appearance: none; width: 2
 /* to'liq ekranda: aylantirilgan kontent kamera va Telegram tugmalari ostida ko'rinmasin */
 html.fs body::before { content: ""; position: fixed; left: 0; right: 0; top: 0; height: calc(var(--st, 0px) - 6px); z-index: 9; pointer-events: none;
   background: linear-gradient(var(--bg) 78%, rgba(10,11,13,0)); }
+/* xona yaratish: qoidalar xulosasi (sozlamalar yashirin) */
+.rules-sum { display: flex; align-items: center; gap: 12px; padding: 14px 16px; margin-top: 18px; }
+.rules-sum .rt { font-weight: 700; }
+.rules-sum .btn { flex: none; }
+#rules-reset { width: 100%; }

@@ -35,7 +35,7 @@
       tab_rooms: "Xonalar", tab_home: "Bosh sahifa", tab_rating: "Reyting", tab_account: "Profil",
       hello: "Xush kelibsiz", quick_lbl: "Tezkor o'yin", quick_title: "Raqib topib beramiz", play: "O'ynash",
       quick_wait: "O'rtacha kutish: {s} soniya", quick_online: "Hozir onlayn: {n}", quick_first: "Birinchi bo'lib navbatga turing",
-      continue: "Davom ettirish", games_h: "O'yinlar", g_now: "{n} kishi o'ynayapti", ws_other: "Bu o'yin boshqa oynada ochildi", st_your_turn: "SIZNING NAVBATINGIZ", st_opp_turn: "RAQIB NAVBATI", st_waiting: "RAQIB KUTILMOQDA",
+      continue: "Davom ettirish", games_h: "O'yinlar", g_now: "{n} kishi o'ynayapti", rules_std: "Qoidalar: standart", rules_std_d: "Ko'pchilik o'ynaydigan qoidalar. O'zgartirish shart emas.", rules_changed: "Qoidalar: {n} ta o'zgartirilgan", rules_changed_d: "Siz tanlagan qoidalar bilan o'ynaladi.", rules_setup: "Sozlash", rules_hide: "Yopish", rules_reset: "Standart qoidalarga qaytarish", ws_other: "Bu o'yin boshqa oynada ochildi", st_your_turn: "SIZNING NAVBATINGIZ", st_opp_turn: "RAQIB NAVBATI", st_waiting: "RAQIB KUTILMOQDA",
       gs_durak: "2–6 kishi", gs_chess: "1 ga 1 · vaqt bilan", gs_shashka: "Rus shashkasi", gs_bura: "4 karta · 2–6 kishi", gs_k108: "2–6 kishi",
       q_chess: "Shaxmat · 10 daq", searching: "Raqib qidirilmoqda…", search_note: "Raqib topilishi bilan o'yin o'zi boshlanadi",
       search_long: "Hozir bu o'yinda navbat bo'sh. Bot bilan o'ynab turishingiz mumkin — qidiruv to'xtaydi.",
@@ -195,7 +195,7 @@
       tab_rooms: "Комнаты", tab_home: "Главная", tab_rating: "Рейтинг", tab_account: "Профиль",
       hello: "Добро пожаловать", quick_lbl: "Быстрая игра", quick_title: "Найдём соперника", play: "Играть",
       quick_wait: "Среднее ожидание: {s} сек", quick_online: "Сейчас онлайн: {n}", quick_first: "Встаньте в очередь первым",
-      continue: "Продолжить", games_h: "Игры", g_now: "Играют: {n}", ws_other: "Эта игра открыта в другом окне", st_your_turn: "ВАШ ХОД", st_opp_turn: "ХОД СОПЕРНИКА", st_waiting: "ЖДЁМ СОПЕРНИКА",
+      continue: "Продолжить", games_h: "Игры", g_now: "Играют: {n}", rules_std: "Правила: стандартные", rules_std_d: "Самые популярные правила. Менять не обязательно.", rules_changed: "Правила: изменено {n}", rules_changed_d: "Игра пойдёт по выбранным вами правилам.", rules_setup: "Настроить", rules_hide: "Скрыть", rules_reset: "Вернуть стандартные правила", ws_other: "Эта игра открыта в другом окне", st_your_turn: "ВАШ ХОД", st_opp_turn: "ХОД СОПЕРНИКА", st_waiting: "ЖДЁМ СОПЕРНИКА",
       gs_durak: "2–6 игроков", gs_chess: "1 на 1 · с часами", gs_shashka: "Русские шашки", gs_bura: "4 карты · 2–6 игроков", gs_k108: "2–6 игроков",
       q_chess: "Шахматы · 10 мин", searching: "Ищем соперника…", search_note: "Игра начнётся, как только найдётся соперник",
       search_long: "Сейчас в этой игре никого нет. Можно сыграть с ботом — поиск остановится.",
@@ -381,7 +381,9 @@
     },
     seenRound: null,
     lbPeriod: "today",
+    rulesOpen: {},
   };
+  const RULE_DEFAULTS = JSON.parse(JSON.stringify(S.rulesBy)); // "standart qoidalar"
 
   const T = (key, vars) => {
     let s = (I18N[S.lang] && I18N[S.lang][key]) || I18N.uz[key] || key;
@@ -919,31 +921,11 @@
       <button class="switch ${rl[key] ? "on" : ""}" data-rule="${key}" ${disabled ? "disabled" : ""}></button></div>`;
     const sel = (key, title, desc, opts) => `<div class="field"><div class="label">${T(title)}</div>${desc ? `<div class="hint" style="margin:-4px 0 8px">${T(desc)}</div>` : ""}
       <div class="seg" data-sel="${key}">${opts.map(([v, label]) => `<button data-v="${v}" class="${String(rl[key]) === String(v) ? "on" : ""}">${label}</button>`).join("")}</div></div>`;
-    view.innerHTML = `
-      <div class="row"><button class="icon-btn" id="back">‹</button><h1 class="grow" style="margin:0">${T("g_" + c.game)}</h1></div>
-      <p class="muted">${T("g_" + c.game + "_d")}</p>
-      <div class="field"><div class="label">${T("format")}</div>
-        <div class="seg" id="seg-format">
-          ${fmts.map((f) => `<button data-v="${f}" class="${curFmt === f ? "on" : ""}">${f === "bot" ? T("with_bot") : T(isCard ? "f_" + f : "one_v_one")}</button>`).join("")}
-        </div></div>
-      ${c.vs_bot ? `
-        <div class="field"><div class="label">${T("level")}</div>
-          <div class="seg" id="seg-level">
-            ${["easy", "medium", "hard"].map((l) => `<button data-v="${l}" class="${c.level === l ? "on" : ""}">${T(l)}</button>`).join("")}
-          </div>${isD ? `<div class="hint">${T("d_bot_hint")}</div>` : ""}</div>` : `
-        <div class="field"><div class="label">${T("room_type")}</div>
-          <div class="seg" id="seg-vis">
-            <button data-v="private" class="${c.visibility === "private" ? "on" : ""}">${T("private")}</button>
-            <button data-v="open" class="${c.visibility === "open" ? "on" : ""}">${T("open")}</button>
-          </div>
-          <div class="hint">${T(c.visibility === "open" ? "open_hint" : "private_hint")}</div></div>`}
-      ${c.game === "chess" ? `
-        <div class="field"><div class="label">${T("c_color")}</div>
-          <div class="seg c-colors" data-sel="color">${["w", "random", "b"].map((v) => `<button data-v="${v}" class="${rl.color === v ? "on" : ""}">
-            <span class="c-pick">${v === "random" ? `<img src="/static/pieces/wK.svg" class="half-l"><img src="/static/pieces/bK.svg" class="half-r">` : `<img src="/static/pieces/${v}K.svg">`}</span>${T(v === "random" ? "c_random" : "c_" + v)}</button>`).join("")}</div></div>
-        <div class="field"><div class="label">${T("c_time")}</div>
-          <div class="seg" data-sel="time">${TCS.map((v) => `<button data-v="${v}" class="${rl.time === v ? "on" : ""}">${v === "none" ? "∞ " : "⏱ "}${T("tc_" + v)}</button>`).join("")}</div>
-          <div class="hint">${T("c_time_hint")}</div></div>` : ""}
+    // Qoidalar sozlamalari standart holatda yashirin: ko'pchilik o'zgartirmaydi, yangi odam adashmasin
+    const def = RULE_DEFAULTS[c.game] || {};
+    const changed = Object.keys(def).filter((k) => String(rl[k]) !== String(def[k])).length;
+    const open = !!S.rulesOpen[c.game];
+    const advanced = `
       ${isBura ? `
         <h2>${T("rules")}</h2>
         <div class="card rules-card">
@@ -992,9 +974,47 @@
           ${sw("zero_107", "k_107", "k_107_d")}
           ${sw("eliminate", "k_elim", "k_elim_d")}
         </div>` : ""}
+`;
+    const rulesBlock = !isCard ? "" : `
+      <div class="card rules-sum">
+        <div class="grow"><div class="rt">${T(changed ? "rules_changed" : "rules_std", { n: changed })}</div>
+          <div class="hint" style="margin-top:2px">${T(changed ? "rules_changed_d" : "rules_std_d")}</div></div>
+        <button class="btn secondary small" id="rules-toggle">${open ? T("rules_hide") : "⚙️ " + T("rules_setup")}</button>
+      </div>
+      ${open ? advanced + (changed ? `<button class="btn secondary small" id="rules-reset" style="margin-top:10px">↺ ${T("rules_reset")}</button>` : "") : ""}`;
+    view.innerHTML = `
+      <div class="row"><button class="icon-btn" id="back">‹</button><h1 class="grow" style="margin:0">${T("g_" + c.game)}</h1></div>
+      <p class="muted">${T("g_" + c.game + "_d")}</p>
+      <div class="field"><div class="label">${T("format")}</div>
+        <div class="seg" id="seg-format">
+          ${fmts.map((f) => `<button data-v="${f}" class="${curFmt === f ? "on" : ""}">${f === "bot" ? T("with_bot") : T(isCard ? "f_" + f : "one_v_one")}</button>`).join("")}
+        </div></div>
+      ${c.vs_bot ? `
+        <div class="field"><div class="label">${T("level")}</div>
+          <div class="seg" id="seg-level">
+            ${["easy", "medium", "hard"].map((l) => `<button data-v="${l}" class="${c.level === l ? "on" : ""}">${T(l)}</button>`).join("")}
+          </div>${isD ? `<div class="hint">${T("d_bot_hint")}</div>` : ""}</div>` : `
+        <div class="field"><div class="label">${T("room_type")}</div>
+          <div class="seg" id="seg-vis">
+            <button data-v="private" class="${c.visibility === "private" ? "on" : ""}">${T("private")}</button>
+            <button data-v="open" class="${c.visibility === "open" ? "on" : ""}">${T("open")}</button>
+          </div>
+          <div class="hint">${T(c.visibility === "open" ? "open_hint" : "private_hint")}</div></div>`}
+      ${c.game === "chess" ? `
+        <div class="field"><div class="label">${T("c_color")}</div>
+          <div class="seg c-colors" data-sel="color">${["w", "random", "b"].map((v) => `<button data-v="${v}" class="${rl.color === v ? "on" : ""}">
+            <span class="c-pick">${v === "random" ? `<img src="/static/pieces/wK.svg" class="half-l"><img src="/static/pieces/bK.svg" class="half-r">` : `<img src="/static/pieces/${v}K.svg">`}</span>${T(v === "random" ? "c_random" : "c_" + v)}</button>`).join("")}</div></div>
+        <div class="field"><div class="label">${T("c_time")}</div>
+          <div class="seg" data-sel="time">${TCS.map((v) => `<button data-v="${v}" class="${rl.time === v ? "on" : ""}">${v === "none" ? "∞ " : "⏱ "}${T("tc_" + v)}</button>`).join("")}</div>
+          <div class="hint">${T("c_time_hint")}</div></div>` : ""}
+      ${rulesBlock}
       <div style="height:22px"></div>
       <button class="btn" id="create-btn">${T("create")}</button>`;
     $("#back").onclick = goBack;
+    const rt = $("#rules-toggle");
+    if (rt) rt.onclick = () => { S.rulesOpen[c.game] = !open; render(); };
+    const rr = $("#rules-reset");
+    if (rr) rr.onclick = () => { S.rulesBy[c.game] = JSON.parse(JSON.stringify(def)); render(); };
     view.querySelectorAll("#seg-format button").forEach((b) => (b.onclick = () => {
       c.vs_bot = b.dataset.v === "bot"; if (!c.vs_bot) c.fmt = b.dataset.v; else c.fmt = "1v1"; render();
     }));
