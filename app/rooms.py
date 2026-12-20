@@ -307,6 +307,21 @@ class RoomManager:
         room.hidden_for.add(user_id)
         self.mark(room)
 
+    async def leave(self, code: str, user_id: int):
+        """Xonani ro'yxatdan yopish: o'yin davom etayotgan bo'lsa, avval taslim bo'linadi."""
+        room = self.get(code)
+        if not room.player(user_id):
+            raise RoomError("Siz bu xonada emassiz")
+        if room.status == "playing":
+            try:
+                await self.resign(code, user_id)
+            except RoomError:
+                pass  # masalan, 108 da allaqachon chiqib ketgan
+            room.hidden_for.add(user_id)
+            self.mark(room)
+            return
+        self.hide(code, user_id)
+
     # ---------- o'yin harakatlari ----------
 
     async def card_action(self, code: str, user_id: int, kind: str, cards: list, choose: str | None = None,

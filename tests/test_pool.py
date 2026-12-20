@@ -367,3 +367,18 @@ def test_tournament_runs_real_rooms():
                 await asyncio.sleep(0.05)
             assert t.status == "finished" and t.champion is not None
         asyncio.run(run())
+
+
+def test_leave_playing_room_from_list():
+    with tempfile.TemporaryDirectory() as d:
+        config.DB_PATH = os.path.join(d, "t.db")
+
+        async def run():
+            await db.init()
+            await db.upsert_user(1, "U1", "", "", "")
+            m = RoomManager()
+            for game in ("bura", "k108", "pool", "domino", "durak"):
+                r = await m.create({"id": 1, "first_name": "U1"}, game, vs_bot=True, level="easy")
+                await m.leave(r.code, 1)
+                assert r.status == "finished" and r not in m.user_rooms(1)
+        asyncio.run(run())

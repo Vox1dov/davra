@@ -86,6 +86,7 @@
       pl_r_eight_pocket_you: "8-shar e'lon qilinmagan cho'ntakka tushdi", pl_r_eight_pocket_opp: "Raqibning 8-shari boshqa cho'ntakka tushdi",
       pl_potted_lbl: "tushirilgan sharlar", pl_shots: "{n} zarba", pl_look: "Stolni ko'rish",
       pl_share_win: "DAVRA'da bilyard (8 Ball Pool) o'ynab yutdim! 🎱🏆 Sen ham kuchingni sinab ko'r:", pl_share_lose: "DAVRA'da bilyard (8 Ball Pool) o'ynadim 🎱 Qasos olishga yordam ber:",
+      leave_q: "O'yindan chiqib, xonani yopasizmi? Sizga mag'lubiyat yoziladi.", leave_q_bot: "Bot bilan o'yinni yopasizmi? O'yin mag'lubiyat bilan tugaydi.",
       week: "Hafta", lb_all_games: "Hammasi", lb_wl: "{w} G · {l} M · {p}%",
       g_durak: "Durak", g_durak_d: "Oddiy durak: 2–6 kishi, har kim o'zi uchun. Oxirida kartasi qolgan durak bo'ladi.",
       d_perevod: "Perevod (o'tkazish)", d_perevod_d: "Himoyachi bir xil qiymatli karta qo'yib hujumni keyingi o'yinchiga o'tkaza oladi",
@@ -245,6 +246,7 @@
       pl_r_eight_pocket_you: "Шар 8 упал не в заказанную лузу", pl_r_eight_pocket_opp: "Шар 8 соперника упал не в ту лузу",
       pl_potted_lbl: "забитые шары", pl_shots: "{n} ударов", pl_look: "Посмотреть стол",
       pl_share_win: "Выиграл в бильярд (8 Ball Pool) в DAVRA! 🎱🏆 Попробуй и ты:", pl_share_lose: "Сыграл в бильярд (8 Ball Pool) в DAVRA 🎱 Помоги отыграться:",
+      leave_q: "Выйти из игры и закрыть комнату? Вам засчитается поражение.", leave_q_bot: "Закрыть игру с ботом? Игра закончится поражением.",
       week: "Неделя", lb_all_games: "Все", lb_wl: "{w} П · {l} Пр · {p}%",
       g_durak: "Дурак", g_durak_d: "Обычный дурак: 2–6 игроков, каждый сам за себя. Кто остался с картами — дурак.",
       d_perevod: "Переводной", d_perevod_d: "Защитник может перевести атаку на следующего, положив карту того же достоинства",
@@ -1016,7 +1018,7 @@
             <div class="code muted small">${r.code}</div>
           </div>
           ${statusPill(r)}
-          ${r.status === "finished" || (r.status === "waiting" && r.players_count === 1) ? `<button class="icon-btn" data-hide="${r.code}" title="${T("hide")}">✕</button>` : `<span data-open="${r.code}" style="cursor:pointer;font-size:20px">▶</span>`}
+          ${r.status === "finished" || (r.status === "waiting" && r.players_count === 1) ? `<button class="icon-btn" data-hide="${r.code}" title="${T("hide")}">✕</button>` : `<span data-open="${r.code}" style="cursor:pointer;font-size:20px;padding:0 4px">▶</span>${r.status === "playing" ? `<button class="icon-btn" data-leave="${r.code}" data-bot="${r.vs_bot ? 1 : ""}" title="${T("hide")}">✕</button>` : ""}`}
         </div>`).join("") : `<div class="empty">${T("no_rooms")}</div>`;
       $("#open").innerHTML = open.length ? open.map((r) => `
         <button class="card room-item" data-join="${r.code}" style="width:100%;border:0;text-align:left">
@@ -1028,6 +1030,15 @@
       view.querySelectorAll("[data-join]").forEach((el) => (el.onclick = () => joinRoom(el.dataset.join)));
       view.querySelectorAll("[data-hide]").forEach((el) => (el.onclick = async () => {
         try { await api("/rooms/" + el.dataset.hide, { method: "DELETE" }); renderRooms(); refreshBadge(); } catch (e) { toast(e.message); }
+      }));
+      // davom etayotgan o'yinni yopish: tasdiqdan keyin taslim bo'linadi
+      view.querySelectorAll("[data-leave]").forEach((el) => (el.onclick = () => {
+        const q = T(el.dataset.bot ? "leave_q_bot" : "leave_q");
+        const go = async (ok) => {
+          if (!ok) return;
+          try { await api(`/rooms/${el.dataset.leave}?leave=1`, { method: "DELETE" }); haptic("medium"); renderRooms(); refreshBadge(); } catch (e) { toast(e.message); }
+        };
+        if (tg && tg.showConfirm) tg.showConfirm(q, go); else go(confirm(q));
       }));
     } catch (e) { toast(e.message); }
   }

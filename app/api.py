@@ -175,9 +175,12 @@ async def join_room(code: str, user: dict = Depends(current_user)):
 
 
 @router.delete("/rooms/{code}")
-async def hide_room(code: str, user: dict = Depends(current_user)):
+async def hide_room(code: str, leave: int = 0, user: dict = Depends(current_user)):
     try:
-        manager.hide(code, user["id"])
+        if leave:
+            await manager.leave(code, user["id"])
+        else:
+            manager.hide(code, user["id"])
     except RoomError as e:
         room_error(e)
     return {"ok": True}
