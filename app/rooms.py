@@ -13,7 +13,9 @@ from typing import Awaitable, Callable
 
 from fastapi import WebSocket
 
-from . import bura, checkers, db
+from . import bura, checkers, db, k108
+
+CARD_GAMES = {"bura": bura, "k108": k108}
 
 log = logging.getLogger("davra.rooms")
 
@@ -54,7 +56,7 @@ class Room:
     rules: dict = field(default_factory=dict)
     created_at: float = field(default_factory=time.time)
     players: list[Player] = field(default_factory=list)
-    game: checkers.Game | bura.Game | None = None
+    game: checkers.Game | bura.Game | k108.Game | None = None
     status: str = "waiting"  # waiting | playing | finished
     finished_at: float | None = None
     result: dict | None = None
@@ -71,12 +73,14 @@ class Room:
     def capacity(self) -> int:
         if self.game_type == "bura":
             return bura.FORMATS[self.fmt][0]
+        if self.game_type == "k108":
+            return k108.FORMATS[self.fmt]
         return 2
 
     def turn_player(self) -> Player | None:
         if not self.game or self.status != "playing":
             return None
-        if self.game_type == "bura":
+        if self.game_type in CARD_GAMES:
             return next((p for p in self.players if p.seat == self.game.turn), None)
         return self.player_by_color(self.game.turn)
 
@@ -114,7 +118,7 @@ class Room:
     def _state_json(self, me: Player | None) -> dict | None:
         if not self.game:
             return None
-        if self.game_type == "bura":
+        if self.game_type in CARD_GAMES:
             return self.game.to_json(me.seat if me else None)
         return self.game.to_json()
 
@@ -140,11 +144,12 @@ class RoomManager:
     async def create(self, user: dict, game_type: str = "shashka", vs_bot: bool = False,
                      level: str = "medium", visibility: str = "private",
                      fmt: str = "1v1", rules: dict | None = None) -> Room:
-        if game_type not in ("shashka", "bura"):
+        if game_type not in ("shashka", "bura", "k108"):
             raise RoomError("Bu o'yin hali tayyor emas")
-        if game_type != "bura" or fmt not in bura.FORMATS or vs_bot:
+        mod = CARD_GAMES.get(game_type)
+        if not mod or fmt not in mod.FORMATS or vs_bot:
             fmt = "1v1"
-        rules = bura.clean_rules(rules) if game_type == "bura" else {}
+        rules = mod.clean_rules(rules) if mod else {}
         if level not in LEVELS:
             level = "medium"
         if visibility not in ("private", "open") or vs_bot:
@@ -152,7 +157,7 @@ class RoomManager:
         name = _display_name(user)
         room = Room(code=self._new_code(), game_type=game_type, owner_id=user["id"], owner_name=name,
                     vs_bot=vs_bot, level=level, visibility=visibility, fmt=fmt, rules=rules)
-        if game_type == "bura":
+        if mod:
             room.players.append(Player(user["id"], name, "0", user.get("photo_url", ""), seat=0))
             if vs_bot:
                 room.players.append(Player(None, random.choice(BOT_NAMES), "1", is_bot=True, seat=1))
@@ -177,7 +182,7 @@ class RoomManager:
                 return room
             if room.status != "waiting" or len(room.players) >= room.capacity():
                 raise RoomError("Xona to'lgan yoki o'yin boshlangan")
-            if room.game_type == "bura":
+            if room.game_type in CARD_GAMES:
                 seat = next(i for i in range(room.capacity()) if all(p.seat != i for p in room.players))
                 room.players.append(Player(user["id"], _display_name(user), str(seat),
                                            user.get("photo_url", ""), seat=seat))
@@ -193,13 +198,13 @@ class RoomManager:
         return room
 
     def _start(self, room: Room):
-        if room.game_type == "bura":
+        if room.game_type in CARD_GAMES:
             room.players.sort(key=lambda p: p.seat)
-            room.game = bura.Game(room.fmt, room.rules)
+            room.game = CARD_GAMES[room.game_type].Game(room.fmt, room.rules)
         else:
             room.game = checkers.Game()
         room.status = "playing"
-        if room.game_type == "bura" and self._bot_to_move(room):
+        if room.game_type in CARD_GAMES and self._bot_to_move(room):
             asyncio.create_task(self._safe(self._bot_turn(room)))
 
     def get(self, code: str) -> Room:
@@ -234,14 +239,18 @@ class RoomManager:
 
     # ---------- o'yin harakatlari ----------
 
-    async def card_action(self, code: str, user_id: int, kind: str, cards: list) -> None:
+    async def card_action(self, code: str, user_id: int, kind: str, cards: list, choose: str | None = None) -> None:
         room = self.get(code)
         async with room.lock:
             me = room.player(user_id)
-            if not me or room.status != "playing" or room.game_type != "bura":
+            if not me or room.status != "playing" or room.game_type not in CARD_GAMES:
                 raise RoomError("Hozir yurish mumkin emas")
             try:
-                room.game.action(me.seat, str(kind), [str(c) for c in cards][:5])
+                if room.game_type == "bura":
+                    room.game.action(me.seat, str(kind), [str(c) for c in cards][:5])
+                else:
+                    card = str(cards[0]) if cards else None
+                    room.game.action(me.seat, str(kind), card, str(choose) if choose else None)
             except ValueError as e:
                 raise RoomError(str(e))
             await self._after_move(room)
@@ -281,13 +290,17 @@ class RoomManager:
             me = room.player(user_id)
             if not me or room.status != "playing" or not room.game:
                 raise RoomError("Hozir taslim bo'lib bo'lmaydi")
-            room.game.resign(me.seat if room.game_type == "bura" else me.color)
+            if room.game_type == "k108" and not room.game.alive[me.seat]:
+                raise RoomError("Siz allaqachon o'yindan chiqqansiz")
+            room.game.resign(me.seat if room.game_type in CARD_GAMES else me.color)
             await self._after_move(room, resigned=me.color)
         await self.broadcast(room)
+        if room.game_type in CARD_GAMES and self._bot_to_move(room):
+            asyncio.create_task(self._safe(self._bot_turn(room)))
 
     async def _bot_turn(self, room: Room):
-        if room.game_type == "bura":
-            return await self._bura_bot_turn(room)
+        if room.game_type in CARD_GAMES:
+            return await self._card_bot_turn(room)
         await asyncio.sleep(0.7)  # bot "o'ylayotgandek" ko'rinsin
         async with room.lock:
             if room.status != "playing" or not room.game:
@@ -305,7 +318,7 @@ class RoomManager:
         await self.broadcast(room)
         await self._maybe_notify(room)
 
-    async def _bura_bot_turn(self, room: Room):
+    async def _card_bot_turn(self, room: Room):
         while True:
             await asyncio.sleep(1.1)
             async with room.lock:
@@ -314,12 +327,13 @@ class RoomManager:
                     return
                 snapshot = copy.deepcopy(room.game)
                 seat, before = tp.seat, room.game.move_count
-            kind, cards = await asyncio.to_thread(bura.bot_action, snapshot, seat, room.level)
+            mod = CARD_GAMES[room.game_type]
+            move = await asyncio.to_thread(mod.bot_action, snapshot, seat, room.level)
             async with room.lock:
                 if room.status != "playing" or room.game.move_count != before or room.game.turn != seat:
                     return
                 try:
-                    room.game.action(seat, kind, cards)
+                    room.game.action(seat, *move)
                 except ValueError:
                     log.exception("Bot noto'g'ri yurdi")
                     return
@@ -333,6 +347,8 @@ class RoomManager:
             return
         if room.game_type == "bura":
             return await self._after_bura(room, resigned)
+        if room.game_type == "k108":
+            return await self._after_k108(room, resigned)
         room.status = "finished"
         room.finished_at = time.time()
         players_out = []
@@ -373,6 +389,25 @@ class RoomManager:
                 "rating_delta": deltas.get(p.user_id, 0),
             })
         room.result = {"winner": "done", "losers": game.losers, "resigned": resigned, "players": players_out}
+        try:
+            await db.save_game(room.game_type, room.code, room.vs_bot, game.move_count, players_out)
+        except Exception:
+            log.exception("O'yin natijasini saqlab bo'lmadi")
+
+    async def _after_k108(self, room: Room, resigned: str | None):
+        game: k108.Game = room.game
+        room.status = "finished"
+        room.finished_at = time.time()
+        deltas = {}
+        if not room.vs_bot and room.fmt == "1v1" and len(game.winners) == 1:
+            deltas = await self._elo(list(room.players), 1.0 if game.winners[0] == 0 else 0.0)
+        players_out = [{
+            "user_id": p.user_id, "name": p.name, "is_bot": p.is_bot,
+            "score": game.scores[p.seat],
+            "result": "win" if game.side_won(p.seat) else "loss",
+            "rating_delta": deltas.get(p.user_id, 0),
+        } for p in room.players]
+        room.result = {"winner": "done", "winners": game.winners, "resigned": resigned, "players": players_out}
         try:
             await db.save_game(room.game_type, room.code, room.vs_bot, game.move_count, players_out)
         except Exception:

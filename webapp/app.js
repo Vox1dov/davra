@@ -13,7 +13,7 @@
       hero_title: "Do'stlar yig'ildi, stol tayyor", join_by_code: "Kod bilan kirish", room_code: "Xona kodi", enter: "Kirish",
       choose_game: "O'yin turini tanlang", soon: "Tez kunda", ready: "Tayyor",
       g_shashka: "Shashka", g_shashka_d: "Rus shashkasi: 8×8 taxta, urish majburiy, damka uzoqdan uradi.",
-      g_cards: "Karta o'yinlari", g_cards_d: "Bura (4 karta) tayyor. Durak, 108 tez kunda.",
+      g_cards: "Karta o'yinlari", g_cards_d: "Bura (4 karta) va 108 tayyor. Durak tez kunda.",
       g_domino: "Domino", g_domino_d: "Kozyol, Bozorli domino, Telefon.",
       g_chess: "Shaxmat", g_chess_d: "Klassik shaxmat, shaxmat soati bilan.",
       g_narda: "Narda", g_narda_d: "Uzun narda, ikkita zar.",
@@ -68,6 +68,29 @@
       round_res: "{n}-raund natijasi", last_trick: "Oxirgi qo'l: {name} oldi ({p} ochko)", choose_n: "{n} ta karta tanlang",
       your_team_won: "Jamoangiz yutdi!", your_team_lost: "Jamoangiz yutqazdi", table_empty: "Stol bo'sh",
       soon_toast: "Bu o'yin tez kunda qo'shiladi", leave: "Xonadan chiqish", round_n: "{n}-raund",
+      g_k108: "108", g_k108_d: "Kartalardan birinchi bo'lib quting va ochkoni 108 dan oshirmang. 6, 7, 8, Dama va Tuzning o'z kuchi bor.",
+      f_4p: "4 kishilik", f_5p: "5 kishilik", f_6p: "6 kishilik",
+      k_hand: "Qo'lda nechta karta", k_hand_n: "{n} ta",
+      k_six: "6 tashlansa", k_six_1: "Keyingisi 1 ta oladi", k_six_2: "Keyingisi 2 ta oladi", k_six_cover: "O'zi yopishi kerak",
+      k_seven: "7 tashlansa", k_seven_1: "Keyingisi 1 ta oladi", k_seven_2: "Keyingisi 2 ta oladi",
+      k_eight: "8 ni kim yopadi", k_eight_next: "Keyingi o'yinchi", k_eight_self: "Tashlaganning o'zi",
+      k_king: "♠ Qirol: keyingisi 4 ta oladi", k_king_d: "♠ Qirol tashlansa, keyingi o'yinchi 4 ta karta oladi va navbatini o'tkazadi",
+      k_exact: "Aynan 108 to'plagan yutadi", k_exact_d: "Belgilanmasa, aynan 108 ochko nolga tushadi",
+      k_last7: "Oxirgi 7 bilan chiqish raundni tugatadi", k_last7_d: "Keyingi o'yinchi jarimani oladi, 7 bilan qaytarib bo'lmaydi",
+      k_six_ret: "6 ga 6 bilan qaytarish", k_six_ret_d: "6 tashlansa, keyingisi o'z 6 si bilan keyingiga o'tkazadi; jarima 1, 2, 3 ta bo'lib o'sadi",
+      k_till_one: "Bitta o'yinchi qolguncha o'ynash", k_till_one_d: "Kartasini tugatgan chiqadi, qolganlar davom etadi. Ochko faqat oxirida qolganga yoziladi",
+      k_high: "Faqat 10, Valet, Dama, Karol, Tuz sanaladi", k_high_d: "Belgilanmasa, 6–9 kartalari ham o'z qiymati bilan sanaladi",
+      k_eight_until: "8 ni yopguncha karta olinadi", k_eight_until_d: "8 ni yopolmagan o'yinchi mos karta chiqquncha zaxiradan oladi. Belgilanmasa, bitta oladi va navbat o'tadi",
+      k_ten: "10 yo'nalishni aylantiradi", k_ten_d: "10 tashlansa, navbat teskari tomonga yuradi. 2 kishida 10 Tuz kabi: tashlagan yana yuradi",
+      k_nine: "9 ochko bermaydi", k_nine_d: "Raund oxirida qo'ldagi 9 lar sanalmaydi",
+      k_107: "107 ham nolga tushadi", k_107_d: "Raund oxirida hisob aynan 107 bo'lsa ham 0 ga tushadi (108 kabi)",
+      k_elim: "108 dan oshgan chiqadi, qolganlar davom etadi", k_elim_d: "Oshgan o'yinchi o'yindan butunlay chiqadi, oxirgi qolgan bitta o'yinchi yutadi. Belgilanmasa, kimdir oshsa o'yin tugaydi",
+      act_draw: "Karta olish", act_pass: "O'tkazish", act_take: "Jarimani olish ({n})", choose_suit: "Mast tanlang",
+      k_st_play: "Sizning navbatingiz: mos kartani bosing", k_st_draw: "Mos karta yo'q: karta oling",
+      k_st_drawn: "Olingan kartani tashlang yoki o'tkazing", k_st_pen: "Sizga {n} ta karta jarima! Qaytaring yoki oling",
+      k_st_cover: "Ochiq kartani yoping", k_out: "chiqdi", k_zero: "0 ga tushdi!", k_exact_ev: "Aynan 108!",
+      k_suit_now: "Hozirgi mast", k_pen_info: "Jarima: {n} ta karta", k_pts: "{n} ochko",
+    
     },
     ru: {
       tab_rooms: "Комнаты", tab_home: "Главная", tab_rating: "Рейтинг", tab_account: "Аккаунт",
@@ -75,7 +98,7 @@
       hero_title: "Друзья собрались, стол готов", join_by_code: "Вход по коду", room_code: "Код комнаты", enter: "Войти",
       choose_game: "Выберите игру", soon: "Скоро", ready: "Готово",
       g_shashka: "Шашки", g_shashka_d: "Русские шашки: доска 8×8, бить обязательно, дамка бьёт издалека.",
-      g_cards: "Карточные игры", g_cards_d: "Бура (4 карты) готова. Дурак, 108 скоро.",
+      g_cards: "Карточные игры", g_cards_d: "Бура (4 карты) и 108 готовы. Дурак скоро.",
       g_domino: "Домино", g_domino_d: "Козёл, Базарное домино, Телефон.",
       g_chess: "Шахматы", g_chess_d: "Классические шахматы с часами.",
       g_narda: "Нарды", g_narda_d: "Длинные нарды, два кубика.",
@@ -130,6 +153,29 @@
       round_res: "Итоги {n}-го раунда", last_trick: "Последняя взятка: {name} ({p} очков)", choose_n: "Выберите {n} карт",
       your_team_won: "Ваша команда победила!", your_team_lost: "Ваша команда проиграла", table_empty: "Стол пуст",
       soon_toast: "Эта игра скоро появится", leave: "Выйти из комнаты", round_n: "Раунд {n}",
+      g_k108: "108", g_k108_d: "Избавьтесь от карт первым и не набирайте больше 108 очков. У 6, 7, 8, дамы и туза своя сила.",
+      f_4p: "На четверых", f_5p: "На пятерых", f_6p: "На шестерых",
+      k_hand: "Сколько карт в руке", k_hand_n: "{n}",
+      k_six: "Если сыграна 6", k_six_1: "Следующий берёт 1", k_six_2: "Следующий берёт 2", k_six_cover: "Нужно покрыть самому",
+      k_seven: "Если сыграна 7", k_seven_1: "Следующий берёт 1", k_seven_2: "Следующий берёт 2",
+      k_eight: "Кто кроет 8", k_eight_next: "Следующий игрок", k_eight_self: "Сам сыгравший",
+      k_king: "♠ Король: следующий берёт 4", k_king_d: "Если сыгран король пик, следующий берёт 4 карты и пропускает ход",
+      k_exact: "Ровно 108 — победа", k_exact_d: "Иначе ровно 108 очков обнуляются",
+      k_last7: "Выход последней 7 завершает раунд", k_last7_d: "Следующий берёт штраф, вернуть 7 нельзя",
+      k_six_ret: "Возврат 6 на 6", k_six_ret_d: "Следующий может передать штраф своей 6; штраф растёт 1, 2, 3",
+      k_till_one: "Играть, пока не останется один", k_till_one_d: "Избавившийся выходит, остальные продолжают. Очки пишутся только последнему",
+      k_high: "Считаются только 10, валет, дама, король, туз", k_high_d: "Иначе 6–9 тоже считаются по номиналу",
+      k_eight_until: "Брать, пока не покроешь 8", k_eight_until_d: "Не покрывший 8 берёт из колоды до подходящей карты. Иначе берёт одну и ход переходит",
+      k_ten: "10 меняет направление", k_ten_d: "После 10 ход идёт в обратную сторону. Вдвоём 10 как туз: сыгравший ходит снова",
+      k_nine: "9 не даёт очков", k_nine_d: "В конце раунда девятки в руке не считаются",
+      k_107: "107 тоже обнуляется", k_107_d: "Если в конце раунда ровно 107, счёт тоже обнуляется",
+      k_elim: "Перебравший 108 выбывает, остальные играют", k_elim_d: "Выбывший уходит из игры, побеждает последний оставшийся. Иначе игра заканчивается",
+      act_draw: "Взять карту", act_pass: "Пропустить", act_take: "Взять штраф ({n})", choose_suit: "Выберите масть",
+      k_st_play: "Ваш ход: нажмите подходящую карту", k_st_draw: "Нет подходящей карты: возьмите карту",
+      k_st_drawn: "Сыграйте взятую карту или пропустите", k_st_pen: "Вам штраф {n} карт! Верните или возьмите",
+      k_st_cover: "Покройте открытую карту", k_out: "выбыл", k_zero: "обнулился!", k_exact_ev: "Ровно 108!",
+      k_suit_now: "Текущая масть", k_pen_info: "Штраф: {n} карт", k_pts: "{n} очков",
+    
     },
   };
 
@@ -142,9 +188,14 @@
     tab: "home",
     me: null, record: null, botUsername: "",
     room: null, ws: null, wsCode: null, selected: [], reconnectTimer: null,
-    create: { game: "shashka", vs_bot: false, level: "medium", visibility: "private", fmt: "1v1",
-      rules: { five_cards: false, must_beat: false, can_decline: true, only_trumps: false, moskva: false, moskva_all: false,
-        konca: false, limit: 12, low: 30, over: "most", next: "taker" } },
+    create: { game: "shashka", vs_bot: false, level: "medium", visibility: "private", fmt: "1v1" },
+    rulesBy: {
+      bura: { five_cards: false, must_beat: false, can_decline: true, only_trumps: false, moskva: false, moskva_all: false,
+        konca: false, limit: 12, low: 30, over: "most", next: "taker" },
+      k108: { hand: 4, six: "1", seven: "2", eight: "next", king_spades: false, exact_win: false, last_seven: false,
+        six_return: false, till_one: false, only_high: false, eight_until: false, ten_reverse: false, nine_zero: false,
+        zero_107: false, eliminate: false },
+    },
     seenRound: null,
     lbPeriod: "today",
   };
@@ -237,7 +288,7 @@
 
   function goBack() {
     if (S.room) { closeRoom(); S.tab = S.tab === "create" ? "home" : S.tab; render(); refreshBadge(); return; }
-    if (S.tab === "create" && S.create.game === "bura") { S.tab = "cards"; render(); return; }
+    if (S.tab === "create" && S.create.game !== "shashka") { S.tab = "cards"; render(); return; }
     if (S.tab === "create" || S.tab === "cards") { setTab("home"); }
   }
   if (tg && tg.BackButton) tg.BackButton.onClick(goBack);
@@ -290,7 +341,8 @@
     }));
   }
 
-  const CARD_GAMES = [{ id: "bura", ready: true, sample: ["KD", "7S"] }, { id: "durak", sample: ["AS", "KH"] }, { id: "108", sample: ["QS", "AH"] }];
+  const FORMATS = { shashka: ["1v1"], bura: ["1v1", "3p", "2v2", "222"], k108: ["1v1", "3p", "4p", "5p", "6p"] };
+  const CARD_GAMES = [{ id: "bura", ready: true, sample: ["KD", "7S"] }, { id: "k108", ready: true, sample: ["QS", "AH"] }, { id: "durak", sample: ["AS", "KH"] }];
   function renderCards() {
     view.innerHTML = `
       <div class="row"><button class="icon-btn" id="back">‹</button><h1 class="grow" style="margin:0">${T("cards_title")}</h1></div>
@@ -304,7 +356,8 @@
       </div>`;
     $("#back").onclick = goBack;
     view.querySelectorAll("[data-cg]").forEach((b) => (b.onclick = () => {
-      if (b.dataset.cg === "bura") { S.create.game = "bura"; S.tab = "create"; render(); }
+      const cg = CARD_GAMES.find((g) => g.id === b.dataset.cg);
+      if (cg && cg.ready) { S.create.game = cg.id; if (!FORMATS[cg.id].includes(S.create.fmt)) S.create.fmt = "1v1"; S.tab = "create"; render(); }
       else toast(T("soon_toast"));
     }));
   }
@@ -313,9 +366,11 @@
   function renderCreate() {
     const c = S.create;
     const isBura = c.game === "bura";
-    const fmts = isBura ? ["1v1", "3p", "2v2", "222", "bot"] : ["1v1", "bot"];
+    const isK = c.game === "k108";
+    const isCard = isBura || isK;
+    const fmts = FORMATS[c.game].concat(["bot"]);
     const curFmt = c.vs_bot ? "bot" : c.fmt;
-    const rl = c.rules;
+    const rl = S.rulesBy[c.game] || {};
     const sw = (key, title, desc, disabled) => `<div class="rule-row ${disabled ? "off" : ""}"><div class="grow"><div class="rt">${T(title)}</div>${desc ? `<div class="hint" style="margin-top:2px">${T(desc)}</div>` : ""}</div>
       <button class="switch ${rl[key] ? "on" : ""}" data-rule="${key}" ${disabled ? "disabled" : ""}></button></div>`;
     const sel = (key, title, desc, opts) => `<div class="field"><div class="label">${T(title)}</div>${desc ? `<div class="hint" style="margin:-4px 0 8px">${T(desc)}</div>` : ""}
@@ -325,7 +380,7 @@
       <p class="muted">${T("g_" + c.game + "_d")}</p>
       <div class="field"><div class="label">${T("format")}</div>
         <div class="seg" id="seg-format">
-          ${fmts.map((f) => `<button data-v="${f}" class="${curFmt === f ? "on" : ""}">${f === "bot" ? T("with_bot") : T(isBura ? "f_" + f : "one_v_one")}</button>`).join("")}
+          ${fmts.map((f) => `<button data-v="${f}" class="${curFmt === f ? "on" : ""}">${f === "bot" ? T("with_bot") : T(isCard ? "f_" + f : "one_v_one")}</button>`).join("")}
         </div></div>
       ${c.vs_bot ? `
         <div class="field"><div class="label">${T("level")}</div>
@@ -354,6 +409,26 @@
           ${sel("over", "r_over", "", [["most", T("over_most")], ["all", T("over_all")]])}
           ${sel("next", "r_next", "", [["taker", T("nx_taker")], ["rotate", T("nx_rotate")], ["random", T("nx_random")]])}
         </div>` : ""}
+      ${isK ? `
+        <h2>${T("rules")}</h2>
+        <div class="card rules-card">
+          ${sel("hand", "k_hand", "", [[4, T("k_hand_n", { n: 4 })], [5, T("k_hand_n", { n: 5 })]])}
+          ${sel("six", "k_six", "", [["1", T("k_six_1")], ["2", T("k_six_2")], ["cover", T("k_six_cover")]])}
+          ${sel("seven", "k_seven", "", [["1", T("k_seven_1")], ["2", T("k_seven_2")]])}
+          ${sel("eight", "k_eight", "", [["next", T("k_eight_next")], ["self", T("k_eight_self")]])}
+          <div style="height:8px"></div>
+          ${sw("king_spades", "k_king", "k_king_d")}
+          ${sw("exact_win", "k_exact", "k_exact_d")}
+          ${sw("last_seven", "k_last7", "k_last7_d")}
+          ${sw("six_return", "k_six_ret", "k_six_ret_d", rl.six === "cover")}
+          ${sw("till_one", "k_till_one", "k_till_one_d")}
+          ${sw("only_high", "k_high", "k_high_d")}
+          ${sw("eight_until", "k_eight_until", "k_eight_until_d")}
+          ${sw("ten_reverse", "k_ten", "k_ten_d")}
+          ${sw("nine_zero", "k_nine", "k_nine_d")}
+          ${sw("zero_107", "k_107", "k_107_d")}
+          ${sw("eliminate", "k_elim", "k_elim_d")}
+        </div>` : ""}
       <div style="height:22px"></div>
       <button class="btn" id="create-btn">${T("create")}</button>`;
     $("#back").onclick = goBack;
@@ -372,7 +447,7 @@
       e.target.disabled = true;
       try {
         const body = { game: c.game, vs_bot: c.vs_bot, level: c.level, visibility: c.visibility, fmt: c.vs_bot ? "1v1" : c.fmt };
-        if (isBura) body.rules = rl;
+        if (isCard) body.rules = rl;
         const room = await api("/rooms", { method: "POST", body });
         openRoom(room);
       } catch (err) { toast(err.message); e.target.disabled = false; }
@@ -407,7 +482,7 @@
         </div>`).join("") : `<div class="empty">${T("no_rooms")}</div>`;
       $("#open").innerHTML = open.length ? open.map((r) => `
         <button class="card room-item" data-join="${r.code}" style="width:100%;border:0;text-align:left">
-          <div class="grow"><b>${T("g_" + r.game)}</b> <span class="muted small">· ${r.game === "bura" ? T("f_" + r.fmt) : T("one_v_one")}</span></div>
+          <div class="grow"><b>${T("g_" + r.game)}</b> <span class="muted small">· ${r.game !== "shashka" ? T("f_" + r.fmt) : T("one_v_one")}</span></div>
           <span class="muted small">${esc(r.owner_name)}</span>
           <span class="pill ok">${r.players_count}/${r.capacity}</span>
         </button>`).join("") : `<div class="card empty">${T("no_open")}</div>`;
@@ -597,6 +672,7 @@
 
   function onRoomUpdate(room) {
     if (room.game === "bura") return onBuraUpdate(room);
+    if (room.game === "k108") return onK108Update(room);
     const prev = S.room;
     const prevMoves = prev && prev.state ? prev.state.last_move : null;
     S.room = room;
@@ -648,6 +724,7 @@
 
   function renderRoom() {
     if (S.room.game === "bura") return renderBura();
+    if (S.room.game === "k108") return renderK108();
     const r = S.room;
     const me = r.players.find((p) => p.color === r.you);
     const opp = r.players.find((p) => p.color !== r.you);
@@ -852,7 +929,7 @@
     const st = r.state;
     const online = new Set(r.online || []);
     const head = `<div class="room-top"><button class="icon-btn" id="back">‹</button>
-      <div class="grow"><div class="title">${T("g_bura")} <span class="muted small">· ${r.vs_bot ? T("vs_bot_short") : T("f_" + r.fmt)}</span></div>
+      <div class="grow"><div class="title">${T("g_" + r.game)} <span class="muted small">· ${r.vs_bot ? T("vs_bot_short") : T("f_" + r.fmt)}</span></div>
         <div class="small muted">${r.code}</div></div>
       ${!r.vs_bot && r.status !== "finished" ? `<button class="icon-btn" id="share">📨</button>` : ""}</div>`;
 
@@ -1034,6 +1111,195 @@
     const table = Array.from({ length: nSides }, (_, side) => `<div class="row small" style="padding:4px 0"><span class="grow" style="text-align:left">${sideLabel(r, side)}</span>
       <b style="color:${(res.losers || []).includes(side) ? "var(--danger)" : "var(--win)"}">${st.penalties[side]}</b></div>`).join("");
     return `<div class="overlay"><div class="card"><div class="emoji">${lost ? "😔" : "🏆"}</div><h2>${title}</h2>
+      <div class="muted">${sub}</div>${delta ? `<div style="font-weight:800;margin-top:6px">${delta}</div>` : ""}
+      <div style="margin-top:12px">${table}</div>
+      <div class="stack" style="margin-top:18px"><button class="btn" id="again">${T("again")}</button>
+      <button class="btn secondary" id="to-home">${T("home")}</button></div></div></div>`;
+  }
+
+  // ---------------- 108 ----------------
+  function onK108Update(room) {
+    const prev = S.room;
+    const ps = prev && prev.state;
+    const st = room.state;
+    S.room = room;
+    if (st && ps) {
+      if (ps.move_count !== st.move_count) {
+        const ev = st.last_event || {};
+        beep(ev.type === "take" ? 300 : ev.type === "draw" ? 440 : 560); haptic("light");
+      }
+      if (st.round > ps.round && st.last_round) S.roundModal = st.last_round;
+      if (ps.turn !== st.turn) S.suitPick = null;
+    }
+    if (prev && prev.status !== "finished" && room.status === "finished") {
+      const won = st && st.winners.includes(room.seat);
+      beep(won ? 880 : 220, 0.25);
+      try { tg && tg.HapticFeedback && tg.HapticFeedback.notificationOccurred(won ? "success" : "error"); } catch (e) {}
+    }
+    render();
+  }
+
+  function renderK108() {
+    const r = S.room;
+    if (r.status === "waiting") return renderBura();
+    const st = r.state;
+    const online = new Set(r.online || []);
+    const me = r.seat;
+    const n = st.hand_counts.length;
+    const myTurn = r.status === "playing" && st.turn === me;
+    const head = `<div class="room-top"><button class="icon-btn" id="back">‹</button>
+      <div class="grow"><div class="title">108 <span class="muted small">· ${r.vs_bot ? T("vs_bot_short") : T("f_" + r.fmt)}</span></div>
+        <div class="small muted">${r.code}</div></div>
+      ${!r.vs_bot && r.status !== "finished" ? `<button class="icon-btn" id="share">📨</button>` : ""}</div>`;
+
+    const score = `<div class="score-board wrap">${Array.from({ length: n }, (_, seat) => {
+      const sc = st.scores[seat];
+      const pct = Math.min(100, Math.round((sc / 108) * 100));
+      const out = !st.alive[seat];
+      return `<div class="sb ${seat === me ? "mine" : ""} ${out ? "out" : ""}"><div class="sb-name">${esc(seatName(r, seat))}</div>
+        <div class="sb-num">${sc}<span class="muted small">/108</span></div><div class="bar ${pct > 80 ? "hot" : ""}"><i style="width:${pct}%"></i></div></div>`;
+    }).join("")}</div>`;
+
+    const others = [];
+    for (let i = 1; i < n; i++) others.push((me + i) % n);
+    const opp = `<div class="opp-row">${others.map((seat) => {
+      const p = seatPlayer(r, seat) || {};
+      const turn = r.status === "playing" && st.turn === seat;
+      const out = !st.alive[seat] || !st.in_round[seat];
+      return `<div class="opp ${turn ? "turn" : ""} ${out ? "out" : ""}">
+        ${avatarHtml(p.name, p.photo_url, "", p.is_bot)}
+        <div class="opp-name">${esc(p.name || "?")}${!p.is_bot && online.has(p.user_id) ? '<span class="dot-online"></span>' : ""}</div>
+        <div class="opp-cards">${Array.from({ length: Math.min(st.hand_counts[seat], 8) }, () => cardHtml("XX", "xs")).join("")}</div>
+        <div class="small muted">${!st.alive[seat] ? T("k_out") : T("cards_n", { n: st.hand_counts[seat] })}</div></div>`;
+    }).join("")}</div>`;
+
+    const ev = st.last_event;
+    let evText = "";
+    if (ev) {
+      const who = esc(seatName(r, ev.seat));
+      if (ev.type === "take") evText = `${who}: +${ev.n} 🂠`;
+      else if (ev.type === "draw") evText = `${who}: ${T("act_draw").toLowerCase()}`;
+    }
+    const red = (su) => (su === "H" || su === "D" ? "red-t" : "");
+    const center = `<div class="felt k108">
+      <div class="deck-box"><div class="deck">${cardHtml("XX", "sm deck-back")}</div><div class="small muted">${T("deck", { n: st.deck_left })}</div></div>
+      <div class="pile">${cardHtml(st.top, "")}</div>
+      <div class="k-info">
+        <div class="small muted">${T("k_suit_now")}</div><div class="suit-big ${red(st.suit)}">${SUIT[st.suit]}</div>
+        <div class="dir">${st.direction === 1 ? "↻" : "↺"}</div>
+        ${st.pending ? `<div class="pen-badge">${T("k_pen_info", { n: st.pending.count })}</div>` : ""}
+        <div class="small muted">${evText}</div>
+      </div></div>`;
+
+    let status = "";
+    if (r.status === "playing") {
+      if (myTurn) {
+        if (st.phase === "penalty") status = T("k_st_pen", { n: st.pending.count });
+        else if (st.drawn) status = T("k_st_drawn");
+        else if (st.can_draw) status = T("k_st_draw");
+        else if (st.phase === "cover") status = T("k_st_cover");
+        else status = T("k_st_play");
+      } else if (!st.alive[me]) {
+        status = T("k_out");
+      } else {
+        status = T("st_wait", { name: esc(seatName(r, st.turn)) });
+      }
+    }
+
+    const playable = new Set(myTurn ? st.playable || [] : []);
+    const hand = `<div class="hand k ${myTurn ? "active" : ""}">${st.hand.map((c) =>
+      cardHtml(c, `${playable.has(c) ? "can" : myTurn ? "dim" : ""} ${S.suitPick === c ? "sel" : ""} ${st.drawn === c ? "glow" : ""}`, `data-card="${c}"`)).join("")}</div>`;
+
+    let actions = "";
+    if (myTurn) {
+      if (S.suitPick) {
+        actions = `<div class="suit-pick"><div class="small muted" style="width:100%;text-align:center">${T("choose_suit")}</div>
+          ${["S", "H", "D", "C"].map((su) => `<button class="btn secondary suit-btn ${red(su)}" data-suit="${su}">${SUIT[su]}</button>`).join("")}</div>`;
+      } else if (st.phase === "penalty") {
+        actions = `<button class="btn" data-k="take">${T("act_take", { n: st.pending.count })}</button>`;
+      } else if (st.drawn) {
+        actions = `<button class="btn secondary" data-k="pass">${T("act_pass")}</button>`;
+      } else if (st.can_draw) {
+        actions = `<button class="btn" data-k="draw">${T("act_draw")}</button>`;
+      }
+    }
+
+    view.innerHTML = head + score + opp + center +
+      `<div class="status-line">${status}</div>` +
+      `<div class="row small muted" style="justify-content:space-between;margin:2px 4px 6px"><span>${T("k_pts", { n: st.hand.reduce((a, c) => a + kPts(c, st.rules), 0) })}</span><span>${T("round_n", { n: st.round })}</span></div>` +
+      hand + `<div class="actions">${actions}</div>` +
+      (r.status === "playing" && st.alive[me] ? `<button class="btn danger" id="resign" style="margin-top:12px">${T("resign")}</button>` : "") +
+      (S.roundModal && r.status === "playing" ? k108RoundModal(r, S.roundModal) : "") +
+      (r.status === "finished" ? k108Result(r) : "");
+
+    const send = (kind, card, suit) => {
+      if (!S.ws) return;
+      S.ws.send(JSON.stringify({ type: "card", kind, cards: card ? [card] : [], suit: suit || null }));
+      S.suitPick = null; haptic("medium");
+    };
+    $("#back").onclick = goBack;
+    $("#share") && ($("#share").onclick = shareRoom);
+    view.querySelectorAll("[data-card]").forEach((el) => (el.onclick = () => {
+      const c = el.dataset.card;
+      if (!playable.has(c)) { if (myTurn) haptic("rigid"); return; }
+      if (c[0] === "Q" && !st.pending) { S.suitPick = S.suitPick === c ? null : c; renderK108(); return; }
+      send("play", c);
+    }));
+    view.querySelectorAll("[data-suit]").forEach((b) => (b.onclick = () => send("play", S.suitPick, b.dataset.suit)));
+    view.querySelectorAll("[data-k]").forEach((b) => (b.onclick = () => send(b.dataset.k)));
+    const rs = $("#resign");
+    if (rs) rs.onclick = () => {
+      const doIt = (ok) => ok && S.ws && S.ws.send(JSON.stringify({ type: "resign" }));
+      if (tg && tg.showConfirm) tg.showConfirm(T("resign_q"), doIt); else doIt(confirm(T("resign_q")));
+    };
+    const rok = $("#round-ok");
+    if (rok) rok.onclick = () => { S.roundModal = null; renderK108(); };
+    const again = $("#again");
+    if (again) again.onclick = async () => {
+      if (r.vs_bot) {
+        try { const room = await api("/rooms", { method: "POST", body: { game: "k108", vs_bot: true, level: r.level, rules: st.rules } }); openRoom(room); }
+        catch (e) { toast(e.message); }
+      } else { closeRoom(); S.create.game = "k108"; S.create.vs_bot = false; S.create.fmt = r.fmt; S.tab = "create"; render(); }
+    };
+    const home = $("#to-home");
+    if (home) home.onclick = () => setTab("home");
+  }
+
+  function kPts(c, rules) {
+    const v = { 6: 6, 7: 7, 8: 8, 9: 9, T: 10, J: 2, Q: 3, K: 4, A: 11 }[c[0]];
+    if (c[0] === "9" && rules.nine_zero) return 0;
+    if (rules.only_high && "6789".includes(c[0])) return 0;
+    return v;
+  }
+
+  function k108RoundModal(r, lr) {
+    const n = lr.scores.length;
+    const evs = lr.events || {};
+    const rows = Array.from({ length: n }, (_, seat) => {
+      const ev = evs[seat] || evs[String(seat)];
+      const evTxt = ev === "zero" ? ` <span class="pill ok">${T("k_zero")}</span>` : ev === "out" ? ` <span class="pill warn">${T("k_out")}</span>` : ev === "exact" ? ` <span class="pill ok">${T("k_exact_ev")}</span>` : "";
+      const hand = (lr.hands && (lr.hands[seat] || lr.hands[String(seat)])) || [];
+      return `<div style="padding:6px 0;border-bottom:1px solid var(--line)"><div class="row">
+        <span class="grow" style="text-align:left">${esc(seatName(r, seat))}${seat === lr.first_out ? " 🏁" : ""}${evTxt}</span>
+        <span class="muted">+${lr.added[seat]}</span><b style="min-width:44px;text-align:right">${lr.scores[seat]}</b></div>
+        ${hand.length ? `<div class="play-cards" style="margin-top:4px">${hand.map((c) => cardHtml(c, "xs")).join("")}</div>` : ""}</div>`;
+    }).join("");
+    return `<div class="overlay"><div class="card"><div class="emoji">🃏</div><h2>${T("round_res", { n: lr.round })}</h2>
+      <div style="margin-top:10px">${rows}</div>
+      <button class="btn" id="round-ok" style="margin-top:16px">OK</button></div></div>`;
+  }
+
+  function k108Result(r) {
+    const st = r.state;
+    const res = r.result || {};
+    const won = (res.winners || st.winners || []).includes(r.seat);
+    let sub = "";
+    if (res.resigned != null && String(res.resigned) === String(r.seat)) sub = T("you_resigned");
+    const mine = (res.players || []).find((p) => p.user_id && S.me && p.user_id === S.me.id);
+    const delta = mine && !r.vs_bot && mine.rating_delta ? T("rating_delta", { d: (mine.rating_delta > 0 ? "+" : "") + mine.rating_delta }) : "";
+    const table = st.scores.map((sc, seat) => `<div class="row small" style="padding:4px 0"><span class="grow" style="text-align:left">${(res.winners || []).includes(seat) ? "🏆 " : ""}${esc(seatName(r, seat))}</span>
+      <b>${sc}</b></div>`).join("");
+    return `<div class="overlay"><div class="card"><div class="emoji">${won ? "🏆" : "😔"}</div><h2>${won ? T("you_won") : T("you_lost")}</h2>
       <div class="muted">${sub}</div>${delta ? `<div style="font-weight:800;margin-top:6px">${delta}</div>` : ""}
       <div style="margin-top:12px">${table}</div>
       <div class="stack" style="margin-top:18px"><button class="btn" id="again">${T("again")}</button>

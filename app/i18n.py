@@ -47,6 +47,7 @@ TEXTS = {
         "cmd_start_game": "Guruhda o'yin xonasini ochish",
         "game_shashka": "Shashka",
         "game_bura": "Bura (4 karta)",
+        "game_k108": "108",
     },
     "ru": {
         "welcome": "Привет, {name}! 🎲 Добро пожаловать в <b>Davra</b>: здесь вы играете с друзьями в онлайн-игры. "
@@ -94,6 +95,7 @@ TEXTS = {
         "cmd_start_game": "Открыть игровую комнату в группе",
         "game_shashka": "Шашки",
         "game_bura": "Бура (4 карты)",
+        "game_k108": "108",
     },
 }
 

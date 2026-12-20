@@ -171,3 +171,30 @@ def test_room_flow_vs_bot():
             assert [p.seat for p in r2.players] == [0, 1, 2, 3]
 
         asyncio.run(run())
+
+
+def test_k108_room_flow():
+    with tempfile.TemporaryDirectory() as d:
+        from app import config, db
+        from app.rooms import RoomManager
+        config.DB_PATH = os.path.join(d, "t.db")
+
+        async def run():
+            await db.init()
+            for uid in (1, 2, 3):
+                await db.upsert_user(uid, f"U{uid}", "", "", "")
+            m = RoomManager()
+            room = await m.create({"id": 1, "first_name": "U1"}, "k108", fmt="3p", rules={"six": "cover"})
+            assert room.capacity() == 3 and room.rules["six"] == "cover"
+            await m.join(room.code, {"id": 2, "first_name": "U2"})
+            await m.join(room.code, {"id": 3, "first_name": "U3"})
+            assert room.status == "playing"
+            st = room.to_json(1)["state"]
+            assert st["kind"] == "k108" and len(st["hand"]) == 4
+            await m.resign(room.code, 1)
+            assert room.status == "playing"  # 3 kishilikda qolganlar davom etadi
+            await m.resign(room.code, 2)
+            assert room.status == "finished"
+            assert room.result["winners"] == [2]
+
+        asyncio.run(run())
