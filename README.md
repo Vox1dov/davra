@@ -1,6 +1,6 @@
 # 🎲 Davra: Online telegram o'yinlari
 
-Telegram bot va Mini App. O'yinlar: **Shashka** (rus shashkasi) **Bura (4 karta)** va **108**, do'stlar bilan yoki bot bilan.
+Telegram bot va Mini App. O'yinlar: **Shashka** (rus shashkasi), **Shaxmat**, **Bura (4 karta)** va **108**, do'stlar bilan yoki bot bilan.
 
 ## Nimalar tayyor
 
