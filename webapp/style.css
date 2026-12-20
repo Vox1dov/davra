@@ -276,6 +276,24 @@ input[type=range].vol::-webkit-slider-thumb { -webkit-appearance: none; width: 2
   box-shadow: inset 0 0 0 2px rgba(214,168,78,.55), inset 0 1px 0 rgba(255,255,255,.2), 0 10px 28px rgba(0,0,0,.6); }
 :root.board-marble .board .sq.l { background: url("/static/board/marble_l.jpg?v=1") var(--tx) var(--ty) / 400% no-repeat #e9e9e9; }
 :root.board-marble .board .sq.d { background: linear-gradient(rgba(255,255,255,.07), rgba(255,255,255,.07)), url("/static/board/marble_d.jpg?v=1") var(--tx) var(--ty) / 400% no-repeat #1c1a17; }
+:root.board-rishton { --sq-light: #efe6d2; --sq-dark: #1d2f8a; }
+:root.board-rishton .board { border: 0; padding: 3.2%; border-radius: 12px;
+  background: linear-gradient(rgba(5,10,40,.55), rgba(5,10,40,.55)), url("/static/board/rish_d.jpg?v=1") center / 60% #0d1a55;
+  box-shadow: inset 0 0 0 2px rgba(214,168,78,.6), inset 0 1px 0 rgba(255,255,255,.2), 0 10px 28px rgba(0,0,0,.6); }
+:root.board-rishton .board .sq.l { background: url("/static/board/rish_l.jpg?v=1") center / cover #efe6d2; }
+:root.board-rishton .board .sq.d { background: url("/static/board/rish_d.jpg?v=1") center / cover #1d2f8a; }
+:root.board-rishton .board .sq.last { box-shadow: inset 0 0 0 100px rgba(240, 200, 100, .3); }
+/* sozlamalar: doska tanlash (kichik namunalar) */
+.bpicks { width: 100%; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 10px; }
+.bpick { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 6px 2px 7px; border-radius: 12px; border: 1px solid var(--line2); background: transparent; color: var(--muted); font: inherit; font-size: 11px; font-weight: 700; }
+.bpick.on { border-color: var(--accent); color: var(--text); background: rgba(214,168,78,.1); }
+.bmini { display: grid; grid-template-columns: 1fr 1fr; width: 40px; height: 40px; border-radius: 6px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,.4); }
+.bmini b { display: block; }
+.bm-green .l { background: #c9cdb8; } .bm-green .d { background: #4b6b52; }
+.bm-blue .l { background: #d6dde8; } .bm-blue .d { background: #4f6688; }
+.bm-wood .l { background: url("/static/board/wood_l.jpg?v=1") 30% 30% / 300%; } .bm-wood .d { background: url("/static/board/wood_d.jpg?v=1") 60% 40% / 300%; }
+.bm-marble .l { background: url("/static/board/marble_l.jpg?v=1") 30% 30% / 300%; } .bm-marble .d { background: url("/static/board/marble_d.jpg?v=1") 50% 50% / 300%; }
+.bm-rishton .l { background: url("/static/board/rish_l.jpg?v=1") center / cover; } .bm-rishton .d { background: url("/static/board/rish_d.jpg?v=1") center / cover; }
 :root.board-marble .board .sq.last { box-shadow: inset 0 0 0 100px rgba(214, 168, 78, .3); }
 .sq.last { box-shadow: inset 0 0 0 100px rgba(240, 205, 125, .38); }
 .sq.target::after { content: ""; width: 30%; height: 30%; border-radius: 50%; background: rgba(255, 236, 160, .9);
