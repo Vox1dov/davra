@@ -31,7 +31,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* ---------- ochilish (splash) ---------- */
 #splash { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; text-align: center;
-  background: radial-gradient(circle at 50% 44%, #1f1c15 0%, var(--bg) 62%); transition: opacity .4s ease, visibility .4s; }
+  background: radial-gradient(circle at 50% 44%, #1f1c15 0%, var(--bg) 62%); transition: opacity .5s ease, visibility .5s; }
 #splash.hide { opacity: 0; visibility: hidden; }
 #splash .logo { width: 112px; height: 112px; overflow: visible; }
 #splash .sw { animation: spL .55s cubic-bezier(.2,.9,.25,1) .05s both; }
