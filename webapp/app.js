@@ -1481,7 +1481,10 @@
     const lm = room.state && room.state.last_move;
     if (lm && JSON.stringify(lm) !== JSON.stringify(prevMoves)) {
       S.selected = [];
-      sfx(lm.captured.length ? "capture" : "move"); haptic(lm.captured.length ? "medium" : "light");
+      // yurish animatsiyasi: tosh yo'l bo'ylab siljiydi, urilganlar so'nadi (tovush har qadamda)
+      if (prev && prev.code === room.code && prev.state && prev.state.board) S.shAnim = { path: lm.path, captured: lm.captured, prev: prev.state.board };
+      else { sfx(lm.captured.length ? "capture" : "move"); }
+      haptic(lm.captured.length ? "medium" : "light");
     }
     if (prev && prev.status !== "finished" && room.status === "finished") {
       const won = room.state && room.state.winner === room.you;
@@ -1489,6 +1492,56 @@
       try { tg && tg.HapticFeedback && tg.HapticFeedback.notificationOccurred(won ? "success" : "error"); } catch (e) {}
     }
     render();
+  }
+
+  // urilgan toshlar: kichik toshlar qatori
+  function shCaps(n, color) {
+    if (!n) return T("captured", { n: 0 });
+    return `<span class="shcaps">${'<i class="' + color + '"></i>'.repeat(Math.min(n, 12))}<b>${n}</b></span>`;
+  }
+
+  // shashka yurish animatsiyasi (Web Animations): tosh har bir katakdan o'tadi
+  function shAnimate(a, board) {
+    const bd = $("#board"); if (!bd) return;
+    const cell = (p) => bd.querySelector(`.sq[data-r="${p[0]}"][data-c="${p[1]}"]`);
+    const end = a.path[a.path.length - 1], from = a.path[0];
+    const endSq = cell(end), pc = endSq && endSq.querySelector(".piece");
+    if (!pc) return;
+    const jump = a.captured.length > 0, STEP = jump ? 230 : 210;
+    const er = endSq.getBoundingClientRect();
+    const off = (p) => { const r = cell(p).getBoundingClientRect(); return [r.left - er.left, r.top - er.top]; };
+    const wasKing = a.prev[from[0]][from[1]] === a.prev[from[0]][from[1]].toUpperCase();
+    const nowKing = board[end[0]][end[1]] === board[end[0]][end[1]].toUpperCase();
+    // urilgan toshlarni vaqtincha qoldiramiz, keyin so'ndiramiz
+    const ghosts = a.captured.map((c, i) => {
+      const ch = a.prev[c[0]][c[1]], sq = cell(c);
+      if (!sq || ch === ".") return null;
+      const g = document.createElement("span");
+      g.className = `piece ${ch.toLowerCase()} ${ch === ch.toUpperCase() ? "king" : ""}`;
+      sq.appendChild(g);
+      g.animate([{ opacity: 1, transform: "scale(1)" }, { opacity: 0, transform: "scale(.55)" }],
+        { duration: 220, delay: STEP * (i + 0.55), easing: "ease-in", fill: "forwards" }).onfinish = () => g.remove();
+      return g;
+    });
+    if (wasKing !== nowKing) pc.classList.remove("king");
+    endSq.style.overflow = "visible"; endSq.style.zIndex = 5;
+    const n = a.path.length - 1, frames = [];
+    a.path.forEach((p, i) => {
+      const [x, y] = off(p);
+      if (i > 0 && jump) { const [px, py] = off(a.path[i - 1]); frames.push({ transform: `translate(${(x + px) / 2}px, ${(y + py) / 2}px) scale(1.14)`, offset: (i - 0.5) / n }); }
+      frames.push({ transform: `translate(${x}px, ${y}px) scale(1)`, offset: i / n });
+    });
+    const anim = pc.animate(frames, { duration: STEP * n, easing: "ease-in-out" });
+    for (let i = 1; i <= n; i++) sfxAt(jump ? "capture" : "move", STEP * i - 20);
+    anim.onfinish = anim.oncancel = () => {
+      endSq.style.overflow = ""; endSq.style.zIndex = "";
+      ghosts.forEach((g) => g && g.remove());
+      if (nowKing && !wasKing) {
+        pc.classList.add("king");
+        pc.animate([{ transform: "scale(1)" }, { transform: "scale(1.25)" }, { transform: "scale(1)" }], { duration: 380, easing: "ease-out" });
+        sfx("check"); haptic("medium");
+      }
+    };
   }
 
   function myMoves() {
@@ -1544,7 +1597,7 @@
       const isMe = p.color === r.you;
       return `<div class="player-bar ${turn ? "turn" : ""}">${avatarHtml(p.name, p.photo_url, "", p.is_bot)}
         <div class="grow"><div class="pname">${isMe ? T("you") : esc(p.name)}${!p.is_bot && !isMe && online.has(p.user_id) ? '<span class="dot-online"></span>' : ""}</div>
-          <div class="small muted">${st ? T("captured", { n: st.captured[p.color] }) : ""}</div></div>
+          <div class="small muted">${st ? shCaps(st.captured[p.color], p.color === "w" ? "b" : "w") : ""}</div></div>
         <span class="chip ${color}"></span></div>`;
     };
 
@@ -1606,6 +1659,8 @@
       bar(me, r.you) +
       (r.status === "playing" ? `<button class="btn danger" id="resign" style="margin-top:6px">${T("resign")}</button>` : "") +
       (r.status === "finished" ? resultOverlay(r) : "");
+
+    if (S.shAnim) { const a = S.shAnim; S.shAnim = null; shAnimate(a, st.board); }
 
     $("#back").onclick = goBack;
     $("#share") && ($("#share").onclick = shareRoom);
