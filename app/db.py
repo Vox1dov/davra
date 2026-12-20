@@ -38,6 +38,11 @@ CREATE TABLE IF NOT EXISTS game_players (
     rating_delta INTEGER NOT NULL DEFAULT 0
 );
 CREATE INDEX IF NOT EXISTS idx_gp_user ON game_players(user_id);
+CREATE TABLE IF NOT EXISTS room_state (
+    code       TEXT PRIMARY KEY,
+    data       BLOB NOT NULL,
+    updated_at INTEGER NOT NULL
+);
 CREATE TABLE IF NOT EXISTS feedback (
     id         INTEGER PRIMARY KEY AUTOINCREMENT,
     user_id    INTEGER NOT NULL,
@@ -57,8 +62,42 @@ def _connect():
 
 async def init():
     async with _connect() as db:
+        await db.execute("PRAGMA journal_mode=WAL")  # yozish va o'qish bir-biriga xalal bermasin
         await db.executescript(SCHEMA)
         await db.commit()
+
+
+# ---------- davom etayotgan o'yinlar (server qayta yonganda tiklash uchun) ----------
+
+async def save_rooms(rows: list[tuple[str, bytes]], deleted: list[str]):
+    now = int(time.time())
+    async with _connect() as db:
+        if rows:
+            await db.executemany(
+                "INSERT INTO room_state (code, data, updated_at) VALUES (?, ?, ?) "
+                "ON CONFLICT(code) DO UPDATE SET data = excluded.data, updated_at = excluded.updated_at",
+                [(code, data, now) for code, data in rows])
+        if deleted:
+            await db.executemany("DELETE FROM room_state WHERE code = ?", [(c,) for c in deleted])
+        await db.commit()
+
+
+async def load_rooms() -> list[tuple[str, bytes]]:
+    async with _connect() as db:
+        cur = await db.execute("SELECT code, data FROM room_state")
+        return list(await cur.fetchall())
+
+
+def backup_to(path: str):
+    """Bazaning to'liq nusxasi (ishlab turgan paytda ham xavfsiz). Thread ichida chaqiriladi."""
+    import sqlite3
+    src = sqlite3.connect(config.DB_PATH)
+    dst = sqlite3.connect(path)
+    try:
+        src.backup(dst)
+    finally:
+        dst.close()
+        src.close()
 
 
 async def upsert_user(user_id: int, first_name: str = "", last_name: str = "",

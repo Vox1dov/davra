@@ -7,6 +7,7 @@ from __future__ import annotations
 import asyncio
 import contextlib
 import logging
+import time
 
 import uvicorn
 from aiogram import Bot, Dispatcher
@@ -31,10 +32,35 @@ async def _cleanup_loop():
         manager.cleanup()
 
 
+async def _flush_loop():
+    while True:
+        await asyncio.sleep(1.0)
+        await manager.flush()
+
+
+async def _backup_loop():
+    """Har kuni bazaning zaxira nusxasi; oxirgi 7 tasi saqlanadi."""
+    folder = config.BACKUP_DIR
+    while True:
+        try:
+            folder.mkdir(parents=True, exist_ok=True)
+            name = folder / f"davra-{time.strftime('%Y%m%d')}.db"
+            if not name.exists():
+                await asyncio.to_thread(db.backup_to, str(name))
+                log.info("Zaxira nusxa: %s", name)
+                for old in sorted(folder.glob("davra-*.db"))[:-7]:
+                    old.unlink()
+        except Exception:
+            log.exception("Zaxira nusxa olinmadi")
+        await asyncio.sleep(3600)
+
+
 @contextlib.asynccontextmanager
 async def lifespan(app: FastAPI):
     await db.init()
-    tasks = [asyncio.create_task(_cleanup_loop())]
+    await manager.restore()
+    tasks = [asyncio.create_task(_cleanup_loop()), asyncio.create_task(_flush_loop()),
+             asyncio.create_task(_backup_loop())]
     bot = None
     if config.BOT_TOKEN:
         bot = Bot(config.BOT_TOKEN, default=DefaultBotProperties(parse_mode=ParseMode.HTML))
@@ -54,6 +80,7 @@ async def lifespan(app: FastAPI):
     finally:
         for task in tasks:
             task.cancel()
+        await manager.flush()
         if bot:
             await bot.session.close()
 

@@ -30,3 +30,5 @@ DEV_MODE = os.getenv("DEV_MODE", "0") == "1"
 
 WEBAPP_DIR = BASE_DIR / "webapp"
 START_RATING = 1000
+# Bazaning kunlik zaxira nusxalari
+BACKUP_DIR = Path(os.getenv("BACKUP_DIR", str(Path(DB_PATH).resolve().parent / "backups")))

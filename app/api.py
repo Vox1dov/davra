@@ -1,6 +1,10 @@
 """Mini App uchun REST API va WebSocket."""
 from __future__ import annotations
 
+import logging
+import time
+from collections import defaultdict, deque
+
 from fastapi import APIRouter, Depends, Header, HTTPException, WebSocket, WebSocketDisconnect
 from pydantic import BaseModel
 
@@ -10,16 +14,43 @@ from .auth import validate_init_data
 from .rooms import RoomError, manager
 
 router = APIRouter(prefix="/api")
+log = logging.getLogger("davra.api")
+
+# foydalanuvchi ma'lumotini har so'rovda bazaga yozmaslik uchun (10 daqiqa)
+_seen: dict[int, tuple[float, tuple]] = {}
+# oddiy tezlik cheklovi: kalit -> oxirgi so'rovlar vaqti
+_hits: dict[str, deque] = defaultdict(deque)
+
+
+def rate_ok(key: str, limit: int, per: float) -> bool:
+    now = time.monotonic()
+    q = _hits[key]
+    while q and now - q[0] > per:
+        q.popleft()
+    if len(q) >= limit:
+        return False
+    q.append(now)
+    if len(_hits) > 20000:  # xotira o'smasin
+        for k in [k for k, v in _hits.items() if not v or now - v[-1] > 120][:10000]:
+            _hits.pop(k, None)
+    return True
 
 
 async def current_user(x_init_data: str = Header(default="")) -> dict:
     user = validate_init_data(x_init_data)
     if not user:
         raise HTTPException(401, "Telegram orqali oching")
+    if not rate_ok(f"u{user['id']}", 120, 60):
+        raise HTTPException(429, "Juda ko'p so'rov. Biroz kuting")
+    sig = (user.get("first_name", ""), user.get("last_name", ""), user.get("username", ""), user.get("photo_url", ""))
+    cached = _seen.get(user["id"])
+    if cached and cached[1] == sig and time.monotonic() - cached[0] < 600:
+        return user
     existing = await db.get_user(user["id"])
     lang = existing["lang"] if existing else ("ru" if str(user.get("language_code", "")).startswith("ru") else "uz")
     await db.upsert_user(user["id"], user.get("first_name", ""), user.get("last_name", ""),
                          user.get("username", ""), user.get("photo_url", ""), lang=lang)
+    _seen[user["id"]] = (time.monotonic(), sig)
     return user
 
 
@@ -76,6 +107,8 @@ async def leaderboard(period: str = "today", user: dict = Depends(current_user))
 
 @router.post("/rooms")
 async def create_room(body: RoomIn, user: dict = Depends(current_user)):
+    if not rate_ok(f"create{user['id']}", 12, 60):
+        raise HTTPException(429, "Juda ko'p xona yaratildi. Bir daqiqa kuting")
     try:
         room = await manager.create(user, body.game, body.vs_bot, body.level, body.visibility,
                                     body.fmt, body.rules)
@@ -140,6 +173,11 @@ async def room_socket(ws: WebSocket, code: str):
     try:
         while True:
             msg = await ws.receive_json()
+            if not isinstance(msg, dict):
+                continue
+            if not rate_ok(f"ws{uid}", 40, 5):
+                await ws.send_json({"type": "error", "message": "Juda tez. Biroz kuting"})
+                continue
             kind = msg.get("type")
             try:
                 if kind == "move":
@@ -161,6 +199,6 @@ async def room_socket(ws: WebSocket, code: str):
     except WebSocketDisconnect:
         pass
     except Exception:
-        pass
+        log.exception("WebSocket xatosi (xona %s, foydalanuvchi %s)", code, uid)
     finally:
         await manager.disconnect(room, uid, ws)

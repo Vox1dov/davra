@@ -4,6 +4,7 @@ from __future__ import annotations
 import asyncio
 import copy
 import logging
+import pickle
 import random
 import secrets
 import string
@@ -64,6 +65,27 @@ class Room:
     hidden_for: set[int] = field(default_factory=set)
     sockets: dict[int, set[WebSocket]] = field(default_factory=dict)
     lock: asyncio.Lock = field(default_factory=asyncio.Lock)
+    updated_at: float = field(default_factory=time.time)
+
+    # saqlashda WebSocket, qulf va fon vazifalari tushib qoladi
+    _TRANSIENT = ("sockets", "lock", "clock_task")
+
+    def __getstate__(self):
+        state = {k: v for k, v in self.__dict__.items() if k not in self._TRANSIENT}
+        state["_saved_mono"] = time.monotonic()
+        return state
+
+    def __setstate__(self, state):
+        saved_mono = state.pop("_saved_mono", None)
+        self.__dict__.update(state)
+        self.sockets = {}
+        self.lock = asyncio.Lock()
+        self.clock_task = None
+        self.updated_at = state.get("updated_at", time.time())
+        # shaxmat soati monotonic vaqtda: server o'chiq turgan vaqt hisobga olinmaydi
+        g = self.game
+        if saved_mono is not None and g is not None and getattr(g, "turn_started", None) is not None:
+            g.turn_started += time.monotonic() - saved_mono
 
     def player(self, user_id: int) -> Player | None:
         return next((p for p in self.players if p.user_id == user_id), None)
@@ -137,6 +159,8 @@ class RoomManager:
         self.rooms: dict[str, Room] = {}
         self.notifier: Notifier | None = None
         self.announcer: Announcer | None = None
+        self._dirty: set[str] = set()
+        self._deleted: set[str] = set()
 
     # ---------- yaratish va qo'shilish ----------
 
@@ -186,6 +210,7 @@ class RoomManager:
                 color = rules["color"]
             room.players.append(Player(user["id"], name, color, user.get("photo_url", "")))
         self.rooms[room.code] = room
+        self.mark(room)
         if room.visibility == "open" and self.announcer:
             asyncio.create_task(self._safe(self.announcer(room)))
         return room
@@ -247,7 +272,7 @@ class RoomManager:
     def hide(self, code: str, user_id: int):
         room = self.get(code)
         if room.status == "waiting" and room.owner_id == user_id and len(room.players) == 1:
-            del self.rooms[room.code]
+            self.forget(room.code)
             return
         if room.status == "waiting" and room.owner_id != user_id and room.player(user_id):
             room.players = [p for p in room.players if p.user_id != user_id]  # kutayotgan xonadan chiqish
@@ -256,6 +281,7 @@ class RoomManager:
         if room.status != "finished":
             raise RoomError("Avval o'yinni tugating")
         room.hidden_for.add(user_id)
+        self.mark(room)
 
     # ---------- o'yin harakatlari ----------
 
@@ -605,7 +631,62 @@ class RoomManager:
             socks.discard(ws)
         await self.broadcast(room)
 
+    def mark(self, room: Room):
+        room.updated_at = time.time()
+        self._dirty.add(room.code)
+
+    def forget(self, code: str):
+        self.rooms.pop(code, None)
+        self._dirty.discard(code)
+        self._deleted.add(code)
+
+    async def flush(self):
+        """O'zgargan xonalarni bazaga yozadi (har soniyada va server to'xtayotganda)."""
+        if not self._dirty and not self._deleted:
+            return
+        dirty, self._dirty = self._dirty, set()
+        deleted, self._deleted = list(self._deleted), set()
+        rows = []
+        for code in dirty:
+            room = self.rooms.get(code)
+            if not room:
+                continue
+            try:
+                rows.append((code, pickle.dumps(room, protocol=pickle.HIGHEST_PROTOCOL)))
+            except Exception:
+                log.exception("Xonani saqlab bo'lmadi: %s", code)
+        try:
+            await db.save_rooms(rows, deleted)
+        except Exception:
+            log.exception("Xonalarni bazaga yozib bo'lmadi")
+            self._dirty |= dirty
+            self._deleted |= set(deleted)
+
+    async def restore(self):
+        """Server qayta yonganda davom etayotgan o'yinlarni tiklaydi."""
+        restored = 0
+        for code, data in await db.load_rooms():
+            try:
+                room = pickle.loads(data)
+            except Exception:
+                log.exception("Xonani tiklab bo'lmadi: %s", code)
+                self._deleted.add(code)
+                continue
+            self.rooms[room.code] = room
+            restored += 1
+        self.cleanup()
+        for room in list(self.rooms.values()):
+            if room.status != "playing" or not room.game:
+                continue
+            if room.game_type == "chess" and room.game.clock is not None:
+                room.clock_task = asyncio.create_task(self._safe(self._clock_watch(room)))
+            if self._bot_to_move(room):
+                asyncio.create_task(self._safe(self._bot_turn(room)))
+        if restored:
+            log.info("%d ta xona tiklandi", restored)
+
     async def broadcast(self, room: Room):
+        self.mark(room)
         for uid, socks in list(room.sockets.items()):
             payload = {"type": "room", "room": room.to_json(uid)}
             for ws in list(socks):
@@ -634,10 +715,15 @@ class RoomManager:
     def cleanup(self):
         now = time.time()
         for code, room in list(self.rooms.items()):
+            idle = now - max(room.updated_at, room.created_at)
+            online = any(room.sockets.values())
             if room.status == "finished" and now - (room.finished_at or now) > 6 * 3600:
-                del self.rooms[code]
-            elif room.status == "waiting" and now - room.created_at > 24 * 3600:
-                del self.rooms[code]
+                self.forget(code)
+            elif room.status == "waiting" and idle > (24 * 3600 if room.visibility == "private" else 3 * 3600) and not online:
+                self.forget(code)
+            elif room.status == "playing" and idle > 3 * 24 * 3600 and not online:
+                # 3 kundan beri hech kim yurmagan o'yin
+                self.forget(code)
 
 
 def _display_name(user: dict) -> str:
