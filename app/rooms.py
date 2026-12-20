@@ -25,6 +25,11 @@ BOT_NAMES = ["Botir", "Malika", "Bekzod", "Iroda", "Sardor", "Nodira", "Jasur", 
 LEVELS = ("easy", "medium", "hard")
 ELO_K = 32
 
+# Navbat uchun vaqt (soniya). Vaqt tugasa harakat avtomatik qilinadi,
+# ketma-ket AFK_LIMIT marta tugasa o'yinchi mag'lub bo'ladi. Bot bilan o'yinda taymer yo'q.
+TURN_LIMIT = {"shashka": 120, "chess": 180, "bura": 45, "k108": 40, "durak": 40}
+AFK_LIMIT = {"shashka": 2, "chess": 2, "bura": 2, "k108": 2, "durak": 2}
+
 # main.py tomonidan o'rnatiladi: (user_id, room_code, game) -> navbat xabari
 Notifier = Callable[[int, str, str], Awaitable[None]]
 Announcer = Callable[["Room"], Awaitable[None]]
@@ -66,6 +71,9 @@ class Room:
     sockets: dict[int, set[WebSocket]] = field(default_factory=dict)
     lock: asyncio.Lock = field(default_factory=asyncio.Lock)
     updated_at: float = field(default_factory=time.time)
+    turn_key: tuple | None = None
+    turn_deadline: float | None = None  # time.time() bo'yicha
+    afk: dict = field(default_factory=dict)  # user_id -> ketma-ket vaqt tugashlari
 
     # saqlashda WebSocket, qulf va fon vazifalari tushib qoladi
     _TRANSIENT = ("sockets", "lock", "clock_task")
@@ -138,9 +146,19 @@ class Room:
             "result": self.result,
             "rules": self.rules,
             "online": [uid for uid, socks in self.sockets.items() if socks],
+            "turn_deadline": int(self.turn_deadline * 1000) if self.turn_deadline else None,
+            "turn_limit": self.turn_limit(),
+            "server_now": int(time.time() * 1000),
         })
         return data
 
+
+    def turn_limit(self) -> int | None:
+        if self.vs_bot or self.status != "playing" or not self.game:
+            return None
+        if self.game_type == "chess" and getattr(self.game, "clock", None) is not None:
+            return None  # shaxmat soati bor
+        return TURN_LIMIT.get(self.game_type)
 
     def _state_json(self, me: Player | None) -> dict | None:
         if not self.game:
@@ -290,6 +308,8 @@ class RoomManager:
         room = self.get(code)
         async with room.lock:
             me = room.player(user_id)
+            if me:
+                room.afk.pop(user_id, None)
             if not me or room.status != "playing" or room.game_type not in CARD_GAMES:
                 raise RoomError("Hozir yurish mumkin emas")
             try:
@@ -317,6 +337,8 @@ class RoomManager:
         room = self.get(code)
         async with room.lock:
             me = room.player(user_id)
+            if me:
+                room.afk.pop(user_id, None)
             if not me or room.status != "playing" or not room.game or room.game_type != "shashka":
                 raise RoomError("Hozir yurish mumkin emas")
             if room.game.turn != me.color:
@@ -338,6 +360,8 @@ class RoomManager:
         room = self.get(code)
         async with room.lock:
             me = room.player(user_id)
+            if me:
+                room.afk.pop(user_id, None)
             if not me or room.status != "playing" or room.game_type != "chess":
                 raise RoomError("Hozir yurish mumkin emas")
             if room.game.check_timeout():
@@ -493,10 +517,16 @@ class RoomManager:
             await self.broadcast(room)
             await self._maybe_notify(room)
 
-    async def _after_move(self, room: Room, resigned: str | None = None):
+    async def _after_move(self, room: Room, resigned: str | None = None, timeout: bool = False):
         game = room.game
         if game.winner is None:
             return
+        await self._finish(room, resigned)
+        if room.result is not None:
+            room.result["timeout"] = timeout
+
+    async def _finish(self, room: Room, resigned: str | None):
+        game = room.game
         if room.game_type == "bura":
             return await self._after_bura(room, resigned)
         if room.game_type == "k108":
@@ -634,6 +664,71 @@ class RoomManager:
     def mark(self, room: Room):
         room.updated_at = time.time()
         self._dirty.add(room.code)
+        self._arm(room)
+
+    def _arm(self, room: Room):
+        """Navbat almashganda taymerni qayta boshlaydi."""
+        limit = room.turn_limit()
+        tp = room.turn_player()
+        if not limit or not tp or tp.is_bot:
+            room.turn_key = None
+            room.turn_deadline = None
+            return
+        key = (room.game.move_count, tp.user_id)
+        if key != room.turn_key:
+            room.turn_key = key
+            room.turn_deadline = time.time() + limit
+
+    async def tick(self):
+        """Har soniyada: vaqti tugagan navbatlarni topadi."""
+        now = time.time()
+        for room in list(self.rooms.values()):
+            if room.status == "playing" and room.turn_deadline and now >= room.turn_deadline:
+                room.turn_deadline = None
+                asyncio.create_task(self._safe(self._turn_timeout(room)))
+
+    async def _turn_timeout(self, room: Room):
+        async with room.lock:
+            tp = room.turn_player()
+            if room.status != "playing" or not tp or tp.is_bot or room.turn_key != (room.game.move_count, tp.user_id):
+                return
+            uid = tp.user_id
+            room.afk[uid] = room.afk.get(uid, 0) + 1
+            log.info("Navbat vaqti tugadi: xona %s, o'yinchi %s (%d)", room.code, uid, room.afk[uid])
+            if room.afk[uid] >= AFK_LIMIT.get(room.game_type, 2):
+                room.game.resign(tp.seat if room.game_type in CARD_GAMES else tp.color)
+                await self._after_move(room, resigned=tp.color, timeout=True)
+            else:
+                await asyncio.to_thread(self._auto_action, room, tp)
+                await self._after_move(room)
+        await self.broadcast(room)
+        await self._maybe_notify(room)
+        if room.status == "playing" and self._bot_to_move(room):
+            asyncio.create_task(self._safe(self._bot_turn(room)))
+
+    def _auto_action(self, room: Room, tp: Player):
+        """O'yinchi o'rniga eng oddiy harakat (vaqt tugaganda)."""
+        g = room.game
+        gt = room.game_type
+        if gt == "durak":
+            ph = g.phase()
+            if ph == "defend":
+                g.action(tp.seat, "take")
+            elif ph == "throw":
+                g.action(tp.seat, "pass")
+            else:
+                low = min(g.hands[tp.seat], key=lambda c: durak._cost(c, g.trump))
+                g.action(tp.seat, "attack", [low])
+        elif gt in CARD_GAMES:
+            g.action(tp.seat, *CARD_GAMES[gt].bot_action(copy.deepcopy(g), tp.seat, "easy"))
+        elif gt == "chess":
+            mv = chess.best_move(copy.deepcopy(g.pos), g.history_keys(), list(g.ucis), "easy", None)
+            if mv:
+                g.play(mv)
+        else:
+            mv = checkers.best_move(g.board, tp.color, "easy")
+            if mv:
+                g.play(mv)
 
     def forget(self, code: str):
         self.rooms.pop(code, None)

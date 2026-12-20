@@ -35,7 +35,11 @@ async def _cleanup_loop():
 async def _flush_loop():
     while True:
         await asyncio.sleep(1.0)
-        await manager.flush()
+        try:
+            await manager.tick()
+            await manager.flush()
+        except Exception:
+            log.exception("Fon tsiklida xato")
 
 
 async def _backup_loop():

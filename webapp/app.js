@@ -63,6 +63,7 @@
       d_b_take: "Olaman", d_b_pass: "Pas", d_b_bito: "Bito!", d_b_transfer: "O'tkazdi",
       d_win: "Siz durak emassiz! 🎉", d_lose: "Siz durak bo'ldingiz", d_draw: "Durang: hamma qutuldi",
       d_durak_is: "Durak: {name}", d_place: "{n}-o'rin", d_cards_left: "Qolgan kartalar",
+      t_yours: "Sizning navbatingiz", t_theirs: "Raqib navbati", t_timeout: "Vaqt tugadi", t_timeout_opp: "Raqib vaqtida yurmadi", t_timeout_you: "Siz vaqtida yurmadingiz",
       d_cant_beat: "Bu karta bilan yopib bo'lmaydi", d_look: "Stolni ko'rish", d_pick_card: "Avval qo'lingizdan karta tanlang",
       exit_q: "Xonadan chiqasizmi? O'yin to'xtaydi va siz durak hisoblanasiz.", sound_on: "Ovoz yoqildi", sound_off: "Ovoz o'chirildi", g_108: "108", g_108_d: "Kartalardan birinchi bo'lib quting.",
       cards_title: "Karta o'yinlari",
@@ -180,6 +181,7 @@
       d_b_take: "Беру", d_b_pass: "Пас", d_b_bito: "Бито!", d_b_transfer: "Перевёл",
       d_win: "Вы не дурак! 🎉", d_lose: "Вы остались дураком", d_draw: "Ничья: все вышли",
       d_durak_is: "Дурак: {name}", d_place: "{n}-е место", d_cards_left: "Оставшиеся карты",
+      t_yours: "Ваш ход", t_theirs: "Ход соперника", t_timeout: "Время вышло", t_timeout_opp: "Соперник не сходил вовремя", t_timeout_you: "Вы не сходили вовремя",
       d_cant_beat: "Этой картой не побить", d_look: "Посмотреть стол", d_pick_card: "Сначала выберите карту из руки",
       exit_q: "Выйти из комнаты? Игра остановится, и вы будете считаться дураком.", sound_on: "Звук включён", sound_off: "Звук выключен", g_108: "108", g_108_d: "Избавьтесь от карт первым.",
       cards_title: "Карточные игры",
@@ -863,7 +865,25 @@
     };
   }
 
+  // ---------------- navbat taymeri (barcha o'yinlar) ----------------
+  function timerTick() {
+    const el = $("#turn-timer");
+    const r = S.room;
+    if (!el) return;
+    if (!r || r.status !== "playing" || !r.turn_deadline) { el.hidden = true; return; }
+    const skew = (r._recv || Date.now()) - (r.server_now || Date.now());
+    const left = Math.max(0, Math.ceil((r.turn_deadline + skew - Date.now()) / 1000));
+    const mine = !!r.your_turn;
+    el.hidden = false;
+    el.className = `${mine ? "mine" : ""} ${left <= 10 ? "low" : ""}`;
+    const pct = Math.max(0, Math.min(100, (left / (r.turn_limit || 30)) * 100));
+    el.innerHTML = `<span>${mine ? T("t_yours") : T("t_theirs")}</span><b class="num">${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}</b><i style="width:${pct}%"></i>`;
+    if (mine && left <= 5 && left > 0 && S._lastBeep !== left) { S._lastBeep = left; haptic("light"); }
+  }
+  setInterval(timerTick, 250);
+
   function onRoomUpdate(room) {
+    room._recv = Date.now();
     if (room.game === "bura") return onBuraUpdate(room);
     if (room.game === "k108") return onK108Update(room);
     if (room.game === "durak") return onDurakUpdate(room);
@@ -1026,7 +1046,7 @@
     let emoji = "🤝", title = T("draw_res");
     if (w && w !== "draw") { const won = w === r.you; emoji = won ? "🏆" : "😔"; title = won ? T("you_won") : T("you_lost"); }
     let sub = "";
-    if (res.resigned) sub = res.resigned === r.you ? T("you_resigned") : T("opp_resigned");
+    if (res.resigned) sub = res.resigned === r.you ? ((r.result || {}).timeout ? T("t_timeout_you") : T("you_resigned")) : ((r.result || {}).timeout ? T("t_timeout_opp") : T("opp_resigned"));
     const mine = (res.players || []).find((p) => p.user_id && S.me && p.user_id === S.me.id) || (res.players || []).find((p) => !p.is_bot && r.players.find((x) => x.user_id === p.user_id && x.color === r.you));
     const delta = mine && !r.vs_bot && mine.rating_delta ? T("rating_delta", { d: (mine.rating_delta > 0 ? "+" : "") + mine.rating_delta }) : "";
     return `<div class="overlay"><div class="card"><div class="emoji">${emoji}</div><h2>${title}</h2>
@@ -1301,7 +1321,7 @@
     const teamMode = r.fmt === "2v2" || r.fmt === "222";
     const title = lost ? (teamMode ? T("your_team_lost") : T("you_lost")) : (teamMode ? T("your_team_won") : T("you_won"));
     let sub = "";
-    if (res.resigned != null) sub = String(res.resigned) === String(r.seat) ? T("you_resigned") : T("opp_resigned");
+    if (res.resigned != null) sub = String(res.resigned) === String(r.seat) ? ((r.result || {}).timeout ? T("t_timeout_you") : T("you_resigned")) : ((r.result || {}).timeout ? T("t_timeout_opp") : T("opp_resigned"));
     const mine = (res.players || []).find((p) => p.user_id && S.me && p.user_id === S.me.id);
     const delta = mine && !r.vs_bot && mine.rating_delta ? T("rating_delta", { d: (mine.rating_delta > 0 ? "+" : "") + mine.rating_delta }) : "";
     const nSides = st.penalties.length;
@@ -1610,7 +1630,7 @@
     const lost = st.durak === r.seat;
     const title = draw ? T("d_draw") : lost ? T("d_lose") : T("d_win");
     let sub = "";
-    if (res.resigned != null) sub = String(res.resigned) === String(r.seat) ? T("you_resigned") : T("opp_resigned");
+    if (res.resigned != null) sub = String(res.resigned) === String(r.seat) ? ((r.result || {}).timeout ? T("t_timeout_you") : T("you_resigned")) : ((r.result || {}).timeout ? T("t_timeout_opp") : T("opp_resigned"));
     else if (!draw && !lost) sub = T("d_durak_is", { name: esc(seatName(r, st.durak)) });
     const mine = (res.players || []).find((p) => p.user_id && S.me && p.user_id === S.me.id);
     const delta = mine && !r.vs_bot && mine.rating_delta ? T("rating_delta", { d: (mine.rating_delta > 0 ? "+" : "") + mine.rating_delta }) : "";
@@ -1810,7 +1830,7 @@
     const res = r.result || {};
     const won = (res.winners || st.winners || []).includes(r.seat);
     let sub = "";
-    if (res.resigned != null && String(res.resigned) === String(r.seat)) sub = T("you_resigned");
+    if (res.resigned != null && String(res.resigned) === String(r.seat)) sub = ((r.result || {}).timeout ? T("t_timeout_you") : T("you_resigned"));
     const mine = (res.players || []).find((p) => p.user_id && S.me && p.user_id === S.me.id);
     const delta = mine && !r.vs_bot && mine.rating_delta ? T("rating_delta", { d: (mine.rating_delta > 0 ? "+" : "") + mine.rating_delta }) : "";
     const table = st.scores.map((sc, seat) => `<div class="row small" style="padding:4px 0"><span class="grow" style="text-align:left">${(res.winners || []).includes(seat) ? "🏆 " : ""}${esc(seatName(r, seat))}</span>
@@ -1967,7 +1987,7 @@
   function chessReason(r) {
     const st = r.state, res = r.result || {};
     const w = st.winner, won = w === r.you;
-    if (st.reason === "resign") return res.resigned === r.you || (w !== r.you && w !== "draw") ? T("you_resigned") : T("opp_resigned");
+    if (st.reason === "resign") return res.resigned === r.you || (w !== r.you && w !== "draw") ? ((r.result || {}).timeout ? T("t_timeout_you") : T("you_resigned")) : ((r.result || {}).timeout ? T("t_timeout_opp") : T("opp_resigned"));
     if (st.reason === "mate") return T(won ? "c_mate_win" : "c_mate_loss");
     if (st.reason === "timeout") return T(won ? "c_timeout_win" : "c_timeout_loss");
     return T("c_r_" + st.reason);
