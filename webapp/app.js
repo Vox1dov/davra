@@ -439,7 +439,7 @@
   // yozib olingan tovushlar (Kenney, CC0)
   const SAMPLE_NAMES = ["move1", "move2", "move3", "capture", "bell", "notify", "card", "slide", "take",
     "cplace1", "cplace2", "cplace3", "cslide1", "cslide2", "cshove", "cfan", "shuffle",
-    "pball1", "pball2", "pball3", "pcue1", "pcue2", "prail1", "prail2", "ppocket1", "ppocket2"];
+    "pball1", "pball2", "pball3", "pcue1", "pcue2", "prail1", "prail2", "ppocket1", "ppocket2", "win"];
   const samples = {};
   let samplesLoading = false;
   function loadSamples(a) {
@@ -507,6 +507,9 @@
       if (kind === "tap" && play(a, "move3", t, 0.4)) return;
       if (kind === "click") { knock(a, t, { freq: 3400, q: 2, gain: 0.12, dur: 0.018, thump: 0 }); return; }
       if (kind === "win") confetti();
+      // mukofot tovushi (Pixabay): g'alaba va kunlik bonus/vazifa
+      if ((kind === "win" || kind === "reward") && play(a, "win", t, 0.8)) return;
+      if (kind === "reward") kind = "notify";
       if (kind === "notify" && play(a, "notify", t, 0.7)) return;
       if (kind === "cplace" && play(a, "cplace" + (1 + (moveN++ % 3)), t)) return;
       if (kind === "cdeal" && play(a, "cslide" + (1 + (moveN++ % 2)), t, 0.7)) return;
@@ -838,7 +841,7 @@
     if (!box) return;
     const after = (res, msg) => {
       S.daily = res.state; S.dailyAt = Date.now();
-      toast(msg); sfx("notify"); haptic("medium");
+      toast(msg); sfx("reward"); haptic("medium");
       box.innerHTML = dailyHtml(); bindDaily();
     };
     const cb = $("#daily-claim");
