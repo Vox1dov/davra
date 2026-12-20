@@ -267,16 +267,68 @@
     try { tg && tg.HapticFeedback && tg.HapticFeedback.impactOccurred(kind); } catch (e) {}
   }
 
-  let audioCtx = null;
-  function beep(freq = 520, dur = 0.06) {
+  // ---------------- tovushlar (WebAudio bilan sintez) ----------------
+  let audioCtx = null, master = null, noiseBuf = null;
+  function actx() {
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      master = audioCtx.createGain(); master.gain.value = 0.8;
+      const comp = audioCtx.createDynamicsCompressor();
+      master.connect(comp); comp.connect(audioCtx.destination);
+    }
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    return audioCtx;
+  }
+  // iPhone'da ovoz faqat birinchi teginishdan keyin ochiladi
+  ["touchstart", "pointerdown"].forEach((ev) => window.addEventListener(ev, () => { if (S.sound) { try { actx(); } catch (e) {} } }, { once: true, passive: true }));
+  function noise(a) {
+    if (!noiseBuf) {
+      noiseBuf = a.createBuffer(1, Math.floor(a.sampleRate * 0.4), a.sampleRate);
+      const d = noiseBuf.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    }
+    return noiseBuf;
+  }
+  // yog'och taqillashi: filtrlangan shovqin + past zarb
+  function knock(a, t, { freq = 1900, q = 1.3, gain = 0.5, dur = 0.05, thump = 180 } = {}) {
+    const src = a.createBufferSource(); src.buffer = noise(a);
+    const bp = a.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = freq; bp.Q.value = q;
+    const g = a.createGain(); g.gain.setValueAtTime(gain, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    src.connect(bp); bp.connect(g); g.connect(master); src.start(t); src.stop(t + dur + 0.02);
+    if (thump) {
+      const o = a.createOscillator(), g2 = a.createGain();
+      o.type = "sine"; o.frequency.setValueAtTime(thump, t); o.frequency.exponentialRampToValueAtTime(thump * 0.55, t + 0.09);
+      g2.gain.setValueAtTime(gain * 0.9, t); g2.gain.exponentialRampToValueAtTime(0.001, t + 0.1);
+      o.connect(g2); g2.connect(master); o.start(t); o.stop(t + 0.12);
+    }
+  }
+  // qo'ng'iroqsimon ohang
+  function bell(a, t, freq, dur = 0.4, vol = 0.16, type = "sine") {
+    [[1, vol], [2, vol * 0.35], [3, vol * 0.12]].forEach(([k, v]) => {
+      const o = a.createOscillator(), g = a.createGain();
+      o.type = k === 1 ? type : "sine"; o.frequency.value = freq * k;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur / k);
+      o.connect(g); g.connect(master); o.start(t); o.stop(t + dur + 0.05);
+    });
+  }
+  function sfx(kind) {
     if (!S.sound) return;
     try {
-      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
-      o.frequency.value = freq; o.type = "triangle";
-      g.gain.setValueAtTime(0.12, audioCtx.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
-      o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime + dur);
+      const a = actx(), t = a.currentTime + 0.01;
+      switch (kind) {
+        case "move": knock(a, t, { freq: 2100, gain: 0.55, dur: 0.045, thump: 190 }); break;
+        case "capture": knock(a, t, { freq: 1300, gain: 0.85, dur: 0.07, thump: 140 }); knock(a, t + 0.03, { freq: 2600, gain: 0.35, dur: 0.03, thump: 0 }); break;
+        case "check": knock(a, t, { freq: 1700, gain: 0.6, dur: 0.05, thump: 170 }); bell(a, t + 0.03, 1318.5, 0.45, 0.12); bell(a, t + 0.03, 1975.5, 0.35, 0.05); break;
+        case "card": knock(a, t, { freq: 4200, q: 0.7, gain: 0.4, dur: 0.09, thump: 0 }); break;
+        case "take": knock(a, t, { freq: 2800, q: 0.6, gain: 0.35, dur: 0.16, thump: 0 }); knock(a, t + 0.08, { freq: 2600, q: 0.6, gain: 0.3, dur: 0.12, thump: 0 }); break;
+        case "tap": knock(a, t, { freq: 3200, gain: 0.25, dur: 0.02, thump: 0 }); break;
+        case "notify": bell(a, t, 1318.5, 0.35, 0.11); bell(a, t + 0.11, 1760, 0.5, 0.11); break;
+        case "win": [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => bell(a, t + i * 0.11, f, i === 3 ? 0.9 : 0.45, 0.14, "triangle")); break;
+        case "lose": [392, 311.13, 261.63].forEach((f, i) => bell(a, t + i * 0.17, f, i === 2 ? 0.8 : 0.4, 0.12)); break;
+        case "draw": [440, 554.37, 440].forEach((f, i) => bell(a, t + i * 0.14, f, 0.4, 0.11)); break;
+        default: knock(a, t);
+      }
     } catch (e) {}
   }
 
@@ -651,7 +703,7 @@
     }));
     view.querySelectorAll("#set-theme button").forEach((b) => (b.onclick = () => { S.theme = b.dataset.v; localStorage.setItem("theme", S.theme); renderAccount(); }));
     view.querySelectorAll("#set-board button").forEach((b) => (b.onclick = () => { S.boardStyle = b.dataset.v; localStorage.setItem("board", S.boardStyle); renderAccount(); }));
-    view.querySelectorAll("#set-sound button").forEach((b) => (b.onclick = () => { S.sound = b.dataset.v === "1"; localStorage.setItem("sound", b.dataset.v); renderAccount(); beep(); }));
+    view.querySelectorAll("#set-sound button").forEach((b) => (b.onclick = () => { S.sound = b.dataset.v === "1"; localStorage.setItem("sound", b.dataset.v); renderAccount(); sfx("notify"); }));
     $("#set-notify").onclick = async (e) => {
       const on = !e.target.classList.contains("on");
       e.target.classList.toggle("on", on);
@@ -720,11 +772,11 @@
     const lm = room.state && room.state.last_move;
     if (lm && JSON.stringify(lm) !== JSON.stringify(prevMoves)) {
       S.selected = [];
-      beep(lm.captured.length ? 340 : 560); haptic(lm.captured.length ? "medium" : "light");
+      sfx(lm.captured.length ? "capture" : "move"); haptic(lm.captured.length ? "medium" : "light");
     }
     if (prev && prev.status !== "finished" && room.status === "finished") {
       const won = room.state && room.state.winner === room.you;
-      beep(won ? 880 : 220, 0.25);
+      sfx(won ? "win" : "lose");
       try { tg && tg.HapticFeedback && tg.HapticFeedback.notificationOccurred(won ? "success" : "error"); } catch (e) {}
     }
     render();
@@ -912,7 +964,7 @@
       const hand = new Set(st.hand);
       S.selected = (S.selected || []).filter((c) => typeof c === "string" && hand.has(c));
       if (ps && (ps.move_count !== st.move_count)) {
-        beep(st.table.length ? 520 : 380); haptic("light");
+        sfx("card"); haptic("light");
       }
       if (ps && st.round > ps.round && st.last_round) S.roundModal = st.last_round;
       if (st.turn !== room.seat || st.phase !== (ps && ps.phase)) {
@@ -921,7 +973,7 @@
     }
     if (prev && prev.status !== "finished" && room.status === "finished") {
       const lost = st && st.losers.includes(st.teams[room.seat]);
-      beep(lost ? 220 : 880, 0.25);
+      sfx(lost ? "lose" : "win");
       try { tg && tg.HapticFeedback && tg.HapticFeedback.notificationOccurred(lost ? "error" : "success"); } catch (e) {}
     }
     render();
@@ -1168,14 +1220,14 @@
     if (st && ps) {
       if (ps.move_count !== st.move_count) {
         const ev = st.last_event || {};
-        beep(ev.type === "take" ? 300 : ev.type === "draw" ? 440 : 560); haptic("light");
+        sfx(ev.type === "take" ? "take" : "card"); haptic("light");
       }
       if (st.round > ps.round && st.last_round) S.roundModal = st.last_round;
       if (ps.turn !== st.turn) S.suitPick = null;
     }
     if (prev && prev.status !== "finished" && room.status === "finished") {
       const won = st && st.winners.includes(room.seat);
-      beep(won ? 880 : 220, 0.25);
+      sfx(won ? "win" : "lose");
       try { tg && tg.HapticFeedback && tg.HapticFeedback.notificationOccurred(won ? "success" : "error"); } catch (e) {}
     }
     render();
@@ -1414,20 +1466,22 @@
         const san = st.sans[st.sans.length - 1] || "";
         const pieces = (b) => b.replace(/\./g, "").length;
         const capture = pieces(st.boards[st.boards.length - 1]) < pieces(st.boards[st.boards.length - 2]);
-        if (S.cDragged !== last) S.cAnim = last;
-        if (san.includes("#")) { beep(880, 0.2); haptic("heavy"); }
-        else if (san.includes("+")) { beep(760, 0.1); haptic("medium"); }
-        else if (capture) { beep(340, 0.08); haptic("medium"); }
-        else { beep(560, 0.05); haptic(); }
+        if (S.cDragged !== last && S.cMine !== last) S.cAnim = last; // o'z yurishim allaqachon ko'rsatilgan
+        if (S.cMine === last && /[+#]/.test(san)) sfx("check");
+        if (S.cMine !== last) {
+          if (/[+#]/.test(san)) { sfx("check"); haptic("heavy"); }
+          else if (capture) { sfx("capture"); haptic("medium"); }
+          else { sfx("move"); haptic(); }
+        }
       }
-      S.cDragged = null;
+      S.cDragged = null; S.cMine = null;
     }
     if (st && pst && st.draw_note && JSON.stringify(pst.draw_note) !== JSON.stringify(st.draw_note) && st.draw_note.declined_by !== room.you) toast(T("c_draw_declined"));
-    if (st && pst && st.draw_offer && st.draw_offer !== room.you && pst.draw_offer !== st.draw_offer) { beep(660, 0.12); haptic("medium"); }
+    if (st && pst && st.draw_offer && st.draw_offer !== room.you && pst.draw_offer !== st.draw_offer) { sfx("notify"); haptic("medium"); }
     if (prev && prev.status !== "finished" && room.status === "finished") {
       S.cHideResult = false;
       const won = st && st.winner === room.you;
-      beep(won ? 880 : 220, 0.25);
+      setTimeout(() => sfx(st.winner === "draw" ? "draw" : won ? "win" : "lose"), 250);
       try { tg && tg.HapticFeedback && tg.HapticFeedback.notificationOccurred(won ? "success" : st.winner === "draw" ? "warning" : "error"); } catch (e) {}
     }
     if (firstOpen) S.cHideResult = false;
@@ -1438,9 +1492,12 @@
   function chessSend(uci) {
     const st = S.room.state;
     S.ws && S.ws.send(JSON.stringify({ type: "chess", move: uci }));
+    const capture = st.board[cidx(uci.slice(2, 4))] !== "." || (st.board[cidx(uci.slice(0, 2))].toLowerCase() === "p" && uci[0] !== uci[2]);
     S.cPending = { uci, board: chessApply(st.board, uci) };
+    S.cMine = uci;
+    if (S.cDragged !== uci) S.cAnim = uci; // bosib yurilganda bir marta silliq siljiydi
     S.cSel = null; S.promo = null;
-    beep(560, 0.05); haptic();
+    sfx(capture ? "capture" : "move"); haptic();
     renderChess();
   }
 

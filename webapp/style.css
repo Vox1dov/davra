@@ -1,18 +1,18 @@
 :root {
-  --bg: #edf2ef;
+  --bg: #f1f5f3;
   --card: #ffffff;
-  --text: #17231f;
-  --muted: #64736d;
-  --line: #d9e2de;
-  --primary: #1d6b57;
+  --text: #0c1a15;
+  --muted: #52635c;
+  --line: #d5dfda;
+  --primary: #0f8a5f;
   --primary-ink: #ffffff;
-  --accent: #e9a23b;
-  --danger: #c2453d;
-  --win: #1d6b57;
-  --shadow: 0 2px 10px rgba(23, 35, 31, .07);
+  --accent: #f59f0a;
+  --danger: #e0383e;
+  --win: #0f8a5f;
+  --shadow: 0 1px 2px rgba(12, 40, 28, .06), 0 4px 14px rgba(12, 40, 28, .08);
   --radius: 18px;
-  --sq-light: #e8eee4;
-  --sq-dark: #6f9a7f;
+  --sq-light: #eef2e2;
+  --sq-dark: #5f9b6f;
   --sq-hi: #f2c76b;
 }
 :root.dark {
@@ -21,7 +21,7 @@
   --text: #e9f0ec;
   --muted: #8fa199;
   --line: #2a3832;
-  --primary: #3fa585;
+  --primary: #2fbf88;
   --primary-ink: #08120e;
   --shadow: 0 2px 10px rgba(0, 0, 0, .35);
 }
@@ -81,7 +81,7 @@ h2 { font-size: 18px; margin: 22px 0 10px; }
 .hint { font-size: 13px; color: var(--muted); margin-top: 8px; line-height: 1.4; }
 
 /* bosh sahifa */
-.hero { background: linear-gradient(135deg, #1d6b57, #134a3c); color: #fff; border-radius: 24px; padding: 22px 20px;
+.hero { background: linear-gradient(135deg, #13a06d, #0a5c43); color: #fff; border-radius: 24px; padding: 22px 20px;
   position: relative; overflow: hidden; }
 .hero h1 { margin: 0; font-size: 34px; }
 .hero p { margin: 6px 0 0; opacity: .9; line-height: 1.4; }
@@ -281,27 +281,29 @@ h2 { font-size: 18px; margin: 22px 0 10px; }
 .link-btn { border: 0; background: none; color: var(--primary); font-weight: 700; padding: 0 4px; }
 .c-hint { text-align: center; margin: 2px 0 8px; }
 
-.cboard-wrap { padding: 0; border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,.2); overflow: hidden; }
+.cboard-wrap { padding: 0; border-radius: 6px; box-shadow: 0 8px 24px rgba(0,0,0,.22), 0 2px 4px rgba(0,0,0,.12); overflow: hidden; }
 .cboard { display: grid; grid-template-columns: repeat(8, 1fr); width: 100%; aspect-ratio: 1; user-select: none; -webkit-user-select: none;
-  touch-action: none; --c-light: #eeeed2; --c-dark: #769656; }
+  touch-action: none; --c-light: #ebecd0; --c-dark: #739552; }
 :root.board-wood .cboard { --c-light: #f0d9b5; --c-dark: #b58863; }
 :root.board-blue .cboard { --c-light: #dee3e6; --c-dark: #8ca2ad; }
 .cboard .sq { position: relative; display: block; aspect-ratio: 1; }
 .cboard .sq.l { background: var(--c-light); }
 .cboard .sq.d { background: var(--c-dark); }
-.cboard .sq.last::before { content: ""; position: absolute; inset: 0; background: rgba(255, 213, 0, .38); }
-.cboard .sq.sel::before { content: ""; position: absolute; inset: 0; background: rgba(20, 85, 30, .5); }
+.cboard .sq.l.last { background: #f6f685; }
+.cboard .sq.d.last { background: #bbcb44; }
+.cboard .sq.l.sel { background: #f6f669; }
+.cboard .sq.d.sel { background: #b9c92a; }
 .cboard .sq.check { background: radial-gradient(circle, #ff3b30 0%, rgba(231, 0, 0, .55) 40%, rgba(169, 0, 0, 0) 75%), var(--c-dark); }
 .cboard .sq.l.check { background: radial-gradient(circle, #ff3b30 0%, rgba(231, 0, 0, .55) 40%, rgba(169, 0, 0, 0) 75%), var(--c-light); }
 .cboard .sq.dot::after { content: ""; position: absolute; left: 35%; top: 35%; width: 30%; height: 30%; border-radius: 50%;
-  background: rgba(20, 85, 30, .45); z-index: 3; pointer-events: none; }
+  background: rgba(0, 0, 0, .16); z-index: 3; pointer-events: none; }
 .cboard .sq.cap::after { content: ""; position: absolute; inset: 0; border-radius: 50%;
-  background: radial-gradient(transparent 0%, transparent 79%, rgba(20, 85, 30, .45) 80%); z-index: 3; pointer-events: none; }
+  background: radial-gradient(transparent 0%, transparent 77%, rgba(0, 0, 0, .18) 78%); z-index: 3; pointer-events: none; }
 .cboard .sq.hover { box-shadow: inset 0 0 0 4px rgba(255, 255, 255, .75); }
-.cboard .pz { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; will-change: transform; }
+.cboard .pz { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
 .cboard .pz.lifted { opacity: .35; }
 .pz.ghost { position: fixed; z-index: 50; pointer-events: none; filter: drop-shadow(0 6px 8px rgba(0,0,0,.35)); }
-.cboard .co { position: absolute; font-style: normal; font-weight: 700; font-size: 10px; line-height: 1; z-index: 4; pointer-events: none; }
+.cboard .co { position: absolute; font-style: normal; font-weight: 800; font-size: 11px; line-height: 1; z-index: 4; pointer-events: none; }
 .cboard .co.r { left: 3px; top: 3px; }
 .cboard .co.f { right: 3px; bottom: 2px; }
 .cboard .sq.l .co { color: var(--c-dark); }
