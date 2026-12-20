@@ -708,3 +708,6 @@ input[type=range].vol::-webkit-slider-thumb { -webkit-appearance: none; width: 2
 }
 .pc.dimc { filter: brightness(.55) saturate(.6); }
 .games .game:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 5px); }
+/* to'liq ekranda: aylantirilgan kontent kamera va Telegram tugmalari ostida ko'rinmasin */
+html.fs body::before { content: ""; position: fixed; left: 0; right: 0; top: 0; height: calc(var(--st, 0px) - 6px); z-index: 9; pointer-events: none;
+  background: linear-gradient(var(--bg) 78%, rgba(10,11,13,0)); }

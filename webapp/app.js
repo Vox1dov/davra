@@ -35,7 +35,7 @@
       tab_rooms: "Xonalar", tab_home: "Bosh sahifa", tab_rating: "Reyting", tab_account: "Profil",
       hello: "Xush kelibsiz", quick_lbl: "Tezkor o'yin", quick_title: "Raqib topib beramiz", play: "O'ynash",
       quick_wait: "O'rtacha kutish: {s} soniya", quick_online: "Hozir onlayn: {n}", quick_first: "Birinchi bo'lib navbatga turing",
-      continue: "Davom ettirish", games_h: "O'yinlar", st_your_turn: "SIZNING NAVBATINGIZ", st_opp_turn: "RAQIB NAVBATI", st_waiting: "RAQIB KUTILMOQDA",
+      continue: "Davom ettirish", games_h: "O'yinlar", g_now: "{n} kishi o'ynayapti", st_your_turn: "SIZNING NAVBATINGIZ", st_opp_turn: "RAQIB NAVBATI", st_waiting: "RAQIB KUTILMOQDA",
       gs_durak: "2–6 kishi", gs_chess: "1 ga 1 · vaqt bilan", gs_shashka: "Rus shashkasi", gs_bura: "4 karta · 2–6 kishi", gs_k108: "2–6 kishi",
       q_chess: "Shaxmat · 10 daq", searching: "Raqib qidirilmoqda…", search_note: "Raqib topilishi bilan o'yin o'zi boshlanadi",
       search_long: "Hozir bu o'yinda navbat bo'sh. Bot bilan o'ynab turishingiz mumkin — qidiruv to'xtaydi.",
@@ -195,7 +195,7 @@
       tab_rooms: "Комнаты", tab_home: "Главная", tab_rating: "Рейтинг", tab_account: "Профиль",
       hello: "Добро пожаловать", quick_lbl: "Быстрая игра", quick_title: "Найдём соперника", play: "Играть",
       quick_wait: "Среднее ожидание: {s} сек", quick_online: "Сейчас онлайн: {n}", quick_first: "Встаньте в очередь первым",
-      continue: "Продолжить", games_h: "Игры", st_your_turn: "ВАШ ХОД", st_opp_turn: "ХОД СОПЕРНИКА", st_waiting: "ЖДЁМ СОПЕРНИКА",
+      continue: "Продолжить", games_h: "Игры", g_now: "Играют: {n}", st_your_turn: "ВАШ ХОД", st_opp_turn: "ХОД СОПЕРНИКА", st_waiting: "ЖДЁМ СОПЕРНИКА",
       gs_durak: "2–6 игроков", gs_chess: "1 на 1 · с часами", gs_shashka: "Русские шашки", gs_bura: "4 карты · 2–6 игроков", gs_k108: "2–6 игроков",
       q_chess: "Шахматы · 10 мин", searching: "Ищем соперника…", search_note: "Игра начнётся, как только найдётся соперник",
       search_long: "Сейчас в этой игре никого нет. Можно сыграть с ботом — поиск остановится.",
@@ -747,7 +747,7 @@
       <div class="codebox" id="codebox" hidden>${codeJoinHtml()}<div style="height:12px"></div></div>
       <div class="games">${GAMES.map((g) => {
         const n = (lobby.playing || {})[g] || 0;
-        return `<button class="game" data-game="${g}"><div class="gi">${ICON[g]}</div><div class="gt">${T("g_" + g)}</div><div class="gs">${T("gs_" + g)}</div>${n ? `<div class="pl"><i></i>${n}</div>` : ""}</button>`;
+        return `<button class="game" data-game="${g}"><div class="gi">${ICON[g]}</div><div class="gt">${T("g_" + g)}</div><div class="gs">${T("gs_" + g)}</div>${n ? `<div class="pl"><i></i>${T("g_now", { n })}</div>` : ""}</button>`;
       }).join("")}</div>`;
     bindCodeJoin();
     $("#home-me").onclick = () => setTab("account");
