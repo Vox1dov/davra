@@ -659,8 +659,8 @@
     play: `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>`,
     chev: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>`,
   };
-  const GAMES = ["shashka", "chess", "k108", "bura", "durak", "pool", "domino"];
-  const QUICK = [{ game: "shashka" }, { game: "chess", time: "10+0" }, { game: "k108" }, { game: "bura" }, { game: "durak" }, { game: "pool" }, { game: "domino" }];
+  const GAMES = ["shashka", "chess", "k108", "bura", "pool", "domino", "durak"];
+  const QUICK = [{ game: "shashka" }, { game: "chess", time: "10+0" }, { game: "k108" }, { game: "bura" }, { game: "pool" }, { game: "domino" }, { game: "durak" }];
   const CARD_SET = new Set(["bura", "k108", "durak", "domino"]);
   // eski nom: karta sahifasidagi ro'yxat
   const GAMES_OLD = GAMES;
