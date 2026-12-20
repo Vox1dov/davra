@@ -98,6 +98,12 @@ async def update_user(user_id: int, **fields):
         await db.commit()
 
 
+async def all_user_ids() -> list[int]:
+    async with _connect() as db:
+        cur = await db.execute("SELECT id FROM users ORDER BY id")
+        return [r[0] for r in await cur.fetchall()]
+
+
 async def add_feedback(user_id: int, kind: str, text: str):
     async with _connect() as db:
         await db.execute(
@@ -208,3 +214,38 @@ async def user_record(user_id: int) -> dict:
         )
         counts = {r: n for r, n in await cur.fetchall()}
     return {"win": counts.get("win", 0), "draw": counts.get("draw", 0), "loss": counts.get("loss", 0)}
+
+
+async def admin_stats() -> dict:
+    """Admin paneli uchun umumiy raqamlar."""
+    today = _today_start()
+    week = today - 6 * 86400
+    async with _connect() as db:
+        async def one(sql, *args):
+            cur = await db.execute(sql, args)
+            return (await cur.fetchone())[0] or 0
+        stats = {
+            "users": await one("SELECT COUNT(*) FROM users"),
+            "users_today": await one("SELECT COUNT(*) FROM users WHERE created_at >= ?", today),
+            "users_week": await one("SELECT COUNT(*) FROM users WHERE created_at >= ?", week),
+            "games": await one("SELECT COUNT(*) FROM games"),
+            "games_today": await one("SELECT COUNT(*) FROM games WHERE finished_at >= ?", today),
+            "active_today": await one(
+                """SELECT COUNT(DISTINCT gp.user_id) FROM game_players gp JOIN games g ON g.id = gp.game_id
+                   WHERE g.finished_at >= ? AND gp.user_id IS NOT NULL""", today),
+            "feedback": await one("SELECT COUNT(*) FROM feedback"),
+        }
+        cur = await db.execute(
+            "SELECT game, COUNT(*) FROM games WHERE finished_at >= ? GROUP BY game ORDER BY 2 DESC", (week,))
+        stats["by_game_week"] = [(g, n) for g, n in await cur.fetchall()]
+        return stats
+
+
+async def recent_feedback(limit: int = 10) -> list[dict]:
+    async with _connect() as db:
+        db.row_factory = aiosqlite.Row
+        cur = await db.execute(
+            """SELECT f.user_id, f.kind, f.text, f.created_at, u.first_name, u.last_name, u.username
+               FROM feedback f LEFT JOIN users u ON u.id = f.user_id
+               ORDER BY f.id DESC LIMIT ?""", (limit,))
+        return [dict(r) for r in await cur.fetchall()]

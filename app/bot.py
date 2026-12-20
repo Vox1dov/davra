@@ -1,4 +1,4 @@
-"""Telegram bot: /start, /help, /izoh, /settings, /start_game va bildirishnomalar."""
+"""Telegram bot: /start, /help, /izoh, /settings, /start_game, admin uchun /admin va /xabar."""
 from __future__ import annotations
 
 import html
@@ -9,7 +9,7 @@ from aiogram.enums import ChatType
 from aiogram.filters import Command, CommandObject, CommandStart
 from aiogram.fsm.context import FSMContext
 from aiogram.fsm.state import State, StatesGroup
-from aiogram.types import (BotCommand, BotCommandScopeAllGroupChats, BotCommandScopeAllPrivateChats,
+from aiogram.types import (BotCommand, BotCommandScopeAllGroupChats, BotCommandScopeAllPrivateChats, BotCommandScopeChat,
                            CallbackQuery, InlineKeyboardButton, InlineKeyboardMarkup, KeyboardButton,
                            Message, ReplyKeyboardMarkup, WebAppInfo)
 
@@ -117,6 +117,185 @@ async def cmd_help(message: Message):
     lang = await user_lang(message)
     kb = play_keyboard(lang) if message.chat.type == ChatType.PRIVATE else None
     await message.answer(t(lang, "help"), reply_markup=kb)
+
+
+# ---------------- admin: javob berish va hammaga xabar ----------------
+
+import asyncio  # noqa: E402
+import re  # noqa: E402
+
+ID_RE = re.compile(r"ID\s*(\d{3,})")
+_broadcast: dict[int, dict] = {}  # admin uchun tasdiqlanmagan e'lon
+
+
+def is_admin(message_or_cb) -> bool:
+    return bool(config.ADMIN_ID) and message_or_cb.from_user.id == config.ADMIN_ID
+
+
+def admin_keyboard() -> InlineKeyboardMarkup:
+    return InlineKeyboardMarkup(inline_keyboard=[
+        [InlineKeyboardButton(text="💬 So'nggi izohlar", callback_data="adm:fb"),
+         InlineKeyboardButton(text="🎮 Faol xonalar", callback_data="adm:rooms")],
+        [InlineKeyboardButton(text="📢 Hammaga xabar", callback_data="adm:bc"),
+         InlineKeyboardButton(text="🔄 Yangilash", callback_data="adm:home")],
+    ])
+
+
+async def admin_home_text() -> str:
+    s = await db.admin_stats()
+    playing = sum(1 for r in manager.rooms.values() if r.status == "playing")
+    waiting = sum(1 for r in manager.rooms.values() if r.status == "waiting")
+    online = len({uid for r in manager.rooms.values() for uid, socks in r.sockets.items() if socks})
+    games = "\n".join(f"  • {html.escape(game_name('uz', g))}: {n}" for g, n in s["by_game_week"]) or "  • hali yo'q"
+    return (
+        "🛠 <b>Davra: admin paneli</b>\n\n"
+        f"👥 Foydalanuvchilar: <b>{s['users']}</b>\n"
+        f"   bugun yangi: {s['users_today']} · 7 kunda: {s['users_week']}\n"
+        f"🎲 O'ynalgan o'yinlar: <b>{s['games']}</b> (bugun {s['games_today']})\n"
+        f"🙋 Bugun o'ynaganlar: {s['active_today']}\n"
+        f"🟢 Hozir ilovada: {online}\n"
+        f"🎮 Xonalar: {playing} ta o'yinda, {waiting} ta kutmoqda\n"
+        f"💬 Izohlar jami: {s['feedback']}\n\n"
+        f"📊 7 kunda o'yinlar bo'yicha:\n{games}"
+    )
+
+
+@router.message(Command("admin"), F.chat.type == ChatType.PRIVATE)
+async def cmd_admin(message: Message):
+    if not is_admin(message):
+        return
+    await message.answer(await admin_home_text(), reply_markup=admin_keyboard())
+
+
+@router.callback_query(F.data.startswith("adm:"))
+async def cb_admin(cb: CallbackQuery):
+    if not is_admin(cb):
+        await cb.answer()
+        return
+    await cb.answer()
+    what = cb.data.split(":", 1)[1]
+    back = InlineKeyboardMarkup(inline_keyboard=[[InlineKeyboardButton(text="‹ Orqaga", callback_data="adm:home")]])
+    if what == "home":
+        text, kb = await admin_home_text(), admin_keyboard()
+    elif what == "fb":
+        rows = await db.recent_feedback(10)
+        if not rows:
+            text = "💬 Hali izoh yo'q."
+        else:
+            parts = []
+            for r in rows:
+                who = html.escape(" ".join(x for x in (r["first_name"], r["last_name"]) if x) or "?")
+                if r["username"]:
+                    who += f" (@{html.escape(r['username'])})"
+                icon = "⚠️" if r["kind"] == "problem" else "💬"
+                parts.append(f"{icon} {who}, ID <code>{r['user_id']}</code>\n{html.escape(r['text'][:300])}")
+            text = "💬 <b>So'nggi izohlar</b>\n\n" + "\n\n".join(parts) + \
+                "\n\n<i>Javob berish uchun botda kelgan xabarning o'ziga Reply qiling.</i>"
+        kb = back
+    elif what == "rooms":
+        rooms = [r for r in manager.rooms.values() if r.status in ("playing", "waiting")]
+        if not rooms:
+            text = "🎮 Hozir faol xona yo'q."
+        else:
+            lines = []
+            for r in sorted(rooms, key=lambda x: x.status)[:25]:
+                names = ", ".join(html.escape(p.name) + (" 🤖" if p.is_bot else "") for p in r.players)
+                st = "▶️" if r.status == "playing" else "⏳"
+                lines.append(f"{st} <code>{r.code}</code> {html.escape(game_name('uz', r.game_type))}: {names}")
+            text = f"🎮 <b>Faol xonalar ({len(rooms)})</b>\n\n" + "\n".join(lines)
+        kb = back
+    else:  # bc
+        text = ("📢 <b>Hammaga xabar yuborish</b>\n\n"
+                "1) Shunday yozing:\n<code>/xabar Yangi o'yin qo'shildi: Shaxmat!</code>\n\n"
+                "2) Yoki rasm/video yuboring, keyin unga <b>Reply</b> qilib <code>/xabar</code> deb yozing.\n\n"
+                "Yuborishdan oldin bot tasdiqlashni so'raydi.")
+        kb = back
+    try:
+        await cb.message.edit_text(text, reply_markup=kb)
+    except Exception:  # matn o'zgarmagan bo'lsa Telegram xato beradi
+        pass
+
+
+@router.message(Command("xabar"), F.chat.type == ChatType.PRIVATE)
+async def cmd_broadcast(message: Message, command: CommandObject):
+    if not is_admin(message):
+        return
+    reply = message.reply_to_message
+    if reply:
+        payload = {"copy": (reply.chat.id, reply.message_id)}
+    elif command.args:
+        payload = {"text": command.args.strip()}
+    else:
+        await message.answer(
+            "📢 <b>Hammaga xabar yuborish</b>\n\n"
+            "1) Shunday yozing:\n<code>/xabar Yangi o'yin qo'shildi: Shaxmat!</code>\n\n"
+            "2) Yoki rasm/video/xabarni botga yuboring, keyin unga <b>Reply</b> qilib <code>/xabar</code> deb yozing.")
+        return
+    _broadcast[message.from_user.id] = payload
+    n = len(await db.all_user_ids())
+    if "text" in payload:
+        await message.answer(html.escape(payload["text"]))
+    await message.answer(f"👆 Shu xabar <b>{n}</b> ta foydalanuvchiga yuborilsinmi?",
+                         reply_markup=InlineKeyboardMarkup(inline_keyboard=[[
+                             InlineKeyboardButton(text="✅ Yuborish", callback_data="bc:yes"),
+                             InlineKeyboardButton(text="❌ Bekor qilish", callback_data="bc:no")]]))
+
+
+@router.callback_query(F.data.startswith("bc:"))
+async def cb_broadcast(cb: CallbackQuery, bot: Bot):
+    if not is_admin(cb):
+        await cb.answer()
+        return
+    payload = _broadcast.pop(cb.from_user.id, None)
+    if cb.data == "bc:no" or not payload:
+        await cb.answer()
+        await cb.message.edit_text("Bekor qilindi.")
+        return
+    await cb.answer("Yuborilmoqda…")
+    await cb.message.edit_text("⏳ Yuborilmoqda…")
+    ok = fail = 0
+    for uid in await db.all_user_ids():
+        for _ in range(2):
+            try:
+                if "text" in payload:
+                    await bot.send_message(uid, html.escape(payload["text"]))
+                else:
+                    await bot.copy_message(uid, *payload["copy"])
+                ok += 1
+                break
+            except Exception as e:  # bloklagan yoki o'chirilgan akkaunt
+                wait = getattr(e, "retry_after", None)
+                if wait:
+                    await asyncio.sleep(wait + 1)
+                    continue
+                fail += 1
+                break
+        await asyncio.sleep(0.05)  # Telegram cheklovi: sekundiga ~20 ta
+    await cb.message.edit_text(f"✅ Yuborildi: {ok} ta\n❌ Yetib bormadi: {fail} ta (botni bloklaganlar)")
+
+
+@router.message(F.reply_to_message, F.chat.type == ChatType.PRIVATE, F.from_user.id == config.ADMIN_ID,
+                ~F.text.startswith("/"))
+async def admin_reply(message: Message, bot: Bot):
+    """Admin o'yinchi xabariga Reply qilsa, javob o'sha o'yinchiga boradi."""
+    src = message.reply_to_message
+    m = ID_RE.search(src.text or src.caption or "")
+    if not m:
+        await message.answer("Javob berish uchun <b>\"Kimdan: …, ID …\"</b> yozilgan xabarga Reply qiling.")
+        return
+    uid = int(m.group(1))
+    user = await db.get_user(uid)
+    lang = user["lang"] if user else "uz"
+    try:
+        if message.text:
+            await bot.send_message(uid, t(lang, "admin_reply", text=html.escape(message.text)))
+        else:
+            await bot.send_message(uid, t(lang, "admin_reply", text="👇"))
+            await message.copy_to(uid)
+    except Exception:
+        await message.answer("❌ Yetib bormadi: foydalanuvchi botni bloklagan bo'lishi mumkin.")
+        return
+    await message.answer("✅ Javobingiz yuborildi.")
 
 
 # ---------------- izoh / taklif ----------------
@@ -280,3 +459,13 @@ async def setup_commands(bot: Bot):
                   BotCommand(command="help", description=t(lang, "cmd_help"))]
         await bot.set_my_commands(private, scope=BotCommandScopeAllPrivateChats(), language_code=code)
         await bot.set_my_commands(groups, scope=BotCommandScopeAllGroupChats(), language_code=code)
+    if config.ADMIN_ID:  # faqat admin ko'radigan qo'shimcha buyruqlar
+        admin = [BotCommand(command="admin", description="🛠 Admin paneli"),
+                 BotCommand(command="xabar", description="📢 Hammaga xabar"),
+                 BotCommand(command="start", description=t("uz", "cmd_start")),
+                 BotCommand(command="izoh", description=t("uz", "cmd_izoh")),
+                 BotCommand(command="settings", description=t("uz", "cmd_settings"))]
+        try:
+            await bot.set_my_commands(admin, scope=BotCommandScopeChat(chat_id=config.ADMIN_ID))
+        except Exception:
+            log.warning("Admin buyruqlarini o'rnatib bo'lmadi (admin botga hali yozmagan)")
