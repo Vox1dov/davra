@@ -2698,6 +2698,13 @@
     // yostiq ustidagi yorug' chiziq
     x.strokeStyle = "rgba(255,255,255,.08)"; x.lineWidth = 1;
     cush.forEach((poly) => { const [a, b] = poly; const [p0x, p0y] = P(...a), [p1x, p1y] = P(...b); x.beginPath(); x.moveTo(p0x, p0y); x.lineTo(p1x, p1y); x.stroke(); });
+    // stol ustidagi chiroq nuri va chetlar soyasi (stol bilan birga keshlanadi: har kadrga qo'shimcha xarajat yo'q)
+    const lamp = x.createRadialGradient(W / 2, H * 0.45, Math.min(W, H) * 0.05, W / 2, H * 0.45, Math.max(W, H) * 0.6);
+    lamp.addColorStop(0, "rgba(255,239,194,.16)"); lamp.addColorStop(0.5, "rgba(255,220,160,.04)"); lamp.addColorStop(1, "rgba(255,220,160,0)");
+    x.fillStyle = lamp; x.fillRect(0, 0, W, H);
+    const vig = x.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.3, W / 2, H / 2, Math.max(W, H) * 0.7);
+    vig.addColorStop(0, "rgba(0,0,0,0)"); vig.addColorStop(0.7, "rgba(0,0,0,.08)"); vig.addColorStop(1, "rgba(0,0,0,.34)");
+    x.fillStyle = vig; x.beginPath(); x.roundRect(0, 0, W, H, 0.05 * s); x.fill();
     return cnv;
   }
 
