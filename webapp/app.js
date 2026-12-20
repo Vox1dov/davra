@@ -5,6 +5,30 @@
   const tg = window.Telegram && window.Telegram.WebApp;
   if (tg) { tg.ready(); tg.expand(); }
 
+  // ---------------- to'liq ekran (Telegram 8.0+, faqat telefonda) ----------------
+  const MOBILE_TG = !!(tg && /^(ios|android|android_x)$/.test(tg.platform || ""));
+  function applyInsets() {
+    const r = document.documentElement.style;
+    let t = 0, b = 0, l = 0, rt = 0;
+    if (tg && tg.isFullscreen) {
+      const a = tg.safeAreaInset || {}, c = tg.contentSafeAreaInset || {};
+      t = (a.top || 0) + (c.top || 0); b = (a.bottom || 0) + (c.bottom || 0);
+      l = (a.left || 0) + (c.left || 0); rt = (a.right || 0) + (c.right || 0);
+    }
+    r.setProperty("--st", t + "px"); r.setProperty("--sb", b + "px");
+    r.setProperty("--sl", l + "px"); r.setProperty("--sr", rt + "px");
+    document.documentElement.classList.toggle("fs", !!(tg && tg.isFullscreen));
+  }
+  if (tg) {
+    try {
+      ["fullscreenChanged", "safeAreaChanged", "contentSafeAreaChanged", "viewportChanged"].forEach((e) => tg.onEvent(e, () => {
+        applyInsets(); window.dispatchEvent(new Event("resize"));
+      }));
+      if (MOBILE_TG && tg.requestFullscreen && tg.isVersionAtLeast && tg.isVersionAtLeast("8.0") && !tg.isFullscreen) tg.requestFullscreen();
+    } catch (e) {}
+  }
+  applyInsets();
+
   // ---------------- tarjimalar ----------------
   const I18N = {
     uz: {
@@ -3096,7 +3120,10 @@
     const used = land ? 0 : (poolEl.offsetHeight - wrap.offsetHeight) + poolEl.getBoundingClientRect().top + window.scrollY;
     let cw, ch;
     if (land) {
-      const aw = Math.min(window.innerWidth - 250, 900), ah = window.innerHeight - 90;
+      const ins = getComputedStyle(document.documentElement);
+      const it = parseFloat(ins.getPropertyValue("--st")) || 0, ib = parseFloat(ins.getPropertyValue("--sb")) || 0;
+      const il = parseFloat(ins.getPropertyValue("--sl")) || 0, ir = parseFloat(ins.getPropertyValue("--sr")) || 0;
+      const aw = Math.min(window.innerWidth - 250 - il - ir, 900), ah = window.innerHeight - 90 - it - ib;
       const s = Math.min(aw / Lo, ah / Wo); cw = Lo * s; ch = Wo * s;
     } else {
       const aw = Math.min(window.innerWidth - 24, 540), ah = window.innerHeight - used - 6;
