@@ -740,3 +740,8 @@ html.fs body::before { content: ""; position: fixed; left: 0; right: 0; top: 0; 
 .dl-q.claimed .dl-qr { color: var(--win); font-weight: 800; }
 .dl-bar { height: 5px; border-radius: 4px; background: var(--card3); margin-top: 6px; overflow: hidden; }
 .dl-bar i { display: block; height: 100%; background: var(--gold-grad); border-radius: 4px; transition: width .4s var(--ease); }
+
+/* Bilyard xonasi foni (gilam) — faqat bilyard xonasida */
+html:has(.pool) body { background: transparent; }
+html:has(.pool) body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(0,0,0,.25), rgba(0,0,0,0) 30%, rgba(0,0,0,.35)), url("/static/pool/room.jpg?v=1") center top / cover no-repeat #0b0d0a; }
