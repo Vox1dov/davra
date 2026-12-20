@@ -442,7 +442,8 @@
   // yozib olingan tovushlar (Kenney, CC0)
   const SAMPLE_NAMES = ["move1", "move2", "move3", "capture", "bell", "notify", "card", "slide", "take",
     "cplace1", "cplace2", "cplace3", "cslide1", "cslide2", "cshove", "cfan", "shuffle",
-    "pball1", "pball2", "pball3", "pcue1", "pcue2", "prail1", "prail2", "ppocket1", "ppocket2", "win"];
+    "pball1", "pball2", "pball3", "pcue1", "pcue2", "prail1", "prail2", "ppocket1", "ppocket2", "win",
+    "smove1", "smove2", "smove3", "scap1", "scap2", "scap3", "scapx", "sstart", "ssel"];
   const samples = {};
   let samplesLoading = false;
   function loadSamples(a) {
@@ -504,6 +505,15 @@
       const mv = () => "move" + (1 + (moveN++ % 3));
       if (kind === "move" && play(a, mv(), t)) return;
       if (kind === "capture" && play(a, "capture", t)) return;
+      // shashka (Pixabay: chess pieces / domino pieces / board start / place something)
+      if (kind === "smove" && play(a, "smove" + (1 + (moveN++ % 3)), t)) return;
+      if (kind === "scap" && play(a, "scap" + (1 + (moveN++ % 3)), t)) return;
+      if (kind === "scapx" && play(a, "scapx", t)) return;
+      if (kind === "sstart") { play(a, "sstart", t); return; } // namuna hali yuklanmagan bo'lsa jim
+      if (kind === "ssel" && play(a, "ssel", t)) return;
+      if (kind === "smove") kind = "move";
+      if (kind === "scap" || kind === "scapx") kind = "capture";
+      if (kind === "ssel") kind = "tap";
       if (kind === "check" && samples.bell && play(a, mv(), t)) { play(a, "bell", t + 0.04, 0.45); return; }
       if (kind === "card" && play(a, moveN++ % 2 ? "card" : "slide", t)) return;
       if (kind === "take" && play(a, "take", t)) return;
@@ -1519,12 +1529,14 @@
     const prev = S.room;
     const prevMoves = prev && prev.state ? prev.state.last_move : null;
     S.room = room;
+    // o'yin boshlanishi: doskaga toshlar terilgan ovoz
+    if (room.status === "playing" && room.state && !room.state.last_move && S.shStart !== room.code) { S.shStart = room.code; sfxAt("sstart", 150); }
     const lm = room.state && room.state.last_move;
     if (lm && JSON.stringify(lm) !== JSON.stringify(prevMoves)) {
       S.selected = [];
       // yurish animatsiyasi: tosh yo'l bo'ylab siljiydi, urilganlar so'nadi (tovush har qadamda)
       if (prev && prev.code === room.code && prev.state && prev.state.board) S.shAnim = { path: lm.path, captured: lm.captured, prev: prev.state.board };
-      else { sfx(lm.captured.length ? "capture" : "move"); }
+      else { sfx(lm.captured.length ? "scap" : "smove"); }
       haptic(lm.captured.length ? "medium" : "light");
     }
     if (prev && prev.status !== "finished" && room.status === "finished") {
@@ -1573,7 +1585,8 @@
       frames.push({ transform: `translate(${x}px, ${y}px) scale(1)`, offset: i / n });
     });
     const anim = pc.animate(frames, { duration: STEP * n, easing: "ease-in-out" });
-    for (let i = 1; i <= n; i++) sfxAt(jump ? "capture" : "move", STEP * i - 20);
+    // har sakrashda tosh urilish ovozi; ketma-ket urishda oxirgisi kuchliroq
+    for (let i = 1; i <= n; i++) sfxAt(!jump ? "smove" : n > 1 && i === n ? "scapx" : "scap", STEP * i - 20);
     anim.onfinish = anim.oncancel = () => {
       endSq.style.overflow = ""; endSq.style.zIndex = "";
       ghosts.forEach((g) => g && g.remove());
@@ -1613,7 +1626,7 @@
         haptic(); renderRoom(); return;
       }
     }
-    if (moves.some((m) => sqKey(m.path[0]) === sqKey(tapped))) { S.selected = [tapped]; haptic(); }
+    if (moves.some((m) => sqKey(m.path[0]) === sqKey(tapped))) { S.selected = [tapped]; haptic(); sfx("ssel"); }
     else S.selected = [];
     renderRoom();
   }
