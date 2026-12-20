@@ -443,7 +443,7 @@
   const SAMPLE_NAMES = ["move1", "move2", "move3", "capture", "bell", "notify", "card", "slide", "take",
     "cplace1", "cplace2", "cplace3", "cslide1", "cslide2", "cshove", "cfan", "shuffle",
     "pball1", "pball2", "pball3", "pcue1", "pcue2", "prail1", "prail2", "ppocket1", "ppocket2", "win",
-    "smove1", "smove2", "smove3", "scap1", "scap2", "scap3", "scapx", "sstart", "ssel"];
+    "smove1", "smove2", "smove3", "scap1", "scap2", "scap3", "scapx", "sstart", "ssel", "lose"];
   const samples = {};
   let samplesLoading = false;
   function loadSamples(a) {
@@ -524,6 +524,7 @@
       if (kind === "win") confetti();
       // mukofot tovushi (Pixabay): g'alaba va kunlik bonus/vazifa
       if ((kind === "win" || kind === "reward") && play(a, "win", t, 0.8)) return;
+      if (kind === "lose" && play(a, "lose", t)) return; // yutqazish (Pixabay: floraphonic "Violin lose 4")
       if (kind === "reward") kind = "notify";
       if (kind === "notify" && play(a, "notify", t, 0.7)) return;
       if (kind === "cplace" && play(a, "cplace" + (1 + (moveN++ % 3)), t)) return;
