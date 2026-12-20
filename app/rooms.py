@@ -176,6 +176,12 @@ class RoomError(Exception):
     pass
 
 
+# Og'ir hisob-kitoblar (bilyard fizikasi, bilyard boti) bir vaqtda ko'pi bilan 2 ta:
+# 1 vCPU serverda ko'p oqim bir-biriga xalaqit bermasin, qolganlari navbatda kutadi.
+HEAVY = asyncio.Semaphore(2)
+MAX_SOCKETS = 3  # bitta foydalanuvchining bitta xonaga ulanishlari
+
+
 class RoomManager:
     def __init__(self):
         self.rooms: dict[str, Room] = {}
@@ -365,7 +371,8 @@ class RoomManager:
             if not me or room.status != "playing" or room.game_type != "pool":
                 raise RoomError("Hozir zarba berib bo'lmaydi")
             try:
-                await asyncio.to_thread(room.game.action, me.seat, "shot", shot)
+                async with HEAVY:
+                    await asyncio.to_thread(room.game.action, me.seat, "shot", shot)
             except ValueError as e:
                 raise RoomError(str(e))
             await self._after_move(room)
@@ -411,7 +418,14 @@ class RoomManager:
             if room.game.turn != me.color:
                 raise RoomError("Navbat sizda emas")
             try:
-                move = room.game.find_move([tuple(p) for p in path])
+                if not isinstance(path, list) or not 2 <= len(path) <= 13:
+                    raise ValueError
+                pts = []
+                for p in path:
+                    if not isinstance(p, (list, tuple)) or len(p) != 2 or not all(type(v) is int and 0 <= v < 8 for v in p):
+                        raise ValueError
+                    pts.append(tuple(p))
+                move = room.game.find_move(pts)
             except (TypeError, ValueError):
                 move = None
             if not move:
@@ -575,7 +589,11 @@ class RoomManager:
                 snapshot = copy.deepcopy(room.game)
                 seat, before = tp.seat, room.game.move_count
             mod = CARD_GAMES[room.game_type]
-            move = await asyncio.to_thread(mod.bot_action, snapshot, seat, room.level)
+            if room.game_type == "pool":
+                async with HEAVY:
+                    move = await asyncio.to_thread(mod.bot_action, snapshot, seat, room.level)
+            else:
+                move = await asyncio.to_thread(mod.bot_action, snapshot, seat, room.level)
             async with room.lock:
                 if room.status != "playing" or room.game.move_count != before or room.game.turn != seat:
                     return
@@ -786,7 +804,19 @@ class RoomManager:
                     socks.discard(ws)
 
     async def connect(self, room: Room, user_id: int, ws: WebSocket):
-        room.sockets.setdefault(user_id, set()).add(ws)
+        socks = room.sockets.setdefault(user_id, set())
+        try:
+            ws._davra_t = time.monotonic()
+        except Exception:
+            pass
+        while len(socks) >= MAX_SOCKETS:  # eng eski ulanishni yopamiz
+            old = min(socks, key=lambda w: getattr(w, "_davra_t", 0))
+            socks.discard(old)
+            try:
+                await old.close(code=4409)
+            except Exception:
+                pass
+        socks.add(ws)
         await self.broadcast(room)
 
     async def disconnect(self, room: Room, user_id: int, ws: WebSocket):

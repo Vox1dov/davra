@@ -36,7 +36,11 @@ def validate_init_data(init_data: str) -> dict | None:
     expected = hmac.new(secret, check_string.encode(), hashlib.sha256).hexdigest()
     if not hmac.compare_digest(expected, received_hash):
         return None
-    if time.time() - int(pairs.get("auth_date", "0") or 0) > MAX_AGE:
+    try:
+        age = time.time() - int(pairs.get("auth_date", "0") or 0)
+    except ValueError:
+        return None
+    if age > MAX_AGE or age < -300:  # juda eski yoki kelajakdagi sana
         return None
     try:
         user = json.loads(pairs.get("user", "{}"))

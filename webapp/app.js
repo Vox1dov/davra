@@ -35,7 +35,7 @@
       tab_rooms: "Xonalar", tab_home: "Bosh sahifa", tab_rating: "Reyting", tab_account: "Profil",
       hello: "Xush kelibsiz", quick_lbl: "Tezkor o'yin", quick_title: "Raqib topib beramiz", play: "O'ynash",
       quick_wait: "O'rtacha kutish: {s} soniya", quick_online: "Hozir onlayn: {n}", quick_first: "Birinchi bo'lib navbatga turing",
-      continue: "Davom ettirish", games_h: "O'yinlar", g_now: "{n} kishi o'ynayapti", st_your_turn: "SIZNING NAVBATINGIZ", st_opp_turn: "RAQIB NAVBATI", st_waiting: "RAQIB KUTILMOQDA",
+      continue: "Davom ettirish", games_h: "O'yinlar", g_now: "{n} kishi o'ynayapti", ws_other: "Bu o'yin boshqa oynada ochildi", st_your_turn: "SIZNING NAVBATINGIZ", st_opp_turn: "RAQIB NAVBATI", st_waiting: "RAQIB KUTILMOQDA",
       gs_durak: "2–6 kishi", gs_chess: "1 ga 1 · vaqt bilan", gs_shashka: "Rus shashkasi", gs_bura: "4 karta · 2–6 kishi", gs_k108: "2–6 kishi",
       q_chess: "Shaxmat · 10 daq", searching: "Raqib qidirilmoqda…", search_note: "Raqib topilishi bilan o'yin o'zi boshlanadi",
       search_long: "Hozir bu o'yinda navbat bo'sh. Bot bilan o'ynab turishingiz mumkin — qidiruv to'xtaydi.",
@@ -195,7 +195,7 @@
       tab_rooms: "Комнаты", tab_home: "Главная", tab_rating: "Рейтинг", tab_account: "Профиль",
       hello: "Добро пожаловать", quick_lbl: "Быстрая игра", quick_title: "Найдём соперника", play: "Играть",
       quick_wait: "Среднее ожидание: {s} сек", quick_online: "Сейчас онлайн: {n}", quick_first: "Встаньте в очередь первым",
-      continue: "Продолжить", games_h: "Игры", g_now: "Играют: {n}", st_your_turn: "ВАШ ХОД", st_opp_turn: "ХОД СОПЕРНИКА", st_waiting: "ЖДЁМ СОПЕРНИКА",
+      continue: "Продолжить", games_h: "Игры", g_now: "Играют: {n}", ws_other: "Эта игра открыта в другом окне", st_your_turn: "ВАШ ХОД", st_opp_turn: "ХОД СОПЕРНИКА", st_waiting: "ЖДЁМ СОПЕРНИКА",
       gs_durak: "2–6 игроков", gs_chess: "1 на 1 · с часами", gs_shashka: "Русские шашки", gs_bura: "4 карты · 2–6 игроков", gs_k108: "2–6 игроков",
       q_chess: "Шахматы · 10 мин", searching: "Ищем соперника…", search_note: "Игра начнётся, как только найдётся соперник",
       search_long: "Сейчас в этой игре никого нет. Можно сыграть с ботом — поиск остановится.",
@@ -1267,8 +1267,14 @@
       else if (msg.type === "aim") plOnAim(msg);
       else if (msg.type === "error") { toast(msg.message === "auth" ? T("open_in_tg") : msg.message); S.selected = []; }
     };
-    ws.onclose = () => {
+    ws.onclose = (ev) => {
       if (S.ws !== ws) return;
+      // 4403: xona a'zosi emas, 4404: xona yo'q, 4409: o'yin boshqa oynada ochildi -> qayta ulanmaymiz
+      if (ev && (ev.code === 4403 || ev.code === 4404 || ev.code === 4409)) {
+        if (ev.code === 4409) toast(T("ws_other"));
+        closeRoom(); render();
+        return;
+      }
       if (S.wsCode === code && S.room && S.room.code === code) {
         S.wsFails = (S.wsFails || 0) + 1;
         netbar(true);

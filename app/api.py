@@ -210,11 +210,19 @@ async def room_socket(ws: WebSocket, code: str):
         await ws.close(code=4404)
         return
     uid = user["id"]
+    if not room.player(uid):  # faqat xona a'zolari ulana oladi
+        await ws.send_json({"type": "error", "message": "Siz bu xonada emassiz"})
+        await ws.close(code=4403)
+        return
     matcher.touch(uid)
     await manager.connect(room, uid, ws)
     try:
         while True:
-            msg = await ws.receive_json()
+            try:
+                msg = await ws.receive_json()
+            except ValueError:  # buzilgan JSON: faqat shu ulanish yopiladi, log to'lmaydi
+                await ws.close(code=1003)
+                break
             if not isinstance(msg, dict):
                 continue
             kind = msg.get("type")
