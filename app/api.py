@@ -1,6 +1,7 @@
 """Mini App uchun REST API va WebSocket."""
 from __future__ import annotations
 
+import asyncio
 import logging
 import time
 from collections import defaultdict, deque
@@ -219,6 +220,7 @@ async def hide_room(code: str, leave: int = 0, user: dict = Depends(current_user
 
 
 ws_router = APIRouter()
+HELLO_TIMEOUT = 10  # soniya: ulanib, o'zini tanitmagan socket osilib qolmasin
 
 
 @ws_router.websocket("/ws/{code}")
@@ -226,8 +228,14 @@ async def room_socket(ws: WebSocket, code: str):
     await ws.accept()
     # initData birinchi xabarda keladi (URL'da qolib ketmasligi uchun)
     try:
-        hello = await ws.receive_json()
-    except Exception:
+        hello = await asyncio.wait_for(ws.receive_json(), HELLO_TIMEOUT)
+    except Exception:  # vaqt o'tdi, buzilgan JSON yoki uzilish
+        try:
+            await ws.close(code=4400)
+        except Exception:
+            pass
+        return
+    if not isinstance(hello, dict):
         await ws.close(code=4400)
         return
     user = validate_init_data(str(hello.get("init_data", "")))

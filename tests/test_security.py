@@ -103,3 +103,25 @@ def test_auth_rejects_future_date(monkeypatch):
     assert auth.validate_init_data(signed(now))["id"] == 1
     assert auth.validate_init_data(signed(now + 3600)) is None
     assert auth.validate_init_data(signed(now - 25 * 3600)) is None
+
+
+def test_ws_hello_must_be_object():
+    async def go():
+        for bad in ([1, 2], "nul", 5):
+            ws = FakeWS([bad])
+            await api.room_socket(ws, "ABCD")
+            assert ws.closed == 4400
+    run(go())
+
+
+def test_ws_hello_timeout(monkeypatch):
+    class Silent(FakeWS):
+        async def receive_json(self):
+            await asyncio.sleep(60)
+    monkeypatch.setattr(api, "HELLO_TIMEOUT", 0.05)
+
+    async def go():
+        ws = Silent([])
+        await api.room_socket(ws, "ABCD")
+        assert ws.closed == 4400
+    run(go())
