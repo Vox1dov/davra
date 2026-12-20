@@ -21,7 +21,11 @@ def validate_init_data(init_data: str) -> dict | None:
         # dev:<id>:<ism> - faqat DEV_MODE=1 da, brauzerda sinash uchun
         parts = init_data.split(":", 2)
         if len(parts) == 3 and parts[1].isdigit():
-            return {"id": int(parts[1]), "first_name": parts[2] or "Dev", "language_code": "uz"}
+            name, _, start = (parts[2] or "Dev").partition("@")  # dev:<id>:<ism>@<start_param>
+            u = {"id": int(parts[1]), "first_name": name or "Dev", "language_code": "uz"}
+            if start:
+                u["_start"] = start
+            return u
         return None
     if not init_data or not config.BOT_TOKEN:
         return None
@@ -48,4 +52,6 @@ def validate_init_data(init_data: str) -> dict | None:
         return None
     if not isinstance(user, dict) or "id" not in user:
         return None
+    if pairs.get("start_param"):  # t.me/<bot>/<app>?startapp=... (manba yoki xona)
+        user["_start"] = pairs["start_param"][:64]
     return user

@@ -95,9 +95,12 @@ def all_texts(key: str) -> set[str]:
 @router.message(CommandStart(), F.chat.type == ChatType.PRIVATE)
 async def cmd_start(message: Message, command: CommandObject, state: FSMContext):
     await state.clear()
+    is_new = await db.get_user(message.from_user.id) is None
     user = await remember(message.from_user)
     lang = user["lang"]
     arg = (command.args or "").strip()
+    if is_new and (src := db.clean_source(arg)):  # reklama havolasi yoki do'st taklifi
+        await db.set_source(message.from_user.id, src)
     if arg == "izoh":
         await message.answer(t(lang, "feedback_ask"), reply_markup=feedback_keyboard(lang))
         return
@@ -181,9 +184,49 @@ def admin_keyboard() -> InlineKeyboardMarkup:
     return InlineKeyboardMarkup(inline_keyboard=[
         [InlineKeyboardButton(text="💬 So'nggi izohlar", callback_data="adm:fb"),
          InlineKeyboardButton(text="🎮 Faol xonalar", callback_data="adm:rooms")],
+        [InlineKeyboardButton(text="📈 Statistika", callback_data="adm:stats"),
+         InlineKeyboardButton(text="🔗 Reklama havolasi", callback_data="adm:links")],
         [InlineKeyboardButton(text="📢 Hammaga xabar", callback_data="adm:bc"),
          InlineKeyboardButton(text="🔄 Yangilash", callback_data="adm:home")],
     ])
+
+
+def _pct(back: int, n: int) -> str:
+    return f"{round(100 * back / n)}% ({back}/{n})" if n else "hali ma'lumot yo'q"
+
+
+async def admin_stats_text() -> str:
+    a = await db.analytics()
+    days = "\n".join(f"  {d[5:]}: {'▇' * min(20, max(1, round(20 * n / max(x for _, x in a['daily']))))} {n}"
+                     for d, n in a["daily"]) or "  hali yo'q"
+    src_names = {"-": "to'g'ridan-to'g'ri", "invite": "do'st taklifi"}
+    srcs = "\n".join(f"  • {html.escape(src_names.get(s, s), quote=False)}: {n}" for s, n in a["sources"]) or "  • hali yo'q"
+    return (
+        "📈 <b>Statistika</b>\n\n"
+        f"🙋 Bugun kirganlar (DAU): <b>{a['dau']}</b> · kecha: {a['dau_yesterday']}\n"
+        f"📅 7 kunda (WAU): <b>{a['wau']}</b> · 30 kunda (MAU): <b>{a['mau']}</b>\n\n"
+        f"🔁 <b>Qaytganlar</b>\n"
+        f"  Ertasi kuni (D1): <b>{_pct(*a['d1'][::-1])}</b>\n"
+        f"  7-kuni (D7): <b>{_pct(*a['d7'][::-1])}</b>\n"
+        "  <i>Maqsad: D1 ≥ 30%, D7 ≥ 10%. Oxirgi 7 (D7 uchun 14) kunda kelganlar bo'yicha.</i>\n\n"
+        f"📊 Kunlik faollik:\n{days}\n\n"
+        f"🧭 <b>30 kunda kelgan {a['new_30']} kishi qayerdan:</b>\n{srcs}"
+    )
+
+
+def admin_links_text() -> str:
+    b = BOT_USERNAME or "bot"
+    return (
+        "🔗 <b>Reklama havolasi</b>\n\n"
+        "Har bir reklama joyiga alohida havola bering, statistika qaysi biri ko'proq odam olib kelganini ko'rsatadi.\n\n"
+        "Shablon (oxiridagi nomni o'zingiz yozasiz, faqat lotin harf, raqam, _):\n"
+        f"<code>https://t.me/{b}?start=src_kanal1</code>\n\n"
+        "Misollar:\n"
+        f"• Telegram kanal: <code>https://t.me/{b}?start=src_tg_kanalnomi</code>\n"
+        f"• Instagram: <code>https://t.me/{b}?start=src_insta</code>\n"
+        f"• TikTok: <code>https://t.me/{b}?start=src_tiktok</code>\n\n"
+        "<i>Faqat yangi foydalanuvchilar hisoblanadi. Natija «📈 Statistika» bo'limida.</i>"
+    )
 
 
 async def admin_home_text() -> str:
@@ -225,6 +268,10 @@ async def cb_admin(cb: CallbackQuery):
     back = InlineKeyboardMarkup(inline_keyboard=[[InlineKeyboardButton(text="‹ Orqaga", callback_data="adm:home")]])
     if what == "home":
         text, kb = await admin_home_text(), admin_keyboard()
+    elif what == "stats":
+        text, kb = await admin_stats_text(), back
+    elif what == "links":
+        text, kb = admin_links_text(), back
     elif what == "fb":
         rows = await db.recent_feedback(10)
         if not rows:

@@ -43,6 +43,12 @@ CREATE TABLE IF NOT EXISTS room_state (
     data       BLOB NOT NULL,
     updated_at INTEGER NOT NULL
 );
+CREATE TABLE IF NOT EXISTS activity (
+    user_id INTEGER NOT NULL,
+    day     TEXT NOT NULL,
+    PRIMARY KEY (user_id, day)
+) WITHOUT ROWID;
+CREATE INDEX IF NOT EXISTS idx_activity_day ON activity(day);
 CREATE TABLE IF NOT EXISTS feedback (
     id         INTEGER PRIMARY KEY AUTOINCREMENT,
     user_id    INTEGER NOT NULL,
@@ -64,6 +70,10 @@ async def init():
     async with _connect() as db:
         await db.execute("PRAGMA journal_mode=WAL")  # yozish va o'qish bir-biriga xalal bermasin
         await db.executescript(SCHEMA)
+        cur = await db.execute("PRAGMA table_info(users)")
+        cols = {r[1] for r in await cur.fetchall()}
+        if "source" not in cols:  # foydalanuvchi qayerdan kelgani (reklama havolasi)
+            await db.execute("ALTER TABLE users ADD COLUMN source TEXT NOT NULL DEFAULT ''")
         await db.commit()
 
 
@@ -316,3 +326,88 @@ async def recent_feedback(limit: int = 10) -> list[dict]:
                FROM feedback f LEFT JOIN users u ON u.id = f.user_id
                ORDER BY f.id DESC LIMIT ?""", (limit,))
         return [dict(r) for r in await cur.fetchall()]
+
+
+# ---------- analitika: faollik, qaytish (retention), manbalar ----------
+
+def clean_source(arg: str) -> str | None:
+    """/start yoki startapp parametri -> manba nomi. src_kanal1 -> 'kanal1', room_XXX -> 'invite'."""
+    import re
+    arg = (arg or "").strip()
+    if arg.startswith("room_"):
+        return "invite"
+    if arg.startswith("src_"):
+        src = re.sub(r"[^a-z0-9_-]", "", arg[4:].lower())[:32]
+        return src or None
+    return None
+
+
+def day_str(ts: float | None = None) -> str:
+    """O'zbekiston vaqti bo'yicha sana: 'YYYY-MM-DD'."""
+    return datetime.fromtimestamp(ts if ts is not None else time.time(), TZ).strftime("%Y-%m-%d")
+
+
+def _shift(day: str, n: int) -> str:
+    return (datetime.strptime(day, "%Y-%m-%d") + timedelta(days=n)).strftime("%Y-%m-%d")
+
+
+async def mark_active(user_id: int, day: str | None = None):
+    async with _connect() as db:
+        await db.execute("INSERT OR IGNORE INTO activity (user_id, day) VALUES (?, ?)", (user_id, day or day_str()))
+        await db.commit()
+
+
+async def set_source(user_id: int, source: str):
+    """Manba faqat bir marta, yangi foydalanuvchiga yoziladi."""
+    async with _connect() as db:
+        await db.execute("UPDATE users SET source = ? WHERE id = ? AND source = ''", (source, user_id))
+        await db.commit()
+
+
+async def analytics(today: str | None = None) -> dict:
+    """DAU/WAU/MAU, D1/D7 qaytish va manbalar.
+
+    Kogorta: o'sha kuni ro'yxatdan o'tib, o'sha kuni ilovani ochganlar.
+    D1: ulardan ertasi kuni yana ochganlar; D7: 7-kuni ochganlar.
+    Faqat tugagan kunlar hisoblanadi (bugun hali tugamagan).
+    """
+    today = today or day_str()
+    async with _connect() as db:
+        async def one(sql, *args):
+            cur = await db.execute(sql, args)
+            return (await cur.fetchone())[0] or 0
+
+        out = {
+            "dau": await one("SELECT COUNT(*) FROM activity WHERE day = ?", today),
+            "dau_yesterday": await one("SELECT COUNT(*) FROM activity WHERE day = ?", _shift(today, -1)),
+            "wau": await one("SELECT COUNT(DISTINCT user_id) FROM activity WHERE day > ?", _shift(today, -7)),
+            "mau": await one("SELECT COUNT(DISTINCT user_id) FROM activity WHERE day > ?", _shift(today, -30)),
+        }
+        cur = await db.execute("SELECT day, COUNT(*) FROM activity WHERE day > ? GROUP BY day ORDER BY day",
+                               (_shift(today, -7),))
+        out["daily"] = list(await cur.fetchall())
+
+        async def retention(k: int, window: int):
+            # kogorta kunlari: X + k < bugun, oxirgi `window` kun ichida
+            first, last = _shift(today, -(k + window)), _shift(today, -(k + 1))
+            cur = await db.execute(
+                """SELECT COUNT(*), COALESCE(SUM(EXISTS(
+                       SELECT 1 FROM activity b WHERE b.user_id = c.user_id AND b.day = c.next)), 0)
+                   FROM (SELECT u.id AS user_id, a.day AS day,
+                                date(a.day, '+' || ? || ' day') AS next
+                         FROM users u JOIN activity a ON a.user_id = u.id
+                         WHERE a.day BETWEEN ? AND ?
+                           AND a.day = date(u.created_at + 5 * 3600, 'unixepoch')) c""",
+                (k, first, last))
+            n, back = await cur.fetchone()
+            return n or 0, back or 0
+
+        out["d1"] = await retention(1, 7)
+        out["d7"] = await retention(7, 14)
+        since = int((datetime.strptime(_shift(today, -29), "%Y-%m-%d").replace(tzinfo=TZ)).timestamp())
+        cur = await db.execute(
+            """SELECT CASE WHEN source = '' THEN '-' ELSE source END, COUNT(*) FROM users
+               WHERE created_at >= ? GROUP BY 1 ORDER BY 2 DESC LIMIT 12""", (since,))
+        out["sources"] = list(await cur.fetchall())
+        out["new_30"] = sum(n for _, n in out["sources"])
+        return out

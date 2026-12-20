@@ -21,6 +21,7 @@ log = logging.getLogger("davra.api")
 
 # foydalanuvchi ma'lumotini har so'rovda bazaga yozmaslik uchun (10 daqiqa)
 _seen: dict[int, tuple[float, tuple]] = {}
+_active: dict[int, str] = {}  # foydalanuvchi -> bugungi faollik yozilgan sana
 # oddiy tezlik cheklovi: kalit -> oxirgi so'rovlar vaqti
 _hits: dict[str, deque] = defaultdict(deque)
 
@@ -45,6 +46,10 @@ async def current_user(x_init_data: str = Header(default="")) -> dict:
         raise HTTPException(401, "Telegram orqali oching")
     if not rate_ok(f"u{user['id']}", 120, 60):
         raise HTTPException(429, "Juda ko'p so'rov. Biroz kuting")
+    today = db.day_str()
+    if _active.get(user["id"]) != today:  # kunlik faollik (DAU/retention) - kuniga bir marta yoziladi
+        _active[user["id"]] = today
+        await db.mark_active(user["id"], today)
     sig = (user.get("first_name", ""), user.get("last_name", ""), user.get("username", ""), user.get("photo_url", ""))
     cached = _seen.get(user["id"])
     if cached and cached[1] == sig and time.monotonic() - cached[0] < 600:
@@ -54,6 +59,10 @@ async def current_user(x_init_data: str = Header(default="")) -> dict:
     lang = existing["lang"] if existing else ("ru" if str(user.get("language_code", "")).startswith("ru") else "uz")
     await db.upsert_user(user["id"], user.get("first_name", ""), user.get("last_name", ""),
                          user.get("username", ""), user.get("photo_url", ""), lang=lang)
+    if not existing:
+        src = db.clean_source(user.get("_start", ""))
+        if src:
+            await db.set_source(user["id"], src)
     _seen[user["id"]] = (time.monotonic(), sig)
     matcher.touch(user["id"])
     return user

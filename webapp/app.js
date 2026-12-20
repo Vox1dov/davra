@@ -3951,7 +3951,7 @@
     splashDone();
     const params = new URLSearchParams(location.search);
     const start = (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) || params.get("room") || "";
-    const code = start.replace(/^room_/, "").toUpperCase();
+    const code = /^src_/i.test(start) ? "" : start.replace(/^room_/, "").toUpperCase(); // src_* - reklama manbasi
     setTab("home");
     refreshBadge();
     if (code) joinRoom(code);
