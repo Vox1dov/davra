@@ -572,18 +572,49 @@
       g.gain.setValueAtTime(0.0001, t + 2); g.gain.exponentialRampToValueAtTime(0.018, t + 2.05); g.gain.exponentialRampToValueAtTime(0.0001, t + 4);
       o.connect(g); g.connect(bus); o.start(t + 2); o.stop(t + 4.1);
     }
+    // yozib olingan musiqa (Pixabay): ikki trek navbatma-navbat, silliq o'tish bilan.
+    // Fayllar faqat musiqa kerak bo'lganda yuklanadi; yuklanguncha sintez akkordlar.
+    let tracks = null, loading = false, tIdx = 0, nextAt = 0, lastChord = 0;
+    const live = new Set();
+    function loadTracks(a) {
+      if (loading) return;
+      loading = true;
+      Promise.all(["m1", "m2"].map((n) => fetch(`/static/music/${n}.mp3?v=1`).then((r) => r.arrayBuffer())
+        .then((buf) => new Promise((res, rej) => { const p = a.decodeAudioData(buf, res, rej); if (p && p.then) p.then(res, rej); }))))
+        .then((bs) => { tracks = bs; }).catch(() => { loading = false; });
+    }
+    function playTrack(a) {
+      const b = tracks[tIdx++ % tracks.length];
+      const src = a.createBufferSource(), g = a.createGain();
+      src.buffer = b; g.gain.value = 0.55;
+      src.connect(g); g.connect(bus);
+      const t = Math.max(a.currentTime + 0.05, nextAt);
+      src.start(t); live.add(src); src.onended = () => live.delete(src);
+      nextAt = t + b.duration - 1.0; // 1 soniya ustma-ust: treklar so'nish/kirish bilan tutashadi
+    }
+    function loop() {
+      const a = actx();
+      if (tracks) { if (a.currentTime > nextAt - 1.5) playTrack(a); }
+      else if (performance.now() - lastChord > 5000) { lastChord = performance.now(); chord(); }
+    }
     function start() {
       if (timer) return;
       const a = actx();
       if (a.state === "suspended") return; // foydalanuvchi bosmaguncha brauzer ruxsat bermaydi
       if (!bus) { bus = a.createGain(); bus.connect(master); }
+      loadTracks(a);
       bus.gain.cancelScheduledValues(a.currentTime); bus.gain.setTargetAtTime(1, a.currentTime, 0.4);
-      chord(); timer = setInterval(chord, 5000);
+      nextAt = 0; lastChord = 0;
+      loop(); timer = setInterval(loop, 400);
     }
     function stop() {
       if (!timer) return;
       clearInterval(timer); timer = null;
-      if (bus && audioCtx) bus.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.3);
+      if (bus && audioCtx) {
+        bus.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.3);
+        const old = [...live]; live.clear();
+        setTimeout(() => old.forEach((s) => { try { s.stop(); } catch (e) {} }), 1500);
+      }
     }
     function update() { try { want() ? start() : stop(); } catch (e) {} }
     document.addEventListener("visibilitychange", update);
