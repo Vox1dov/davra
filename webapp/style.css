@@ -716,3 +716,26 @@ html.fs body::before { content: ""; position: fixed; left: 0; right: 0; top: 0; 
 .rules-sum .rt { font-weight: 700; }
 .rules-sum .btn { flex: none; }
 #rules-reset { width: 100%; }
+/* kunlik bonus, seriya va vazifalar */
+.daily { margin-top: 14px; padding: 16px; }
+.daily .dl-h { align-items: flex-start; gap: 10px; }
+.daily .dl-t { font-weight: 800; font-size: 17px; }
+.dl-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin: 14px 0 12px; }
+.dl-d { border-radius: 12px; background: var(--card2); border: 1px solid var(--line); text-align: center; padding: 6px 0 7px; }
+.dl-d .dl-dn { font-size: 10px; color: var(--dim); font-weight: 700; }
+.dl-d .dl-dc { font-size: 17px; line-height: 24px; }
+.dl-d .dl-dr { font-size: 11px; font-weight: 700; color: var(--muted); }
+.dl-d.done { background: rgba(214,168,78,.12); border-color: rgba(214,168,78,.35); }
+.dl-d.done .dl-dc { color: var(--accent); font-weight: 800; }
+.dl-d.now { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary) inset, 0 0 14px rgba(214,168,78,.25); }
+.dl-d.now .dl-dr { color: var(--accent); }
+.daily .dl-qh { font-weight: 800; font-size: 14px; margin: 16px 0 4px; }
+.dl-q { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.dl-q:last-of-type { border-bottom: 0; }
+.dl-q .dl-qt { font-weight: 600; font-size: 14px; }
+.dl-q.claimed .dl-qt { color: var(--dim); text-decoration: line-through; }
+.dl-q .dl-qr { flex: none; text-align: right; }
+.dl-q .dl-qr .btn { padding: 8px 12px; font-size: 13px; }
+.dl-q.claimed .dl-qr { color: var(--win); font-weight: 800; }
+.dl-bar { height: 5px; border-radius: 4px; background: var(--card3); margin-top: 6px; overflow: hidden; }
+.dl-bar i { display: block; height: 100%; background: var(--gold-grad); border-radius: 4px; transition: width .4s var(--ease); }

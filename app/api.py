@@ -9,7 +9,7 @@ from fastapi import APIRouter, Depends, Header, HTTPException, WebSocket, WebSoc
 from pydantic import BaseModel
 
 from . import bot as botmod
-from . import db
+from . import daily, db
 from .auth import validate_init_data
 from .matchmaking import Matchmaker
 from .rooms import RoomError, manager
@@ -120,6 +120,29 @@ async def leaderboard(period: str = "today", game: str = "", user: dict = Depend
     rows = await db.leaderboard(period, game=game)
     my_place = next((i + 1 for i, r in enumerate(rows) if r["id"] == user["id"]), None)
     return {"rows": rows, "my_place": my_place}
+
+
+@router.get("/daily")
+async def daily_state(user: dict = Depends(current_user)):
+    return await daily.state(user["id"])
+
+
+@router.post("/daily/claim")
+async def daily_claim(user: dict = Depends(current_user)):
+    try:
+        res = await daily.claim_bonus(user["id"])
+    except daily.DailyError as e:
+        raise HTTPException(400, str(e))
+    return {**res, "state": await daily.state(user["id"])}
+
+
+@router.post("/daily/quest/{quest_id}")
+async def daily_quest(quest_id: str, user: dict = Depends(current_user)):
+    try:
+        res = await daily.claim_quest(user["id"], quest_id[:32])
+    except daily.DailyError as e:
+        raise HTTPException(400, str(e))
+    return {**res, "state": await daily.state(user["id"])}
 
 
 @router.post("/rooms")

@@ -49,6 +49,21 @@ CREATE TABLE IF NOT EXISTS activity (
     PRIMARY KEY (user_id, day)
 ) WITHOUT ROWID;
 CREATE INDEX IF NOT EXISTS idx_activity_day ON activity(day);
+CREATE TABLE IF NOT EXISTS wallet (
+    user_id     INTEGER PRIMARY KEY,
+    coins       INTEGER NOT NULL DEFAULT 0,
+    streak      INTEGER NOT NULL DEFAULT 0,
+    best_streak INTEGER NOT NULL DEFAULT 0,
+    last_claim  TEXT NOT NULL DEFAULT ''
+);
+CREATE TABLE IF NOT EXISTS quest_claims (
+    user_id INTEGER NOT NULL,
+    day     TEXT NOT NULL,
+    quest   TEXT NOT NULL,
+    reward  INTEGER NOT NULL,
+    PRIMARY KEY (user_id, day, quest)
+) WITHOUT ROWID;
+-- kunlik bonus va vazifalar (app/daily.py)
 CREATE TABLE IF NOT EXISTS feedback (
     id         INTEGER PRIMARY KEY AUTOINCREMENT,
     user_id    INTEGER NOT NULL,

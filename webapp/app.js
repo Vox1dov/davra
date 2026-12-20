@@ -35,7 +35,7 @@
       tab_rooms: "Xonalar", tab_home: "Bosh sahifa", tab_rating: "Reyting", tab_account: "Profil",
       hello: "Xush kelibsiz", quick_lbl: "Tezkor o'yin", quick_title: "Raqib topib beramiz", play: "O'ynash",
       quick_wait: "O'rtacha kutish: {s} soniya", quick_online: "Hozir onlayn: {n}", quick_first: "Birinchi bo'lib navbatga turing",
-      continue: "Davom ettirish", games_h: "O'yinlar", g_now: "{n} kishi o'ynayapti", rules_std: "Qoidalar: standart", rules_std_d: "Ko'pchilik o'ynaydigan qoidalar. O'zgartirish shart emas.", rules_changed: "Qoidalar: {n} ta o'zgartirilgan", rules_changed_d: "Siz tanlagan qoidalar bilan o'ynaladi.", rules_setup: "Sozlash", rules_hide: "Yopish", rules_reset: "Standart qoidalarga qaytarish", ws_other: "Bu o'yin boshqa oynada ochildi", st_your_turn: "SIZNING NAVBATINGIZ", st_opp_turn: "RAQIB NAVBATI", st_waiting: "RAQIB KUTILMOQDA",
+      continue: "Davom ettirish", games_h: "O'yinlar", g_now: "{n} kishi o'ynayapti", dl_title: "Kunlik bonus", dl_streak: "{n} kunlik seriya", dl_sub: "Har kuni kiring: seriya o'sgani sari bonus kattalashadi", dl_back: "Bugungi bonus olindi. Ertaga qaytib keling!", dl_day: "{n}-kun", dl_claim: "Bonusni olish +{n} 🪙", dl_quests: "Bugungi vazifalar", q_play: "{n} ta o'yin o'ynang", q_win: "1 marta g'alaba qozoning", q_human: "Odam bilan 1 ta o'yin o'ynang", q_game: "{g} o'ynang", dl_note: "Tangalar tez orada do'konda bezaklarga almashtiriladi. Seriya uzilsa ham tangalar saqlanadi.", rules_std: "Qoidalar: standart", rules_std_d: "Ko'pchilik o'ynaydigan qoidalar. O'zgartirish shart emas.", rules_changed: "Qoidalar: {n} ta o'zgartirilgan", rules_changed_d: "Siz tanlagan qoidalar bilan o'ynaladi.", rules_setup: "Sozlash", rules_hide: "Yopish", rules_reset: "Standart qoidalarga qaytarish", ws_other: "Bu o'yin boshqa oynada ochildi", st_your_turn: "SIZNING NAVBATINGIZ", st_opp_turn: "RAQIB NAVBATI", st_waiting: "RAQIB KUTILMOQDA",
       gs_durak: "2–6 kishi", gs_chess: "1 ga 1 · vaqt bilan", gs_shashka: "Rus shashkasi", gs_bura: "4 karta · 2–6 kishi", gs_k108: "2–6 kishi",
       q_chess: "Shaxmat · 10 daq", searching: "Raqib qidirilmoqda…", search_note: "Raqib topilishi bilan o'yin o'zi boshlanadi",
       search_long: "Hozir bu o'yinda navbat bo'sh. Bot bilan o'ynab turishingiz mumkin — qidiruv to'xtaydi.",
@@ -195,7 +195,7 @@
       tab_rooms: "Комнаты", tab_home: "Главная", tab_rating: "Рейтинг", tab_account: "Профиль",
       hello: "Добро пожаловать", quick_lbl: "Быстрая игра", quick_title: "Найдём соперника", play: "Играть",
       quick_wait: "Среднее ожидание: {s} сек", quick_online: "Сейчас онлайн: {n}", quick_first: "Встаньте в очередь первым",
-      continue: "Продолжить", games_h: "Игры", g_now: "Играют: {n}", rules_std: "Правила: стандартные", rules_std_d: "Самые популярные правила. Менять не обязательно.", rules_changed: "Правила: изменено {n}", rules_changed_d: "Игра пойдёт по выбранным вами правилам.", rules_setup: "Настроить", rules_hide: "Скрыть", rules_reset: "Вернуть стандартные правила", ws_other: "Эта игра открыта в другом окне", st_your_turn: "ВАШ ХОД", st_opp_turn: "ХОД СОПЕРНИКА", st_waiting: "ЖДЁМ СОПЕРНИКА",
+      continue: "Продолжить", games_h: "Игры", g_now: "Играют: {n}", dl_title: "Ежедневный бонус", dl_streak: "Серия {n} дн.", dl_sub: "Заходите каждый день: чем длиннее серия, тем больше бонус", dl_back: "Бонус получен. Возвращайтесь завтра!", dl_day: "{n} день", dl_claim: "Забрать бонус +{n} 🪙", dl_quests: "Задания на сегодня", q_play: "Сыграйте {n} игры", q_win: "Победите 1 раз", q_human: "Сыграйте 1 игру с человеком", q_game: "Сыграйте в {g}", dl_note: "Скоро монеты можно будет обменять на украшения в магазине. Монеты сохраняются, даже если серия прервётся.", rules_std: "Правила: стандартные", rules_std_d: "Самые популярные правила. Менять не обязательно.", rules_changed: "Правила: изменено {n}", rules_changed_d: "Игра пойдёт по выбранным вами правилам.", rules_setup: "Настроить", rules_hide: "Скрыть", rules_reset: "Вернуть стандартные правила", ws_other: "Эта игра открыта в другом окне", st_your_turn: "ВАШ ХОД", st_opp_turn: "ХОД СОПЕРНИКА", st_waiting: "ЖДЁМ СОПЕРНИКА",
       gs_durak: "2–6 игроков", gs_chess: "1 на 1 · с часами", gs_shashka: "Русские шашки", gs_bura: "4 карты · 2–6 игроков", gs_k108: "2–6 игроков",
       q_chess: "Шахматы · 10 мин", searching: "Ищем соперника…", search_note: "Игра начнётся, как только найдётся соперник",
       search_long: "Сейчас в этой игре никого нет. Можно сыграть с ботом — поиск остановится.",
@@ -744,6 +744,7 @@
         <div class="qsel">${QUICK.map((x) => `<button data-q="${x.game}" class="${x.game === q ? "on" : ""}">${x.game === "chess" ? T("q_chess") : T("g_" + x.game)}</button>`).join("")}</div>
         <button class="btn" id="quick-play">${ICON.play}${T("play")}</button>
       </div>
+      <div id="daily">${dailyHtml()}</div>
       <div id="resume"></div>
       <div class="sec"><h3>${T("games_h")}</h3><button class="link" id="code-toggle">${T("join_by_code")}</button></div>
       <div class="codebox" id="codebox" hidden>${codeJoinHtml()}<div style="height:12px"></div></div>
@@ -762,7 +763,74 @@
       if (!FORMATS[g].includes(S.create.fmt)) S.create.fmt = "1v1";
       S.tab = "create"; render();
     }));
+    bindDaily();
     loadHomeData();
+    loadDaily();
+  }
+
+  // ---------------- kunlik bonus, seriya va vazifalar ----------------
+  const COIN = "🪙";
+  function dailyHtml() {
+    const d = S.daily;
+    if (!d) return "";
+    const td = Math.max(1, d.today_day);
+    const start = Math.max(1, td - 6);
+    const cells = Array.from({ length: 7 }, (_, i) => {
+      const day = start + i;
+      const st = day < td || (day === td && d.claimed_today) ? "done" : day === td ? "now" : "";
+      const r = d.rewards[Math.min(day, d.rewards.length) - 1];
+      return `<div class="dl-d ${st}"><div class="dl-dn">${T("dl_day", { n: day })}</div><div class="dl-dc">${st === "done" ? "✓" : COIN}</div><div class="dl-dr">+${r}</div></div>`;
+    }).join("");
+    const qtitle = (q) => q.kind === "play" ? T("q_play", { n: q.goal }) : q.kind === "win" ? T("q_win")
+      : q.kind === "human" ? T("q_human") : T("q_game", { g: T("g_" + q.game) });
+    const quests = d.quests.map((q) => `
+      <div class="dl-q ${q.claimed ? "claimed" : ""}">
+        <div class="grow"><div class="dl-qt">${qtitle(q)}</div>
+          <div class="dl-bar"><i style="width:${Math.round(100 * q.progress / q.goal)}%"></i></div></div>
+        <div class="dl-qr">${q.claimed ? "✓" : q.done ? `<button class="btn small" data-quest="${q.id}">+${q.reward} ${COIN}</button>` : `<span class="muted small">${q.progress}/${q.goal} · +${q.reward} ${COIN}</span>`}</div>
+      </div>`).join("");
+    return `
+      <div class="daily card">
+        <div class="row dl-h"><div class="grow"><div class="dl-t">${d.streak ? `🔥 ${T("dl_streak", { n: d.streak })}` : T("dl_title")}</div>
+          <div class="hint" style="margin-top:2px">${T(d.claimed_today ? "dl_back" : "dl_sub")}</div></div>
+          <span class="chip gold num">${COIN} ${d.coins}</span></div>
+        <div class="dl-days">${cells}</div>
+        ${d.claimed_today ? "" : `<button class="btn" id="daily-claim">🎁 ${T("dl_claim", { n: d.today_reward })}</button>`}
+        <div class="dl-qh">${T("dl_quests")}</div>
+        ${quests}
+        <div class="hint" style="margin-top:10px">${T("dl_note")}</div>
+      </div>`;
+  }
+  function bindDaily() {
+    const box = $("#daily");
+    if (!box) return;
+    const after = (res, msg) => {
+      S.daily = res.state; S.dailyAt = Date.now();
+      toast(msg); sfx("notify"); haptic("medium");
+      box.innerHTML = dailyHtml(); bindDaily();
+    };
+    const cb = $("#daily-claim");
+    if (cb) cb.onclick = async () => {
+      cb.disabled = true;
+      try { const r = await api("/daily/claim", { method: "POST" }); after(r, `+${r.amount} ${COIN} · 🔥 ${T("dl_streak", { n: r.streak })}`); }
+      catch (e) { toast(e.message); loadDaily(true); }
+    };
+    box.querySelectorAll("[data-quest]").forEach((b) => (b.onclick = async () => {
+      b.disabled = true;
+      try { const r = await api(`/daily/quest/${encodeURIComponent(b.dataset.quest)}`, { method: "POST" }); after(r, `+${r.amount} ${COIN}`); }
+      catch (e) { toast(e.message); loadDaily(true); }
+    }));
+  }
+  async function loadDaily(force) {
+    if (!force && S.dailyAt && Date.now() - S.dailyAt < 20000) return;
+    try {
+      const d = await api("/daily");
+      S.dailyAt = Date.now();
+      const same = JSON.stringify(d) === JSON.stringify(S.daily);
+      S.daily = d;
+      const box = $("#daily");
+      if (box && !same && S.tab === "home" && !S.room) { box.innerHTML = dailyHtml(); bindDaily(); }
+    } catch (e) { /* bonus kartasisiz ham ishlaydi */ }
   }
 
   async function loadHomeData() {
