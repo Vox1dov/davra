@@ -2592,7 +2592,7 @@
   // Fizika serverda: bu yerda faqat chizish, nishon olish va server yozuvini qayta ko'rsatish.
   const PB_COL = { 1: "#f2c12e", 2: "#1d4fd8", 3: "#d6262d", 4: "#6b2fb3", 5: "#f2741b", 6: "#138a44", 7: "#7b1d1d", 8: "#121212" };
   const pbCol = (n) => PB_COL[n > 8 ? n - 8 : n];
-  const PL_RAIL = 0.09;   // yog'och bort qalinligi (metr)
+  const PL_RAIL = 0.115;  // yog'och bort qalinligi (metr; faqat ko'rinish, fizikaga ta'sir qilmaydi)
   // eski iOS: roundRect yo'q bo'lsa oddiy zaxira
   if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.roundRect) {
     CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {
@@ -2629,14 +2629,16 @@
   }
 
   // ---- stol teksturalari (mato va yog'och rasmlari). Yuklanmaguncha stol kod bilan chiziladi ----
-  const PL_TEX = { felt: null, wood: null, req: false };
+  const PL_TEX = { felt: null, rail: null, cue: null, capS: null, capC: null, req: false };
+  // cho'ntak qopqoqlari: rasmdagi teshik markazi (px) va radiusi 64 px; "tashqi" yo'nalish (rasmda)
+  const PL_CAP = { capS: { hx: 188.2, hy: 88.8, out: [0, -1] }, capC: { hx: 96.5, hy: 90.4, out: [-1, -1] } };
   function plTexLoad() {
     if (PL_TEX.req) return;
     PL_TEX.req = true;
-    [["felt", "felt.jpg"], ["wood", "wood.jpg"]].forEach(([k, f]) => {
+    [["felt", "felt.jpg"], ["rail", "rail.jpg"], ["cue", "cue.png"], ["capS", "cap_side.png"], ["capC", "cap_corner.png"]].forEach(([k, f]) => {
       const im = new Image();
       im.onload = () => { PL_TEX[k] = im; S.plTableKey = null; if (S.pl) S.pl.dirty = true; plLoop(); };
-      im.src = `/static/pool/${f}?v=2`;
+      im.src = `/static/pool/${f}?v=3`;
     });
   }
 
@@ -2677,10 +2679,11 @@
       base.addColorStop(0, "#5a2a10"); base.addColorStop(0.35, "#7a3c17"); base.addColorStop(1, "#4a210c");
       x.fillStyle = base; x.fillRect(0, 0, W, H);
       // yog'och: rasm bo'lagi bort bo'ylab (bo'lmasa kod bilan tolalar)
-      if (PL_TEX.wood) {
-        const ri = rails.indexOf(rl);
+      if (PL_TEX.rail) {
+        const ri = rails.indexOf(rl), im = PL_TEX.rail;
         x.save(); x.translate(ax, ay); x.transform(ux, uy, nx, ny, 0, 0);
-        x.drawImage(PL_TEX.wood, 0, (ri % 4) * 42, 200, 42, -4, 0, len + 8, wpx);
+        if (ri % 2) { x.translate(len, 0); x.scale(-1, 1); } // qo'shni bortlar bir xil ko'rinmasin
+        x.drawImage(im, -4, 0, len + 8, wpx);
         x.restore();
       } else for (let k = 0; k < wpx * 2.2; k++) {
         const o = rnd() * wpx, amp = 0.4 + rnd() * 1.6, f = 0.006 + rnd() * 0.02, ph = rnd() * 6.3;
@@ -2696,8 +2699,9 @@
       }
       // bo'rtma: tashqi chet yorug', o'rta yaltiroq lak, ichki chet soyali
       const bev = x.createLinearGradient(ax, ay, ax + nx * wpx, ay + ny * wpx);
-      bev.addColorStop(0, "rgba(0,0,0,.35)"); bev.addColorStop(0.08, "rgba(255,210,150,.22)");
-      bev.addColorStop(0.3, "rgba(255,220,170,.10)"); bev.addColorStop(0.55, "rgba(255,255,255,0)");
+      const lt = PL_TEX.rail ? 0.4 : 1; // rasmning o'z yorug'ligi bor
+      bev.addColorStop(0, `rgba(0,0,0,${0.35 * lt})`); bev.addColorStop(0.08, `rgba(255,210,150,${0.22 * lt})`);
+      bev.addColorStop(0.3, `rgba(255,220,170,${0.10 * lt})`); bev.addColorStop(0.55, "rgba(255,255,255,0)");
       bev.addColorStop(0.85, "rgba(0,0,0,.18)"); bev.addColorStop(1, "rgba(0,0,0,.45)");
       x.fillStyle = bev; x.fillRect(0, 0, W, H);
       x.restore();
@@ -2790,6 +2794,19 @@
     const pk = [[-0.02, -0.02, 0.062], [t.L / 2, -0.036, 0.056], [t.L + 0.02, -0.02, 0.062], [-0.02, t.W + 0.02, 0.062], [t.L / 2, t.W + 0.036, 0.056], [t.L + 0.02, t.W + 0.02, 0.062]];
     pk.forEach(([a, b, r]) => {
       const [px, py] = P(a, b), R = r * s, Rc = R * 1.3;
+      const side = Math.abs(a - t.L / 2) < 0.01, cap = PL_TEX[side ? "capS" : "capC"];
+      if (cap) { // oltin qopqoq rasmi: faqat yog'och ustida, teshigi cho'ntakka mos
+        const cf = PL_CAP[side ? "capS" : "capC"];
+        let ox = Math.abs(px - W / 2) < 2 ? 0 : Math.sign(px - W / 2), oy = Math.abs(py - H / 2) < 2 ? 0 : Math.sign(py - H / 2);
+        if (side) { if (Math.abs(px - W / 2) > Math.abs(py - H / 2)) oy = 0; else ox = 0; }
+        const ang = Math.atan2(oy, ox) - Math.atan2(cf.out[1], cf.out[0]), k = R / 64;
+        x.save();
+        x.beginPath(); x.rect(0, 0, W, H); x.rect(cx0, cy0, cw, ch); x.clip("evenodd");
+        x.translate(px, py); x.rotate(ang);
+        x.shadowColor = "rgba(0,0,0,.5)"; x.shadowBlur = 4; x.shadowOffsetY = 2;
+        x.drawImage(cap, -cf.hx * k, -cf.hy * k, cap.width * k, cap.height * k);
+        x.restore();
+      } else {
       // qoplama (faqat ramka ustida ko'rinadi, matoga chiqmaydi)
       x.save();
       x.beginPath(); x.rect(0, 0, W, H); x.rect(cx0 + 0.02 * s, cy0 + 0.02 * s, cw - 0.04 * s, ch - 0.04 * s); x.clip("evenodd");
@@ -2799,6 +2816,7 @@
       x.fillStyle = gm; x.beginPath(); x.arc(px, py, Rc, 0, 7); x.fill();
       x.strokeStyle = "rgba(255,240,200,.55)"; x.lineWidth = 0.8; x.stroke();
       x.restore();
+      }
       // teshik
       const gr = x.createRadialGradient(px, py, 0, px, py, R);
       gr.addColorStop(0, "#000"); gr.addColorStop(0.7, "#050505"); gr.addColorStop(0.92, "#1a1a1a"); gr.addColorStop(1, "#2b2b2b");
@@ -3238,6 +3256,13 @@
     const w0 = Math.max(3, rs * 0.5), w1 = Math.max(6.5, rs * 1.05);
     x.save();
     x.shadowColor = "rgba(0,0,0,.45)"; x.shadowBlur = 6; x.shadowOffsetX = 3; x.shadowOffsetY = 4;
+    if (PL_TEX.cue) { // kiy rasmi: uchi (rasmda o'ngda) nishon tomonga
+      const im = PL_TEX.cue, w = Math.max(7, len * im.height / im.width * 1.15);
+      x.translate(x0, y0); x.rotate(Math.atan2(dy, dx));
+      x.drawImage(im, -len, -w / 2, len, w);
+      x.restore();
+      return;
+    }
     const gr = x.createLinearGradient(x0, y0, x1, y1);
     gr.addColorStop(0, "#7ab6e0"); gr.addColorStop(0.012, "#7ab6e0"); gr.addColorStop(0.014, "#f4f1e6"); gr.addColorStop(0.035, "#f4f1e6");
     gr.addColorStop(0.037, "#ead7ad"); gr.addColorStop(0.62, "#d9b878"); gr.addColorStop(0.64, "#d6a84e"); gr.addColorStop(0.66, "#2b1a10");
