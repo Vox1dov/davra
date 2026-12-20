@@ -42,7 +42,7 @@
       cancel: "Bekor qilish", play_bot: "🤖 Bot bilan o'ynash", opp_found: "RAQIB TOPILDI", starting: "O'yin boshlanmoqda",
       with_you: "Siz", vs_friends: "Do'st bilan yoki bot bilan",
       s_effects: "Ovoz effektlari", s_music: "Fon musiqasi", s_music_d: "Menyuda yengil musiqa, o'yin paytida o'chadi", s_vibe: "Vibratsiya",
-      s_board: "Taxta rangi", s_lang: "Til", wins: "G'alaba", draws: "Durang", losses: "Mag'lubiyat", history: "O'yinlar tarixi",
+      s_board: "Taxta rangi", s_pcs: "Shashka toshlari", pc_std: "Oddiy", pc_p1: "Klassik", s_lang: "Til", wins: "G'alaba", draws: "Durang", losses: "Mag'lubiyat", history: "O'yinlar tarixi",
       net_lost: "Internet uzildi. Qayta ulanmoqda…", net_retry: "Qayta ulanish", net_back: "Aloqa tiklandi", net_offline: "Internet yo'q. Ulanishni tekshiring",
       load_err: "Ulanib bo'lmadi. Internetni tekshirib, ilovani qayta oching.",
       tagline: "Online telegram o'yinlari", hero_sub: "Do'stlar bilan qiziqarli o'yinlar. Pul yo'q, faqat o'yin va kulgi.",
@@ -202,7 +202,7 @@
       cancel: "Отмена", play_bot: "🤖 Играть с ботом", opp_found: "СОПЕРНИК НАЙДЕН", starting: "Игра начинается",
       with_you: "Вы", vs_friends: "С другом или с ботом",
       s_effects: "Звуковые эффекты", s_music: "Фоновая музыка", s_music_d: "Лёгкая музыка в меню, в игре выключается", s_vibe: "Вибрация",
-      s_board: "Цвет доски", s_lang: "Язык", wins: "Победы", draws: "Ничьи", losses: "Поражения", history: "История игр",
+      s_board: "Цвет доски", s_pcs: "Шашки", pc_std: "Обычные", pc_p1: "Классика", s_lang: "Язык", wins: "Победы", draws: "Ничьи", losses: "Поражения", history: "История игр",
       net_lost: "Нет связи. Переподключаемся…", net_retry: "Повторить", net_back: "Связь восстановлена", net_offline: "Нет интернета. Проверьте подключение",
       load_err: "Не удалось подключиться. Проверьте интернет и откройте приложение заново.",
       tagline: "Онлайн-игры в Telegram", hero_sub: "Интересные игры с друзьями. Без денег, только игра и веселье.",
@@ -355,6 +355,7 @@
   };
 
   // ---------------- holat ----------------
+  const PCS = ["std", "p1"]; // shashka tosh to'plamlari (rasmlar: /static/checkers/<nom>_{w,b,kw,kb}.webp)
   const S = {
     lang: localStorage.getItem("lang") || "uz",
     theme: "dark",
@@ -363,6 +364,7 @@
     vol: Math.max(0, Math.min(1, parseFloat(localStorage.getItem("vol") || "0.8"))),
     quick: { game: localStorage.getItem("quickGame") || "durak" },
     boardStyle: localStorage.getItem("board") || "green",
+    pcStyle: localStorage.getItem("pcs") || "std",
     sound: localStorage.getItem("sound") !== "0",
     tab: "home",
     me: null, record: null, botUsername: "",
@@ -689,6 +691,7 @@
     root.classList.toggle("board-blue", S.boardStyle === "blue");
     root.classList.toggle("board-marble", S.boardStyle === "marble");
     root.classList.toggle("board-rishton", S.boardStyle === "rishton");
+    PCS.forEach((x) => root.classList.toggle("pcs-" + x, S.pcStyle === x && x !== "std"));
     if (tg && tg.setHeaderColor) {
       try { tg.setHeaderColor("#0a0b0d"); tg.setBackgroundColor("#0a0b0d"); tg.setBottomBarColor && tg.setBottomBarColor("#0a0b0d"); } catch (e) {}
     }
@@ -1357,6 +1360,8 @@
           <div class="seg" id="set-lang"><button data-v="uz" class="${S.lang === "uz" ? "on" : ""}">O'zbekcha</button><button data-v="ru" class="${S.lang === "ru" ? "on" : ""}">Русский</button></div></div>
         <div class="li" style="flex-wrap:wrap"><span class="ico">${SET_ICO.board}</span><span class="t grow">${T("s_board")}</span>
           <div class="bpicks" id="set-board">${["green", "wood", "marble", "rishton", "blue"].map((b) => `<button data-v="${b}" class="bpick ${S.boardStyle === b ? "on" : ""}"><i class="bmini bm-${b}"><b class="l"></b><b class="d"></b><b class="d"></b><b class="l"></b></i><span>${T("b_" + b)}</span></button>`).join("")}</div></div>
+        <div class="li" style="flex-wrap:wrap"><span class="ico">${SET_ICO.board}</span><span class="t grow">${T("s_pcs")}</span>
+          <div class="bpicks" id="set-pcs">${PCS.map((x) => `<button data-v="${x}" class="bpick ${S.pcStyle === x ? "on" : ""}"><i class="pmini pcs-${x}"><span class="piece w"></span><span class="piece b"></span></i><span>${T("pc_" + x)}</span></button>`).join("")}</div></div>
         ${S.botUsername ? `<div class="li" data-act id="write-admin" style="cursor:pointer"><span class="ico">${SET_ICO.msg}</span><span class="t grow">${T("write_admin")}</span>${ICON.chev}</div>` : ""}
       </div>`;
 
@@ -1365,6 +1370,7 @@
       api("/me/settings", { method: "POST", body: { lang: S.lang } }).catch(() => {});
       applyTheme(); drawAccount();
     }));
+    view.querySelectorAll("#set-pcs button").forEach((b) => (b.onclick = () => { S.pcStyle = b.dataset.v; localStorage.setItem("pcs", S.pcStyle); applyTheme(); drawAccount(); haptic(); }));
     view.querySelectorAll("#set-board button").forEach((b) => (b.onclick = () => { S.boardStyle = b.dataset.v; localStorage.setItem("board", S.boardStyle); applyTheme(); drawAccount(); }));
     $("#set-sound").onclick = () => { S.sound = !S.sound; localStorage.setItem("sound", S.sound ? "1" : "0"); drawAccount(); Music.update(); if (S.sound) sfx("notify"); };
     $("#set-vol").oninput = (e) => { S.vol = e.target.value / 100; localStorage.setItem("vol", S.vol); if (master) master.gain.value = S.vol; };
