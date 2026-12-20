@@ -105,8 +105,10 @@ async def stats(user: dict = Depends(current_user)):
 
 
 @router.get("/leaderboard")
-async def leaderboard(period: str = "today", user: dict = Depends(current_user)):
-    rows = await db.leaderboard("today" if period == "today" else "all")
+async def leaderboard(period: str = "today", game: str = "", user: dict = Depends(current_user)):
+    period = period if period in ("today", "week", "all") else "today"
+    game = game if game in ("shashka", "chess", "bura", "k108", "durak", "domino", "pool") else None
+    rows = await db.leaderboard(period, game=game)
     my_place = next((i + 1 for i, r in enumerate(rows) if r["id"] == user["id"]), None)
     return {"rows": rows, "my_place": my_place}
 
@@ -212,10 +214,14 @@ async def room_socket(ws: WebSocket, code: str):
             msg = await ws.receive_json()
             if not isinstance(msg, dict):
                 continue
+            kind = msg.get("type")
+            if kind == "aim":  # nishon harakati: alohida cheklov, umumiy limitga kirmaydi
+                if rate_ok(f"aim{uid}", 16, 4):
+                    await manager.pool_aim(room, uid, msg)
+                continue
             if not rate_ok(f"ws{uid}", 40, 5):
                 await ws.send_json({"type": "error", "message": "Juda tez. Biroz kuting"})
                 continue
-            kind = msg.get("type")
             try:
                 if kind == "move":
                     await manager.move(room.code, uid, msg.get("path") or [])
@@ -228,6 +234,8 @@ async def room_socket(ws: WebSocket, code: str):
                     await manager.chess_draw(room.code, uid, str(msg.get("action", "")))
                 elif kind == "resign":
                     await manager.resign(room.code, uid)
+                elif kind == "pool":
+                    await manager.pool_action(room.code, uid, msg.get("shot") or {})
                 elif kind == "react":
                     if rate_ok(f"react{uid}", 3, 4):
                         await manager.react(room, uid, str(msg.get("emoji", "")))

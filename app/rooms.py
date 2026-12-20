@@ -14,9 +14,9 @@ from typing import Awaitable, Callable
 
 from fastapi import WebSocket
 
-from . import bura, checkers, chess, db, domino, durak, k108
+from . import bura, checkers, chess, db, domino, durak, k108, pool
 
-CARD_GAMES = {"bura": bura, "k108": k108, "durak": durak, "domino": domino}
+CARD_GAMES = {"bura": bura, "k108": k108, "durak": durak, "domino": domino, "pool": pool}
 
 log = logging.getLogger("davra.rooms")
 
@@ -28,8 +28,8 @@ REACTIONS = ("👍", "😂", "😮", "😡", "🔥", "👏", "🤝", "😢")
 
 # Navbat uchun vaqt (soniya). Vaqt tugasa harakat avtomatik qilinadi,
 # ketma-ket AFK_LIMIT marta tugasa o'yinchi mag'lub bo'ladi. Bot bilan o'yinda taymer yo'q.
-TURN_LIMIT = {"shashka": 120, "chess": 180, "bura": 45, "k108": 40, "durak": 40, "domino": 40}
-AFK_LIMIT = {"shashka": 2, "chess": 2, "bura": 2, "k108": 2, "durak": 2, "domino": 2}
+TURN_LIMIT = {"shashka": 120, "chess": 180, "bura": 45, "k108": 40, "durak": 40, "domino": 40, "pool": 45}
+AFK_LIMIT = {"shashka": 2, "chess": 2, "bura": 2, "k108": 2, "durak": 2, "domino": 2, "pool": 2}
 
 # main.py tomonidan o'rnatiladi: (user_id, room_code, game) -> navbat xabari
 Notifier = Callable[[int, str, str], Awaitable[None]]
@@ -75,6 +75,7 @@ class Room:
     turn_key: tuple | None = None
     turn_deadline: float | None = None  # time.time() bo'yicha
     afk: dict = field(default_factory=dict)  # user_id -> ketma-ket vaqt tugashlari
+    tournament: str | None = None  # turnir uchrashuvi bo'lsa — turnir ID si
 
     # saqlashda WebSocket, qulf va fon vazifalari tushib qoladi
     _TRANSIENT = ("sockets", "lock", "clock_task")
@@ -111,7 +112,7 @@ class Room:
             return durak.FORMATS[self.fmt]
         if self.game_type == "domino":
             return domino.FORMATS[self.fmt]
-        return 2
+        return 2  # pool, shaxmat, shashka
 
     def turn_player(self) -> Player | None:
         if not self.game or self.status != "playing":
@@ -182,6 +183,8 @@ class RoomManager:
         self.announcer: Announcer | None = None
         self._dirty: set[str] = set()
         self._deleted: set[str] = set()
+        # o'yin tugaganda chaqiriladi (masalan, turnir keyingi bosqichga o'tkazadi)
+        self.finish_hooks: list[Callable[["Room"], Awaitable[None]]] = []
 
     # ---------- yaratish va qo'shilish ----------
 
@@ -194,7 +197,7 @@ class RoomManager:
     async def create(self, user: dict, game_type: str = "shashka", vs_bot: bool = False,
                      level: str = "medium", visibility: str = "private",
                      fmt: str = "1v1", rules: dict | None = None) -> Room:
-        if game_type not in ("shashka", "chess", "bura", "k108", "durak", "domino"):
+        if game_type not in ("shashka", "chess", "bura", "k108", "durak", "domino", "pool"):
             raise RoomError("Bu o'yin hali tayyor emas")
         mod = CARD_GAMES.get(game_type)
         if not mod or fmt not in mod.FORMATS or vs_bot:
@@ -313,7 +316,7 @@ class RoomManager:
             me = room.player(user_id)
             if me:
                 room.afk.pop(user_id, None)
-            if not me or room.status != "playing" or room.game_type not in CARD_GAMES:
+            if not me or room.status != "playing" or room.game_type not in CARD_GAMES or room.game_type == "pool":
                 raise RoomError("Hozir yurish mumkin emas")
             try:
                 if room.game_type == "bura":
@@ -334,6 +337,49 @@ class RoomManager:
         await self._maybe_notify(room)
         if self._bot_to_move(room):
             asyncio.create_task(self._safe(self._bot_turn(room)))
+
+    async def pool_action(self, code: str, user_id: int, shot: dict) -> None:
+        """Bilyard zarbasi: fizika fon oqimida hisoblanadi, qulf takroriy zarbalarni to'sadi."""
+        room = self.get(code)
+        if not isinstance(shot, dict):
+            raise RoomError("Noto'g'ri zarba")
+        async with room.lock:
+            me = room.player(user_id)
+            if me:
+                room.afk.pop(user_id, None)
+            if not me or room.status != "playing" or room.game_type != "pool":
+                raise RoomError("Hozir zarba berib bo'lmaydi")
+            try:
+                await asyncio.to_thread(room.game.action, me.seat, "shot", shot)
+            except ValueError as e:
+                raise RoomError(str(e))
+            await self._after_move(room)
+        await self.broadcast(room)
+        await self._maybe_notify(room)
+        if self._bot_to_move(room):
+            asyncio.create_task(self._safe(self._bot_turn(room)))
+
+    async def pool_aim(self, room: Room, user_id: int, data: dict):
+        """Raqib nishonni real vaqtda ko'rsin (saqlanmaydi)."""
+        me = room.player(user_id)
+        if not me or room.game_type != "pool" or room.status != "playing" or room.game.turn != me.seat:
+            return
+        try:
+            msg = {"type": "aim", "seat": me.seat, "ax": round(float(data.get("ax", 0)), 4),
+                   "ay": round(float(data.get("ay", 0)), 4), "power": round(min(max(float(data.get("power", 0)), 0), 1), 3)}
+            cue = data.get("cue")
+            if isinstance(cue, list) and len(cue) >= 2:
+                msg["cue"] = [round(float(cue[0]), 4), round(float(cue[1]), 4)]
+        except (TypeError, ValueError):
+            return
+        for uid, socks in list(room.sockets.items()):
+            if uid == user_id:
+                continue
+            for ws in list(socks):
+                try:
+                    await ws.send_json(msg)
+                except Exception:
+                    socks.discard(ws)
 
     def _bot_to_move(self, room: Room) -> bool:
         tp = room.turn_player()
@@ -502,7 +548,11 @@ class RoomManager:
 
     async def _card_bot_turn(self, room: Room):
         while True:
-            await asyncio.sleep(1.1)
+            delay = 1.1
+            if room.game_type == "pool" and room.game:
+                # zarba animatsiyasi tugashini kutamiz, keyin bot "nishonga oladi"
+                delay = max(1.0, room.game.anim_until - time.time() + 1.2)
+            await asyncio.sleep(delay)
             async with room.lock:
                 tp = room.turn_player()
                 if not tp or not tp.is_bot:
@@ -530,6 +580,8 @@ class RoomManager:
         await self._finish(room, resigned)
         if room.result is not None:
             room.result["timeout"] = timeout
+        for hook in self.finish_hooks:
+            asyncio.create_task(self._safe(hook(room)))
 
     async def _finish(self, room: Room, resigned: str | None):
         game = room.game
@@ -541,6 +593,8 @@ class RoomManager:
             return await self._after_durak(room, resigned)
         if room.game_type == "domino":
             return await self._after_domino(room, resigned)
+        if room.game_type == "pool":
+            return await self._after_pool(room, resigned)
         room.status = "finished"
         room.finished_at = time.time()
         players_out = []
@@ -654,6 +708,28 @@ class RoomManager:
         except Exception:
             log.exception("O'yin natijasini saqlab bo'lmadi")
 
+    async def _after_pool(self, room: Room, resigned: str | None):
+        game: pool.Game = room.game
+        room.status = "finished"
+        room.finished_at = time.time()
+        win = game.win_seat
+        deltas = {}
+        if not room.vs_bot and win is not None:
+            deltas = await self._elo(list(room.players), 1.0 if win == 0 else 0.0)
+        players_out = []
+        for p in room.players:
+            g = game.groups[p.seat]
+            potted = 7 - len(game.remaining(p.seat)) if g else 0
+            players_out.append({"user_id": p.user_id, "name": p.name, "is_bot": p.is_bot,
+                                "score": potted, "result": "win" if p.seat == win else "loss",
+                                "rating_delta": deltas.get(p.user_id, 0)})
+        room.result = {"winner": "done", "seat": win, "reason": game.reason, "resigned": resigned,
+                       "players": players_out}
+        try:
+            await db.save_game(room.game_type, room.code, room.vs_bot, game.move_count, players_out)
+        except Exception:
+            log.exception("O'yin natijasini saqlab bo'lmadi")
+
     async def _elo(self, pair: list[Player], score_a: float) -> dict[int, int]:
         a, b = pair
         ua, ub = await db.get_user(a.user_id), await db.get_user(b.user_id)
@@ -720,7 +796,9 @@ class RoomManager:
         key = (room.game.move_count, tp.user_id)
         if key != room.turn_key:
             room.turn_key = key
-            room.turn_deadline = time.time() + limit
+            # bilyardda sharlar harakati tugagandan keyin vaqt hisoblanadi
+            extra = max(0.0, getattr(room.game, "anim_until", 0) - time.time()) if room.game_type == "pool" else 0
+            room.turn_deadline = time.time() + limit + extra
 
     async def tick(self):
         """Har soniyada: vaqti tugagan navbatlarni topadi."""
@@ -753,7 +831,9 @@ class RoomManager:
         """O'yinchi o'rniga eng oddiy harakat (vaqt tugaganda)."""
         g = room.game
         gt = room.game_type
-        if gt == "domino":
+        if gt == "pool":
+            g.action(tp.seat, "timeout")  # vaqt tugadi: foul, raqibga erkin shar
+        elif gt == "domino":
             g.action(tp.seat, *domino.bot_action(g, tp.seat, "medium" if g.legal(tp.seat) else "easy"))
         elif gt == "durak":
             ph = g.phase()

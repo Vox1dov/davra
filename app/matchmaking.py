@@ -12,7 +12,7 @@ from .rooms import RoomError, RoomManager
 
 log = logging.getLogger("davra.match")
 
-QUICK_GAMES = ("durak", "domino", "chess", "shashka", "bura", "k108")
+QUICK_GAMES = ("durak", "domino", "pool", "chess", "shashka", "bura", "k108")
 POLL_TIMEOUT = 10.0  # shuncha soniya so'ramagan o'yinchi navbatdan chiqariladi
 ONLINE_WINDOW = 90.0
 

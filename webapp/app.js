@@ -70,6 +70,23 @@
       dm_fish: "Baliq: yo'l yopildi, kam ochko yutdi", dm_domino_by: "{name} toshlarini tugatdi", dm_win: "G'alaba! 🎉", dm_lose: "Mag'lubiyat", dm_draw_res: "Durang",
       dm_share: "Natijani ulashish", dm_look: "Taxtani ko'rish", dm_exit_q: "O'yindan chiqasizmi? Siz (va jamoangiz) mag'lub hisoblanasiz.",
       dm_share_win: "DAVRA'da {g} o'yinida {a}:{b} hisobida yutdim! 🏆 Sen ham kuchingni sinab ko'r:", dm_share_lose: "DAVRA'da {g} o'ynadim, hisob {a}:{b}. Qasos olishga yordam ber:", dm_share_draw: "DAVRA'da {g}: {a}:{b} durang! Sen ham qo'shil:",
+      g_pool: "Bilyard", g_pool_d: "8 Ball Pool: 15 ta shar, solid va striped. O'z guruhingizni tushirib, oxirida 8-sharni tushirgan yutadi.", gs_pool: "8 Ball · 1 ga 1",
+      pl_call8: "8-shar uchun cho'ntak e'lon qilinsin", pl_call8_d: "8-shar e'lon qilinmagan cho'ntakka tushsa — mag'lubiyat.",
+      pl_rerack: "8-shar break'da tushdi — sharlar qayta teriladi", pl_foul_scratch: "Foul: oq shar tushdi", pl_foul_no_hit: "Foul: hech bir sharga tegilmadi",
+      pl_foul_wrong_first: "Foul: avval o'z sharingizga tegish kerak", pl_foul_no_rail: "Foul: zarbadan keyin hech bir shar bortga tegmadi", pl_foul_timeout: "Foul: vaqt tugadi",
+      pl_bih: "{name} — erkin shar", pl_assigned: "{name}: {g}", pl_solids: "Solid (1–7)", pl_stripes: "Striped (9–15)", pl_cont: "{name} davom etadi",
+      pl_bad_place: "Oq sharni bu yerga qo'yib bo'lmaydi", pl_open: "Ochiq stol", pl_shot: "{n}-zarba",
+      pl_h_break: "Break: oq sharni chiziq ortida suring, nishon oling va kuchni torting", pl_h_bih: "Erkin shar: oq sharni istalgan joyga suring",
+      pl_h_eight: "8-shar: cho'ntakni tanlang (cho'ntakni bosing)", pl_h_aim: "Stolni bosing yoki suring — nishon; pastda kuchni o'ngga torting", pl_h_wait: "{name} zarba bermoqda…",
+      pl_fine: "◀ aniq nishon ▶", pl_pull: "Kuch: o'ngga torting →", pl_spin_hint: "Oq sharning qayeriga urish: yuqori — oldinga, past — orqaga",
+      pl_exit_q: "O'yindan chiqasizmi? Sizga mag'lubiyat yoziladi.",
+      pl_r_eight_you: "8-sharni to'g'ri tushirdingiz", pl_r_eight_opp: "Raqib 8-sharni tushirdi",
+      pl_r_eight_early_you: "8-shar vaqtidan oldin tushdi", pl_r_eight_early_opp: "Raqib 8-sharni vaqtidan oldin tushirdi",
+      pl_r_eight_foul_you: "8-shar foul bilan tushdi", pl_r_eight_foul_opp: "Raqib 8-sharni foul bilan tushirdi",
+      pl_r_eight_pocket_you: "8-shar e'lon qilinmagan cho'ntakka tushdi", pl_r_eight_pocket_opp: "Raqibning 8-shari boshqa cho'ntakka tushdi",
+      pl_potted_lbl: "tushirilgan sharlar", pl_shots: "{n} zarba", pl_look: "Stolni ko'rish",
+      pl_share_win: "DAVRA'da bilyard (8 Ball Pool) o'ynab yutdim! 🎱🏆 Sen ham kuchingni sinab ko'r:", pl_share_lose: "DAVRA'da bilyard (8 Ball Pool) o'ynadim 🎱 Qasos olishga yordam ber:",
+      week: "Hafta", lb_all_games: "Hammasi", lb_wl: "{w} G · {l} M · {p}%",
       g_durak: "Durak", g_durak_d: "Oddiy durak: 2–6 kishi, har kim o'zi uchun. Oxirida kartasi qolgan durak bo'ladi.",
       d_perevod: "Perevod (o'tkazish)", d_perevod_d: "Himoyachi bir xil qiymatli karta qo'yib hujumni keyingi o'yinchiga o'tkaza oladi",
       d_bot_hint: "1 ga 1, kompyuterga qarshi. Natijalar do'stlar bilan o'yinlar statistikasiga qo'shilmaydi.",
@@ -212,6 +229,23 @@
       dm_fish: "Рыба: ходов нет, победили меньшие очки", dm_domino_by: "{name} выложил все кости", dm_win: "Победа! 🎉", dm_lose: "Поражение", dm_draw_res: "Ничья",
       dm_share: "Поделиться результатом", dm_look: "Посмотреть стол", dm_exit_q: "Выйти из игры? Вам (и команде) засчитается поражение.",
       dm_share_win: "Выиграл в {g} в DAVRA со счётом {a}:{b}! 🏆 Попробуй и ты:", dm_share_lose: "Сыграл в {g} в DAVRA, счёт {a}:{b}. Помоги отыграться:", dm_share_draw: "{g} в DAVRA: ничья {a}:{b}! Присоединяйся:",
+      g_pool: "Бильярд", g_pool_d: "8 Ball Pool: 15 шаров, сплошные и полосатые. Забей свою группу и последним — шар 8.", gs_pool: "8 Ball · 1 на 1",
+      pl_call8: "Заказывать лузу для шара 8", pl_call8_d: "Если 8 упадёт не в заказанную лузу — поражение.",
+      pl_rerack: "Шар 8 упал на разбое — расстановка заново", pl_foul_scratch: "Фол: биток в лузе", pl_foul_no_hit: "Фол: ни один шар не задет",
+      pl_foul_wrong_first: "Фол: сначала нужно задеть свой шар", pl_foul_no_rail: "Фол: после удара ни один шар не коснулся борта", pl_foul_timeout: "Фол: время вышло",
+      pl_bih: "{name} — шар с руки", pl_assigned: "{name}: {g}", pl_solids: "Сплошные (1–7)", pl_stripes: "Полосатые (9–15)", pl_cont: "{name} продолжает",
+      pl_bad_place: "Сюда нельзя поставить биток", pl_open: "Стол открыт", pl_shot: "Удар {n}",
+      pl_h_break: "Разбой: двигайте биток за линией, цельтесь и тяните силу", pl_h_bih: "Шар с руки: передвиньте биток куда угодно",
+      pl_h_eight: "Шар 8: выберите лузу (нажмите на лузу)", pl_h_aim: "Нажмите или ведите по столу — прицел; внизу тяните силу вправо", pl_h_wait: "{name} бьёт…",
+      pl_fine: "◀ точный прицел ▶", pl_pull: "Сила: тяните вправо →", pl_spin_hint: "Куда бить по битку: верх — накат, низ — оттяжка",
+      pl_exit_q: "Выйти из игры? Вам засчитается поражение.",
+      pl_r_eight_you: "Вы правильно забили шар 8", pl_r_eight_opp: "Соперник забил шар 8",
+      pl_r_eight_early_you: "Шар 8 забит раньше времени", pl_r_eight_early_opp: "Соперник забил шар 8 раньше времени",
+      pl_r_eight_foul_you: "Шар 8 забит с фолом", pl_r_eight_foul_opp: "Соперник забил шар 8 с фолом",
+      pl_r_eight_pocket_you: "Шар 8 упал не в заказанную лузу", pl_r_eight_pocket_opp: "Шар 8 соперника упал не в ту лузу",
+      pl_potted_lbl: "забитые шары", pl_shots: "{n} ударов", pl_look: "Посмотреть стол",
+      pl_share_win: "Выиграл в бильярд (8 Ball Pool) в DAVRA! 🎱🏆 Попробуй и ты:", pl_share_lose: "Сыграл в бильярд (8 Ball Pool) в DAVRA 🎱 Помоги отыграться:",
+      week: "Неделя", lb_all_games: "Все", lb_wl: "{w} П · {l} Пр · {p}%",
       g_durak: "Дурак", g_durak_d: "Обычный дурак: 2–6 игроков, каждый сам за себя. Кто остался с картами — дурак.",
       d_perevod: "Переводной", d_perevod_d: "Защитник может перевести атаку на следующего, положив карту того же достоинства",
       d_bot_hint: "1 на 1 против компьютера. Результаты не идут в статистику игр с друзьями.",
@@ -317,6 +351,7 @@
       chess: { time: "10+0", color: "random" },
       durak: { perevod: false },
       domino: { variant: "draw", target: 0 },
+      pool: { call8: true },
     },
     seenRound: null,
     lbPeriod: "today",
@@ -616,13 +651,14 @@
     chess: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 3h6l-1 3 3 2-1 4h2v3H6v-3h2L7 8l3-2z"/><rect x="5" y="17" width="14" height="4" rx="1"/></svg>`,
     shashka: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/></svg>`,
     bura: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="5" width="11" height="15" rx="2"/><path d="M9 3.5l9 2.4a2 2 0 0 1 1.4 2.4L16.6 19"/></svg>`,
+    pool: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10.5" r="3.6" fill="currentColor" stroke="none" opacity=".25"/><circle cx="12" cy="10.5" r="3.6"/><path d="M12 8.6v3.8" stroke-linecap="round"/></svg>`,
     k108: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M8 9v6M11.5 9h3v6h-3zM11.5 12h3" stroke-linecap="round"/></svg>`,
     star: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z"/></svg>`,
     play: `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>`,
     chev: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>`,
   };
-  const GAMES = ["durak", "domino", "chess", "shashka", "bura", "k108"];
-  const QUICK = [{ game: "durak" }, { game: "domino" }, { game: "chess", time: "10+0" }, { game: "shashka" }, { game: "bura" }, { game: "k108" }];
+  const GAMES = ["durak", "pool", "domino", "chess", "shashka", "bura", "k108"];
+  const QUICK = [{ game: "durak" }, { game: "pool" }, { game: "domino" }, { game: "chess", time: "10+0" }, { game: "shashka" }, { game: "bura" }, { game: "k108" }];
   const CARD_SET = new Set(["bura", "k108", "durak", "domino"]);
   // eski nom: karta sahifasidagi ro'yxat
   const GAMES_OLD = GAMES;
@@ -651,6 +687,10 @@
     domino: `<g transform="rotate(14 80 64)"><rect x="54" y="14" width="50" height="98" rx="10" fill="#f4f1e8"/><rect x="54" y="14" width="50" height="98" rx="10" fill="none" stroke="#d6a84e" stroke-width="1.5"/><path d="M60 63h38" stroke="#bdb39c" stroke-width="2"/><g fill="#16181c"><circle cx="66" cy="26" r="4.5"/><circle cx="79" cy="38.5" r="4.5"/><circle cx="92" cy="51" r="4.5"/><circle cx="66" cy="76" r="4.5"/><circle cx="92" cy="76" r="4.5"/><circle cx="66" cy="99" r="4.5"/><circle cx="92" cy="99" r="4.5"/></g></g><g transform="rotate(-10 40 90)" opacity=".85"><rect x="14" y="62" width="40" height="78" rx="8" fill="#2a2d33" stroke="#d6a84e" stroke-width="1.5"/><path d="M18 101h32" stroke="#d6a84e" stroke-width="1.5" opacity=".6"/><g fill="#f0cd7d"><circle cx="34" cy="81" r="4"/><circle cx="24" cy="112" r="3.6"/><circle cx="44" cy="130" r="3.6"/></g></g>`,
     bura: CARDS_ART("10", "", SPADE, false),
     k108: CARDS_ART("Q", "", SPADE, false),
+    pool: `<defs><radialGradient id="h8" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#5a5a5a"/><stop offset=".35" stop-color="#151515"/><stop offset="1" stop-color="#000"/></radialGradient><radialGradient id="hY" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffe9a0"/><stop offset=".4" stop-color="#e8b52a"/><stop offset="1" stop-color="#8a6510"/></radialGradient><radialGradient id="hW" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#ece8dc"/><stop offset="1" stop-color="#a9a496"/></radialGradient></defs>
+      <circle cx="30" cy="104" r="19" fill="url(#hW)"/><circle cx="104" cy="96" r="22" fill="url(#hY)"/><circle cx="104" cy="96" r="9.5" fill="#fbfaf4"/><text x="104" y="100.5" font-size="12" font-weight="800" text-anchor="middle" fill="#111" font-family="Inter,sans-serif">1</text>
+      <circle cx="70" cy="52" r="34" fill="url(#h8)"/><circle cx="68" cy="47" r="14" fill="#fbfaf4"/><text x="68" y="54" font-size="19" font-weight="800" text-anchor="middle" fill="#111" font-family="Inter,sans-serif">8</text>
+      <path d="M2 140 L44 112" stroke="#d6a84e" stroke-width="4" stroke-linecap="round"/>`,
     chess: `<g transform="translate(38 10) scale(.82)" stroke="#d6a84e" stroke-width="1.8"><defs><linearGradient id="hk" x1="0" x2="1"><stop offset="0" stop-color="#40444c"/><stop offset=".5" stop-color="#1d2026"/><stop offset="1" stop-color="#0d0e11"/></linearGradient></defs><g fill="url(#hk)"><path d="M46 6h8v8h8v8h-8v8h-8v-8h-8v-8h8z"/><path d="M28 52c0-14 10-22 22-22s22 8 22 22c0 7-4 12-8 15H36c-4-3-8-8-8-15z"/><path d="M36 70h28l6 48H30z"/><rect x="24" y="118" width="52" height="10" rx="3"/><rect x="16" y="128" width="68" height="14" rx="5"/></g></g>`,
     shashka: `<g transform="translate(-8 14) scale(.92)"><ellipse cx="78" cy="104" rx="40" ry="12" fill="#000" opacity=".35"/><g transform="translate(0 0)"><ellipse cx="74" cy="92" rx="38" ry="13" fill="#b5ad98"/><rect x="36" y="78" width="76" height="14" fill="#cfc8b6"/><ellipse cx="74" cy="78" rx="38" ry="13" fill="#f4f1e8"/><ellipse cx="74" cy="78" rx="24" ry="8" fill="none" stroke="#c9c1ad" stroke-width="2"/></g><g transform="translate(18 -34)"><ellipse cx="74" cy="92" rx="38" ry="13" fill="#000"/><rect x="36" y="78" width="76" height="14" fill="#151618"/><ellipse cx="74" cy="78" rx="38" ry="13" fill="#2f3136"/><ellipse cx="74" cy="78" rx="24" ry="8" fill="none" stroke="#d6a84e" stroke-width="2"/></g></g>`,
   };
@@ -816,7 +856,7 @@
     }, 550);
   }
 
-  const FORMATS = { shashka: ["1v1"], chess: ["1v1"], bura: ["1v1", "3p", "2v2", "222"], k108: ["1v1", "3p", "4p", "5p", "6p"], durak: ["1v1", "3p", "4p", "5p", "6p"], domino: ["1v1", "2v2"] };
+  const FORMATS = { shashka: ["1v1"], chess: ["1v1"], pool: ["1v1"], bura: ["1v1", "3p", "2v2", "222"], k108: ["1v1", "3p", "4p", "5p", "6p"], durak: ["1v1", "3p", "4p", "5p", "6p"], domino: ["1v1", "2v2"] };
   const CARD_GAMES = [{ id: "bura", ready: true, sample: ["KD", "7S"] }, { id: "k108", ready: true, sample: ["QS", "AH"] }, { id: "durak", ready: true, sample: ["AS", "KH"] }];
   function renderCards() {
     view.innerHTML = `
@@ -844,7 +884,8 @@
     const isK = c.game === "k108";
     const isD = c.game === "durak";
     const isDm = c.game === "domino";
-    const isCard = isBura || isK || isD || isDm;
+    const isPl = c.game === "pool";
+    const isCard = isBura || isK || isD || isDm || isPl;
     const fmts = FORMATS[c.game].concat(["bot"]);
     const curFmt = c.vs_bot ? "bot" : c.fmt;
     const rl = S.rulesBy[c.game] || {};
@@ -893,6 +934,9 @@
           ${sel("over", "r_over", "", [["most", T("over_most")], ["all", T("over_all")]])}
           ${sel("next", "r_next", "", [["taker", T("nx_taker")], ["rotate", T("nx_rotate")], ["random", T("nx_random")]])}
         </div>` : ""}
+      ${isPl ? `
+        <h2>${T("rules")}</h2>
+        <div class="card rules-card">${sw("call8", "pl_call8", "pl_call8_d")}</div>` : ""}
       ${isDm ? `
         <h2>${T("rules")}</h2>
         <div class="card rules-card">
@@ -976,7 +1020,7 @@
         </div>`).join("") : `<div class="empty">${T("no_rooms")}</div>`;
       $("#open").innerHTML = open.length ? open.map((r) => `
         <button class="card room-item" data-join="${r.code}" style="width:100%;border:0;text-align:left">
-          <div class="grow"><b>${T("g_" + r.game)}</b> <span class="muted small">· ${r.game === "bura" || r.game === "k108" || r.game === "durak" || r.game === "domino" ? T("f_" + r.fmt) : T("one_v_one")}${r.game === "chess" && r.time ? " · " + T("tc_" + r.time) : ""}</span></div>
+          <div class="grow"><b>${T("g_" + r.game)}</b> <span class="muted small">· ${r.game === "bura" || r.game === "k108" || r.game === "durak" || r.game === "domino" || r.game === "pool" ? T("f_" + r.fmt) : T("one_v_one")}${r.game === "chess" && r.time ? " · " + T("tc_" + r.time) : ""}</span></div>
           <span class="muted small">${esc(r.owner_name)}</span>
           <span class="pill ok">${r.players_count}/${r.capacity}</span>
         </button>`).join("") : `<div class="card empty">${T("no_open")}</div>`;
@@ -1000,22 +1044,28 @@
   // ---------------- reyting ----------------
   async function renderRating() {
     view.innerHTML = `<h1>${T("rating")}</h1>
-      <div class="seg" id="lb-seg" style="display:grid;grid-template-columns:1fr 1fr">
+      <div class="seg" id="lb-seg" style="display:grid;grid-template-columns:1fr 1fr 1fr">
         <button data-v="today" class="${S.lbPeriod === "today" ? "on" : ""}">${T("today")}</button>
+        <button data-v="week" class="${S.lbPeriod === "week" ? "on" : ""}">${T("week")}</button>
         <button data-v="all" class="${S.lbPeriod === "all" ? "on" : ""}">${T("overall")}</button>
-      </div><div id="lb"><div class="empty">…</div></div>`;
+      </div>
+      <div class="qsel lb-games" id="lb-games">${["", ...GAMES].map((g) => `<button data-g="${g}" class="${(S.lbGame || "") === g ? "on" : ""}">${g ? T("g_" + g) : T("lb_all_games")}</button>`).join("")}</div>
+      <div id="lb"><div class="empty">…</div></div>`;
     view.querySelectorAll("#lb-seg button").forEach((b) => (b.onclick = () => { S.lbPeriod = b.dataset.v; renderRating(); }));
+    view.querySelectorAll("#lb-games button").forEach((b) => (b.onclick = () => { S.lbGame = b.dataset.g; haptic(); renderRating(); }));
     try {
-      const [lb, me] = await Promise.all([api("/leaderboard?period=" + S.lbPeriod), api("/me")]);
+      const [lb, me] = await Promise.all([api(`/leaderboard?period=${S.lbPeriod}&game=${S.lbGame || ""}`), api("/me")]);
       if (S.tab !== "rating" || S.room) return;
       S.me = me.user; S.record = me.record;
       const rows = lb.rows;
-      const pts = (r) => (S.lbPeriod === "today" ? "+" + r.points : r.points);
+      const plus = S.lbPeriod !== "all" || S.lbGame;
+      const pts = (r) => (plus && r.points > 0 ? "+" + r.points : r.points);
+      const wl = (r) => (r.wins != null ? `<span class="small muted" style="margin-left:6px">${T("lb_wl", { w: r.wins, l: r.losses, p: Math.round((100 * r.wins) / Math.max(1, r.wins + r.losses)) })}</span>` : "");
       const name = (r) => [r.first_name, r.last_name].filter(Boolean).join(" ");
       const podium = [rows[1], rows[0], rows[2]].map((r, i) => {
         const place = [2, 1, 3][i];
         if (!r) return `<div class="p p${place}"></div>`;
-        return `<div class="p p${place}">${place === 1 ? "🏆<br>" : ""}${avatarHtml(name(r), r.photo_url)}<div class="nm">${esc(name(r))}</div><div class="stand">${pts(r)}</div></div>`;
+        return `<div class="p p${place}">${place === 1 ? "🏆<br>" : ""}${avatarHtml(name(r), r.photo_url)}<div class="nm">${esc(name(r))}</div>${r.wins != null ? `<div class="small muted">${T("lb_wl", { w: r.wins, l: r.losses, p: Math.round((100 * r.wins) / Math.max(1, r.wins + r.losses)) })}</div>` : ""}<div class="stand">${pts(r)}</div></div>`;
       }).join("");
       const rec = S.record;
       const total = rec.win + rec.draw + rec.loss;
@@ -1029,7 +1079,7 @@
         </div>
         ${rows.length > 3 ? `<h2>${T("best")}</h2><div class="card" style="padding:4px 14px">${rows.slice(3).map((r, i) => `
           <div class="lb-row"><span class="place">${i + 4}</span>${avatarHtml(name(r), r.photo_url)}
-            <span class="grow" style="${r.id === S.me.id ? "font-weight:800" : ""}">${esc(name(r))}</span><span class="pts">${pts(r)}</span></div>`).join("")}</div>` : ""}`;
+            <span class="grow" style="${r.id === S.me.id ? "font-weight:800" : ""}">${esc(name(r))}${wl(r)}</span><span class="pts">${pts(r)}</span></div>`).join("")}</div>` : ""}`;
     } catch (e) { toast(e.message); }
   }
 
@@ -1178,7 +1228,8 @@
       const msg = JSON.parse(ev.data);
       if (S.wsFails) { S.wsFails = 0; netbar(false); toast(T("net_back")); }
       if (msg.type === "room") onRoomUpdate(msg.room);
-      else if (msg.type === "react") onReact(msg);
+      else if (msg.type === "react") { onReact(msg); if (S.room && S.room.game === "pool") renderPool(); }
+      else if (msg.type === "aim") plOnAim(msg);
       else if (msg.type === "error") { toast(msg.message === "auth" ? T("open_in_tg") : msg.message); S.selected = []; }
     };
     ws.onclose = () => {
@@ -1226,6 +1277,7 @@
     if (room.game === "k108") return onK108Update(room);
     if (room.game === "durak") return onDurakUpdate(room);
     if (room.game === "domino") return onDominoUpdate(room);
+    if (room.game === "pool") return onPoolUpdate(room);
     if (room.game === "chess") return onChessUpdate(room);
     const prev = S.room;
     const prevMoves = prev && prev.state ? prev.state.last_move : null;
@@ -1281,6 +1333,7 @@
     if (S.room.game === "k108") return renderK108();
     if (S.room.game === "durak") return renderDurak();
     if (S.room.game === "domino") return renderDomino();
+    if (S.room.game === "pool") return renderPool();
     if (S.room.game === "chess") return renderChess();
     const r = S.room;
     const me = r.players.find((p) => p.color === r.you);
@@ -1501,7 +1554,7 @@
       }).join("");
       const isOwner = S.me && r.players.length && r.players[0].user_id === S.me.id && r.seat === 0;
       view.innerHTML = head + `<div class="card waiting-box">
-        <div style="font-size:42px">${r.game === "domino" ? `<span style="display:inline-block;width:44px;height:44px;color:var(--accent)">${ICON.domino}</span>` : "🃏"}</div><h2 style="margin:6px 0">${T("players_n", { n: r.players_count, c: cap })}</h2>
+        <div style="font-size:42px">${r.game === "pool" ? "🎱" : r.game === "domino" ? `<span style="display:inline-block;width:44px;height:44px;color:var(--accent)">${ICON.domino}</span>` : "🃏"}</div><h2 style="margin:6px 0">${T("players_n", { n: r.players_count, c: cap })}</h2>
         <div class="muted">${T("share_code")}</div>
         <div class="big-code">${r.code}</div>
         <div class="stack"><button class="btn" id="invite">${T("invite")}</button>
@@ -2396,6 +2449,841 @@
     const el = Math.max(0, Math.floor((Date.now() - r.state.started) / 1000));
     c.textContent = `${Math.floor(el / 60)}:${String(el % 60).padStart(2, "0")}`;
   }, 1000);
+
+  // ---------------- 8 Ball Pool ----------------
+  // Fizika serverda: bu yerda faqat chizish, nishon olish va server yozuvini qayta ko'rsatish.
+  const PB_COL = { 1: "#f2c12e", 2: "#1d4fd8", 3: "#d6262d", 4: "#6b2fb3", 5: "#f2741b", 6: "#138a44", 7: "#7b1d1d", 8: "#121212" };
+  const pbCol = (n) => PB_COL[n > 8 ? n - 8 : n];
+  const PL_RAIL = 0.09;   // yog'och bort qalinligi (metr)
+  // eski iOS: roundRect yo'q bo'lsa oddiy zaxira
+  if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.roundRect) {
+    CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {
+      r = Math.min(r, w / 2, h / 2);
+      this.moveTo(x + r, y); this.arcTo(x + w, y, x + w, y + h, r); this.arcTo(x + w, y + h, x, y + h, r);
+      this.arcTo(x, y + h, x, y, r); this.arcTo(x, y, x + w, y, r); this.closePath();
+    };
+  }
+  const PL_FPS = 30;
+
+  function plS(r) {
+    if (!S.pl || S.pl.code !== r.code) {
+      S.pl = { code: r.code, ax: 1, ay: 0, power: 0, spin: 0, cue: null, pocket: null, pocketManual: false,
+        seen: null, anim: null, phase: {}, opp: null, msg: null, waiting: false, aimFor: null, dirty: true, lastAimSent: 0 };
+    }
+    return S.pl;
+  }
+  const plTable = (st) => st.table;
+  const plMine = (r) => r.status === "playing" && r.state && r.state.turn === r.seat;
+
+  // ---- koordinatalar: dunyo (metr) <-> ekran (px) ----
+  function plGeom(cv, st) {
+    const t = plTable(st);
+    const land = cv.width > cv.height;
+    const dpr = cv._dpr || 1;
+    const Lo = t.L + 2 * PL_RAIL, Wo = t.W + 2 * PL_RAIL;
+    const s = land ? cv.width / dpr / Lo : cv.width / dpr / Wo;
+    return { land, s, t, dpr,
+      // portretda stol tik: "uy" (break joyi) pastda
+      w2s: (x, y) => (land ? [(x + PL_RAIL) * s, (y + PL_RAIL) * s] : [(y + PL_RAIL) * s, (t.L - x + PL_RAIL) * s]),
+      s2w: (px, py) => (land ? [px / s - PL_RAIL, py / s - PL_RAIL] : [t.L - (py / s - PL_RAIL), px / s - PL_RAIL]),
+      v2s: (vx, vy) => (land ? [vx, vy] : [vy, -vx]),
+    };
+  }
+
+  // ---- stol (bir marta chiziladi va keshlanadi) ----
+  function plDrawTable(g, W, H) {
+    const cnv = document.createElement("canvas");
+    cnv.width = W * g.dpr; cnv.height = H * g.dpr;
+    const x = cnv.getContext("2d");
+    x.scale(g.dpr, g.dpr);
+    const { t, s } = g;
+    const P = (wx, wy) => g.w2s(wx, wy);
+    // yog'och ramka
+    const wood = x.createLinearGradient(0, 0, W, H);
+    wood.addColorStop(0, "#4a2b17"); wood.addColorStop(0.5, "#5e3a20"); wood.addColorStop(1, "#3a2010");
+    x.fillStyle = wood;
+    x.beginPath(); x.roundRect(0, 0, W, H, 0.05 * s); x.fill();
+    x.strokeStyle = "rgba(240,205,125,.55)"; x.lineWidth = 1.2;
+    x.beginPath(); x.roundRect(0.012 * s, 0.012 * s, W - 0.024 * s, H - 0.024 * s, 0.04 * s); x.stroke();
+    // marvarid nuqtalar (diamonds)
+    x.fillStyle = "#e9dcc0";
+    for (let k = 1; k < 8; k++) {
+      if (k === 4) continue;
+      const wx = (t.L * k) / 8;
+      [[wx, -PL_RAIL / 2], [wx, t.W + PL_RAIL / 2]].forEach(([a, b]) => { const [px, py] = P(a, b); x.beginPath(); x.arc(px, py, 0.008 * s, 0, 7); x.fill(); });
+    }
+    for (let k = 1; k < 4; k++) {
+      const wy = (t.W * k) / 4;
+      [[-PL_RAIL / 2, wy], [t.L + PL_RAIL / 2, wy]].forEach(([a, b]) => { const [px, py] = P(a, b); x.beginPath(); x.arc(px, py, 0.008 * s, 0, 7); x.fill(); });
+    }
+    // movut
+    const [c0x, c0y] = P(-0.035, -0.035), [c1x, c1y] = P(t.L + 0.035, t.W + 0.035);
+    const cx0 = Math.min(c0x, c1x), cy0 = Math.min(c0y, c1y), cw = Math.abs(c1x - c0x), ch = Math.abs(c1y - c0y);
+    const cloth = x.createRadialGradient(W / 2, H / 2, 10, W / 2, H / 2, Math.max(W, H) * 0.62);
+    cloth.addColorStop(0, "#1f7a52"); cloth.addColorStop(0.7, "#17603f"); cloth.addColorStop(1, "#104730");
+    x.fillStyle = cloth; x.fillRect(cx0, cy0, cw, ch);
+    // mato teksturasi
+    x.globalAlpha = 0.05; x.fillStyle = "#000";
+    for (let k = 0; k < 900; k++) x.fillRect(cx0 + ((k * 97) % cw), cy0 + ((k * 61) % ch), 1, 1);
+    x.globalAlpha = 1;
+    // DAVRA belgisi (xira)
+    x.save(); x.translate(W / 2, H / 2); if (!g.land) x.rotate(-Math.PI / 2);
+    x.fillStyle = "rgba(255,255,255,.045)"; x.font = `800 ${0.13 * s}px Inter, system-ui, sans-serif`; x.textAlign = "center"; x.textBaseline = "middle";
+    x.fillText("DAVRA", 0, 0); x.restore();
+    // "uy" chizig'i va oyoq nuqtasi
+    x.strokeStyle = "rgba(255,255,255,.13)"; x.lineWidth = 1;
+    const [h0x, h0y] = P(t.head_x, 0), [h1x, h1y] = P(t.head_x, t.W);
+    x.beginPath(); x.moveTo(h0x, h0y); x.lineTo(h1x, h1y); x.stroke();
+    x.fillStyle = "rgba(255,255,255,.25)";
+    [[t.L * 0.75, t.W / 2], [t.head_x, t.W / 2]].forEach(([a, b]) => { const [px, py] = P(a, b); x.beginPath(); x.arc(px, py, 0.006 * s, 0, 7); x.fill(); });
+    // cho'ntaklar
+    const pk = [[-0.02, -0.02, 0.062], [t.L / 2, -0.036, 0.056], [t.L + 0.02, -0.02, 0.062], [-0.02, t.W + 0.02, 0.062], [t.L / 2, t.W + 0.036, 0.056], [t.L + 0.02, t.W + 0.02, 0.062]];
+    pk.forEach(([a, b, r]) => {
+      const [px, py] = P(a, b);
+      const gr = x.createRadialGradient(px, py, 0, px, py, r * s);
+      gr.addColorStop(0, "#000"); gr.addColorStop(0.75, "#070707"); gr.addColorStop(1, "#1c1c1c");
+      x.fillStyle = gr; x.beginPath(); x.arc(px, py, r * s, 0, 7); x.fill();
+      x.strokeStyle = "rgba(214,168,78,.35)"; x.lineWidth = 1; x.stroke();
+    });
+    // bortlar (yashil yostiqlar) cho'ntak jag'lari bilan
+    const cwid = 0.034, c = t.corner, sd = t.side;
+    const cush = [];
+    for (const [y, o] of [[0, -1], [t.W, 1]]) {
+      cush.push([[c, y], [t.L / 2 - sd, y], [t.L / 2 - sd + 0.012, y + o * cwid], [c - cwid * 0.8, y + o * cwid]]);
+      cush.push([[t.L / 2 + sd, y], [t.L - c, y], [t.L - c + cwid * 0.8, y + o * cwid], [t.L / 2 + sd - 0.012, y + o * cwid]]);
+    }
+    for (const [xx, o] of [[0, -1], [t.L, 1]]) cush.push([[xx, c], [xx, t.W - c], [xx + o * cwid, t.W - c + cwid * 0.8], [xx + o * cwid, c - cwid * 0.8]]);
+    cush.forEach((poly) => {
+      x.beginPath(); poly.forEach(([a, b], i) => { const [px, py] = P(a, b); i ? x.lineTo(px, py) : x.moveTo(px, py); }); x.closePath();
+      x.fillStyle = "#145c3c"; x.fill();
+      x.strokeStyle = "rgba(0,0,0,.35)"; x.lineWidth = 1; x.stroke();
+    });
+    // yostiq ustidagi yorug' chiziq
+    x.strokeStyle = "rgba(255,255,255,.08)"; x.lineWidth = 1;
+    cush.forEach((poly) => { const [a, b] = poly; const [p0x, p0y] = P(...a), [p1x, p1y] = P(...b); x.beginPath(); x.moveTo(p0x, p0y); x.lineTo(p1x, p1y); x.stroke(); });
+    return cnv;
+  }
+
+  // ---- shar ----
+  function plBall(x, n, px, py, r, roll) {
+    x.fillStyle = "rgba(0,0,0,.33)";
+    x.beginPath(); x.ellipse(px + r * 0.18, py + r * 0.28, r * 0.95, r * 0.8, 0, 0, 7); x.fill();
+    x.save();
+    x.beginPath(); x.arc(px, py, r, 0, 7); x.clip();
+    const col = n === 0 ? "#f3f0e6" : pbCol(n);
+    const stripe = n > 8;
+    x.fillStyle = stripe ? "#f3f0e6" : col;
+    x.fillRect(px - r, py - r, 2 * r, 2 * r);
+    const ox = roll ? roll[0] * r : 0, oy = roll ? roll[1] * r : 0;
+    if (stripe) {
+      x.save(); x.translate(px + ox * 0.5, py + oy * 0.5); x.rotate(roll ? roll[2] : 0.3);
+      x.fillStyle = col; x.fillRect(-r * 2, -r * 0.55, r * 4, r * 1.1); x.restore();
+    }
+    if (n > 0 && Math.hypot(ox, oy) < r * 0.82) {
+      const pr = r * 0.46;
+      x.fillStyle = "#fbfaf4"; x.beginPath(); x.arc(px + ox, py + oy, pr, 0, 7); x.fill();
+      if (r >= 6.5) {
+        x.fillStyle = "#111"; x.font = `800 ${Math.round(r * (n > 9 ? 0.56 : 0.66))}px Inter, system-ui, sans-serif`;
+        x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(String(n), px + ox, py + oy + r * 0.04);
+      }
+    }
+    // hajm: yorug'lik va soya
+    const sh = x.createRadialGradient(px - r * 0.35, py - r * 0.4, r * 0.05, px, py, r * 1.05);
+    sh.addColorStop(0, "rgba(255,255,255,.75)"); sh.addColorStop(0.22, "rgba(255,255,255,.12)");
+    sh.addColorStop(0.7, "rgba(0,0,0,0)"); sh.addColorStop(1, "rgba(0,0,0,.42)");
+    x.fillStyle = sh; x.fillRect(px - r, py - r, 2 * r, 2 * r);
+    x.restore();
+  }
+
+  // ---- nishon: birinchi tegish nuqtasini topish ----
+  function plRay(st, balls, cx, cy, ax, ay) {
+    const t = plTable(st), R = t.R, D = 2 * R;
+    let best = 1e9, hit = null;
+    for (const k in balls) {
+      if (k === "0") continue;
+      const [bx, by] = balls[k];
+      const dx = bx - cx, dy = by - cy;
+      const b = dx * ax + dy * ay;
+      if (b <= 0) continue;
+      const c = dx * dx + dy * dy - D * D;
+      const disc = b * b - c;
+      if (disc < 0) continue;
+      const tt = b - Math.sqrt(disc);
+      if (tt > 0 && tt < best) { best = tt; hit = +k; }
+    }
+    let wall = null;
+    const tw = [ax > 0 ? (t.L - R - cx) / ax : ax < 0 ? (R - cx) / ax : 1e9, ay > 0 ? (t.W - R - cy) / ay : ay < 0 ? (R - cy) / ay : 1e9];
+    const tmin = Math.min(...tw);
+    if (tmin < best) { best = Math.max(0, tmin); hit = null; wall = tw[0] <= tw[1] ? "x" : "y"; }
+    return { t: best, ball: hit, wall, gx: cx + ax * best, gy: cy + ay * best };
+  }
+
+  function plPlaceOk(st, balls, x, y) {
+    const t = plTable(st), R = t.R;
+    if (x < R || x > t.L - R || y < R || y > t.W - R) return false;
+    if (st.kitchen && x > t.head_x) return false;
+    for (const k in balls) {
+      if (k === "0") continue;
+      const [bx, by] = balls[k];
+      if ((bx - x) ** 2 + (by - y) ** 2 < (2 * R + 0.0006) ** 2) return false;
+    }
+    return true;
+  }
+
+  // nishonni qulay boshlang'ich holatga qo'yish: break da uchburchakka, aks holda eng yaqin o'z shariga
+  function plAutoAim(r) {
+    const st = r.state, P = plS(r);
+    const cue = P.cue || st.balls["0"];
+    if (!cue) return;
+    let tx, ty;
+    if (st.is_break) { tx = st.table.L * 0.75; ty = st.table.W / 2; }
+    else {
+      // eng yaqin, yo'li ochiq o'z shari (yo'li ochig'i bo'lmasa — eng yaqini)
+      let bd = 1e9;
+      const balls = { ...st.balls, 0: cue };
+      for (const n of st.targets) {
+        const b = st.balls[String(n)]; if (!b) continue;
+        const d = Math.hypot(b[0] - cue[0], b[1] - cue[1]);
+        const hit = plRay(st, balls, cue[0], cue[1], (b[0] - cue[0]) / d, (b[1] - cue[1]) / d);
+        const score = d + (hit.ball === n ? 0 : 10);
+        if (score < bd) { bd = score; tx = b[0]; ty = b[1]; }
+      }
+    }
+    if (tx == null) return;
+    const l = Math.hypot(tx - cue[0], ty - cue[1]) || 1;
+    P.ax = (tx - cue[0]) / l; P.ay = (ty - cue[1]) / l;
+  }
+
+  // ---- ovozlar (sintez) ----
+  let plSndAt = 0;
+  function plSfx(kind, v = 0.5) {
+    if (!S.sound) return;
+    const now = performance.now();
+    if (kind !== "pocket" && now - plSndAt < 22) return;
+    plSndAt = now;
+    try {
+      const a = actx(), t = a.currentTime + 0.005;
+      v = Math.max(0.08, Math.min(1, v));
+      if (kind === "ball") {
+        // fil suyagi "chiq": qisqa yuqori chastota
+        knock(a, t, { freq: 3600 + v * 900, q: 3.5, gain: 0.25 + v * 0.55, dur: 0.035, thump: 0 });
+        const o = a.createOscillator(), g2 = a.createGain();
+        o.type = "sine"; o.frequency.setValueAtTime(2300 + v * 600, t);
+        g2.gain.setValueAtTime(0.12 + v * 0.25, t); g2.gain.exponentialRampToValueAtTime(0.001, t + 0.05);
+        o.connect(g2); g2.connect(master); o.start(t); o.stop(t + 0.06);
+      } else if (kind === "rail") {
+        knock(a, t, { freq: 520, q: 0.8, gain: 0.18 + v * 0.4, dur: 0.07, thump: 95 });
+      } else if (kind === "cue") {
+        knock(a, t, { freq: 1500, q: 1.2, gain: 0.25 + v * 0.45, dur: 0.05, thump: 140 });
+      } else if (kind === "pocket") {
+        knock(a, t, { freq: 700, q: 1, gain: 0.45, dur: 0.08, thump: 120 });
+        knock(a, t + 0.09, { freq: 900, q: 1.5, gain: 0.25, dur: 0.06, thump: 90 });
+        knock(a, t + 0.17, { freq: 600, q: 1.5, gain: 0.16, dur: 0.12, thump: 70 });
+      }
+    } catch (e) {}
+  }
+
+  // ---- server yozuvini qayta o'ynash ----
+  function plStartAnim(r) {
+    const st = r.state, last = st.last, P = plS(r);
+    const left = st.anim_left || 0;
+    const played = Math.max(0, last.dur - left - 120);
+    P.anim = { last, t0: performance.now() - played, ev: 0, done: false, pot: {} };
+    // allaqachon o'tib ketgan hodisalar tovushsiz o'tkaziladi
+    while (P.anim.ev < last.events.length && last.events[P.anim.ev][0] < played) P.anim.ev++;
+    P.phase = P.phase || {};
+    P.waiting = false;
+    plLoop();
+  }
+
+  function plAnimPos(P, st, now) {
+    const A = P.anim, last = A.last;
+    const e = now - A.t0;
+    const fr = last.frames, ids = last.ids;
+    const fpos = e / (1000 / PL_FPS);
+    const k = Math.min(fr.length - 1, Math.floor(fpos));
+    const k2 = Math.min(fr.length - 1, k + 1);
+    const u = Math.min(1, fpos - k);
+    const out = {}, vel = {};
+    // hodisalar: tovush
+    while (A.ev < last.events.length && last.events[A.ev][0] <= e) {
+      const ev = last.events[A.ev++];
+      if (ev[1] === "b") plSfx("ball", ev[2]);
+      else if (ev[1] === "c") plSfx("rail", ev[2]);
+      else if (ev[1] === "h") plSfx("cue", ev[2]);
+      else if (ev[1] === "p") { plSfx("pocket"); A.pot[ev[2]] = { t: ev[0], k: ev[3] }; haptic(ev[2] === 0 || ev[2] === 8 ? "heavy" : "light"); }
+    }
+    ids.forEach((id, i) => {
+      const x0 = fr[k][2 * i], y0 = fr[k][2 * i + 1];
+      const x1 = fr[k2][2 * i], y1 = fr[k2][2 * i + 1];
+      const pot = A.pot[id];
+      if (x0 < 0) {
+        if (pot && e - pot.t < 220) {
+          const pk = st.table.pockets[pot.k];
+          out[id] = { x: pk[0], y: pk[1], fade: 1 - (e - pot.t) / 220 };
+        }
+        return;
+      }
+      if (x1 < 0) { out[id] = { x: x0 / 1000, y: y0 / 1000 }; return; }
+      out[id] = { x: (x0 + (x1 - x0) * u) / 1000, y: (y0 + (y1 - y0) * u) / 1000 };
+      vel[id] = [(x1 - x0) / 1000, (y1 - y0) / 1000];
+    });
+    if (e >= last.dur + 60) A.done = true;
+    return { pos: out, vel };
+  }
+
+  // ---- asosiy chizish sikli ----
+  function plLoop() {
+    if (S.plRaf) return;
+    const step = () => {
+      S.plRaf = 0;
+      const r = S.room;
+      const cv = document.getElementById("pl-cv");
+      if (!r || r.game !== "pool" || !cv || !r.state) return;
+      const P = plS(r);
+      const now = performance.now();
+      const animating = P.anim && !P.anim.done;
+      if (animating || P.dirty || P.thrust || (P.opp && now - P.opp.t < 4000)) {
+        plDraw(cv, r, now);
+        P.dirty = false;
+      }
+      if (P.anim && P.anim.done) {
+        P.anim = null;
+        plShowMsg(r);
+        P.dirty = true;
+        plCtlState(r);
+      }
+      if (P.anim || P.dirty || P.thrust || (r.state.ball_in_hand && plMine(r))) S.plRaf = requestAnimationFrame(step);
+      else if (P.opp && now - P.opp.t < 4000) S.plRaf = requestAnimationFrame(step);
+    };
+    S.plRaf = requestAnimationFrame(step);
+  }
+
+  function plDraw(cv, r, now) {
+    const st = r.state, P = plS(r);
+    const g = plGeom(cv, st);
+    const W = cv.width / g.dpr, H = cv.height / g.dpr;
+    const x = cv.getContext("2d");
+    x.setTransform(g.dpr, 0, 0, g.dpr, 0, 0);
+    const key = `${cv.width}x${cv.height}`;
+    if (!S.plTableImg || S.plTableKey !== key) { S.plTableImg = plDrawTable(g, W, H); S.plTableKey = key; }
+    x.clearRect(0, 0, W, H);
+    x.drawImage(S.plTableImg, 0, 0, W, H);
+    const R = st.table.R, rs = R * g.s;
+    const mine = plMine(r);
+    const animating = !!P.anim;
+
+    // sharlar joyi
+    let pos = {}, vel = {};
+    if (animating) ({ pos, vel } = plAnimPos(P, st, now));
+    else for (const k in st.balls) pos[k] = { x: st.balls[k][0], y: st.balls[k][1] };
+    if (!animating && mine && st.ball_in_hand && P.cue) pos["0"] = { x: P.cue[0], y: P.cue[1] };
+    if (!animating && !mine && P.opp && P.opp.cue && st.ball_in_hand) pos["0"] = { x: P.opp.cue[0], y: P.opp.cue[1] };
+
+    // erkin shar: "uy" maydoni yoritiladi
+    if (!animating && mine && st.ball_in_hand && st.kitchen) {
+      const [a0, b0] = g.w2s(0, 0), [a1, b1] = g.w2s(st.table.head_x, st.table.W);
+      x.fillStyle = "rgba(240,205,125,.07)";
+      x.fillRect(Math.min(a0, a1), Math.min(b0, b1), Math.abs(a1 - a0), Math.abs(b1 - b0));
+    }
+    // 8-shar uchun e'lon qilingan cho'ntak
+    const onEight = mine && !st.is_break && st.targets.length === 1 && st.targets[0] === 8 && st.rules.call8;
+    if (!animating && onEight) {
+      st.table.pockets.forEach((pk, i) => {
+        const [px, py] = g.w2s(pk[0], pk[1]);
+        x.strokeStyle = i === P.pocket ? "#f0cd7d" : "rgba(240,205,125,.35)";
+        x.lineWidth = i === P.pocket ? 3 : 1.5;
+        x.setLineDash(i === P.pocket ? [] : [3, 3]);
+        x.beginPath(); x.arc(px, py, rs * 2.1, 0, 7); x.stroke();
+        x.setLineDash([]);
+        if (i === P.pocket) { x.fillStyle = "#f0cd7d"; x.font = `800 ${Math.round(rs * 1.5)}px Inter, sans-serif`; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("8", px, py); }
+      });
+    }
+
+    // sharlar (oq shar oxirida)
+    const order = Object.keys(pos).map(Number).sort((a, b) => (a === 0) - (b === 0) || a - b);
+    for (const n of order) {
+      const p = pos[n];
+      const [px, py] = g.w2s(p.x, p.y);
+      let roll = null;
+      const v = vel[n];
+      if (v && (v[0] || v[1])) {
+        const d = Math.hypot(v[0], v[1]);
+        P.phase[n] = (P.phase[n] || 0) + d / R * 0.5;
+        const [sx, sy] = g.v2s(v[0] / d, v[1] / d);
+        const ph = Math.sin(P.phase[n]);
+        P.rollDir = P.rollDir || {};
+        P.rollDir[n] = [sx * ph * 0.6, sy * ph * 0.6, Math.atan2(sy, sx) + Math.PI / 2];
+      }
+      roll = (P.rollDir && P.rollDir[n]) || null;
+      if (p.fade != null) { x.globalAlpha = Math.max(0, p.fade); plBall(x, n, px, py, rs * (0.6 + 0.4 * p.fade), roll); x.globalAlpha = 1; }
+      else plBall(x, n, px, py, rs, roll);
+    }
+
+    // nishon va kiy
+    const cue = pos["0"];
+    if (!animating && cue && r.status === "playing") {
+      if (mine) {
+        if (st.ball_in_hand) {
+          const [px, py] = g.w2s(cue.x, cue.y);
+          const ok = !P.cue || plPlaceOk(st, st.balls, P.cue[0], P.cue[1]);
+          const pulse = 0.5 + 0.5 * Math.sin(now / 260);
+          x.strokeStyle = ok ? `rgba(240,205,125,${0.45 + pulse * 0.4})` : "rgba(255,93,93,.9)";
+          x.lineWidth = 2; x.beginPath(); x.arc(px, py, rs * 2.2, 0, 7); x.stroke();
+        }
+        plGuide(x, g, st, P, cue, true);
+        plCue(x, g, cue, P.ax, P.ay, P.power, rs, P.thrust ? now - P.thrust : null);
+      } else if (P.opp && now - P.opp.t < 4000) {
+        plGuide(x, g, st, { ax: P.opp.ax, ay: P.opp.ay }, cue, false);
+        plCue(x, g, cue, P.opp.ax, P.opp.ay, P.opp.power || 0, rs, null);
+      }
+    }
+    if (P.thrust && now - P.thrust > 260) P.thrust = null;
+  }
+
+  function plGuide(x, g, st, P, cue, full) {
+    const t = st.table, R = t.R;
+    const balls = {};
+    for (const k in st.balls) balls[k] = st.balls[k];
+    const hit = plRay(st, balls, cue.x, cue.y, P.ax, P.ay);
+    const [sx, sy] = g.w2s(cue.x, cue.y), [gx, gy] = g.w2s(hit.gx, hit.gy);
+    const bad = hit.ball != null && !st.is_break && !st.targets.includes(hit.ball);
+    x.strokeStyle = "rgba(255,255,255,.85)"; x.lineWidth = 1.6;
+    x.setLineDash(full ? [] : [5, 5]);
+    x.beginPath(); x.moveTo(sx, sy); x.lineTo(gx, gy); x.stroke(); x.setLineDash([]);
+    const rs = R * g.s;
+    x.strokeStyle = bad ? "rgba(255,93,93,.95)" : "rgba(255,255,255,.9)"; x.lineWidth = 1.5;
+    x.beginPath(); x.arc(gx, gy, rs, 0, 7); x.stroke();
+    if (bad) {
+      x.beginPath(); x.moveTo(gx - rs * 0.6, gy - rs * 0.6); x.lineTo(gx + rs * 0.6, gy + rs * 0.6);
+      x.moveTo(gx + rs * 0.6, gy - rs * 0.6); x.lineTo(gx - rs * 0.6, gy + rs * 0.6); x.stroke();
+    }
+    if (!full) return;
+    if (hit.ball != null) {
+      const b = balls[String(hit.ball)];
+      let nx = b[0] - hit.gx, ny = b[1] - hit.gy;
+      const nl = Math.hypot(nx, ny) || 1; nx /= nl; ny /= nl;
+      const cosc = Math.max(0, P.ax * nx + P.ay * ny);
+      // ob'ekt shar yo'li
+      const lo = 0.1 + 0.45 * cosc;
+      const [b0x, b0y] = g.w2s(b[0], b[1]), [b1x, b1y] = g.w2s(b[0] + nx * lo, b[1] + ny * lo);
+      x.strokeStyle = bad ? "rgba(255,93,93,.7)" : "rgba(240,205,125,.95)"; x.lineWidth = 2;
+      x.beginPath(); x.moveTo(b0x, b0y); x.lineTo(b1x, b1y); x.stroke();
+      // oq shar yo'li (urinma)
+      let tx = P.ax - cosc * nx, ty = P.ay - cosc * ny;
+      const tl = Math.hypot(tx, ty);
+      if (tl > 0.02) {
+        tx /= tl; ty /= tl;
+        const lc = 0.08 + 0.25 * tl;
+        const [t1x, t1y] = g.w2s(hit.gx + tx * lc, hit.gy + ty * lc);
+        x.strokeStyle = "rgba(255,255,255,.45)"; x.lineWidth = 1.2;
+        x.beginPath(); x.moveTo(gx, gy); x.lineTo(t1x, t1y); x.stroke();
+      }
+      // 8-shar: cho'ntakni avtomatik tanlash (o'yinchi qo'lda tanlamagan bo'lsa)
+      if (hit.ball === 8 && !P.pocketManual && st.targets.length === 1 && st.targets[0] === 8) {
+        let bi = null, bd = -2;
+        t.pockets.forEach((pk, i) => {
+          let px = pk[0] - b[0], py = pk[1] - b[1];
+          const l = Math.hypot(px, py) || 1;
+          const d = (px * nx + py * ny) / l;
+          if (d > bd) { bd = d; bi = i; }
+        });
+        if (P.pocket !== bi) { P.pocket = bi; }
+      }
+    } else if (hit.wall) {
+      const rx = hit.wall === "x" ? -P.ax : P.ax, ry = hit.wall === "y" ? -P.ay : P.ay;
+      const [w1x, w1y] = g.w2s(hit.gx + rx * 0.22, hit.gy + ry * 0.22);
+      x.strokeStyle = "rgba(255,255,255,.4)"; x.lineWidth = 1.2; x.setLineDash([4, 4]);
+      x.beginPath(); x.moveTo(gx, gy); x.lineTo(w1x, w1y); x.stroke(); x.setLineDash([]);
+    }
+  }
+
+  function plCue(x, g, cue, ax, ay, power, rs, thrustT) {
+    const [cx, cy] = g.w2s(cue.x, cue.y);
+    let [dx, dy] = g.v2s(ax, ay);
+    const l = Math.hypot(dx, dy) || 1; dx /= l; dy /= l;
+    let pull = rs * 1.4 + power * rs * 9;
+    if (thrustT != null) pull = Math.max(rs * 0.9, pull * (1 - thrustT / 90));
+    const len = Math.min(1.25 * g.s, 520);
+    const x0 = cx - dx * pull, y0 = cy - dy * pull;
+    const x1 = x0 - dx * len, y1 = y0 - dy * len;
+    const nx = -dy, ny = dx;
+    const w0 = Math.max(3, rs * 0.5), w1 = Math.max(6.5, rs * 1.05);
+    x.save();
+    x.shadowColor = "rgba(0,0,0,.45)"; x.shadowBlur = 6; x.shadowOffsetX = 3; x.shadowOffsetY = 4;
+    const gr = x.createLinearGradient(x0, y0, x1, y1);
+    gr.addColorStop(0, "#7ab6e0"); gr.addColorStop(0.012, "#7ab6e0"); gr.addColorStop(0.014, "#f4f1e6"); gr.addColorStop(0.035, "#f4f1e6");
+    gr.addColorStop(0.037, "#ead7ad"); gr.addColorStop(0.62, "#d9b878"); gr.addColorStop(0.64, "#d6a84e"); gr.addColorStop(0.66, "#2b1a10");
+    gr.addColorStop(0.95, "#1a0f08"); gr.addColorStop(1, "#111");
+    x.fillStyle = gr;
+    x.beginPath();
+    x.moveTo(x0 + nx * w0 / 2, y0 + ny * w0 / 2); x.lineTo(x1 + nx * w1 / 2, y1 + ny * w1 / 2);
+    x.lineTo(x1 - nx * w1 / 2, y1 - ny * w1 / 2); x.lineTo(x0 - nx * w0 / 2, y0 - ny * w0 / 2); x.closePath(); x.fill();
+    x.restore();
+  }
+
+  // ---- zarba natijasi xabari ----
+  function plMsgText(r, m) {
+    if (!m) return "";
+    const who = (seat) => (seat === r.seat ? T("you") : esc(seatName(r, seat)));
+    if (m.rerack) return T("pl_rerack");
+    if (m.foul) return `${T("pl_foul_" + m.foul)} · ${T("pl_bih", { name: who(1 - m.seat) })}`;
+    const parts = [];
+    if (m.assigned) parts.push(T("pl_assigned", { name: who(m.seat), g: T(m.assigned === "solid" ? "pl_solids" : "pl_stripes") }));
+    if (m.cont) parts.push(T("pl_cont", { name: who(m.seat) }));
+    return parts.join(" · ");
+  }
+  function plShowMsg(r) {
+    const st = r.state;
+    const txt = plMsgText(r, st.message);
+    const P = plS(r);
+    if (!txt || P.msgFor === st.shot_no) return;
+    P.msgFor = st.shot_no;
+    P.msg = { text: txt, foul: !!(st.message && st.message.foul), t: Date.now() };
+    const el = $("#pl-msg");
+    if (el) { el.className = "plmsg show" + (P.msg.foul ? " foul" : ""); el.innerHTML = txt; }
+    clearTimeout(S.plMsgTimer);
+    S.plMsgTimer = setTimeout(() => { const e = $("#pl-msg"); if (e) e.className = "plmsg"; }, 2800);
+    if (st.message && st.message.foul && st.message.seat === r.seat) haptic("rigid");
+  }
+
+  // ---- yangilanishlar ----
+  function onPoolUpdate(room) {
+    const prev = S.room;
+    S.room = room;
+    const st = room.state;
+    const P = plS(room);
+    P.waiting = false;
+    if (st) {
+      const last = st.last;
+      if (last && last.id !== P.seen) {
+        const first = P.seen === null;
+        P.seen = last.id;
+        if (last.frames && last.frames.length > 1 && st.anim_left > 250) plStartAnim(room);
+        else if (!first) plShowMsg(room);
+        else P.msgFor = st.shot_no;
+        P.cue = null; P.pocket = null; P.pocketManual = false; P.power = 0; P.spin = 0;
+      }
+      if (plMine(room) && P.aimFor !== st.shot_no) { P.aimFor = st.shot_no; P.cue = null; plAutoAim(room); if (!P.anim) haptic("medium"); }
+      if (!plMine(room)) P.aimFor = null;
+      P.dirty = true;
+    }
+    if (prev && prev.code === room.code && prev.status !== "finished" && room.status === "finished" && st) {
+      const won = st.winner === room.seat;
+      const delay = P.anim ? Math.max(0, P.anim.last.dur - (performance.now() - P.anim.t0)) + 300 : 300;
+      setTimeout(() => sfx(won ? "win" : "lose"), delay);
+      S.plResultAt = Date.now() + delay;
+      try { tg && tg.HapticFeedback && tg.HapticFeedback.notificationOccurred(won ? "success" : "error"); } catch (e) {}
+    }
+    render();
+  }
+
+  function plOnAim(msg) {
+    const r = S.room;
+    if (!r || r.game !== "pool" || msg.seat === r.seat) return;
+    const P = plS(r);
+    P.opp = { ax: msg.ax, ay: msg.ay, power: msg.power, cue: msg.cue, t: performance.now() };
+    P.dirty = true; plLoop();
+  }
+
+  function plSendAim(force) {
+    const r = S.room, P = plS(r);
+    const now = Date.now();
+    if (!S.ws || (!force && now - P.lastAimSent < 110)) { clearTimeout(S.plAimT); S.plAimT = setTimeout(() => plSendAim(true), 120); return; }
+    P.lastAimSent = now;
+    try { S.ws.send(JSON.stringify({ type: "aim", ax: +P.ax.toFixed(4), ay: +P.ay.toFixed(4), power: +P.power.toFixed(3), cue: P.cue })); } catch (e) {}
+  }
+
+  function plShoot() {
+    const r = S.room, P = plS(r), st = r.state;
+    if (!plMine(r) || P.anim || P.waiting || !S.ws) return;
+    if (P.power < 0.03) { P.power = 0; P.dirty = true; plLoop(); plCtlState(r); return; }
+    if (st.ball_in_hand && P.cue && !plPlaceOk(st, st.balls, P.cue[0], P.cue[1])) { toast(T("pl_bad_place")); return; }
+    const shot = { ax: P.ax, ay: P.ay, power: P.power, spin: P.spin, no: st.shot_no };
+    if (st.ball_in_hand && P.cue) shot.cue = P.cue;
+    if (P.pocket != null) shot.pocket = P.pocket;
+    S.ws.send(JSON.stringify({ type: "pool", shot }));
+    P.waiting = true; P.thrust = performance.now(); P.dirty = true;
+    haptic("heavy");
+    plLoop(); plCtlState(r);
+  }
+
+  // ---- ekran ----
+  function plGroupHtml(st, seat) {
+    const g = st.groups[seat];
+    if (!g) return `<div class="plgrp open">${T("pl_open")}</div>`;
+    const nums = g === "solid" ? [1, 2, 3, 4, 5, 6, 7] : [9, 10, 11, 12, 13, 14, 15];
+    const on = st.on_eight[seat];
+    return `<div class="plgrp">${nums.map((n) => {
+      const left = !!st.balls[String(n)];
+      return `<i class="pbm ${n > 8 ? "st" : ""} ${left ? "" : "gone"}" style="--c:${pbCol(n)}"></i>`;
+    }).join("")}<i class="pbm eight ${on ? "hot" : ""}" style="--c:#121212"></i></div>`;
+  }
+
+  function renderPool() {
+    const r = S.room;
+    if (r.status === "waiting") return renderBura();
+    const st = r.state, P = plS(r), me = r.seat;
+    const playing = r.status === "playing";
+    const mine = plMine(r);
+    const online = new Set(r.online || []);
+    const land = window.innerWidth > window.innerHeight * 1.15;
+    const now = Date.now();
+    const rx = S.reacts || {};
+    const sub = r.vs_bot ? `${T("vs_bot_short")} · ${T(r.level)}` : `${T("f_1v1")} · ${r.code}`;
+    const head = `<div class="room-top"><button class="icon-btn" id="back">‹</button>
+      <div class="grow" style="min-width:0"><div class="title">${T("g_pool")}</div><div class="small muted ell">${sub}</div></div>
+      ${playing ? `<button class="icon-btn" id="react-btn" aria-label="emoji">😊</button>` : ""}
+      ${!r.vs_bot ? `<button class="icon-btn" id="share">📨</button>` : ""}${soundBtn()}
+      ${playing ? `<button class="icon-btn" id="exit" aria-label="exit">${ICON_EXIT}</button>` : ""}</div>`;
+    const card = (seat) => {
+      const p = seatPlayer(r, seat) || {};
+      const turn = playing && st.turn === seat;
+      const e = rx[seat] && now - rx[seat].t < 2600 ? rx[seat].e : "";
+      return `<div class="plp ${turn ? "turn" : ""} ${seat === me ? "me" : ""}">${e ? `<div class="rxb">${e}</div>` : ""}
+        ${avatarHtml(p.name, p.photo_url, "sm", p.is_bot)}
+        <div class="grow" style="min-width:0"><div class="plname ell">${seat === me ? T("you") : esc(p.name || "?")}${!p.is_bot && seat !== me && online.has(p.user_id) ? '<span class="dot-online"></span>' : ""}</div>
+        ${plGroupHtml(st, seat)}</div></div>`;
+    };
+    const el = Math.max(0, Math.floor((Date.now() - (st.started || Date.now())) / 1000));
+    const bar = `<div class="plbar">${card(me)}<div class="plmid"><div class="num" id="dm-clock">${Math.floor(el / 60)}:${String(el % 60).padStart(2, "0")}</div><div class="small muted">${T("pl_shot", { n: st.shot_no + 1 })}</div></div>${card(1 - me)}</div>`;
+    let hint = "&nbsp;";
+    if (playing) {
+      if (mine) {
+        if (st.is_break) hint = T("pl_h_break");
+        else if (st.ball_in_hand) hint = T("pl_h_bih");
+        else if (st.targets.length === 1 && st.targets[0] === 8 && st.rules.call8) hint = T("pl_h_eight");
+        else if (st.shot_no < 4) hint = T("pl_h_aim");
+        else hint = "";
+      } else hint = T("pl_h_wait", { name: esc(seatName(r, st.turn)) });
+    }
+    const ctl = `<div class="plctl ${mine && !P.anim && !P.waiting ? "" : "off"}" id="pl-ctl">
+      <button class="plspin" id="pl-spin" aria-label="spin"><i style="top:${50 - P.spin * 32}%"></i></button>
+      <div class="plfine" id="pl-fine"><span>${T("pl_fine")}</span></div>
+      <div class="plpow" id="pl-pow"><div class="plpow-fill" id="pl-pow-fill" style="width:${P.power * 100}%"></div><span id="pl-pow-txt">${P.power > 0 ? Math.round(P.power * 100) + "%" : T("pl_pull")}</span></div></div>`;
+    const tray = S.dmTray && playing ? `<div class="rxtray">${REACT_SET.map((e) => `<button data-rx="${e}">${e}</button>`).join("")}</div>` : "";
+    const spinPop = S.plSpinOpen ? `<div class="plspin-pop" id="pl-spin-pop"><div class="plspin-ball" id="pl-spin-ball"><i style="top:${50 - P.spin * 38}%"></i></div><div class="small muted" style="margin-top:10px;text-align:center">${T("pl_spin_hint")}</div></div>` : "";
+    const showRes = r.status === "finished" && !S.dmHideResult && (!S.plResultAt || Date.now() >= S.plResultAt);
+    view.innerHTML = `<div class="pool ${land ? "land" : ""}">${head}${bar}
+      <div class="plwrap" id="pl-wrap"><canvas id="pl-cv"></canvas><div class="plmsg" id="pl-msg"></div>
+        ${hint && hint !== "&nbsp;" ? `<div class="plhint ${mine ? "mine" : ""}">${hint}</div>` : ""}</div>
+      ${ctl}</div>${tray}${spinPop}${showRes ? poolResult(r) : ""}`;
+    if (r.status === "finished" && !showRes && !S.dmHideResult) setTimeout(() => { if (S.room === r) renderPool(); }, Math.max(50, S.plResultAt - Date.now()));
+
+    // kanvas o'lchami
+    const cv = $("#pl-cv"), wrap = $("#pl-wrap");
+    const t = st.table, Lo = t.L + 2 * PL_RAIL, Wo = t.W + 2 * PL_RAIL;
+    const poolEl = view.querySelector(".pool");
+    const used = land ? 0 : (poolEl.offsetHeight - wrap.offsetHeight) + poolEl.getBoundingClientRect().top + window.scrollY;
+    let cw, ch;
+    if (land) {
+      const aw = Math.min(window.innerWidth - 250, 900), ah = window.innerHeight - 90;
+      const s = Math.min(aw / Lo, ah / Wo); cw = Lo * s; ch = Wo * s;
+    } else {
+      const aw = Math.min(window.innerWidth - 24, 540), ah = window.innerHeight - used - 6;
+      const s = Math.max(120, Math.min(aw / Wo, ah / Lo)); cw = Wo * s; ch = Lo * s;
+    }
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv._dpr = dpr;
+    cv.width = Math.round(cw * dpr); cv.height = Math.round(ch * dpr);
+    cv.style.width = Math.round(cw) + "px"; cv.style.height = Math.round(ch) + "px";
+    P.dirty = true; plLoop();
+
+    if (P.msg && Date.now() - P.msg.t < 2600) { const m = $("#pl-msg"); m.className = "plmsg show" + (P.msg.foul ? " foul" : ""); m.innerHTML = P.msg.text; }
+
+    $("#back").onclick = goBack;
+    $("#share") && ($("#share").onclick = shareRoom);
+    const ex = $("#exit");
+    if (ex) ex.onclick = () => {
+      const doIt = (ok) => ok && S.ws && S.ws.send(JSON.stringify({ type: "resign" }));
+      if (tg && tg.showConfirm) tg.showConfirm(T("pl_exit_q"), doIt); else doIt(confirm(T("pl_exit_q")));
+    };
+    const rb = $("#react-btn");
+    if (rb) rb.onclick = () => { S.dmTray = !S.dmTray; renderPool(); };
+    view.querySelectorAll("[data-rx]").forEach((b) => (b.onclick = () => {
+      S.dmTray = false; S.ws && S.ws.send(JSON.stringify({ type: "react", emoji: b.dataset.rx })); haptic("light"); renderPool();
+    }));
+    plBindTable(cv, r);
+    plBindCtl(r);
+    const sp = $("#pl-spin-pop");
+    if (sp) sp.onclick = (e) => {
+      const ball = $("#pl-spin-ball");
+      const bb = ball.getBoundingClientRect();
+      if (e.target.closest("#pl-spin-ball")) {
+        P.spin = Math.max(-1, Math.min(1, -((e.clientY - bb.top) / bb.height - 0.5) * 2 / 0.76));
+        if (Math.abs(P.spin) < 0.12) P.spin = 0;
+        haptic("light");
+      }
+      S.plSpinOpen = false; renderPool();
+    };
+    // natija oynasi
+    const again = $("#again");
+    if (again) again.onclick = async () => {
+      await Ads.show("before_game");
+      if (r.vs_bot) {
+        try { const room = await api("/rooms", { method: "POST", body: { game: "pool", vs_bot: true, level: r.level, rules: st.rules } }); openRoom(room); }
+        catch (e) { toast(e.message); }
+      } else { closeRoom(); S.create.game = "pool"; S.create.vs_bot = false; S.create.fmt = "1v1"; S.tab = "create"; render(); }
+    };
+    const shr = $("#share-res");
+    if (shr) shr.onclick = () => plShare(r);
+    const home = $("#to-home");
+    if (home) home.onclick = () => { Ads.show("after_game"); setTab("home"); };
+    const look = $("#look");
+    if (look) look.onclick = () => { S.dmHideResult = true; renderPool(); };
+  }
+
+  function plCtlState(r) {
+    const c = $("#pl-ctl");
+    if (!c) return;
+    const P = plS(r);
+    c.classList.toggle("off", !plMine(r) || !!P.anim || P.waiting);
+    const f = $("#pl-pow-fill"), tx = $("#pl-pow-txt");
+    if (f) f.style.width = P.power * 100 + "%";
+    if (tx) tx.textContent = P.power > 0 ? Math.round(P.power * 100) + "%" : T("pl_pull");
+  }
+
+  function plBindTable(cv, r) {
+    let mode = null, sx = 0, sy = 0, lastA = 0, moved = false;
+    const P = plS(r);
+    const local = (e) => { const b = cv.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+    cv.onpointerdown = (e) => {
+      const st = S.room.state;
+      if (!plMine(S.room) || P.anim || P.waiting) return;
+      cv.setPointerCapture(e.pointerId);
+      const g = plGeom(cv, st);
+      const [px, py] = local(e);
+      const cue = P.cue || st.balls["0"];
+      const [cx, cy] = cue ? g.w2s(cue[0], cue[1]) : [-999, -999];
+      sx = px; sy = py; moved = false;
+      if (st.ball_in_hand && Math.hypot(px - cx, py - cy) < Math.max(30, st.table.R * g.s * 3)) { mode = "place"; return; }
+      if (!st.is_break && st.targets.length === 1 && st.targets[0] === 8 && st.rules.call8) {
+        const hitPk = st.table.pockets.findIndex((pk) => { const [a, b] = g.w2s(pk[0], pk[1]); return Math.hypot(px - a, py - b) < 26; });
+        if (hitPk >= 0) { P.pocket = hitPk; P.pocketManual = true; P.dirty = true; plLoop(); haptic("light"); mode = null; return; }
+      }
+      mode = "aim";
+      lastA = Math.atan2(py - cy, px - cx);
+    };
+    cv.onpointermove = (e) => {
+      if (!mode) return;
+      const st = S.room.state, g = plGeom(cv, st);
+      const [px, py] = local(e);
+      if (Math.hypot(px - sx, py - sy) > 6) moved = true;
+      if (mode === "place") {
+        let [wx, wy] = g.s2w(px, py);
+        const t = st.table;
+        wx = Math.max(t.R, Math.min((st.kitchen ? t.head_x : t.L) - t.R * (st.kitchen ? 0 : 1), wx));
+        wy = Math.max(t.R, Math.min(t.W - t.R, wy));
+        P.cue = [+wx.toFixed(4), +wy.toFixed(4)];
+        P.dirty = true; plLoop(); plSendAim();
+        return;
+      }
+      if (mode === "aim" && moved) {
+        const cue = P.cue || st.balls["0"];
+        const [cx, cy] = g.w2s(cue[0], cue[1]);
+        const a = Math.atan2(py - cy, px - cx);
+        let d = a - lastA;
+        if (d > Math.PI) d -= 2 * Math.PI;
+        if (d < -Math.PI) d += 2 * Math.PI;
+        lastA = a;
+        // ekrandagi burilishni dunyo yo'nalishiga o'tkazamiz (portretda o'q aylangan)
+        const [vx, vy] = g.v2s(P.ax, P.ay);
+        const ang = Math.atan2(vy, vx) + d * 0.6;
+        const sxv = Math.cos(ang), syv = Math.sin(ang);
+        if (g.land) { P.ax = sxv; P.ay = syv; } else { P.ax = -syv; P.ay = sxv; }
+        P.dirty = true; plLoop(); plSendAim();
+      }
+    };
+    cv.onpointerup = (e) => {
+      if (!mode) return;
+      const st = S.room.state, g = plGeom(cv, st);
+      if (mode === "aim" && !moved) {
+        // bosish: shu nuqtaga nishon olish
+        const [px, py] = local(e);
+        const [wx, wy] = g.s2w(px, py);
+        const cue = P.cue || st.balls["0"];
+        const l = Math.hypot(wx - cue[0], wy - cue[1]);
+        if (l > 0.01) { P.ax = (wx - cue[0]) / l; P.ay = (wy - cue[1]) / l; haptic("light"); }
+        P.dirty = true; plLoop(); plSendAim(true);
+      }
+      if (mode === "place" && P.cue && !plPlaceOk(st, st.balls, P.cue[0], P.cue[1])) { haptic("rigid"); toast(T("pl_bad_place")); }
+      if (mode === "place") plAutoAimKeep(S.room);
+      mode = null;
+    };
+    cv.onpointercancel = () => { mode = null; };
+  }
+  // oq shar ko'chirilgach nishon yo'nalishi saqlanadi, faqat break da uchburchakka qaratiladi
+  function plAutoAimKeep(r) { if (r.state.is_break) plAutoAim(r); plS(r).dirty = true; plLoop(); }
+
+  function plBindCtl(r) {
+    const P = plS(r);
+    const pow = $("#pl-pow"), fine = $("#pl-fine"), spin = $("#pl-spin");
+    if (spin) spin.onclick = () => { if (!plMine(S.room)) return; S.plSpinOpen = true; renderPool(); };
+    if (fine) {
+      let fx = null, off = 0;
+      fine.onpointerdown = (e) => { if (!plMine(S.room) || P.anim) return; fine.setPointerCapture(e.pointerId); fx = e.clientX; };
+      fine.onpointermove = (e) => {
+        if (fx == null) return;
+        const d = e.clientX - fx; fx = e.clientX;
+        const a = Math.atan2(P.ay, P.ax) + d * 0.0016;
+        P.ax = Math.cos(a); P.ay = Math.sin(a);
+        off += d; fine.style.backgroundPosition = `${off}px 0`;
+        P.dirty = true; plLoop(); plSendAim();
+      };
+      fine.onpointerup = fine.onpointercancel = () => { fx = null; plSendAim(true); };
+    }
+    if (pow) {
+      let px0 = null;
+      pow.onpointerdown = (e) => {
+        if (!plMine(S.room) || P.anim || P.waiting) return;
+        pow.setPointerCapture(e.pointerId); px0 = e.clientX; P.power = 0;
+        pow.classList.add("on");
+      };
+      pow.onpointermove = (e) => {
+        if (px0 == null) return;
+        const w = pow.getBoundingClientRect().width;
+        const v = Math.max(0, Math.min(1, (e.clientX - px0) / (w * 0.85)));
+        if (Math.floor(v * 10) !== Math.floor(P.power * 10)) haptic("light");
+        P.power = v; P.dirty = true; plLoop(); plCtlState(S.room); plSendAim();
+      };
+      pow.onpointerup = () => { if (px0 == null) return; px0 = null; pow.classList.remove("on"); plShoot(); };
+      pow.onpointercancel = () => { px0 = null; pow.classList.remove("on"); P.power = 0; plCtlState(S.room); P.dirty = true; plLoop(); };
+    }
+  }
+
+  function poolResult(r) {
+    const st = r.state, res = r.result || {};
+    const won = st.winner === r.seat;
+    // sabab: "eight" — g'olib 8 ni to'g'ri tushirdi; boshqalari — yutqazgan o'yinchining xatosi
+    let why;
+    if (st.reason === "resign") {
+      const iRes = st.resigned === r.seat;
+      why = iRes ? (res.timeout ? T("t_timeout_you") : T("you_resigned")) : (res.timeout ? T("t_timeout_opp") : T("opp_resigned"));
+    } else if (st.reason === "eight") why = T(won ? "pl_r_eight_you" : "pl_r_eight_opp");
+    else why = T(`pl_r_${st.reason}_${won ? "opp" : "you"}`);
+    const mine = (res.players || []).find((p) => p.user_id && S.me && p.user_id === S.me.id);
+    const delta = mine && !r.vs_bot && mine.rating_delta ? T("rating_delta", { d: (mine.rating_delta > 0 ? "+" : "") + mine.rating_delta }) : "";
+    const pot = (seat) => { const g = st.groups[seat]; if (!g) return 0; const nums = g === "solid" ? [1, 2, 3, 4, 5, 6, 7] : [9, 10, 11, 12, 13, 14, 15]; return nums.filter((n) => !st.balls[String(n)]).length; };
+    return `<div class="overlay"><div class="card"><div class="emoji">${won ? "🏆" : "😔"}</div><h2>${won ? T("dm_win") : T("dm_lose")}</h2>
+      <div class="muted">${why}</div>
+      <div class="num" style="font-size:28px;font-weight:800;margin-top:8px">${pot(r.seat)} : ${pot(1 - r.seat)}</div>
+      <div class="small muted">${T("pl_potted_lbl")} · ${T("pl_shots", { n: st.shot_no })}</div>
+      ${delta ? `<div style="font-weight:800;margin-top:4px">${delta}</div>` : ""}
+      <div class="stack" style="margin-top:18px"><button class="btn" id="again">${T("again")}</button>
+      <button class="btn secondary" id="share-res">${T("dm_share")}</button>
+      <button class="btn secondary" id="look">${T("pl_look")}</button>
+      <button class="btn secondary" id="to-home">${T("home")}</button></div></div></div>`;
+  }
+
+  function plShare(r) {
+    const won = r.state.winner === r.seat;
+    const link = S.botUsername ? `https://t.me/${S.botUsername}` : location.origin;
+    const text = T(won ? "pl_share_win" : "pl_share_lose");
+    const url = `https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(text)}`;
+    if (tg && tg.openTelegramLink) tg.openTelegramLink(url); else window.open(url, "_blank");
+  }
+  if (/[?&]dev=/.test(location.search)) window.__plDbg = () => ({ anim: !!(S.pl && S.pl.anim), waiting: S.pl && S.pl.waiting, raf: S.plRaf, mine: S.room && plMine(S.room), bih: S.room && S.room.state && S.room.state.ball_in_hand, cue: S.room && S.room.state && S.room.state.balls["0"] });
+  window.addEventListener("resize", () => { if (S.room && S.room.game === "pool" && S.tab !== "x") { clearTimeout(S.plRsz); S.plRsz = setTimeout(() => { if (S.room && S.room.game === "pool") renderPool(); }, 150); } });
 
   // ---------------- 108 ----------------
   function onK108Update(room) {

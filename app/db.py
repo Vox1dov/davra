@@ -221,9 +221,35 @@ def _today_start() -> int:
     return int(now.replace(hour=0, minute=0, second=0, microsecond=0).timestamp())
 
 
-async def leaderboard(period: str, limit: int = 50) -> list[dict]:
+def _week_start() -> int:
+    now = datetime.now(TZ)
+    start = now.replace(hour=0, minute=0, second=0, microsecond=0) - timedelta(days=now.weekday())
+    return int(start.timestamp())
+
+
+async def leaderboard(period: str, limit: int = 50, game: str | None = None) -> list[dict]:
+    """period: today | week | all. game berilsa — faqat shu o'yin bo'yicha (yutuqlar, foiz, ochko)."""
     async with _connect() as db:
         db.row_factory = aiosqlite.Row
+        if game or period == "week":
+            since = {"today": _today_start(), "week": _week_start()}.get(period, 0)
+            args: list = [since]
+            cond = ""
+            if game:
+                cond = " AND g.game = ?"
+                args.append(game)
+            args.append(limit)
+            cur = await db.execute(
+                f"""SELECT u.id, u.first_name, u.last_name, u.photo_url, SUM(gp.rating_delta) AS points,
+                          SUM(gp.result = 'win') AS wins, SUM(gp.result = 'loss') AS losses
+                   FROM game_players gp JOIN games g ON g.id = gp.game_id
+                   JOIN users u ON u.id = gp.user_id
+                   WHERE g.finished_at >= ? AND g.vs_bot = 0{cond}
+                   GROUP BY u.id HAVING points > 0 OR wins > 0
+                   ORDER BY points DESC, wins DESC, losses ASC LIMIT ?""",
+                args,
+            )
+            return [dict(r) for r in await cur.fetchall()]
         if period == "today":
             cur = await db.execute(
                 """SELECT u.id, u.first_name, u.last_name, u.photo_url, SUM(gp.rating_delta) AS points
