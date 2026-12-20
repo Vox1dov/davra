@@ -1650,7 +1650,9 @@
           const isSel = sel.length && sqKey(sel[0]) === k;
           piece = `<span class="piece ${color} ${king ? "king" : ""} ${isSel ? "sel" : ""} ${!sel.length && movable.has(k) && moves.some((m) => m.captured.length) ? "can" : ""}"></span>`;
         }
-        cells += `<div class="sq ${dark ? "d" : "l"} ${last.has(k) ? "last" : ""} ${targets.has(k) ? "target" : ""}" data-r="${rr}" data-c="${cc}">${piece}</div>`;
+        // tekstura doskada har katak rasmning boshqa joyidan olinadi (kataklar bir xil ko'rinmasin)
+        const h = (rr * 37 + cc * 61 + rr * cc * 13) % 97;
+        cells += `<div class="sq ${dark ? "d" : "l"} ${last.has(k) ? "last" : ""} ${targets.has(k) ? "target" : ""}" style="--tx:${(h * 7) % 100}%;--ty:${(h * 13) % 100}%" data-r="${rr}" data-c="${cc}">${piece}</div>`;
       }
     }
 
