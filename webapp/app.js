@@ -3102,6 +3102,12 @@
     const left = st.anim_left || 0;
     const played = Math.max(0, last.dur - left - 120);
     P.anim = { last, t0: performance.now() - played, ev: 0, done: false, pot: {} };
+    // raqib zarbasi: avval kiy oldinga borib sharga uradi, keyin sharlar yuradi
+    if (last.seat !== r.seat && last.aim && played < 60 && last.start && last.start["0"]) {
+      const lead = 300;
+      P.anim.t0 += lead;
+      P.oppStrike = { t: performance.now(), lead, ax: last.aim[0], ay: last.aim[1], power: Math.max(0.15, last.power || 0.5), cue: last.start["0"] };
+    } else P.oppStrike = null;
     // allaqachon o'tib ketgan hodisalar tovushsiz o'tkaziladi
     while (P.anim.ev < last.events.length && last.events[P.anim.ev][0] < played) P.anim.ev++;
     P.phase = P.phase || {};
@@ -3111,7 +3117,7 @@
 
   function plAnimPos(P, st, now) {
     const A = P.anim, last = A.last;
-    const e = now - A.t0;
+    const e = Math.max(0, now - A.t0);
     const fr = last.frames, ids = last.ids;
     const fpos = e / (1000 / PL_FPS);
     const k = Math.min(fr.length - 1, Math.floor(fpos));
@@ -3248,6 +3254,15 @@
         plGuide(x, g, st, { ax: P.opp.ax, ay: P.opp.ay }, cue, false);
         plCue(x, g, cue, P.opp.ax, P.opp.ay, P.opp.power || 0, rs, null);
       }
+    }
+    // raqib zarbasi: kiy tortilgan holatda turadi, so'ng oldinga uriladi
+    const OS = P.oppStrike;
+    if (OS && r.status === "playing") {
+      const e = now - OS.t;
+      if (e < OS.lead + 60) {
+        const th = Math.max(0, e - (OS.lead - 130)) * (90 / 130);
+        plCue(x, g, { x: OS.cue[0], y: OS.cue[1] }, OS.ax, OS.ay, OS.power, rs, th > 0 ? th : null);
+      } else P.oppStrike = null;
     }
     if (P.thrust && now - P.thrust > 260) P.thrust = null;
   }

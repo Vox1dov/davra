@@ -125,6 +125,7 @@ class Game:
         pocket = int(pocket) if isinstance(pocket, (int, float)) and 0 <= int(pocket) < 6 else None
         sim = P.simulate(balls, (ax, ay), power, spin)
         self._resolve(seat, balls, sim, pocket, power)
+        self.last["aim"] = [round(ax, 4), round(ay, 4)]  # raqib ekranida kiy zarbasini ko'rsatish uchun
 
     def _timeout(self):
         seat = self.turn

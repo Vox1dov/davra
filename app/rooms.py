@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import asyncio
+import math
 import copy
 import logging
 import pickle
@@ -381,6 +382,39 @@ class RoomManager:
         if self._bot_to_move(room):
             asyncio.create_task(self._safe(self._bot_turn(room)))
 
+    async def _send_aim(self, room: Room, msg: dict, exclude: int | None = None):
+        for uid, socks in list(room.sockets.items()):
+            if uid == exclude:
+                continue
+            for ws in list(socks):
+                try:
+                    await ws.send_json(msg)
+                except Exception:
+                    pass
+
+    async def _pool_bot_aim(self, room: Room, seat: int, move):
+        """Bot zarbadan oldin odamdek nishon oladi: kiyni buradi, so'ng kuchni tortadi (faqat ko'rinish)."""
+        try:
+            kind, params = move
+            ax, ay, power = float(params["ax"]), float(params["ay"]), float(params["power"])
+        except (TypeError, ValueError, KeyError):
+            return
+        cue = params.get("cue")
+        target = math.atan2(ay, ax)
+        start = target + random.choice((-1, 1)) * random.uniform(0.35, 0.8)
+        base = {"type": "aim", "seat": seat}
+        if isinstance(cue, (list, tuple)) and len(cue) >= 2:
+            base["cue"] = [round(float(cue[0]), 4), round(float(cue[1]), 4)]
+        steps = 9
+        for i in range(steps + 1):  # burilish (~0.9 s), oxirida sekinlashadi
+            k = i / steps
+            a = start + (target - start) * (1 - (1 - k) ** 3)
+            await self._send_aim(room, {**base, "ax": round(math.cos(a), 4), "ay": round(math.sin(a), 4), "power": 0})
+            await asyncio.sleep(0.1)
+        for i in range(1, 6):  # kuchni tortish (~0.5 s)
+            await self._send_aim(room, {**base, "ax": round(ax, 4), "ay": round(ay, 4), "power": round(power * i / 5, 3)})
+            await asyncio.sleep(0.1)
+
     async def pool_aim(self, room: Room, user_id: int, data: dict):
         """Raqib nishonni real vaqtda ko'rsin (saqlanmaydi)."""
         me = room.player(user_id)
@@ -592,6 +626,7 @@ class RoomManager:
             if room.game_type == "pool":
                 async with HEAVY:
                     move = await asyncio.to_thread(mod.bot_action, snapshot, seat, room.level)
+                await self._pool_bot_aim(room, seat, move)
             else:
                 move = await asyncio.to_thread(mod.bot_action, snapshot, seat, room.level)
             async with room.lock:
