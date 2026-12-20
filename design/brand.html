@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DAVRA — brend konsepsiyasi</title>
+<style>
+:root{--bg:#0a0b0d;--g1:#16191e;--g2:#1d2128;--g3:#262b33;--t:#f3f4f6;--m:#9aa1ac;--gold:#d6a84e;--gl:#f0cd7d;--line:rgba(255,255,255,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font-family:Inter,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1100px;margin:0 auto;padding:40px 28px 60px}
+section{margin-top:56px}
+.k{font-size:12px;font-weight:800;letter-spacing:2px;color:var(--gl);text-transform:uppercase}
+h1{font-family:"Inter Display",Inter,sans-serif;font-size:40px;letter-spacing:-1px;margin:8px 0 6px}
+h2{font-family:"Inter Display",Inter,sans-serif;font-size:26px;letter-spacing:-.5px;margin:6px 0 6px}
+p.l{color:var(--m);max-width:760px;line-height:1.55;margin:0}
+.grid{display:grid;gap:16px}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr}
+.box{background:var(--g1);border:1px solid var(--line);border-radius:22px;padding:22px;position:relative}
+.box.rec{border-color:rgba(214,168,78,.55);box-shadow:0 0 0 3px rgba(214,168,78,.12)}
+.tag{position:absolute;top:14px;right:14px;font-size:11px;font-weight:800;letter-spacing:.5px;padding:4px 9px;border-radius:99px;background:var(--gold);color:#1a1307}
+.cap{font-weight:700;margin-top:14px}.sub{color:var(--m);font-size:13px;margin-top:4px;line-height:1.45}
+.stage{height:200px;display:grid;place-items:center;border-radius:16px;background:radial-gradient(circle at 50% 45%,#1c1a14,#0a0b0d 70%)}
+.wm{font-family:"Inter Display",Inter,sans-serif;font-weight:800;letter-spacing:.32em;padding-left:.32em}
+.gold{background:linear-gradient(135deg,#f3d58c,#d6a84e 50%,#a87b2c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lock{display:flex;align-items:center;gap:18px}
+.sw{border-radius:16px;height:96px;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;font-size:12px;font-weight:700;border:1px solid var(--line)}
+.sw span{opacity:.7;font-weight:600}
+/* telegram mock */
+.phone{background:#0e1621;border-radius:30px;padding:0;overflow:hidden;border:1px solid #223;height:640px;display:flex;flex-direction:column}
+.tghead{background:#17212b;padding:12px 16px;display:flex;align-items:center;gap:12px}
+.tghead .n{font-weight:700;font-size:15px}.tghead .s{font-size:12px;color:#6d8399}
+.chat{flex:1;padding:14px 12px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;background:#0e1621}
+.msg{background:#182533;border-radius:14px 14px 14px 4px;max-width:86%;font-size:14px;line-height:1.45;overflow:hidden}
+.msg .tx{padding:8px 12px 10px}
+.me{align-self:flex-end;background:#2b5278;border-radius:14px 14px 4px 14px;padding:7px 12px;font-size:14px}
+.ib{display:grid;gap:4px;max-width:86%}.ib div{background:rgba(24,37,51,.85);border-radius:10px;text-align:center;padding:9px;font-size:13.5px;font-weight:600;color:#e9eef3}
+.rk{background:#17212b;padding:6px;display:grid;grid-template-columns:1fr 1fr;gap:6px}.rk div{background:#232e3c;border-radius:8px;padding:10px;text-align:center;font-size:13px}
+.inp{background:#17212b;padding:10px 12px;display:flex;align-items:center;gap:10px;color:#6d8399;font-size:14px}
+.mbtn{background:#2b5278;color:#fff;font-weight:800;font-size:13px;padding:7px 12px;border-radius:9px}
+.mbtn.old{background:#2b5278;color:#fff}
+.lbl{font-size:12px;font-weight:800;letter-spacing:1.5px;color:var(--m);margin-bottom:10px}
+.bad{color:#ff8a8a}.good{color:#3ccf8e}
+ul.n{margin:10px 0 0;padding-left:18px;color:var(--m);line-height:1.7;font-size:14px}
+.frames{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.fr{height:330px;border-radius:22px;background:radial-gradient(circle at 50% 42%,#1c1a14,#0a0b0d 62%);border:1px solid var(--line);display:grid;place-items:center;position:relative}
+.fr .t{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:12px;color:var(--m)}
+</style></head><body><div class="wrap">
+
+<div class="k">Brend konsepsiyasi · tasdiqlash uchun</div>
+<h1>DAVRA — o'yinlar davrasi</h1>
+<p class="l">"Davra" — odamlar aylana bo'lib o'tiradigan joy. Logotip shu g'oyaga qurilgan: oltin halqa (stol, davra) va unga qo'shilayotgan nuqta (yangi o'yinchi). Oddiy, kichik o'lchamda ham tanib bo'ladigan, bitta rangda ham ishlaydigan belgi.</p>
+
+<section>
+<div class="k">1 · Logotip — 3 variant</div>
+<div class="grid g3" style="margin-top:14px">
+  <div class="box rec"><span class="tag">TAVSIYA</span>
+    <div class="stage"><svg width="120" height="120" viewBox="0 0 120 120"><use href="#markA"/></svg></div>
+    <div class="cap">A · "Halqa va o'yinchi"</div>
+    <div class="sub">Ochiq oltin halqa, bo'shliqda — davraga qo'shilayotgan o'yinchi. Eng sodda va esda qoladigan.</div></div>
+  <div class="box">
+    <div class="stage"><svg width="120" height="120" viewBox="0 0 120 120"><use href="#markB"/></svg></div>
+    <div class="cap">B · "Davra stoli"</div>
+    <div class="sub">Stol atrofida 6 o'yinchi, markazda oltin fishka. Mazmunli, lekin kichikda maydalashadi.</div></div>
+  <div class="box">
+    <div class="stage"><svg width="120" height="120" viewBox="0 0 120 120"><use href="#markC"/></svg></div>
+    <div class="cap">C · "D monogramma"</div>
+    <div class="sub">D harfi halqadan yasalgan. Klassik, lekin boshqa brendlarga o'xshab qolish xavfi bor.</div></div>
+</div>
+</section>
+
+<section>
+<div class="k">2 · Asosiy ko'rinish (A varianti)</div>
+<div class="grid g2" style="margin-top:14px">
+  <div class="box"><div class="stage" style="height:220px"><div class="lock"><svg width="86" height="86" viewBox="0 0 120 120"><use href="#markA"/></svg><div class="wm gold" style="font-size:46px">DAVRA</div></div></div>
+    <div class="cap">Gorizontal — sarlavha, banner, splash</div></div>
+  <div class="box"><div class="stage" style="height:220px;background:#f3f1ec"><div class="lock"><svg width="86" height="86" viewBox="0 0 120 120"><use href="#markAdark"/></svg><div class="wm" style="font-size:46px;color:#111">DAVRA</div></div></div>
+    <div class="cap">Oq fonda — bitta rangli variant</div></div>
+</div>
+</section>
+
+<section>
+<div class="k">3 · Ranglar</div>
+<p class="l" style="margin-top:8px">Asos — qora va grafit (ekranning ~85%), matn — oq va kulrang, oltin — faqat urg'u uchun: asosiy tugma, logotip, g'alaba (~5–10%). Oltin kamroq bo'lsa, qimmatroq ko'rinadi.</p>
+<div class="grid" style="grid-template-columns:repeat(6,1fr);margin-top:14px">
+  <div class="sw" style="background:#0a0b0d">Qora<span>#0A0B0D · fon</span></div>
+  <div class="sw" style="background:#16191e">Grafit<span>#16191E · kartalar</span></div>
+  <div class="sw" style="background:#262b33">Grafit 2<span>#262B33 · ikonlar foni</span></div>
+  <div class="sw" style="background:#f3f4f6;color:#111">Oq<span>#F3F4F6 · matn</span></div>
+  <div class="sw" style="background:#9aa1ac;color:#111">Kulrang<span>#9AA1AC · izoh</span></div>
+  <div class="sw" style="background:linear-gradient(135deg,#f3d58c,#d6a84e 50%,#a87b2c);color:#1a1307">Oltin<span>#D6A84E · urg'u</span></div>
+</div>
+</section>
+
+<section>
+<div class="k">4 · Bot avatari</div>
+<div class="grid" style="grid-template-columns:1.2fr 1fr;margin-top:14px;align-items:center">
+  <div class="box" style="display:flex;gap:26px;align-items:flex-end;justify-content:center;padding:30px">
+    <div style="text-align:center"><img src="avatar.png" width="200" height="200" style="border-radius:50%"><div class="sub">Profil</div></div>
+    <div style="text-align:center"><img src="avatar.png" width="56" height="56" style="border-radius:50%"><div class="sub">Chatlar ro'yxati</div></div>
+    <div style="text-align:center"><img src="avatar.png" width="32" height="32" style="border-radius:50%"><div class="sub">Guruhda</div></div>
+  </div>
+  <div><p class="l">Qora-grafit fon, markazda oltin halqa. Telegram avatarni doira qilib kesadi — belgi markazda, kichik o'lchamda ham aniq ko'rinadi. Matn qo'shilmaydi (kichikda o'qib bo'lmaydi).</p>
+  <ul class="n"><li>Avatarni BotFather orqali o'zingiz qo'yasiz (<b>/setuserpic</b>) — rasmni men tayyorlab beraman.</li></ul></div>
+</div>
+</section>
+
+<section>
+<div class="k">5 · Telegram chat: hozir va keyin</div>
+<div class="grid g2" style="margin-top:14px">
+  <div><div class="lbl">HOZIR</div>
+    <div class="phone">
+      <div class="tghead"><div style="width:38px;height:38px;border-radius:50%;background:#3a4a5c"></div><div><div class="n">Davra</div><div class="s">bot</div></div></div>
+      <div class="chat">
+        <div class="me">/start</div>
+        <div class="msg"><div class="tx">Salom, Aziz! 🎲 <b>Davra</b>ga xush kelibsiz: bu yerda do'stlar bilan onlayn o'yinlar o'ynaysiz. Pul yo'q, faqat o'yin va kulgi.<br><br>Pastdagi tugmani bosing, stol yozing va do'stlaringizni chaqiring.</div></div>
+        <div class="ib"><div>🎲 O'ynash</div></div>
+        <div class="msg"><div class="tx">👇 Izoh yoki taklif bo'lsa, pastdagi tugmani bosing.</div></div>
+      </div>
+      <div class="rk"><div>✏️ Izoh yoki taklif yozish</div><div>⚙️ Sozlamalar</div></div>
+      <div class="inp"><span class="mbtn old">☰ Menu</span>Xabar</div>
+    </div>
+    <ul class="n"><li class="bad">2 ta xabar, ikkinchisi takror chaqiriq</li><li class="bad">Pastda doimiy tugmalar paneli joy egallaydi</li><li class="bad">Rasm/brend yo'q, oddiy bot ko'rinishi</li><li class="bad">Navbat xabarlari: karta o'yinida har yurishda yangi xabar keladi (spam)</li></ul>
+  </div>
+  <div><div class="lbl">KEYIN</div>
+    <div class="phone">
+      <div class="tghead"><img src="avatar.png" width="38" height="38" style="border-radius:50%"><div><div class="n">DAVRA</div><div class="s">bot</div></div></div>
+      <div class="chat">
+        <div class="me">/start</div>
+        <div class="msg" style="max-width:92%"><img src="banner.png" style="width:100%;display:block">
+          <div class="tx"><b>Salom, Aziz!</b><br><b>DAVRA</b> — do'stlar bilan o'yin davrasi.<br>Durak, shaxmat, shashka, bura va 108 — bepul.<br><br>Boshlash uchun pastdagi tugmani bosing 👇</div></div>
+        <div class="ib" style="max-width:92%"><div>▶ O'ynash</div></div>
+      </div>
+      <div class="inp"><span class="mbtn">O'ynash</span>Xabar</div>
+    </div>
+    <ul class="n"><li class="good">Bitta xabar: brend rasmi + 3 qatorlik samimiy matn + bitta tugma</li><li class="good">Chap pastda doimiy oltin "O'ynash" menyu tugmasi (Mini App'ni ochadi)</li><li class="good">Izoh va sozlamalar — buyruqlar menyusida (/izoh, /sozlamalar) va ilova profilida</li><li class="good">Navbat xabari: bitta o'yin uchun bitta xabar, yangisi kelsa eskisi o'chadi</li></ul>
+  </div>
+</div>
+<div class="box" style="margin-top:16px">
+  <div class="cap" style="margin-top:0">Bot tavsifi (botni birinchi ochganda, /start bosishdan oldin ko'rinadi)</div>
+  <div class="sub" style="font-size:14px;color:var(--t)">"DAVRA — Telegram'dagi o'yinlar davrasi. Durak, shaxmat, shashka, bura va 108: do'stlar bilan yoki tezkor raqib bilan. Bepul."</div>
+  <div class="cap">Qisqa tavsif (bot profilida)</div>
+  <div class="sub" style="font-size:14px;color:var(--t)">"Do'stlar bilan durak, shaxmat, shashka, bura va 108. Bepul."</div>
+  <div class="sub" style="margin-top:12px">Eslatma: Telegram'ning tugma shakli va ranglarini bot o'zgartira olmaydi — biz faqat matn, rasm va menyu tugmasini boshqaramiz.</div>
+</div>
+</section>
+
+<section>
+<div class="k">6 · Mini App ochilishi (≈0.9 soniya, kutdirmaydi)</div>
+<div class="frames" style="margin-top:14px">
+  <div class="fr"><svg width="110" height="110" viewBox="0 0 120 120"><circle cx="60" cy="60" r="42" fill="none" stroke="url(#gg)" stroke-width="10" stroke-linecap="round" stroke-dasharray="60 400" transform="rotate(-50 60 60)"/></svg><div class="t">0.0s · halqa chizila boshlaydi</div></div>
+  <div class="fr"><svg width="110" height="110" viewBox="0 0 120 120"><circle cx="60" cy="60" r="42" fill="none" stroke="url(#gg)" stroke-width="10" stroke-linecap="round" stroke-dasharray="190 400" transform="rotate(-50 60 60)"/><circle cx="100" cy="72" r="8" fill="url(#gg)" opacity=".5"/></svg><div class="t">0.3s · nuqta davraga kiradi</div></div>
+  <div class="fr"><div style="text-align:center"><svg width="110" height="110" viewBox="0 0 120 120"><use href="#markA"/></svg><div class="wm gold" style="font-size:28px;margin-top:14px">DAVRA</div></div><div class="t">0.6s · nom paydo bo'ladi, oltin yaltiraydi</div></div>
+  <div class="fr" style="background:#0a0b0d;place-items:stretch;padding:14px;overflow:hidden">
+    <div><div style="display:flex;align-items:center;gap:8px"><div style="width:30px;height:30px;border-radius:50%;background:#262b33;border:1.5px solid #d6a84e"></div><div style="font-size:11px;color:#9aa1ac">Xush kelibsiz<br><b style="color:#fff;font-size:13px">Aziz</b></div></div>
+    <div style="margin-top:12px;border-radius:16px;padding:12px;background:radial-gradient(120% 140% at 100% 0%,rgba(214,168,78,.22),transparent 55%),#16191e;border:1px solid rgba(214,168,78,.22)"><div style="font-size:9px;font-weight:800;color:#f0cd7d;letter-spacing:1px">TEZKOR O'YIN</div><div style="font-weight:800;font-size:15px;margin:4px 0 10px">Raqib topib beramiz</div><div style="height:30px;border-radius:10px;background:linear-gradient(135deg,#f3d58c,#d6a84e 50%,#a87b2c)"></div></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px"><div style="height:62px;border-radius:12px;background:#16191e"></div><div style="height:62px;border-radius:12px;background:#16191e"></div><div style="height:62px;border-radius:12px;background:#16191e"></div><div style="height:62px;border-radius:12px;background:#16191e"></div></div></div>
+    <div class="t">0.9s · bosh sahifa yumshoq chiqadi</div></div>
+</div>
+<p class="l" style="margin-top:12px">Ma'lumot tezroq yuklansa — animatsiya qisqaradi; sekin internetda — halqa aylanib turadi. Bosh sahifadagi barcha joylarda yangi logotip, bir xil oltin "O'ynash" tugmasi va bir xil ranglar.</p>
+</section>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+<linearGradient id="gg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="120" y2="120"><stop offset="0" stop-color="#f6dc98"/><stop offset=".5" stop-color="#d6a84e"/><stop offset="1" stop-color="#9c7027"/></linearGradient>
+<symbol id="markA" viewBox="0 0 120 120"><circle cx="60" cy="60" r="42" fill="none" stroke="url(#gg)" stroke-width="10" stroke-linecap="round" stroke-dasharray="214 400" transform="rotate(-20 60 60)"/><circle cx="85" cy="26" r="9" fill="url(#gg)"/><circle cx="60" cy="60" r="7" fill="#f3f4f6" opacity=".9"/></symbol>
+<symbol id="markAdark" viewBox="0 0 120 120"><circle cx="60" cy="60" r="42" fill="none" stroke="#111" stroke-width="10" stroke-linecap="round" stroke-dasharray="214 400" transform="rotate(-20 60 60)"/><circle cx="85" cy="26" r="9" fill="#111"/><circle cx="60" cy="60" r="7" fill="#b98a35"/></symbol>
+<symbol id="markB" viewBox="0 0 120 120"><circle cx="60" cy="60" r="34" fill="none" stroke="url(#gg)" stroke-width="5"/><g fill="url(#gg)"><circle cx="60" cy="14" r="7"/><circle cx="99.8" cy="37" r="7"/><circle cx="99.8" cy="83" r="7"/><circle cx="60" cy="106" r="7"/><circle cx="20.2" cy="83" r="7"/><circle cx="20.2" cy="37" r="7"/></g><circle cx="60" cy="60" r="15" fill="url(#gg)"/><circle cx="60" cy="60" r="9" fill="none" stroke="#0a0b0d" stroke-width="2" stroke-dasharray="4 3"/></symbol>
+<symbol id="markC" viewBox="0 0 120 120"><path d="M34 18v84" stroke="url(#gg)" stroke-width="12" stroke-linecap="round"/><path d="M46 22h12a38 38 0 0 1 0 76H46" fill="none" stroke="url(#gg)" stroke-width="12" stroke-linecap="round"/><circle cx="60" cy="60" r="8" fill="#f3f4f6"/></symbol>
+</defs></svg>
+</div></body></html>
