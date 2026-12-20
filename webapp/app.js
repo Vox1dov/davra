@@ -3910,7 +3910,7 @@
   function splashDone() {
     const sp = $("#splash");
     const wait = Math.max(0, 1900 - (Date.now() - BOOT_T));
-    setTimeout(() => { sp.classList.add("hide"); setTimeout(() => sp.remove(), 400); }, wait);
+    setTimeout(() => { sp.classList.add("hide"); setTimeout(() => sp.remove(), 500); }, wait);
   }
   function splashErr(text) {
     const er = $("#splash-err");
