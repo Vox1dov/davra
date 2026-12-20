@@ -706,3 +706,4 @@ input[type=range].vol::-webkit-slider-thumb { -webkit-appearance: none; width: 2
   .plmid { min-width: 44px; }
   .plmid .small { display: none; }
 }
+.pc.dimc { filter: brightness(.55) saturate(.6); }

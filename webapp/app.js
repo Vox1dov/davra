@@ -1631,7 +1631,7 @@
     const sel = S.selected || [];
     const special = new Set(st.special || []);
     const hand = `<div class="hand ${myTurn ? "active" : ""}">${st.hand.map((c) =>
-      cardHtml(c, `${sel.includes(c) ? "sel" : ""} ${special.has(c) && myTurn ? "glow" : ""}`, `data-card="${c}"`)).join("")}</div>`;
+      cardHtml(c, `${sel.includes(c) ? "sel" : ""} ${special.has(c) && myTurn ? "glow" : ""} ${myTurn && st.phase === "lead" && sel.length && !sel.includes(c) && c[1] !== sel[0][1] && !special.has(c) ? "dimc" : ""}`, `data-card="${c}"`)).join("")}</div>`;
 
     let actions = "";
     if (myTurn) {
@@ -1666,6 +1666,14 @@
       if (i >= 0) sel.splice(i, 1);
       else {
         if (st.phase === "respond" && sel.length >= st.need) sel.shift();
+        if (st.phase === "lead") {
+          // yurishda faqat bir xil mast: boshqa mastli karta tanlansa, tanlov shu kartadan boshlanadi
+          // (maxsus kombinatsiya — masalan, 3 ta tuz — bundan mustasno)
+          const special = st.special || [];
+          const inSpecial = special.includes(c) && sel.every((x) => special.includes(x));
+          if (sel.length && sel[0][1] !== c[1] && !inSpecial) sel.length = 0;
+          if (sel.length >= st.max_lead && !inSpecial) sel.shift();
+        }
         sel.push(c);
       }
       S.selected = sel; haptic(); renderBura();
