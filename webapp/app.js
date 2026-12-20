@@ -2627,8 +2627,21 @@
     };
   }
 
+  // ---- stol teksturalari (mato va yog'och rasmlari). Yuklanmaguncha stol kod bilan chiziladi ----
+  const PL_TEX = { felt: null, wood: null, req: false };
+  function plTexLoad() {
+    if (PL_TEX.req) return;
+    PL_TEX.req = true;
+    [["felt", "felt.jpg"], ["wood", "wood.jpg"]].forEach(([k, f]) => {
+      const im = new Image();
+      im.onload = () => { PL_TEX[k] = im; S.plTableKey = null; if (S.pl) S.pl.dirty = true; plLoop(); };
+      im.src = `/static/pool/${f}?v=2`;
+    });
+  }
+
   // ---- stol (bir marta chiziladi va keshlanadi) ----
   function plDrawTable(g, W, H) {
+    plTexLoad();
     const cnv = document.createElement("canvas");
     cnv.width = W * g.dpr; cnv.height = H * g.dpr;
     const x = cnv.getContext("2d");
@@ -2662,8 +2675,13 @@
       const base = x.createLinearGradient(ax, ay, ax + nx * wpx, ay + ny * wpx);
       base.addColorStop(0, "#5a2a10"); base.addColorStop(0.35, "#7a3c17"); base.addColorStop(1, "#4a210c");
       x.fillStyle = base; x.fillRect(0, 0, W, H);
-      // tolalar
-      for (let k = 0; k < wpx * 2.2; k++) {
+      // yog'och: rasm bo'lagi bort bo'ylab (bo'lmasa kod bilan tolalar)
+      if (PL_TEX.wood) {
+        const ri = rails.indexOf(rl);
+        x.save(); x.translate(ax, ay); x.transform(ux, uy, nx, ny, 0, 0);
+        x.drawImage(PL_TEX.wood, 0, (ri % 4) * 42, 200, 42, -4, 0, len + 8, wpx);
+        x.restore();
+      } else for (let k = 0; k < wpx * 2.2; k++) {
         const o = rnd() * wpx, amp = 0.4 + rnd() * 1.6, f = 0.006 + rnd() * 0.02, ph = rnd() * 6.3;
         x.strokeStyle = rnd() < 0.75 ? `rgba(30,10,0,${0.10 + rnd() * 0.22})` : `rgba(255,180,110,${0.04 + rnd() * 0.07})`;
         x.lineWidth = 0.3 + rnd() * 0.9;
@@ -2709,14 +2727,20 @@
     const cloth = x.createRadialGradient(W / 2, H * 0.47, 10, W / 2, H / 2, Math.max(cw, ch) * 0.62);
     cloth.addColorStop(0, "#2a9566"); cloth.addColorStop(0.45, "#1f7d53"); cloth.addColorStop(0.8, "#17643f"); cloth.addColorStop(1, "#0f4a2e");
     x.fillStyle = cloth; x.fillRect(cx0, cy0, cw, ch);
+    if (PL_TEX.felt) { // mato: choksiz mayda bo'lak takrorlanadi, ustidan yoritish gradienti yarim shaffof
+      const pat = x.createPattern(PL_TEX.felt, "repeat");
+      if (pat.setTransform && window.DOMMatrix) pat.setTransform(new DOMMatrix().scale(0.42));
+      x.fillStyle = pat; x.fillRect(cx0, cy0, cw, ch);
+      x.save(); x.globalAlpha = 0.55; x.fillStyle = cloth; x.fillRect(cx0, cy0, cw, ch); x.restore();
+    }
     // to'qima: mayda qiya naqsh + tolalar
     const wv = document.createElement("canvas"); wv.width = wv.height = 4;
     const wx2 = wv.getContext("2d");
     wx2.fillStyle = "rgba(0,0,0,.6)"; [[0, 0], [1, 1], [2, 2], [3, 3]].forEach(([a, b]) => wx2.fillRect(a, b, 1, 1));
     wx2.fillStyle = "rgba(255,255,255,.4)"; [[2, 0], [3, 1], [0, 2], [1, 3]].forEach(([a, b]) => wx2.fillRect(a, b, 1, 1));
-    x.save(); x.globalAlpha = 0.045; x.fillStyle = x.createPattern(wv, "repeat"); x.fillRect(cx0, cy0, cw, ch); x.restore();
+    if (!PL_TEX.felt) { x.save(); x.globalAlpha = 0.045; x.fillStyle = x.createPattern(wv, "repeat"); x.fillRect(cx0, cy0, cw, ch); x.restore(); }
     x.globalAlpha = 0.05;
-    for (let k = 0; k < 3000; k++) { x.fillStyle = rnd() < 0.6 ? "#000" : "#b5f0cf"; x.fillRect(cx0 + rnd() * cw, cy0 + rnd() * ch, 1, 1); }
+    if (!PL_TEX.felt) for (let k = 0; k < 3000; k++) { x.fillStyle = rnd() < 0.6 ? "#000" : "#b5f0cf"; x.fillRect(cx0 + rnd() * cw, cy0 + rnd() * ch, 1, 1); }
     x.globalAlpha = 1;
     // DAVRA belgisi (xira)
     x.save(); x.translate(W / 2, H / 2); if (!g.land) x.rotate(-Math.PI / 2);
