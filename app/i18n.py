@@ -46,6 +46,7 @@ TEXTS = {
         "cmd_settings": "Sozlamalar: til va xabarlar",
         "cmd_start_game": "Guruhda o'yin xonasini ochish",
         "game_shashka": "Shashka",
+        "game_bura": "Bura (4 karta)",
     },
     "ru": {
         "welcome": "Привет, {name}! 🎲 Добро пожаловать в <b>Davra</b>: здесь вы играете с друзьями в онлайн-игры. "
@@ -92,6 +93,7 @@ TEXTS = {
         "cmd_settings": "Настройки: язык и уведомления",
         "cmd_start_game": "Открыть игровую комнату в группе",
         "game_shashka": "Шашки",
+        "game_bura": "Бура (4 карты)",
     },
 }
 

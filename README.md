@@ -1,6 +1,6 @@
 # 🎲 Davra: Online telegram o'yinlari
 
-Telegram bot va Mini App. Birinchi o'yin: **Shashka** (rus shashkasi), do'st bilan yoki bot bilan.
+Telegram bot va Mini App. O'yinlar: **Shashka** (rus shashkasi) va **Bura (4 karta)**, do'stlar bilan yoki bot bilan.
 
 ## Nimalar tayyor
 
@@ -15,7 +15,9 @@ Telegram bot va Mini App. Birinchi o'yin: **Shashka** (rus shashkasi), do'st bil
 - Ochiq xona yaratilsa, guruhga e'lon chiqadi (`ANNOUNCE_CHAT_ID` sozlangan bo'lsa)
 
 **Mini App:**
-- **Bosh sahifa**: kod bilan kirish, o'yinlar katalogi (Shashka tayyor, qolganlari "Tez kunda")
+- **Bosh sahifa**: kod bilan kirish, o'yinlar katalogi (Shashka va Karta o'yinlari → Bura tayyor, qolganlari "Tez kunda")
+- **Bura**: 1 ga 1, 3 kishilik, 2 ga 2, 2:2:2 jamoalar yoki bot bilan (3 daraja); qoidalar sozlanadi
+  (5 karta, urish majburiy, pishgan qo'l, Moskva, 4 konca, jarima chegarasi va h.k.)
 - **Xona yaratish**: 1 ga 1 yoki bot bilan (oson, o'rta, qiyin), xususiy yoki ochiq xona
 - **O'yin**: real vaqtda (WebSocket), urish majburiy, damka, ketma-ket urish, taslim bo'lish,
   do'stni taklif qilish, ovoz va tebranish
@@ -121,6 +123,7 @@ app/
   api.py       # Mini App uchun API va WebSocket
   rooms.py     # xonalar, yurishlar, reyting
   checkers.py  # shashka qoidalari va kompyuter raqib
+  bura.py      # Bura (4 karta) qoidalari, jarimalar va kompyuter raqib
   db.py        # SQLite baza
   auth.py      # Telegram initData imzosini tekshirish
 webapp/        # Mini App (HTML/CSS/JS)

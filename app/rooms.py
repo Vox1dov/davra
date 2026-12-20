@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import asyncio
+import copy
 import logging
 import random
 import secrets
@@ -12,7 +13,7 @@ from typing import Awaitable, Callable
 
 from fastapi import WebSocket
 
-from . import checkers, db
+from . import bura, checkers, db
 
 log = logging.getLogger("davra.rooms")
 
@@ -33,10 +34,11 @@ class Player:
     color: str
     photo_url: str = ""
     is_bot: bool = False
+    seat: int = -1  # karta o'yinlarida o'rindiq raqami
 
     def to_json(self) -> dict:
         return {"user_id": self.user_id, "name": self.name, "color": self.color,
-                "photo_url": self.photo_url, "is_bot": self.is_bot}
+                "photo_url": self.photo_url, "is_bot": self.is_bot, "seat": self.seat}
 
 
 @dataclass
@@ -48,9 +50,11 @@ class Room:
     vs_bot: bool
     level: str
     visibility: str  # 'private' | 'open'
+    fmt: str = "1v1"
+    rules: dict = field(default_factory=dict)
     created_at: float = field(default_factory=time.time)
     players: list[Player] = field(default_factory=list)
-    game: checkers.Game | None = None
+    game: checkers.Game | bura.Game | None = None
     status: str = "waiting"  # waiting | playing | finished
     finished_at: float | None = None
     result: dict | None = None
@@ -65,10 +69,20 @@ class Room:
         return next((p for p in self.players if p.color == color), None)
 
     def capacity(self) -> int:
+        if self.game_type == "bura":
+            return bura.FORMATS[self.fmt][0]
         return 2
+
+    def turn_player(self) -> Player | None:
+        if not self.game or self.status != "playing":
+            return None
+        if self.game_type == "bura":
+            return next((p for p in self.players if p.seat == self.game.turn), None)
+        return self.player_by_color(self.game.turn)
 
     def summary(self, for_user: int | None = None) -> dict:
         me = self.player(for_user) if for_user else None
+        tp = self.turn_player()
         return {
             "code": self.code,
             "game": self.game_type,
@@ -79,7 +93,8 @@ class Room:
             "owner_name": self.owner_name,
             "players_count": len(self.players),
             "capacity": self.capacity(),
-            "your_turn": bool(me and self.game and self.status == "playing" and self.game.turn == me.color),
+            "fmt": self.fmt,
+            "your_turn": bool(me and tp and tp is me),
         }
 
     def to_json(self, for_user: int | None = None) -> dict:
@@ -88,11 +103,20 @@ class Room:
         data.update({
             "players": [p.to_json() for p in self.players],
             "you": me.color if me else None,
-            "state": self.game.to_json() if self.game else None,
+            "seat": me.seat if me else None,
+            "state": self._state_json(me),
             "result": self.result,
             "online": [uid for uid, socks in self.sockets.items() if socks],
         })
         return data
+
+
+    def _state_json(self, me: Player | None) -> dict | None:
+        if not self.game:
+            return None
+        if self.game_type == "bura":
+            return self.game.to_json(me.seat if me else None)
+        return self.game.to_json()
 
 
 class RoomError(Exception):
@@ -114,17 +138,26 @@ class RoomManager:
                 return code
 
     async def create(self, user: dict, game_type: str = "shashka", vs_bot: bool = False,
-                     level: str = "medium", visibility: str = "private") -> Room:
-        if game_type != "shashka":
+                     level: str = "medium", visibility: str = "private",
+                     fmt: str = "1v1", rules: dict | None = None) -> Room:
+        if game_type not in ("shashka", "bura"):
             raise RoomError("Bu o'yin hali tayyor emas")
+        if game_type != "bura" or fmt not in bura.FORMATS or vs_bot:
+            fmt = "1v1"
+        rules = bura.clean_rules(rules) if game_type == "bura" else {}
         if level not in LEVELS:
             level = "medium"
         if visibility not in ("private", "open") or vs_bot:
             visibility = "private"
         name = _display_name(user)
         room = Room(code=self._new_code(), game_type=game_type, owner_id=user["id"], owner_name=name,
-                    vs_bot=vs_bot, level=level, visibility=visibility)
-        if vs_bot:
+                    vs_bot=vs_bot, level=level, visibility=visibility, fmt=fmt, rules=rules)
+        if game_type == "bura":
+            room.players.append(Player(user["id"], name, "0", user.get("photo_url", ""), seat=0))
+            if vs_bot:
+                room.players.append(Player(None, random.choice(BOT_NAMES), "1", is_bot=True, seat=1))
+                self._start(room)
+        elif vs_bot:
             # bot bilan o'yinda foydalanuvchi oq donalar bilan boshlaydi
             room.players.append(Player(user["id"], name, "w", user.get("photo_url", "")))
             room.players.append(Player(None, random.choice(BOT_NAMES), "b", is_bot=True))
@@ -144,17 +177,30 @@ class RoomManager:
                 return room
             if room.status != "waiting" or len(room.players) >= room.capacity():
                 raise RoomError("Xona to'lgan yoki o'yin boshlangan")
-            taken = {p.color for p in room.players}
-            color = "b" if "w" in taken else "w"
-            room.players.append(Player(user["id"], _display_name(user), color, user.get("photo_url", "")))
-            self._start(room)
+            if room.game_type == "bura":
+                seat = next(i for i in range(room.capacity()) if all(p.seat != i for p in room.players))
+                room.players.append(Player(user["id"], _display_name(user), str(seat),
+                                           user.get("photo_url", ""), seat=seat))
+                if len(room.players) == room.capacity():
+                    self._start(room)
+            else:
+                taken = {p.color for p in room.players}
+                color = "b" if "w" in taken else "w"
+                room.players.append(Player(user["id"], _display_name(user), color, user.get("photo_url", "")))
+                self._start(room)
         await self.broadcast(room)
         await self._maybe_notify(room)
         return room
 
     def _start(self, room: Room):
-        room.game = checkers.Game()
+        if room.game_type == "bura":
+            room.players.sort(key=lambda p: p.seat)
+            room.game = bura.Game(room.fmt, room.rules)
+        else:
+            room.game = checkers.Game()
         room.status = "playing"
+        if room.game_type == "bura" and self._bot_to_move(room):
+            asyncio.create_task(self._safe(self._bot_turn(room)))
 
     def get(self, code: str) -> Room:
         room = self.rooms.get((code or "").strip().upper())
@@ -178,17 +224,41 @@ class RoomManager:
         if room.status == "waiting" and room.owner_id == user_id and len(room.players) == 1:
             del self.rooms[room.code]
             return
+        if room.status == "waiting" and room.owner_id != user_id and room.player(user_id):
+            room.players = [p for p in room.players if p.user_id != user_id]  # kutayotgan xonadan chiqish
+            asyncio.create_task(self._safe(self.broadcast(room)))
+            return
         if room.status != "finished":
             raise RoomError("Avval o'yinni tugating")
         room.hidden_for.add(user_id)
 
     # ---------- o'yin harakatlari ----------
 
+    async def card_action(self, code: str, user_id: int, kind: str, cards: list) -> None:
+        room = self.get(code)
+        async with room.lock:
+            me = room.player(user_id)
+            if not me or room.status != "playing" or room.game_type != "bura":
+                raise RoomError("Hozir yurish mumkin emas")
+            try:
+                room.game.action(me.seat, str(kind), [str(c) for c in cards][:5])
+            except ValueError as e:
+                raise RoomError(str(e))
+            await self._after_move(room)
+        await self.broadcast(room)
+        await self._maybe_notify(room)
+        if self._bot_to_move(room):
+            asyncio.create_task(self._safe(self._bot_turn(room)))
+
+    def _bot_to_move(self, room: Room) -> bool:
+        tp = room.turn_player()
+        return bool(tp and tp.is_bot)
+
     async def move(self, code: str, user_id: int, path: list) -> None:
         room = self.get(code)
         async with room.lock:
             me = room.player(user_id)
-            if not me or room.status != "playing" or not room.game:
+            if not me or room.status != "playing" or not room.game or room.game_type != "shashka":
                 raise RoomError("Hozir yurish mumkin emas")
             if room.game.turn != me.color:
                 raise RoomError("Navbat sizda emas")
@@ -211,11 +281,13 @@ class RoomManager:
             me = room.player(user_id)
             if not me or room.status != "playing" or not room.game:
                 raise RoomError("Hozir taslim bo'lib bo'lmaydi")
-            room.game.resign(me.color)
+            room.game.resign(me.seat if room.game_type == "bura" else me.color)
             await self._after_move(room, resigned=me.color)
         await self.broadcast(room)
 
     async def _bot_turn(self, room: Room):
+        if room.game_type == "bura":
+            return await self._bura_bot_turn(room)
         await asyncio.sleep(0.7)  # bot "o'ylayotgandek" ko'rinsin
         async with room.lock:
             if room.status != "playing" or not room.game:
@@ -233,10 +305,34 @@ class RoomManager:
         await self.broadcast(room)
         await self._maybe_notify(room)
 
+    async def _bura_bot_turn(self, room: Room):
+        while True:
+            await asyncio.sleep(1.1)
+            async with room.lock:
+                tp = room.turn_player()
+                if not tp or not tp.is_bot:
+                    return
+                snapshot = copy.deepcopy(room.game)
+                seat, before = tp.seat, room.game.move_count
+            kind, cards = await asyncio.to_thread(bura.bot_action, snapshot, seat, room.level)
+            async with room.lock:
+                if room.status != "playing" or room.game.move_count != before or room.game.turn != seat:
+                    return
+                try:
+                    room.game.action(seat, kind, cards)
+                except ValueError:
+                    log.exception("Bot noto'g'ri yurdi")
+                    return
+                await self._after_move(room)
+            await self.broadcast(room)
+            await self._maybe_notify(room)
+
     async def _after_move(self, room: Room, resigned: str | None = None):
         game = room.game
         if game.winner is None:
             return
+        if room.game_type == "bura":
+            return await self._after_bura(room, resigned)
         room.status = "finished"
         room.finished_at = time.time()
         players_out = []
@@ -256,6 +352,40 @@ class RoomManager:
             await db.save_game(room.game_type, room.code, room.vs_bot, game.move_count, players_out)
         except Exception:  # bazadagi xato o'yinni buzmasin
             log.exception("O'yin natijasini saqlab bo'lmadi")
+
+    async def _after_bura(self, room: Room, resigned: str | None):
+        game: bura.Game = room.game
+        room.status = "finished"
+        room.finished_at = time.time()
+        winner_side = None
+        if game.n_sides == 2 and len(game.losers) == 1:
+            winner_side = 1 - game.losers[0]
+        deltas = {}
+        if not room.vs_bot and room.fmt == "1v1" and winner_side is not None:
+            deltas = await self._elo([p for p in room.players], 1.0 if winner_side == 0 else 0.0)
+        players_out = []
+        for p in room.players:
+            side = game.teams[p.seat]
+            players_out.append({
+                "user_id": p.user_id, "name": p.name, "is_bot": p.is_bot,
+                "score": game.penalties[side],
+                "result": "win" if game.side_won(side) else "loss",
+                "rating_delta": deltas.get(p.user_id, 0),
+            })
+        room.result = {"winner": "done", "losers": game.losers, "resigned": resigned, "players": players_out}
+        try:
+            await db.save_game(room.game_type, room.code, room.vs_bot, game.move_count, players_out)
+        except Exception:
+            log.exception("O'yin natijasini saqlab bo'lmadi")
+
+    async def _elo(self, pair: list[Player], score_a: float) -> dict[int, int]:
+        a, b = pair
+        ua, ub = await db.get_user(a.user_id), await db.get_user(b.user_id)
+        ra = ua["rating"] if ua else 1000
+        rb = ub["rating"] if ub else 1000
+        expected_a = 1 / (1 + 10 ** ((rb - ra) / 400))
+        delta = round(ELO_K * (score_a - expected_a))
+        return {a.user_id: delta, b.user_id: -delta}
 
     async def _rating_deltas(self, room: Room) -> dict[int, int]:
         """Elo: kuchliroq raqibni yutsangiz ko'proq ball olasiz."""
@@ -298,7 +428,7 @@ class RoomManager:
         """Navbat kelgan o'yinchi ilovada bo'lmasa, bot xabar yuboradi."""
         if room.status != "playing" or not room.game or not self.notifier:
             return
-        p = room.player_by_color(room.game.turn)
+        p = room.turn_player()
         if not p or p.is_bot or room.sockets.get(p.user_id):
             return
         asyncio.create_task(self._safe(self.notifier(p.user_id, room.code, room.game_type)))

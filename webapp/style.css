@@ -180,3 +180,64 @@ h2 { font-size: 18px; margin: 22px 0 10px; }
 
 #toast { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); background: rgba(20,30,26,.92); color: #fff;
   padding: 10px 16px; border-radius: 12px; font-size: 14px; z-index: 30; max-width: 90%; text-align: center; }
+
+/* ---------- karta o'yinlari ---------- */
+.mini-cards { display: flex; flex: none; width: 64px; }
+.mini-cards .pc + .pc { margin-left: -18px; transform: rotate(8deg); }
+.pc { --w: 54px; width: var(--w); height: calc(var(--w) * 1.42); border-radius: calc(var(--w) * .12); background: #fff; color: #1d1d1d;
+  border: 1px solid #cfcfcf; box-shadow: 0 1px 3px rgba(0,0,0,.18); position: relative; display: inline-flex; flex: none;
+  font-family: Georgia, "Times New Roman", serif; user-select: none; transition: transform .12s ease; }
+.pc.red { color: #c3262e; }
+.pc b { position: absolute; top: 3%; left: 8%; font-size: calc(var(--w) * .3); line-height: 1; font-weight: 700; }
+.pc i { position: absolute; top: 25%; left: 9%; font-size: calc(var(--w) * .24); font-style: normal; line-height: 1; }
+.pc em { position: absolute; right: 8%; bottom: 4%; font-size: calc(var(--w) * .56); font-style: normal; line-height: 1; }
+.pc.back { background: repeating-linear-gradient(45deg, #1d6b57 0 5px, #237c66 5px 10px); border: 2px solid #fff; }
+.pc.xs { --w: 22px; } .pc.xs b, .pc.xs i { display: none; } .pc.xs em { font-size: 13px; right: 3px; bottom: 2px; }
+.pc.sm { --w: 42px; }
+.pc.sel { transform: translateY(-16px); border-color: var(--accent); box-shadow: 0 6px 14px rgba(233,162,59,.45); }
+.pc.glow { box-shadow: 0 0 0 2px var(--accent), 0 2px 6px rgba(0,0,0,.2); }
+
+.score-board { display: flex; gap: 8px; margin: 4px 0 10px; }
+.sb { flex: 1; background: var(--card); border-radius: 12px; padding: 8px 10px; box-shadow: var(--shadow); min-width: 0; border: 2px solid transparent; }
+.sb.mine { border-color: color-mix(in srgb, var(--primary) 45%, transparent); }
+.sb-name { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sb-num { font-size: 20px; font-weight: 800; }
+.sb .bar { margin-top: 4px; }
+
+.opp-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; }
+.opp { flex: 1; min-width: 92px; background: var(--card); border-radius: 14px; padding: 8px; text-align: center; border: 2px solid transparent; box-shadow: var(--shadow); }
+.opp.turn { border-color: var(--accent); }
+.opp.partner { background: color-mix(in srgb, var(--primary) 9%, var(--card)); }
+.opp .avatar { margin: 0 auto; }
+.opp-name { font-weight: 700; font-size: 13px; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.opp-cards { display: flex; justify-content: center; margin: 4px 0 2px; min-height: 32px; }
+.opp-cards .pc + .pc { margin-left: -12px; }
+
+.felt { margin-top: 10px; background: radial-gradient(ellipse at center, #2f7d63 0%, #1f5a47 100%); border-radius: 18px; padding: 12px;
+  display: flex; gap: 12px; align-items: center; min-height: 140px; color: #fff; }
+.felt .muted { color: rgba(255,255,255,.75); }
+.deck-box { flex: none; text-align: center; width: 76px; }
+.deck { position: relative; height: 66px; width: 72px; margin: 0 auto 4px; }
+.deck .deck-back { position: absolute; left: 0; top: 0; }
+.deck .trump-card { position: absolute; left: 28px; top: 4px; transform: rotate(10deg); z-index: 1; }
+.trump-only { font-size: 34px; line-height: 60px; }
+.red-t { color: #ffb3b3; }
+.table-area { flex: 1; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; min-width: 0; }
+.play { background: rgba(0,0,0,.14); border-radius: 12px; padding: 6px; }
+.play-who { color: rgba(255,255,255,.85); margin-bottom: 4px; max-width: 160px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.play-cards { display: flex; gap: 3px; flex-wrap: wrap; align-items: center; }
+.play-cards.dim { opacity: .8; }
+.play-cards .sep { width: 8px; }
+
+.hand { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; padding: 18px 4px 6px; opacity: .8; }
+.hand.active { opacity: 1; }
+.hand .pc { --w: 62px; cursor: pointer; }
+.actions { display: flex; gap: 10px; margin-top: 8px; }
+.actions .btn { flex: 1; }
+
+.rules-card { padding: 4px 16px 16px; }
+.rule-row { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.rule-row .rt { font-weight: 700; }
+.rule-row.off { opacity: .45; }
+.num-input { width: 74px; text-align: center; flex: none; }
+.seat-row { padding: 6px 0; }

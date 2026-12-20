@@ -37,6 +37,8 @@ class RoomIn(BaseModel):
     vs_bot: bool = False
     level: str = "medium"
     visibility: str = "private"
+    fmt: str = "1v1"
+    rules: dict | None = None
 
 
 @router.get("/me")
@@ -75,7 +77,8 @@ async def leaderboard(period: str = "today", user: dict = Depends(current_user))
 @router.post("/rooms")
 async def create_room(body: RoomIn, user: dict = Depends(current_user)):
     try:
-        room = await manager.create(user, body.game, body.vs_bot, body.level, body.visibility)
+        room = await manager.create(user, body.game, body.vs_bot, body.level, body.visibility,
+                                    body.fmt, body.rules)
     except RoomError as e:
         room_error(e)
     return room.to_json(user["id"])
@@ -141,6 +144,8 @@ async def room_socket(ws: WebSocket, code: str):
             try:
                 if kind == "move":
                     await manager.move(room.code, uid, msg.get("path") or [])
+                elif kind == "card":
+                    await manager.card_action(room.code, uid, msg.get("kind", ""), msg.get("cards") or [])
                 elif kind == "resign":
                     await manager.resign(room.code, uid)
                 elif kind == "ping":
