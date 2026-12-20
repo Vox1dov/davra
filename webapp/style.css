@@ -794,9 +794,10 @@ html:has(.pool) body::after { content: ""; position: fixed; inset: 0; z-index: -
 /* shashka tosh to'plamlari (rasm) */
 :root[class*="pcs-"] .board .piece, .pmini[class*="pcs-p"] .piece { background: var(--pc) center / contain no-repeat !important; box-shadow: none; filter: drop-shadow(0 3px 2px rgba(0,0,0,.45)); width: 86%; height: 86%; }
 :root[class*="pcs-"] .board .piece::before, :root[class*="pcs-"] .board .piece::after, .pmini .piece::before { content: none; }
-:root[class*="pcs-"] .board .piece.b { filter: drop-shadow(0 0 1.2px rgba(255,236,200,.75)) drop-shadow(0 3px 2px rgba(0,0,0,.5)); }
-:root[class*="pcs-"] .board .piece.can { box-shadow: 0 0 0 3px var(--accent); }
-:root[class*="pcs-"] .board .piece.sel { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--accent); }
+:root.pcs-p1 .board .piece.b { filter: drop-shadow(0 0 1.2px rgba(255,236,200,.75)) drop-shadow(0 3px 2px rgba(0,0,0,.5)); }
+/* tanlash va majburiy urish: katak ichida yoritish (doira kesilmasin), tosh biroz ko'tariladi */
+:root[class*="pcs-"] .board .piece.can { box-shadow: none; animation: pcan 1.4s ease-in-out infinite; }
+:root[class*="pcs-"] .board .piece.sel { box-shadow: none; transform: scale(1.07) translateY(-2px); filter: drop-shadow(0 7px 5px rgba(0,0,0,.55)); }
 :root.pcs-p1 .board .piece.w, .pmini.pcs-p1 .piece.w { --pc: url("/static/checkers/p1_w.webp?v=1"); }
 :root.pcs-p1 .board .piece.b, .pmini.pcs-p1 .piece.b { --pc: url("/static/checkers/p1_b.webp?v=1"); }
 :root.pcs-p1 .board .piece.w.king { --pc: url("/static/checkers/p1_kw.webp?v=1"); }
@@ -819,3 +820,9 @@ html:has(.pool) body::after { content: ""; position: fixed; inset: 0; z-index: -
 :root.pcs-p3 { --pcw: url("/static/checkers/p3_w.webp?v=1"); --pcb: url("/static/checkers/p3_b.webp?v=1"); }
 :root[class*="pcs-"] .chip.pc.w, :root[class*="pcs-"] .shcaps i.w { background: var(--pcw) center / contain no-repeat; border: 0; }
 :root[class*="pcs-"] .chip.pc.b, :root[class*="pcs-"] .shcaps i.b { background: var(--pcb) center / contain no-repeat; border: 0; }
+
+/* shashka: tanlangan katak, yurish nuqtalari, majburiy urish yaltirashi */
+.board .sq:has(> .piece.sel) { box-shadow: inset 0 0 0 3px rgba(240, 200, 110, .95), inset 0 0 18px rgba(240, 200, 110, .55); }
+.board .sq.target::after { width: 40%; height: 40%; background: radial-gradient(circle, rgba(255,230,160,.95) 0 38%, rgba(240,200,110,.55) 42% 60%, rgba(240,200,110,0) 64%); box-shadow: none; }
+.board .sq.target:has(> .piece)::after { display: none; }
+@keyframes pcan { 0%, 100% { filter: drop-shadow(0 3px 2px rgba(0,0,0,.45)) drop-shadow(0 0 0 rgba(240,200,110,0)); } 50% { filter: drop-shadow(0 3px 2px rgba(0,0,0,.45)) drop-shadow(0 0 7px rgba(240,200,110,.95)); } }

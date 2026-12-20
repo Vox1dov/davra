@@ -1543,7 +1543,11 @@
     }
     if (prev && prev.status !== "finished" && room.status === "finished") {
       const won = room.state && room.state.winner === room.you;
-      sfx(won ? "win" : "lose");
+      // oxirgi yurish ko'rinib bo'lgach natija va ovoz
+      const steps = S.shAnim ? S.shAnim.path.length - 1 : 0;
+      const wait = steps ? steps * 230 + 650 : 0;
+      S.shResAt = Date.now() + wait;
+      sfxAt(won ? "win" : "lose", wait);
       try { tg && tg.HapticFeedback && tg.HapticFeedback.notificationOccurred(won ? "success" : "error"); } catch (e) {}
     }
     render();
@@ -1572,7 +1576,7 @@
       const ch = a.prev[c[0]][c[1]], sq = cell(c);
       if (!sq || ch === ".") return null;
       const g = document.createElement("span");
-      g.className = `piece ${ch.toLowerCase()} ${ch === ch.toUpperCase() ? "king" : ""}`;
+      g.className = `piece ghost ${ch.toLowerCase()} ${ch === ch.toUpperCase() ? "king" : ""}`;
       sq.appendChild(g);
       g.animate([{ opacity: 1, transform: "scale(1)" }, { opacity: 0, transform: "scale(.55)" }],
         { duration: 220, delay: STEP * (i + 0.55), easing: "ease-in", fill: "forwards" }).onfinish = () => g.remove();
@@ -1629,7 +1633,16 @@
       }
     }
     if (moves.some((m) => sqKey(m.path[0]) === sqKey(tapped))) { S.selected = [tapped]; haptic(); sfx("ssel"); }
-    else S.selected = [];
+    else {
+      S.selected = [];
+      // o'z toshi, lekin yura olmaydi: tosh silkinadi (urish majburiy bo'lsa uradiganlari yaltiraydi)
+      const pc = S.room.state.board[r][c];
+      if (pc !== "." && pc.toLowerCase() === S.room.you) {
+        const el = document.querySelector(`#board .sq[data-r="${r}"][data-c="${c}"] .piece`);
+        if (el) el.animate([{ transform: "translateX(0)" }, { transform: "translateX(-4px)" }, { transform: "translateX(4px)" }, { transform: "translateX(-2px)" }, { transform: "translateX(0)" }], { duration: 260 });
+        haptic("light");
+      }
+    }
     renderRoom();
   }
 
@@ -1685,14 +1698,15 @@
       return;
     }
 
-    // taxta
+    // taxta: har katak alohida ma'lumot (keyin faqat o'zgarganlari yangilanadi — jimirlamasin)
     const moves = myMoves();
     const sel = S.selected;
     const movable = new Set(moves.map((m) => sqKey(m.path[0])));
+    const mustCap = moves.some((m) => m.captured.length);
     const targets = new Set();
     if (sel.length && moves.length) moves.filter((m) => samePrefix(m.path, sel)).forEach((m) => m.path[sel.length] && targets.add(sqKey(m.path[sel.length])));
     const last = new Set(st && st.last_move ? st.last_move.path.map(sqKey) : []);
-    let cells = "";
+    const cells = [];
     for (let i = 0; i < 8; i++) {
       for (let j = 0; j < 8; j++) {
         const rr = flip ? 7 - i : i, cc = flip ? 7 - j : j;
@@ -1704,19 +1718,49 @@
           const color = pc.toLowerCase();
           const king = pc === pc.toUpperCase();
           const isSel = sel.length && sqKey(sel[0]) === k;
-          piece = `<span class="piece ${color} ${king ? "king" : ""} ${isSel ? "sel" : ""} ${!sel.length && movable.has(k) && moves.some((m) => m.captured.length) ? "can" : ""}"></span>`;
+          piece = `piece ${color}${king ? " king" : ""}${isSel ? " sel" : ""}${!sel.length && mustCap && movable.has(k) ? " can" : ""}`;
         }
         // tekstura doskada har katak rasmning boshqa joyidan olinadi (kataklar bir xil ko'rinmasin)
         const h = (rr * 37 + cc * 61 + rr * cc * 13) % 97;
-        cells += `<div class="sq ${dark ? "d" : "l"} ${last.has(k) ? "last" : ""} ${targets.has(k) ? "target" : ""}" style="--tx:${(h * 7) % 100}%;--ty:${(h * 13) % 100}%" data-r="${rr}" data-c="${cc}">${piece}</div>`;
+        cells.push({ cls: `sq ${dark ? "d" : "l"}${last.has(k) ? " last" : ""}${targets.has(k) ? " target" : ""}`, style: `--tx:${(h * 7) % 100}%;--ty:${(h * 13) % 100}%`, rr, cc, piece });
       }
     }
 
-    view.innerHTML = head + bar(opp, opp ? opp.color : (r.you === "w" ? "b" : "w")) +
-      `<div class="status-line">${status}</div><div class="board" id="board">${cells}</div>` +
-      bar(me, r.you) +
-      (r.status === "playing" ? `<button class="btn danger" id="resign" style="margin-top:6px">${T("resign")}</button>` : "") +
-      (r.status === "finished" ? resultOverlay(r) : "");
+    // natija oynasi oxirgi yurish animatsiyasi tugagach chiqadi
+    const showRes = r.status === "finished" && (!S.shResAt || Date.now() >= S.shResAt);
+    if (r.status === "finished" && !showRes) setTimeout(() => { if (S.room === r) renderRoom(); }, Math.max(50, S.shResAt - Date.now()));
+    const parts = {
+      head,
+      opp: bar(opp, opp ? opp.color : (r.you === "w" ? "b" : "w")),
+      st: status,
+      me: bar(me, r.you),
+      act: r.status === "playing" ? `<button class="btn danger" id="resign" style="margin-top:6px">${T("resign")}</button>` : "",
+      res: showRes ? resultOverlay(r) : "",
+    };
+    const key = "sh:" + r.code;
+    const bd = $("#board");
+    if (S._shKey === key && bd && bd.children.length === 64 && S._shFlip === flip) {
+      // yamash: faqat o'zgargan qismlar
+      const P = S._shParts;
+      for (const id of ["head", "opp", "st", "me", "act", "res"]) {
+        if (P[id] !== parts[id]) { const el = $("#sh-" + id); if (el) el.innerHTML = parts[id]; }
+      }
+      cells.forEach((c, i) => {
+        const el = bd.children[i], o = S._shCells[i];
+        if (o.cls !== c.cls) el.className = c.cls;
+        if (o.piece !== c.piece) {
+          let pe = el.querySelector(".piece:not(.ghost)");
+          if (!c.piece) { pe && pe.remove(); }
+          else if (!pe) { pe = document.createElement("span"); pe.className = c.piece; el.appendChild(pe); }
+          else pe.className = c.piece;
+        }
+      });
+    } else {
+      const cellsHtml = cells.map((c) => `<div class="${c.cls}" style="${c.style}" data-r="${c.rr}" data-c="${c.cc}">${c.piece ? `<span class="${c.piece}"></span>` : ""}</div>`).join("");
+      view.innerHTML = `<div id="sh-head">${parts.head}</div><div id="sh-opp">${parts.opp}</div><div class="status-line" id="sh-st">${parts.st}</div>
+        <div class="board" id="board">${cellsHtml}</div><div id="sh-me">${parts.me}</div><div id="sh-act">${parts.act}</div><div id="sh-res">${parts.res}</div>`;
+    }
+    S._shKey = key; S._shFlip = flip; S._shParts = parts; S._shCells = cells;
 
     if (S.shAnim) { const a = S.shAnim; S.shAnim = null; shAnimate(a, st.board); }
 
