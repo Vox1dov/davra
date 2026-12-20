@@ -363,8 +363,8 @@
     music: localStorage.getItem("music") === "1",
     vol: Math.max(0, Math.min(1, parseFloat(localStorage.getItem("vol") || "0.8"))),
     quick: { game: localStorage.getItem("quickGame") || "durak" },
-    boardStyle: localStorage.getItem("board") || "green",
-    pcStyle: localStorage.getItem("pcs") || "std",
+    boardStyle: localStorage.getItem("board") || "marble",
+    pcStyle: localStorage.getItem("pcs") || "p3",
     sound: localStorage.getItem("sound") !== "0",
     tab: "home",
     me: null, record: null, botUsername: "",
@@ -1606,7 +1606,7 @@
       return `<div class="player-bar ${turn ? "turn" : ""}">${avatarHtml(p.name, p.photo_url, "", p.is_bot)}
         <div class="grow"><div class="pname">${isMe ? T("you") : esc(p.name)}${!p.is_bot && !isMe && online.has(p.user_id) ? '<span class="dot-online"></span>' : ""}</div>
           <div class="small muted">${st ? shCaps(st.captured[p.color], p.color === "w" ? "b" : "w") : ""}</div></div>
-        <span class="chip ${color}"></span></div>`;
+        <span class="chip pc ${color}"></span></div>`;
     };
 
     let status = "";

@@ -812,3 +812,10 @@ html:has(.pool) body::after { content: ""; position: fixed; inset: 0; z-index: -
 .pmini { position: relative; width: 40px; height: 40px; display: block; }
 .pmini .piece { position: absolute; width: 26px !important; height: 26px !important; }
 .pmini .piece.w { left: 0; top: 0; } .pmini .piece.b { right: 0; bottom: 0; z-index: 2; }
+
+/* tanlangan to'plam toshlari o'yinchi paneli va urilgan toshlarda ham */
+:root.pcs-p1 { --pcw: url("/static/checkers/p1_w.webp?v=1"); --pcb: url("/static/checkers/p1_b.webp?v=1"); }
+:root.pcs-p2 { --pcw: url("/static/checkers/p2_w.webp?v=2"); --pcb: url("/static/checkers/p2_b.webp?v=2"); }
+:root.pcs-p3 { --pcw: url("/static/checkers/p3_w.webp?v=1"); --pcb: url("/static/checkers/p3_b.webp?v=1"); }
+:root[class*="pcs-"] .chip.pc.w, :root[class*="pcs-"] .shcaps i.w { background: var(--pcw) center / contain no-repeat; border: 0; }
+:root[class*="pcs-"] .chip.pc.b, :root[class*="pcs-"] .shcaps i.b { background: var(--pcb) center / contain no-repeat; border: 0; }
