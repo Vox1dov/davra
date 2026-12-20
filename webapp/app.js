@@ -2640,6 +2640,34 @@
     wood.addColorStop(0, "#4a2b17"); wood.addColorStop(0.5, "#5e3a20"); wood.addColorStop(1, "#3a2010");
     x.fillStyle = wood;
     x.beginPath(); x.roundRect(0, 0, W, H, 0.05 * s); x.fill();
+    // yog'och tolalari: har bort o'z uzunligi bo'ylab (bir marta chiziladi, keshlanadi)
+    let seed = 7;
+    const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    const grain = (rx, ry, rw, rh, along) => {
+      x.save(); x.beginPath(); x.rect(rx, ry, rw, rh); x.clip();
+      const len = along ? rh : rw, across = along ? rw : rh;
+      for (let k = 0; k < across * 1.6; k++) {
+        const o = rnd() * across, amp = 0.6 + rnd() * 1.8, f = 0.01 + rnd() * 0.03, ph = rnd() * 6.3;
+        x.strokeStyle = rnd() < 0.7 ? `rgba(25,8,0,${0.14 + rnd() * 0.22})` : `rgba(255,190,120,${0.05 + rnd() * 0.08})`;
+        x.lineWidth = 0.4 + rnd() * 0.9;
+        x.beginPath();
+        for (let d = 0; d <= len; d += 6) {
+          const w = o + Math.sin(d * f + ph) * amp;
+          along ? (d ? x.lineTo(rx + w, ry + d) : x.moveTo(rx + w, ry + d)) : (d ? x.lineTo(rx + d, ry + w) : x.moveTo(rx + d, ry + w));
+        }
+        x.stroke();
+      }
+      x.restore();
+    };
+    {
+      const rw = PL_RAIL * s, vert = H >= W;
+      if (vert) { grain(0, 0, rw, H, true); grain(W - rw, 0, rw, H, true); grain(rw, 0, W - 2 * rw, rw, false); grain(rw, H - rw, W - 2 * rw, rw, false); }
+      else { grain(0, 0, W, rw, false); grain(0, H - rw, W, rw, false); grain(0, rw, rw, H - 2 * rw, true); grain(W - rw, rw, rw, H - 2 * rw, true); }
+      // bortga lak yaltirashi
+      const lac = x.createLinearGradient(0, 0, vert ? W : 0, vert ? 0 : H);
+      lac.addColorStop(0, "rgba(255,200,140,.07)"); lac.addColorStop(0.5, "rgba(255,230,190,0)"); lac.addColorStop(1, "rgba(0,0,0,.12)");
+      x.fillStyle = lac; x.beginPath(); x.roundRect(0, 0, W, H, 0.05 * s); x.fill();
+    }
     x.strokeStyle = "rgba(240,205,125,.55)"; x.lineWidth = 1.2;
     x.beginPath(); x.roundRect(0.012 * s, 0.012 * s, W - 0.024 * s, H - 0.024 * s, 0.04 * s); x.stroke();
     // marvarid nuqtalar (diamonds)
@@ -2660,8 +2688,14 @@
     cloth.addColorStop(0, "#1f7a52"); cloth.addColorStop(0.7, "#17603f"); cloth.addColorStop(1, "#104730");
     x.fillStyle = cloth; x.fillRect(cx0, cy0, cw, ch);
     // mato teksturasi
-    x.globalAlpha = 0.05; x.fillStyle = "#000";
-    for (let k = 0; k < 900; k++) x.fillRect(cx0 + ((k * 97) % cw), cy0 + ((k * 61) % ch), 1, 1);
+    // mato to'qimasi: mayda qiya naqsh + tasodifiy tolalar
+    const wv = document.createElement("canvas"); wv.width = wv.height = 4;
+    const wx = wv.getContext("2d");
+    wx.fillStyle = "rgba(0,0,0,.5)"; [[0, 0], [1, 1], [2, 2], [3, 3]].forEach(([a, b]) => wx.fillRect(a, b, 1, 1));
+    wx.fillStyle = "rgba(255,255,255,.35)"; [[2, 0], [3, 1], [0, 2], [1, 3]].forEach(([a, b]) => wx.fillRect(a, b, 1, 1));
+    x.save(); x.globalAlpha = 0.05; x.fillStyle = x.createPattern(wv, "repeat"); x.fillRect(cx0, cy0, cw, ch); x.restore();
+    x.globalAlpha = 0.06;
+    for (let k = 0; k < 2600; k++) { x.fillStyle = rnd() < 0.6 ? "#000" : "#9fe3bd"; x.fillRect(cx0 + rnd() * cw, cy0 + rnd() * ch, 1, 1); }
     x.globalAlpha = 1;
     // DAVRA belgisi (xira)
     x.save(); x.translate(W / 2, H / 2); if (!g.land) x.rotate(-Math.PI / 2);
