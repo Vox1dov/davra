@@ -438,7 +438,8 @@
   }
   // yozib olingan tovushlar (Kenney, CC0)
   const SAMPLE_NAMES = ["move1", "move2", "move3", "capture", "bell", "notify", "card", "slide", "take",
-    "cplace1", "cplace2", "cplace3", "cslide1", "cslide2", "cshove", "cfan", "shuffle"];
+    "cplace1", "cplace2", "cplace3", "cslide1", "cslide2", "cshove", "cfan", "shuffle",
+    "pball1", "pball2", "pball3", "pcue1", "pcue2", "prail1", "prail2", "ppocket1", "ppocket2"];
   const samples = {};
   let samplesLoading = false;
   function loadSamples(a) {
@@ -451,11 +452,11 @@
       })).then((b) => { samples[n] = b; }).catch(() => {});
     });
   }
-  function play(a, name, t, gain = 1) {
+  function play(a, name, t, gain = 1, rate = 1) {
     const b = samples[name];
     if (!b) return false;
     const src = a.createBufferSource(), g = a.createGain();
-    src.buffer = b; g.gain.value = gain;
+    src.buffer = b; g.gain.value = gain; src.playbackRate.value = rate;
     src.connect(g); g.connect(master); src.start(t);
     return true;
   }
@@ -2984,6 +2985,14 @@
     try {
       const a = actx(), t = a.currentTime + 0.005;
       v = Math.max(0.08, Math.min(1, v));
+      // yozib olingan tovushlar (Pixabay): kuchga qarab balandlik, har safar sal boshqa ohang
+      const rate = 0.95 + Math.random() * 0.1;
+      const pick = (base, n) => base + (1 + Math.floor(Math.random() * n));
+      if (kind === "ball" && play(a, pick("pball", 3), t, 0.15 + v * 0.85, rate)) return;
+      if (kind === "cue" && play(a, pick("pcue", 2), t, 0.3 + v * 0.7, rate)) return;
+      if (kind === "rail" && play(a, pick("prail", 2), t, 0.12 + v * 0.6, rate)) return;
+      if (kind === "pocket" && play(a, pick("ppocket", 2), t, 0.9, rate)) return;
+      // fayllar hali yuklanmagan bo'lsa: kod bilan sintez
       if (kind === "ball") {
         // fil suyagi "chiq": qisqa yuqori chastota
         knock(a, t, { freq: 3600 + v * 900, q: 3.5, gain: 0.25 + v * 0.55, dur: 0.035, thump: 0 });

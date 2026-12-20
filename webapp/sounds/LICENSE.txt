@@ -1,3 +1,8 @@
 Tovushlar: Kenney (www.kenney.nl) — "Impact Sounds" va "Casino Audio" to'plamlari.
 Litsenziya: Creative Commons Zero (CC0) — https://creativecommons.org/publicdomain/zero/1.0/
 Fayllar qisqartirilgan va balandligi tenglashtirilgan (WAV).
+
+Bilyard tovushlari (pball*, pcue*, prail*, ppocket*): Pixabay (pixabay.com) — muallif "alex_jauk"
+("billiard sound 01–06", "billiard hole", "billiard hole 2").
+Litsenziya: Pixabay Content License — tijoratda bepul, muallifni ko'rsatish shart emas.
+Fayllar qisqartirilgan, shovqini tozalangan va balandligi tenglashtirilgan (WAV).
