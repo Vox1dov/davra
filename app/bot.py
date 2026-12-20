@@ -193,7 +193,7 @@ async def admin_home_text() -> str:
     online = len({uid for r in manager.rooms.values() for uid, socks in r.sockets.items() if socks})
     games = "\n".join(f"  • {html.escape(game_name('uz', g))}: {n}" for g, n in s["by_game_week"]) or "  • hali yo'q"
     return (
-        "🛠 <b>Davra: admin paneli</b>\n\n"
+        "🛠 <b>DAVRA · admin paneli</b>\n\n"
         f"👥 Foydalanuvchilar: <b>{s['users']}</b>\n"
         f"   bugun yangi: {s['users_today']} · 7 kunda: {s['users_week']}\n"
         f"🎲 O'ynalgan o'yinlar: <b>{s['games']}</b> (bugun {s['games_today']})\n"
