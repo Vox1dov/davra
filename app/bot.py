@@ -181,7 +181,7 @@ async def settings_view(user_id: int) -> tuple[str, InlineKeyboardMarkup]:
     user = await db.get_user(user_id)
     lang = user["lang"]
     notify = bool(user["notify"])
-    text = t(lang, "settings", lang=t(lang, "lang_name"), notify=t(lang, "on" if notify else "off"))
+    text = t(lang, "settings", language=t(lang, "lang_name"), notify=t(lang, "on" if notify else "off"))
     kb = InlineKeyboardMarkup(inline_keyboard=[
         [InlineKeyboardButton(text=t(lang, "btn_lang"), callback_data="set:lang")],
         [InlineKeyboardButton(text=t(lang, "btn_notify_off" if notify else "btn_notify_on"),
