@@ -2635,88 +2635,101 @@
     x.scale(g.dpr, g.dpr);
     const { t, s } = g;
     const P = (wx, wy) => g.w2s(wx, wy);
-    // yog'och ramka
-    const wood = x.createLinearGradient(0, 0, W, H);
-    wood.addColorStop(0, "#4a2b17"); wood.addColorStop(0.5, "#5e3a20"); wood.addColorStop(1, "#3a2010");
-    x.fillStyle = wood;
-    x.beginPath(); x.roundRect(0, 0, W, H, 0.05 * s); x.fill();
-    // yog'och tolalari: har bort o'z uzunligi bo'ylab (bir marta chiziladi, keshlanadi)
+    // ---------- yog'och ramka: har bort alohida, tolalar o'z uzunligi bo'ylab, bo'rtma (bevel) bilan ----------
     let seed = 7;
     const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-    const grain = (rx, ry, rw, rh, along) => {
-      x.save(); x.beginPath(); x.rect(rx, ry, rw, rh); x.clip();
-      const len = along ? rh : rw, across = along ? rw : rh;
-      for (let k = 0; k < across * 1.6; k++) {
-        const o = rnd() * across, amp = 0.6 + rnd() * 1.8, f = 0.01 + rnd() * 0.03, ph = rnd() * 6.3;
-        x.strokeStyle = rnd() < 0.7 ? `rgba(25,8,0,${0.14 + rnd() * 0.22})` : `rgba(255,190,120,${0.05 + rnd() * 0.08})`;
-        x.lineWidth = 0.4 + rnd() * 0.9;
+    const RL = PL_RAIL, IN = 0.035; // ramka tashqi cheti va matoga tutashgan ichki cheti (metr)
+    x.save(); x.beginPath(); x.roundRect(0, 0, W, H, 0.05 * s); x.clip();
+    x.fillStyle = "#3a1a08"; x.fillRect(0, 0, W, H);
+    // [tashqi boshi, tashqi oxiri, ichki oxiri, ichki boshi] — burchaklarda qiya (mitre) tutashadi
+    const rails = [
+      [[-RL, -RL], [t.L + RL, -RL], [t.L + IN, -IN], [-IN, -IN]],
+      [[t.L + RL, t.W + RL], [-RL, t.W + RL], [-IN, t.W + IN], [t.L + IN, t.W + IN]],
+      [[-RL, t.W + RL], [-RL, -RL], [-IN, -IN], [-IN, t.W + IN]],
+      [[t.L + RL, -RL], [t.L + RL, t.W + RL], [t.L + IN, t.W + IN], [t.L + IN, -IN]],
+    ];
+    rails.forEach((rl) => {
+      const q = rl.map(([a, b]) => P(a, b));
+      x.save();
+      x.beginPath(); q.forEach(([px, py], i) => (i ? x.lineTo(px, py) : x.moveTo(px, py))); x.closePath(); x.clip();
+      // asosiy rang: qizg'ish yong'oq
+      const ax = q[0][0], ay = q[0][1], bx = q[1][0], by = q[1][1];
+      const len = Math.hypot(bx - ax, by - ay), ux = (bx - ax) / len, uy = (by - ay) / len;
+      const mx = (q[2][0] + q[3][0]) / 2, my = (q[2][1] + q[3][1]) / 2;
+      // ichkariga normal
+      let nx = -uy, ny = ux; if ((mx - ax) * nx + (my - ay) * ny < 0) { nx = -nx; ny = -ny; }
+      const wpx = (RL - IN) * s;
+      const base = x.createLinearGradient(ax, ay, ax + nx * wpx, ay + ny * wpx);
+      base.addColorStop(0, "#5a2a10"); base.addColorStop(0.35, "#7a3c17"); base.addColorStop(1, "#4a210c");
+      x.fillStyle = base; x.fillRect(0, 0, W, H);
+      // tolalar
+      for (let k = 0; k < wpx * 2.2; k++) {
+        const o = rnd() * wpx, amp = 0.4 + rnd() * 1.6, f = 0.006 + rnd() * 0.02, ph = rnd() * 6.3;
+        x.strokeStyle = rnd() < 0.75 ? `rgba(30,10,0,${0.10 + rnd() * 0.22})` : `rgba(255,180,110,${0.04 + rnd() * 0.07})`;
+        x.lineWidth = 0.3 + rnd() * 0.9;
         x.beginPath();
-        for (let d = 0; d <= len; d += 6) {
-          const w = o + Math.sin(d * f + ph) * amp;
-          along ? (d ? x.lineTo(rx + w, ry + d) : x.moveTo(rx + w, ry + d)) : (d ? x.lineTo(rx + d, ry + w) : x.moveTo(rx + d, ry + w));
+        for (let d = -20; d <= len + 20; d += 5) {
+          const w = o + Math.sin(d * f + ph) * amp + Math.sin(d * f * 3.1 + ph * 2) * amp * 0.3;
+          const px = ax + ux * d + nx * w, py = ay + uy * d + ny * w;
+          d > -20 ? x.lineTo(px, py) : x.moveTo(px, py);
         }
         x.stroke();
       }
+      // bo'rtma: tashqi chet yorug', o'rta yaltiroq lak, ichki chet soyali
+      const bev = x.createLinearGradient(ax, ay, ax + nx * wpx, ay + ny * wpx);
+      bev.addColorStop(0, "rgba(0,0,0,.35)"); bev.addColorStop(0.08, "rgba(255,210,150,.22)");
+      bev.addColorStop(0.3, "rgba(255,220,170,.10)"); bev.addColorStop(0.55, "rgba(255,255,255,0)");
+      bev.addColorStop(0.85, "rgba(0,0,0,.18)"); bev.addColorStop(1, "rgba(0,0,0,.45)");
+      x.fillStyle = bev; x.fillRect(0, 0, W, H);
       x.restore();
+    });
+    // burchak tutashuv chiziqlari
+    x.strokeStyle = "rgba(0,0,0,.35)"; x.lineWidth = 1;
+    [[-RL, -RL, -IN, -IN], [t.L + RL, -RL, t.L + IN, -IN], [-RL, t.W + RL, -IN, t.W + IN], [t.L + RL, t.W + RL, t.L + IN, t.W + IN]].forEach(([a, b, c2, d2]) => {
+      const [p0x, p0y] = P(a, b), [p1x, p1y] = P(c2, d2); x.beginPath(); x.moveTo(p0x, p0y); x.lineTo(p1x, p1y); x.stroke();
+    });
+    x.restore();
+    // tashqi oltin hoshiya
+    x.strokeStyle = "rgba(240,205,125,.5)"; x.lineWidth = 1;
+    x.beginPath(); x.roundRect(0.5, 0.5, W - 1, H - 1, 0.05 * s); x.stroke();
+    // marvarid nuqtalar
+    const pearl = (px, py) => {
+      const r = 0.009 * s, gp = x.createRadialGradient(px - r * 0.3, py - r * 0.4, 0, px, py, r);
+      gp.addColorStop(0, "#fffdf6"); gp.addColorStop(0.6, "#e6d6b4"); gp.addColorStop(1, "#9c8763");
+      x.fillStyle = "rgba(0,0,0,.4)"; x.beginPath(); x.arc(px, py + 0.6, r * 1.1, 0, 7); x.fill();
+      x.fillStyle = gp; x.beginPath(); x.arc(px, py, r, 0, 7); x.fill();
     };
-    {
-      const rw = PL_RAIL * s, vert = H >= W;
-      if (vert) { grain(0, 0, rw, H, true); grain(W - rw, 0, rw, H, true); grain(rw, 0, W - 2 * rw, rw, false); grain(rw, H - rw, W - 2 * rw, rw, false); }
-      else { grain(0, 0, W, rw, false); grain(0, H - rw, W, rw, false); grain(0, rw, rw, H - 2 * rw, true); grain(W - rw, rw, rw, H - 2 * rw, true); }
-      // bortga lak yaltirashi
-      const lac = x.createLinearGradient(0, 0, vert ? W : 0, vert ? 0 : H);
-      lac.addColorStop(0, "rgba(255,200,140,.07)"); lac.addColorStop(0.5, "rgba(255,230,190,0)"); lac.addColorStop(1, "rgba(0,0,0,.12)");
-      x.fillStyle = lac; x.beginPath(); x.roundRect(0, 0, W, H, 0.05 * s); x.fill();
-    }
-    x.strokeStyle = "rgba(240,205,125,.55)"; x.lineWidth = 1.2;
-    x.beginPath(); x.roundRect(0.012 * s, 0.012 * s, W - 0.024 * s, H - 0.024 * s, 0.04 * s); x.stroke();
-    // marvarid nuqtalar (diamonds)
-    x.fillStyle = "#e9dcc0";
-    for (let k = 1; k < 8; k++) {
-      if (k === 4) continue;
-      const wx = (t.L * k) / 8;
-      [[wx, -PL_RAIL / 2], [wx, t.W + PL_RAIL / 2]].forEach(([a, b]) => { const [px, py] = P(a, b); x.beginPath(); x.arc(px, py, 0.008 * s, 0, 7); x.fill(); });
-    }
-    for (let k = 1; k < 4; k++) {
-      const wy = (t.W * k) / 4;
-      [[-PL_RAIL / 2, wy], [t.L + PL_RAIL / 2, wy]].forEach(([a, b]) => { const [px, py] = P(a, b); x.beginPath(); x.arc(px, py, 0.008 * s, 0, 7); x.fill(); });
-    }
-    // movut
-    const [c0x, c0y] = P(-0.035, -0.035), [c1x, c1y] = P(t.L + 0.035, t.W + 0.035);
+    const mid = (RL + IN) / 2;
+    for (let k = 1; k < 8; k++) { if (k === 4) continue; const wx = (t.L * k) / 8; pearl(...P(wx, -mid)); pearl(...P(wx, t.W + mid)); }
+    for (let k = 1; k < 4; k++) { const wy = (t.W * k) / 4; pearl(...P(-mid, wy)); pearl(...P(t.L + mid, wy)); }
+
+    // ---------- movut ----------
+    const [c0x, c0y] = P(-IN, -IN), [c1x, c1y] = P(t.L + IN, t.W + IN);
     const cx0 = Math.min(c0x, c1x), cy0 = Math.min(c0y, c1y), cw = Math.abs(c1x - c0x), ch = Math.abs(c1y - c0y);
-    const cloth = x.createRadialGradient(W / 2, H / 2, 10, W / 2, H / 2, Math.max(W, H) * 0.62);
-    cloth.addColorStop(0, "#1f7a52"); cloth.addColorStop(0.7, "#17603f"); cloth.addColorStop(1, "#104730");
+    const cloth = x.createRadialGradient(W / 2, H * 0.47, 10, W / 2, H / 2, Math.max(cw, ch) * 0.62);
+    cloth.addColorStop(0, "#2a9566"); cloth.addColorStop(0.45, "#1f7d53"); cloth.addColorStop(0.8, "#17643f"); cloth.addColorStop(1, "#0f4a2e");
     x.fillStyle = cloth; x.fillRect(cx0, cy0, cw, ch);
-    // mato teksturasi
-    // mato to'qimasi: mayda qiya naqsh + tasodifiy tolalar
+    // to'qima: mayda qiya naqsh + tolalar
     const wv = document.createElement("canvas"); wv.width = wv.height = 4;
-    const wx = wv.getContext("2d");
-    wx.fillStyle = "rgba(0,0,0,.5)"; [[0, 0], [1, 1], [2, 2], [3, 3]].forEach(([a, b]) => wx.fillRect(a, b, 1, 1));
-    wx.fillStyle = "rgba(255,255,255,.35)"; [[2, 0], [3, 1], [0, 2], [1, 3]].forEach(([a, b]) => wx.fillRect(a, b, 1, 1));
-    x.save(); x.globalAlpha = 0.05; x.fillStyle = x.createPattern(wv, "repeat"); x.fillRect(cx0, cy0, cw, ch); x.restore();
-    x.globalAlpha = 0.06;
-    for (let k = 0; k < 2600; k++) { x.fillStyle = rnd() < 0.6 ? "#000" : "#9fe3bd"; x.fillRect(cx0 + rnd() * cw, cy0 + rnd() * ch, 1, 1); }
+    const wx2 = wv.getContext("2d");
+    wx2.fillStyle = "rgba(0,0,0,.6)"; [[0, 0], [1, 1], [2, 2], [3, 3]].forEach(([a, b]) => wx2.fillRect(a, b, 1, 1));
+    wx2.fillStyle = "rgba(255,255,255,.4)"; [[2, 0], [3, 1], [0, 2], [1, 3]].forEach(([a, b]) => wx2.fillRect(a, b, 1, 1));
+    x.save(); x.globalAlpha = 0.045; x.fillStyle = x.createPattern(wv, "repeat"); x.fillRect(cx0, cy0, cw, ch); x.restore();
+    x.globalAlpha = 0.05;
+    for (let k = 0; k < 3000; k++) { x.fillStyle = rnd() < 0.6 ? "#000" : "#b5f0cf"; x.fillRect(cx0 + rnd() * cw, cy0 + rnd() * ch, 1, 1); }
     x.globalAlpha = 1;
     // DAVRA belgisi (xira)
     x.save(); x.translate(W / 2, H / 2); if (!g.land) x.rotate(-Math.PI / 2);
-    x.fillStyle = "rgba(255,255,255,.045)"; x.font = `800 ${0.13 * s}px Inter, system-ui, sans-serif`; x.textAlign = "center"; x.textBaseline = "middle";
+    x.fillStyle = "rgba(255,255,255,.05)"; x.font = `800 ${0.13 * s}px Inter, system-ui, sans-serif`; x.textAlign = "center"; x.textBaseline = "middle";
     x.fillText("DAVRA", 0, 0); x.restore();
-    // "uy" chizig'i va oyoq nuqtasi
+    // "uy" chizig'i va nuqtalar
     x.strokeStyle = "rgba(255,255,255,.13)"; x.lineWidth = 1;
     const [h0x, h0y] = P(t.head_x, 0), [h1x, h1y] = P(t.head_x, t.W);
     x.beginPath(); x.moveTo(h0x, h0y); x.lineTo(h1x, h1y); x.stroke();
     x.fillStyle = "rgba(255,255,255,.25)";
     [[t.L * 0.75, t.W / 2], [t.head_x, t.W / 2]].forEach(([a, b]) => { const [px, py] = P(a, b); x.beginPath(); x.arc(px, py, 0.006 * s, 0, 7); x.fill(); });
-    // cho'ntaklar
-    const pk = [[-0.02, -0.02, 0.062], [t.L / 2, -0.036, 0.056], [t.L + 0.02, -0.02, 0.062], [-0.02, t.W + 0.02, 0.062], [t.L / 2, t.W + 0.036, 0.056], [t.L + 0.02, t.W + 0.02, 0.062]];
-    pk.forEach(([a, b, r]) => {
-      const [px, py] = P(a, b);
-      const gr = x.createRadialGradient(px, py, 0, px, py, r * s);
-      gr.addColorStop(0, "#000"); gr.addColorStop(0.75, "#070707"); gr.addColorStop(1, "#1c1c1c");
-      x.fillStyle = gr; x.beginPath(); x.arc(px, py, r * s, 0, 7); x.fill();
-      x.strokeStyle = "rgba(214,168,78,.35)"; x.lineWidth = 1; x.stroke();
-    });
-    // bortlar (yashil yostiqlar) cho'ntak jag'lari bilan
+
+    // ---------- yostiqlar (cushion): hajmli, matoga soya tashlaydi ----------
     const cwid = 0.034, c = t.corner, sd = t.side;
     const cush = [];
     for (const [y, o] of [[0, -1], [t.W, 1]]) {
@@ -2725,53 +2738,158 @@
     }
     for (const [xx, o] of [[0, -1], [t.L, 1]]) cush.push([[xx, c], [xx, t.W - c], [xx + o * cwid, t.W - c + cwid * 0.8], [xx + o * cwid, c - cwid * 0.8]]);
     cush.forEach((poly) => {
-      x.beginPath(); poly.forEach(([a, b], i) => { const [px, py] = P(a, b); i ? x.lineTo(px, py) : x.moveTo(px, py); }); x.closePath();
-      x.fillStyle = "#145c3c"; x.fill();
-      x.strokeStyle = "rgba(0,0,0,.35)"; x.lineWidth = 1; x.stroke();
+      const q = poly.map(([a, b]) => P(a, b));
+      const n0 = [(q[0][0] + q[1][0]) / 2, (q[0][1] + q[1][1]) / 2], b0 = [(q[2][0] + q[3][0]) / 2, (q[2][1] + q[3][1]) / 2];
+      // ichkari yo'nalish: burun chizig'iga perpendikulyar (qiya jag'lar gradientni buzmasin)
+      const ex = q[1][0] - q[0][0], ey = q[1][1] - q[0][1], el = Math.hypot(ex, ey) || 1;
+      let ix = -ey / el, iy = ex / el;
+      if ((n0[0] - b0[0]) * ix + (n0[1] - b0[1]) * iy < 0) { ix = -ix; iy = -iy; }
+      const cpx = cwid * s;
+      // matoga tushgan soya (burun chizig'idan ichkariga)
+      const sh = 0.022 * s;
+      const gs = x.createLinearGradient(n0[0], n0[1], n0[0] + ix * sh, n0[1] + iy * sh);
+      gs.addColorStop(0, "rgba(0,0,0,.38)"); gs.addColorStop(1, "rgba(0,0,0,0)");
+      x.fillStyle = gs; x.beginPath();
+      x.moveTo(q[0][0], q[0][1]); x.lineTo(q[1][0], q[1][1]); x.lineTo(q[1][0] + ix * sh, q[1][1] + iy * sh); x.lineTo(q[0][0] + ix * sh, q[0][1] + iy * sh); x.closePath(); x.fill();
+      // yostiqning o'zi
+      x.beginPath(); q.forEach(([px, py], i) => (i ? x.lineTo(px, py) : x.moveTo(px, py))); x.closePath();
+      const gc = x.createLinearGradient(n0[0] - ix * cpx, n0[1] - iy * cpx, n0[0], n0[1]);
+      gc.addColorStop(0, "#0c3f28"); gc.addColorStop(0.55, "#1a744b"); gc.addColorStop(0.9, "#239060"); gc.addColorStop(1, "#14603e");
+      x.fillStyle = gc; x.fill();
+      // burun ustidagi yorug' chiziq
+      x.strokeStyle = "rgba(190,255,220,.22)"; x.lineWidth = 1;
+      x.beginPath(); x.moveTo(q[0][0] - ix * 1.2, q[0][1] - iy * 1.2); x.lineTo(q[1][0] - ix * 1.2, q[1][1] - iy * 1.2); x.stroke();
     });
-    // yostiq ustidagi yorug' chiziq
-    x.strokeStyle = "rgba(255,255,255,.08)"; x.lineWidth = 1;
-    cush.forEach((poly) => { const [a, b] = poly; const [p0x, p0y] = P(...a), [p1x, p1y] = P(...b); x.beginPath(); x.moveTo(p0x, p0y); x.lineTo(p1x, p1y); x.stroke(); });
-    // stol ustidagi chiroq nuri va chetlar soyasi (stol bilan birga keshlanadi: har kadrga qo'shimcha xarajat yo'q)
-    const lamp = x.createRadialGradient(W / 2, H * 0.45, Math.min(W, H) * 0.05, W / 2, H * 0.45, Math.max(W, H) * 0.6);
-    lamp.addColorStop(0, "rgba(255,239,194,.16)"); lamp.addColorStop(0.5, "rgba(255,220,160,.04)"); lamp.addColorStop(1, "rgba(255,220,160,0)");
+
+    // ---------- cho'ntaklar: oltin qoplama, chuqur teshik ----------
+    const pk = [[-0.02, -0.02, 0.062], [t.L / 2, -0.036, 0.056], [t.L + 0.02, -0.02, 0.062], [-0.02, t.W + 0.02, 0.062], [t.L / 2, t.W + 0.036, 0.056], [t.L + 0.02, t.W + 0.02, 0.062]];
+    pk.forEach(([a, b, r]) => {
+      const [px, py] = P(a, b), R = r * s, Rc = R * 1.3;
+      // qoplama (faqat ramka ustida ko'rinadi, matoga chiqmaydi)
+      x.save();
+      x.beginPath(); x.rect(0, 0, W, H); x.rect(cx0 + 0.02 * s, cy0 + 0.02 * s, cw - 0.04 * s, ch - 0.04 * s); x.clip("evenodd");
+      const gm = x.createLinearGradient(px - Rc, py - Rc, px + Rc, py + Rc);
+      gm.addColorStop(0, "#f6dc95"); gm.addColorStop(0.35, "#c79a45"); gm.addColorStop(0.65, "#7d5a22"); gm.addColorStop(1, "#d6b06a");
+      x.fillStyle = "rgba(0,0,0,.45)"; x.beginPath(); x.arc(px + 1, py + 1.5, Rc, 0, 7); x.fill();
+      x.fillStyle = gm; x.beginPath(); x.arc(px, py, Rc, 0, 7); x.fill();
+      x.strokeStyle = "rgba(255,240,200,.55)"; x.lineWidth = 0.8; x.stroke();
+      x.restore();
+      // teshik
+      const gr = x.createRadialGradient(px, py, 0, px, py, R);
+      gr.addColorStop(0, "#000"); gr.addColorStop(0.7, "#050505"); gr.addColorStop(0.92, "#1a1a1a"); gr.addColorStop(1, "#2b2b2b");
+      x.fillStyle = gr; x.beginPath(); x.arc(px, py, R, 0, 7); x.fill();
+      const gi = x.createRadialGradient(px, py - R * 0.5, R * 0.2, px, py, R);
+      gi.addColorStop(0, "rgba(0,0,0,0)"); gi.addColorStop(1, "rgba(0,0,0,.6)");
+      x.fillStyle = gi; x.beginPath(); x.arc(px, py, R, 0, 7); x.fill();
+    });
+
+    // ---------- chiroq nuri va chetlar soyasi ----------
+    const lamp = x.createRadialGradient(W / 2, H * 0.45, Math.min(W, H) * 0.05, W / 2, H * 0.45, Math.max(W, H) * 0.55);
+    lamp.addColorStop(0, "rgba(255,240,200,.14)"); lamp.addColorStop(0.5, "rgba(255,225,170,.04)"); lamp.addColorStop(1, "rgba(255,220,160,0)");
     x.fillStyle = lamp; x.fillRect(0, 0, W, H);
-    const vig = x.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.3, W / 2, H / 2, Math.max(W, H) * 0.7);
-    vig.addColorStop(0, "rgba(0,0,0,0)"); vig.addColorStop(0.7, "rgba(0,0,0,.08)"); vig.addColorStop(1, "rgba(0,0,0,.34)");
+    const vig = x.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.35, W / 2, H / 2, Math.max(W, H) * 0.72);
+    vig.addColorStop(0, "rgba(0,0,0,0)"); vig.addColorStop(0.75, "rgba(0,0,0,.06)"); vig.addColorStop(1, "rgba(0,0,0,.28)");
     x.fillStyle = vig; x.beginPath(); x.roundRect(0, 0, W, H, 0.05 * s); x.fill();
     return cnv;
   }
 
-  // ---- shar ----
-  function plBall(x, n, px, py, r, roll) {
-    x.fillStyle = "rgba(0,0,0,.33)";
-    x.beginPath(); x.ellipse(px + r * 0.18, py + r * 0.28, r * 0.95, r * 0.8, 0, 0, 7); x.fill();
-    x.save();
-    x.beginPath(); x.arc(px, py, r, 0, 7); x.clip();
-    const col = n === 0 ? "#f3f0e6" : pbCol(n);
-    const stripe = n > 8;
-    x.fillStyle = stripe ? "#f3f0e6" : col;
-    x.fillRect(px - r, py - r, 2 * r, 2 * r);
-    const ox = roll ? roll[0] * r : 0, oy = roll ? roll[1] * r : 0;
-    if (stripe) {
-      x.save(); x.translate(px + ox * 0.5, py + oy * 0.5); x.rotate(roll ? roll[2] : 0.3);
-      x.fillStyle = col; x.fillRect(-r * 2, -r * 0.55, r * 4, r * 1.1); x.restore();
-    }
-    if (n > 0 && Math.hypot(ox, oy) < r * 0.82) {
-      const pr = r * 0.46;
-      x.fillStyle = "#fbfaf4"; x.beginPath(); x.arc(px + ox, py + oy, pr, 0, 7); x.fill();
-      if (r >= 6.5) {
-        x.fillStyle = "#111"; x.font = `800 ${Math.round(r * (n > 9 ? 0.56 : 0.66))}px Inter, system-ui, sans-serif`;
-        x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(String(n), px + ox, py + oy + r * 0.04);
+  // ---- 3D shar: har piksel sfera sifatida yoritiladi, raqam va chiziq haqiqiy aylanadi ----
+  // Shar yo'nalishi 3x3 matritsa (lokal -> ko'rinish). Faqat harakatlangan shar qayta chiziladi, qolganlari keshdan.
+  const PB_RGB = {};
+  const pbRgb = (n) => {
+    if (!PB_RGB[n]) { const h = n === 0 ? "#f4f1e8" : pbCol(n); PB_RGB[n] = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)); }
+    return PB_RGB[n];
+  };
+  const PB_NUM = {};
+  function pbNumTex(n) { // raqam teksturasi (alfa), 48x48
+    if (PB_NUM[n]) return PB_NUM[n];
+    const c = document.createElement("canvas"); c.width = c.height = 48;
+    const g = c.getContext("2d");
+    g.fillStyle = "#000"; g.font = `800 ${n > 9 ? 27 : 32}px Inter, system-ui, sans-serif`;
+    g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(String(n), 24, 26);
+    const d = g.getImageData(0, 0, 48, 48).data, a = new Uint8Array(48 * 48);
+    for (let i = 0; i < a.length; i++) a[i] = d[i * 4 + 3];
+    return (PB_NUM[n] = a);
+  }
+  function pbRotInit(n) { // boshlanishda raqam yuqoriga qaragan, ozgina tasodifiy qiyalik
+    const m = [1, 0, 0, 0, 1, 0, 0, 0, 1];
+    const a = Math.sin(n * 12.9898) * 0.5, b = Math.cos(n * 78.233) * 0.5;
+    pbRotate(m, 1, 0, a); pbRotate(m, 0, 1, b);
+    return m;
+  }
+  function pbRotate(m, kx, ky, ang) { // m <- R(k, ang) * m, o'q stol tekisligida
+    const c = Math.cos(ang), s = Math.sin(ang), t = 1 - c;
+    const r = [t * kx * kx + c, t * kx * ky, s * ky, t * kx * ky, t * ky * ky + c, -s * kx, -s * ky, s * kx, c];
+    const o = m.slice();
+    for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) m[i * 3 + j] = r[i * 3] * o[j] + r[i * 3 + 1] * o[3 + j] + r[i * 3 + 2] * o[6 + j];
+  }
+  const PB_SH = {};
+  function pbShadow(size) { // yumshoq soya (keshlanadi)
+    if (PB_SH[size]) return PB_SH[size];
+    const c = document.createElement("canvas"); c.width = c.height = size;
+    const g = c.getContext("2d"), h = size / 2;
+    const gr = g.createRadialGradient(h, h, 0, h, h, h);
+    gr.addColorStop(0, "rgba(0,0,0,.5)"); gr.addColorStop(0.55, "rgba(0,0,0,.3)"); gr.addColorStop(1, "rgba(0,0,0,0)");
+    g.fillStyle = gr; g.fillRect(0, 0, size, size);
+    return (PB_SH[size] = c);
+  }
+  function pbRender(spr, n, m, lx, ly, lz) {
+    const S = spr.width, g = spr.getContext("2d");
+    const img = spr._img || (spr._img = g.createImageData(S, S)), d = img.data;
+    const base = pbRgb(n), white = [246, 243, 234], stripe = n > 8, tex = n > 0 ? pbNumTex(n) : null;
+    // yarim vektor (yaltirash uchun), ko'ruvchi (0,0,1)
+    let hx = lx, hy = ly, hz = lz + 1; const hl = Math.hypot(hx, hy, hz); hx /= hl; hy /= hl; hz /= hl;
+    const R = S / 2;
+    for (let j = 0; j < S; j++) {
+      const v = (j + 0.5 - R) / R;
+      for (let i = 0; i < S; i++) {
+        const u = (i + 0.5 - R) / R, d2 = u * u + v * v, k = (j * S + i) * 4;
+        if (d2 >= 1) { d[k + 3] = 0; continue; }
+        const nz = Math.sqrt(1 - d2);
+        // lokal koordinata: Q = m^T * N
+        const qx = m[0] * u + m[3] * v + m[6] * nz, qy = m[1] * u + m[4] * v + m[7] * nz, qz = m[2] * u + m[5] * v + m[8] * nz;
+        let col = stripe ? (Math.abs(qy) < 0.56 ? base : white) : base;
+        if (tex && Math.abs(qz) > 0.87) { // raqam doirasi (ikki tomonda)
+          col = white;
+          const tx = ((qz > 0 ? qx : -qx) / 0.5 + 1) * 24, ty = (qy / 0.5 + 1) * 24;
+          const ti = (ty | 0) * 48 + (tx | 0);
+          if (tx >= 0 && ty >= 0 && tx < 48 && ty < 48 && tex[ti] > 0) {
+            const a = tex[ti] / 255; col = [white[0] * (1 - a) + 14 * a, white[1] * (1 - a) + 14 * a, white[2] * (1 - a) + 14 * a];
+          }
+        }
+        const diff = Math.max(0, u * lx + v * ly + nz * lz);
+        const nh = Math.max(0, u * hx + v * hy + nz * hz);
+        const spec = Math.pow(nh, 80) * 0.95 + Math.pow(nh, 12) * 0.12;
+        const ao = 0.62 + 0.38 * nz;          // chetlar qorong'iroq
+        const rim = Math.pow(1 - nz, 3) * 0.10; // mato aksi chetda
+        const sh = (0.30 + 0.78 * diff) * ao;
+        d[k] = Math.min(255, col[0] * sh + 255 * spec + 40 * rim);
+        d[k + 1] = Math.min(255, col[1] * sh + 255 * spec + 120 * rim);
+        d[k + 2] = Math.min(255, col[2] * sh + 255 * spec + 70 * rim);
+        const edge = (1 - Math.sqrt(d2)) * R;   // chetni silliqlash
+        d[k + 3] = edge >= 1 ? 255 : Math.max(0, edge) * 255;
       }
     }
-    // hajm: yorug'lik va soya
-    const sh = x.createRadialGradient(px - r * 0.35, py - r * 0.4, r * 0.05, px, py, r * 1.05);
-    sh.addColorStop(0, "rgba(255,255,255,.75)"); sh.addColorStop(0.22, "rgba(255,255,255,.12)");
-    sh.addColorStop(0.7, "rgba(0,0,0,0)"); sh.addColorStop(1, "rgba(0,0,0,.42)");
-    x.fillStyle = sh; x.fillRect(px - r, py - r, 2 * r, 2 * r);
-    x.restore();
+    g.putImageData(img, 0, 0);
   }
+  // shar chizish: P — xona holati (yo'nalish va kesh shu yerda), W,H — stol o'lchami (yorug'lik manbai uchun)
+  function plBall3d(x, P, n, px, py, r, dpr, W, H, moved) {
+    P.rot = P.rot || {}; P.spr = P.spr || {};
+    const m = P.rot[n] || (P.rot[n] = pbRotInit(n));
+    const S = Math.max(12, Math.min(72, Math.round(2 * r * dpr)));
+    // yorug'lik stol ustidagi chiroqdan: shar qaerda bo'lsa, yaltirash chiroq tomonga qaraydi
+    let lx = (W / 2 - px) / W * 0.9, ly = (H * 0.45 - py) / H * 0.9 - 0.25, lz = 1;
+    const ll = Math.hypot(lx, ly, lz); lx /= ll; ly /= ll; lz /= ll;
+    let sp = P.spr[n];
+    if (!sp || sp.width !== S) { sp = P.spr[n] = document.createElement("canvas"); sp.width = sp.height = S; moved = true; }
+    if (moved || !sp._ok) { pbRender(sp, n, m, lx, ly, lz); sp._ok = true; }
+    // soya: chiroqdan teskari tomonga
+    const shs = pbShadow(64);
+    x.drawImage(shs, px - lx * r * 0.45 - r * 1.15, py - ly * r * 0.45 - r * 1.0 + r * 0.25, r * 2.3, r * 2.3);
+    x.drawImage(sp, px - r, py - r, 2 * r, 2 * r);
+  }
+
+
 
   // ---- nishon: birinchi tegish nuqtasini topish ----
   function plRay(st, balls, cx, cy, ax, ay) {
@@ -2983,19 +3101,17 @@
     for (const n of order) {
       const p = pos[n];
       const [px, py] = g.w2s(p.x, p.y);
-      let roll = null;
-      const v = vel[n];
-      if (v && (v[0] || v[1])) {
-        const d = Math.hypot(v[0], v[1]);
-        P.phase[n] = (P.phase[n] || 0) + d / R * 0.5;
-        const [sx, sy] = g.v2s(v[0] / d, v[1] / d);
-        const ph = Math.sin(P.phase[n]);
-        P.rollDir = P.rollDir || {};
-        P.rollDir[n] = [sx * ph * 0.6, sy * ph * 0.6, Math.atan2(sy, sx) + Math.PI / 2];
+      // dumalash: ekrandagi siljishdan aylanish (sirpanishsiz: burchak = masofa / radius)
+      P.prev = P.prev || {};
+      let moved = false;
+      const pv = P.prev[n];
+      if (animating && pv) {
+        const dx = px - pv[0], dy = py - pv[1], dl = Math.hypot(dx, dy);
+        if (dl > 0.05 && dl < rs * 6) { P.rot = P.rot || {}; if (!P.rot[n]) P.rot[n] = pbRotInit(n); pbRotate(P.rot[n], -dy / dl, dx / dl, dl / rs); moved = true; }
       }
-      roll = (P.rollDir && P.rollDir[n]) || null;
-      if (p.fade != null) { x.globalAlpha = Math.max(0, p.fade); plBall(x, n, px, py, rs * (0.6 + 0.4 * p.fade), roll); x.globalAlpha = 1; }
-      else plBall(x, n, px, py, rs, roll);
+      P.prev[n] = [px, py];
+      if (p.fade != null) { x.globalAlpha = Math.max(0, p.fade); plBall3d(x, P, n, px, py, rs * (0.6 + 0.4 * p.fade), g.dpr, W, H, moved); x.globalAlpha = 1; }
+      else plBall3d(x, P, n, px, py, rs, g.dpr, W, H, moved);
     }
 
     // nishon va kiy
