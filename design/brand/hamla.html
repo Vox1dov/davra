@@ -1,0 +1,24 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}body{margin:0;background:#000;font-family:"Inter Display",Inter,sans-serif;-webkit-font-smoothing:antialiased}
+.wm{font-weight:800;letter-spacing:.24em;color:#f3f4f6}
+#av{width:640px;height:640px;display:grid;place-items:center;background:radial-gradient(circle at 50% 44%,#26221a 0%,#121316 55%,#0a0b0d 100%)}
+#bn{width:1280px;height:640px;position:relative;overflow:hidden;background:radial-gradient(60% 90% at 80% 45%,rgba(214,168,78,.20),transparent 62%),#0b0c0f}
+#bn .streak{position:absolute;top:-120px;width:120px;height:900px;transform:rotate(18deg);background:linear-gradient(180deg,transparent,rgba(214,168,78,.10),transparent)}
+#bn .games{color:#9aa1ac;font-family:Inter;font-weight:600;font-size:22px;letter-spacing:.06em;margin-top:26px}
+#bn .games i{color:#d6a84e;font-style:normal;padding:0 10px}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<linearGradient id="gg" gradientUnits="userSpaceOnUse" x1="30" y1="14" x2="108" y2="106"><stop offset="0" stop-color="#f6dc98"/><stop offset=".5" stop-color="#d6a84e"/><stop offset="1" stop-color="#9c7027"/></linearGradient>
+<symbol id="m" viewBox="0 0 120 120"><path fill="#f3f4f6" d="M18 14h31L19 106h-1z"/><path fill="url(#gg)" fill-rule="evenodd" d="M60 14a46 46 0 0 1 0 92H30z M65 40L52 80H62A20 20 0 0 0 65 40z"/></symbol>
+</defs></svg>
+<div id="av"><svg width="350" height="350" viewBox="0 0 120 120" style="transform:translateX(-12px)"><use href="#m"/></svg></div>
+<div id="bn">
+  <div class="streak" style="left:820px"></div><div class="streak" style="left:960px;width:60px"></div>
+  <svg width="560" height="560" viewBox="0 0 120 120" style="position:absolute;right:-40px;top:40px;opacity:.95;filter:drop-shadow(0 30px 60px rgba(0,0,0,.6))"><use href="#m"/></svg>
+  <div style="position:absolute;left:96px;top:188px">
+    <div class="wm" style="font-size:112px;letter-spacing:.2em">DAVRA</div>
+    <div style="color:#d6a84e;font-size:30px;font-family:Inter;font-weight:600;margin-top:6px;letter-spacing:.04em">O'yinlar davrasi</div>
+    <div class="games">Shaxmat<i>·</i>Shashka<i>·</i>Durak<i>·</i>Bura<i>·</i>108</div>
+  </div>
+</div>
+</body></html>
