@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import html
 import logging
+import time
+from pathlib import Path
 
 from aiogram import Bot, F, Router
 from aiogram.enums import ChatType
@@ -11,7 +13,8 @@ from aiogram.fsm.context import FSMContext
 from aiogram.fsm.state import State, StatesGroup
 from aiogram.types import (BotCommand, BotCommandScopeAllGroupChats, BotCommandScopeAllPrivateChats, BotCommandScopeChat,
                            CallbackQuery, InlineKeyboardButton, InlineKeyboardMarkup, KeyboardButton,
-                           Message, ReplyKeyboardMarkup, WebAppInfo)
+                           FSInputFile, MenuButtonWebApp, Message, ReplyKeyboardMarkup, ReplyKeyboardRemove,
+                           WebAppInfo)
 
 from . import config, db
 from .i18n import TEXTS, t
@@ -20,6 +23,8 @@ from .rooms import Room, RoomError, manager
 log = logging.getLogger("davra.bot")
 router = Router()
 BOT_USERNAME = ""  # main.py ishga tushganda to'ldiradi
+BANNER = Path(config.WEBAPP_DIR) / "brand" / "banner.jpg"
+_banner_id: str | None = None  # Telegram'ga bir marta yuklanadi, keyin file_id bilan yuboriladi
 
 
 class Feedback(StatesGroup):
@@ -108,8 +113,43 @@ async def cmd_start(message: Message, command: CommandObject, state: FSMContext)
         return
     name = html.escape(message.from_user.first_name or "")
     kb = play_keyboard(lang)
-    await message.answer(t(lang, "welcome", name=name), reply_markup=kb)
-    await message.answer(t(lang, "feedback_hint"), reply_markup=main_menu(lang))
+    await drop_old_keyboard(message)
+    await set_menu_button(message.bot, message.chat.id, lang)
+    await send_welcome(message, t(lang, "welcome", name=name), kb)
+
+
+async def drop_old_keyboard(message: Message):
+    """Eski versiyadagi pastki tugmalar panelini olib tashlash (xabar darhol o'chiriladi)."""
+    try:
+        m = await message.answer("DAVRA", reply_markup=ReplyKeyboardRemove())
+        await m.delete()
+    except Exception:
+        pass
+
+
+async def set_menu_button(bot: Bot, chat_id: int, lang: str):
+    url = webapp_url()
+    if not url:
+        return
+    try:
+        await bot.set_chat_menu_button(chat_id=chat_id, menu_button=MenuButtonWebApp(
+            text=t(lang, "menu_play"), web_app=WebAppInfo(url=url)))
+    except Exception:
+        log.warning("Menyu tugmasini o'rnatib bo'lmadi")
+
+
+async def send_welcome(message: Message, text: str, kb):
+    global _banner_id
+    if BANNER.exists():
+        try:
+            m = await message.answer_photo(_banner_id or FSInputFile(BANNER), caption=text, reply_markup=kb)
+            if m.photo and not _banner_id:
+                _banner_id = m.photo[-1].file_id
+            return
+        except Exception:
+            log.exception("Banner yuborilmadi, oddiy matn yuboriladi")
+            _banner_id = None
+    await message.answer(text, reply_markup=kb)
 
 
 @router.message(Command("help"))
@@ -351,7 +391,7 @@ async def got_feedback(message: Message, state: FSMContext, bot: Bot):
                 await message.copy_to(config.ADMIN_ID)
         except Exception:
             log.exception("Adminga yuborib bo'lmadi")
-    await message.answer(t(lang, "fb_thanks"), reply_markup=main_menu(lang))
+    await message.answer(t(lang, "fb_thanks"))
 
 
 # ---------------- sozlamalar ----------------
@@ -393,7 +433,8 @@ async def cb_settings(cb: CallbackQuery):
         return
     if action in ("lang_uz", "lang_ru"):
         await db.update_user(cb.from_user.id, lang=action[-2:])
-        await cb.message.answer(t(action[-2:], "lang_changed"), reply_markup=main_menu(action[-2:]))
+        await cb.message.answer(t(action[-2:], "lang_changed"))
+        await set_menu_button(cb.bot, cb.message.chat.id, action[-2:])
     elif action == "notify":
         await db.update_user(cb.from_user.id, notify=0 if user["notify"] else 1)
     text, kb = await settings_view(cb.from_user.id)
@@ -422,14 +463,32 @@ async def cmd_start_game(message: Message):
 
 # ---------------- xonalar uchun bildirishnomalar ----------------
 
+NOTIFY_GAP = 60  # bir xonadan ketma-ket xabarlar orasida kamida shuncha soniya
+
+
 def make_notifier(bot: Bot):
+    sent: dict[tuple[int, str], tuple[int, float]] = {}  # (user, xona) -> (xabar id, vaqt)
+
     async def notify(user_id: int, code: str, game: str):
         user = await db.get_user(user_id)
         if not user or not user["notify"]:
             return
+        key = (user_id, code)
+        old = sent.get(key)
+        if old and time.time() - old[1] < NOTIFY_GAP:
+            return  # yaqinda xabar berilgan: takrorlamaymiz
         lang = user["lang"]
-        await bot.send_message(user_id, t(lang, "your_turn", game=game_name(lang, game), code=code),
-                               reply_markup=play_keyboard(lang, code, "btn_enter_room"))
+        m = await bot.send_message(user_id, t(lang, "your_turn", game=game_name(lang, game), code=code),
+                                   reply_markup=play_keyboard(lang, code, "btn_enter_room"))
+        sent[key] = (m.message_id, time.time())
+        if old:  # bitta o'yin uchun bitta xabar: eskisini o'chiramiz
+            try:
+                await bot.delete_message(user_id, old[0])
+            except Exception:
+                pass
+        if len(sent) > 5000:
+            for k in sorted(sent, key=lambda k: sent[k][1])[:1000]:
+                sent.pop(k, None)
     return notify
 
 
@@ -446,6 +505,30 @@ def make_announcer(bot: Bot):
                 InlineKeyboardButton(text=t(lang, "btn_enter_room"), url=room_link(room.code))]]),
         )
     return announce
+
+
+async def setup_branding(bot: Bot):
+    """Bot tavsifi, nomi va menyu tugmasi (faqat o'zgargan bo'lsa yuboriladi)."""
+    for lang in ("uz", "ru"):
+        code = None if lang == "uz" else "ru"
+        try:
+            if (await bot.get_my_description(language_code=code)).description != t(lang, "bot_desc"):
+                await bot.set_my_description(t(lang, "bot_desc"), language_code=code)
+            if (await bot.get_my_short_description(language_code=code)).short_description != t(lang, "bot_short"):
+                await bot.set_my_short_description(t(lang, "bot_short"), language_code=code)
+        except Exception:
+            log.warning("Bot tavsifini o'rnatib bo'lmadi (%s)", lang)
+    try:
+        if (await bot.get_my_name()).name != "DAVRA":
+            await bot.set_my_name("DAVRA")
+    except Exception:
+        log.warning("Bot nomini o'zgartirib bo'lmadi")
+    if webapp_url():
+        try:
+            await bot.set_chat_menu_button(menu_button=MenuButtonWebApp(
+                text=t("uz", "menu_play"), web_app=WebAppInfo(url=webapp_url())))
+        except Exception:
+            log.warning("Standart menyu tugmasini o'rnatib bo'lmadi")
 
 
 async def setup_commands(bot: Bot):

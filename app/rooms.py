@@ -795,8 +795,12 @@ class RoomManager:
         if room.status != "playing" or not room.game or not self.notifier:
             return
         p = room.turn_player()
-        if not p or p.is_bot or room.sockets.get(p.user_id):
-            return
+        key = p.user_id if p and not p.is_bot else None
+        if getattr(room, "notified", None) != key:
+            room.notified = None  # navbat boshqaga o'tdi
+        if not key or room.sockets.get(key) or room.notified == key:
+            return  # shu navbat uchun xabar allaqachon yuborilgan
+        room.notified = key
         asyncio.create_task(self._safe(self.notifier(p.user_id, room.code, room.game_type)))
 
     async def _safe(self, coro):

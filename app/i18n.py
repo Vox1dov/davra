@@ -2,15 +2,19 @@
 
 TEXTS = {
     "uz": {
-        "welcome": "Salom, {name}! 🎲 <b>Davra</b>ga xush kelibsiz: bu yerda do'stlar bilan onlayn o'yinlar o'ynaysiz. "
-                   "Pul yo'q, faqat o'yin va kulgi.\n\nPastdagi tugmani bosing, stol yozing va do'stlaringizni chaqiring.",
-        "help": "🎲 <b>Davra</b>: Online telegram o'yinlari.\n\n"
+        "welcome": "<b>Salom, {name}!</b>\n<b>DAVRA</b> — do'stlar bilan o'yin davrasi.\n"
+                   "Shaxmat, shashka, durak, bura va 108 — bepul.\n\nBoshlash uchun pastdagi tugmani bosing 👇",
+        "menu_play": "O'ynash",
+        "bot_desc": "DAVRA — Telegram'dagi o'yinlar davrasi. Shaxmat, shashka, durak, bura va 108: "
+                    "do'stlar bilan yoki tezkor raqib bilan. Bepul.",
+        "bot_short": "Do'stlar bilan shaxmat, shashka, durak, bura va 108. Bepul.",
+        "help": "<b>DAVRA</b> — Telegram'dagi o'yinlar davrasi.\n\n"
                 "O'ynash uchun \"O'ynash\" tugmasini bosing yoki guruhda /start_game yozing. "
                 "Do'stlaringizga havolani yuboring, ular bosib kiradi.\n"
                 "Yolg'iz bo'lsangiz, bot raqib bilan o'ynang.\n"
                 "Navbat haqidagi xabarlarni sozlamalarda o'chirish mumkin.\n\n"
                 "Pul yo'q, faqat o'yin va kulgi.\nIzoh yoki taklif bo'lsa: /izoh",
-        "btn_play": "🎲 O'ynash",
+        "btn_play": "▶ O'ynash",
         "btn_group": "👥 Rasmiy guruh",
         "btn_channel": "📢 Kanal",
         "btn_feedback": "✏️ Izoh yoki taklif yozish",
@@ -53,15 +57,19 @@ TEXTS = {
         "game_durak": "Durak",
     },
     "ru": {
-        "welcome": "Привет, {name}! 🎲 Добро пожаловать в <b>Davra</b>: здесь вы играете с друзьями в онлайн-игры. "
-                   "Без денег, только игра и веселье.\n\nНажмите кнопку ниже, создайте стол и позовите друзей.",
-        "help": "🎲 <b>Davra</b>: онлайн-игры в Telegram.\n\n"
+        "welcome": "<b>Привет, {name}!</b>\n<b>DAVRA</b> — игровой круг для друзей.\n"
+                   "Шахматы, шашки, дурак, бура и 108 — бесплатно.\n\nЧтобы начать, нажмите кнопку ниже 👇",
+        "menu_play": "Играть",
+        "bot_desc": "DAVRA — игровой круг в Telegram. Шахматы, шашки, дурак, бура и 108: "
+                    "с друзьями или с быстрым соперником. Бесплатно.",
+        "bot_short": "Шахматы, шашки, дурак, бура и 108 с друзьями. Бесплатно.",
+        "help": "<b>DAVRA</b> — игровой круг в Telegram.\n\n"
                 "Чтобы играть, нажмите «Играть» или напишите /start_game в группе. "
                 "Отправьте друзьям ссылку, они войдут по ней.\n"
                 "Если вы один, играйте с ботом.\n"
                 "Уведомления о ходе можно отключить в настройках.\n\n"
                 "Без денег, только игра и веселье.\nОтзыв или предложение: /izoh",
-        "btn_play": "🎲 Играть",
+        "btn_play": "▶ Играть",
         "btn_group": "👥 Официальная группа",
         "btn_channel": "📢 Канал",
         "admin_reply": "✉️ <b>Ответ администратора:</b>\n\n{text}\n\n<i>Написать ещё: /izoh</i>",

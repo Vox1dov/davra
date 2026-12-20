@@ -73,6 +73,7 @@ async def lifespan(app: FastAPI):
         manager.notifier = botmod.make_notifier(bot)
         manager.announcer = botmod.make_announcer(bot)
         await botmod.setup_commands(bot)
+        await botmod.setup_branding(bot)
         dp = Dispatcher(storage=MemoryStorage())
         dp.include_router(botmod.router)
         tasks.append(asyncio.create_task(dp.start_polling(bot, handle_signals=False)))

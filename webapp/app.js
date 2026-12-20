@@ -615,6 +615,19 @@
 
   function userName(u) { return u ? [u.first_name, u.last_name].filter(Boolean).join(" ") : ""; }
 
+  const MARK = `<svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="mkg" gradientUnits="userSpaceOnUse" x1="30" y1="14" x2="108" y2="106"><stop offset="0" stop-color="#f6dc98"/><stop offset=".5" stop-color="#d6a84e"/><stop offset="1" stop-color="#9c7027"/></linearGradient></defs><path fill="#f3f4f6" d="M18 14h31L19 106h-1z"/><path fill="url(#mkg)" fill-rule="evenodd" d="M60 14a46 46 0 0 1 0 92H30z M65 40L52 80H62A20 20 0 0 0 65 40z"/></svg>`;
+  // bosh sahifadagi rasm tanlangan o'yinga qarab almashadi
+  const CARDS_ART = (a, b, suit, red) => `<g opacity=".92"><rect x="58" y="22" width="54" height="76" rx="7" fill="#e9e5dc" transform="rotate(14 85 60)"/><rect x="34" y="30" width="54" height="76" rx="7" fill="#fff" transform="rotate(-6 61 68)"/><g transform="rotate(-6 61 68)"><text x="43" y="55" font-family="Georgia,serif" font-size="19" font-weight="700" fill="${red ? "#c8323a" : "#16181c"}">${a}</text><path transform="translate(60 66) scale(1.25)" fill="${red ? "#c8323a" : "#16181c"}" d="${suit}"/></g></g>`;
+  const HEART = "M12 21s-8.5-5.4-8.5-11.2A4.8 4.8 0 0 1 12 6.6a4.8 4.8 0 0 1 8.5 3.2C20.5 15.6 12 21 12 21z";
+  const SPADE = "M12 2C9 6.5 3.5 9.5 3.5 13.6A4.3 4.3 0 0 0 11 16.4L9.8 21h4.4L13 16.4a4.3 4.3 0 0 0 7.5-2.8C20.5 9.5 15 6.5 12 2z";
+  const HERO_ART = {
+    durak: CARDS_ART("A", "", HEART, true),
+    bura: CARDS_ART("10", "", SPADE, false),
+    k108: CARDS_ART("Q", "", SPADE, false),
+    chess: `<g transform="translate(38 10) scale(.82)" stroke="#d6a84e" stroke-width="1.8"><defs><linearGradient id="hk" x1="0" x2="1"><stop offset="0" stop-color="#40444c"/><stop offset=".5" stop-color="#1d2026"/><stop offset="1" stop-color="#0d0e11"/></linearGradient></defs><g fill="url(#hk)"><path d="M46 6h8v8h8v8h-8v8h-8v-8h-8v-8h8z"/><path d="M28 52c0-14 10-22 22-22s22 8 22 22c0 7-4 12-8 15H36c-4-3-8-8-8-15z"/><path d="M36 70h28l6 48H30z"/><rect x="24" y="118" width="52" height="10" rx="3"/><rect x="16" y="128" width="68" height="14" rx="5"/></g></g>`,
+    shashka: `<g transform="translate(-8 14) scale(.92)"><ellipse cx="78" cy="104" rx="40" ry="12" fill="#000" opacity=".35"/><g transform="translate(0 0)"><ellipse cx="74" cy="92" rx="38" ry="13" fill="#b5ad98"/><rect x="36" y="78" width="76" height="14" fill="#cfc8b6"/><ellipse cx="74" cy="78" rx="38" ry="13" fill="#f4f1e8"/><ellipse cx="74" cy="78" rx="24" ry="8" fill="none" stroke="#c9c1ad" stroke-width="2"/></g><g transform="translate(18 -34)"><ellipse cx="74" cy="92" rx="38" ry="13" fill="#000"/><rect x="36" y="78" width="76" height="14" fill="#151618"/><ellipse cx="74" cy="78" rx="38" ry="13" fill="#2f3136"/><ellipse cx="74" cy="78" rx="24" ry="8" fill="none" stroke="#d6a84e" stroke-width="2"/></g></g>`,
+  };
+
   function renderHome() {
     const u = S.me || {};
     const name = userName(u) || "…";
@@ -624,12 +637,12 @@
     const sub = wait != null ? T("quick_wait", { s: Math.max(1, wait) }) : lobby.online ? T("quick_online", { n: lobby.online }) : "";
     view.innerHTML = `
       <div class="home-top">
-        ${avatarHtml(name, u.photo_url, "gold")}
-        <div class="grow"><div class="hello">${T("hello")}</div><div class="name ell">${esc(name)}</div></div>
+        <span class="brandmark grow">${MARK}<span>DAVRA</span></span>
         <span class="chip gold">${ICON.star}<span class="num">${u.rating ?? "—"}</span></span>
+        <button class="me-btn" id="home-me" aria-label="profile">${avatarHtml(name, u.photo_url, "gold")}</button>
       </div>
       <div class="hero">
-        <svg class="deco" viewBox="0 0 140 140" aria-hidden="true"><g opacity=".92"><rect x="58" y="22" width="54" height="76" rx="7" fill="#e9e5dc" transform="rotate(14 85 60)"/><rect x="34" y="30" width="54" height="76" rx="7" fill="#fff" transform="rotate(-6 61 68)"/><text x="44" y="56" font-family="Georgia" font-size="20" font-weight="700" fill="#c8323a" transform="rotate(-6 61 68)">A</text><text x="64" y="98" font-family="Georgia" font-size="30" fill="#c8323a" transform="rotate(-6 61 68)">♥&#xFE0E;</text></g></svg>
+        <svg class="deco" viewBox="0 0 140 140" aria-hidden="true">${HERO_ART[q] || ""}</svg>
         <div class="lbl">${T("quick_lbl")}</div>
         <h1>${T("quick_title")}</h1>
         <div class="sub">${sub}</div>
@@ -644,6 +657,7 @@
         return `<button class="game" data-game="${g}"><div class="gi">${ICON[g]}</div><div class="gt">${T("g_" + g)}</div><div class="gs">${T("gs_" + g)}</div>${n ? `<div class="pl"><i></i>${n}</div>` : ""}</button>`;
       }).join("")}</div>`;
     bindCodeJoin();
+    $("#home-me").onclick = () => setTab("account");
     $("#code-toggle").onclick = () => { const b = $("#codebox"); b.hidden = !b.hidden; if (!b.hidden) $("#code-input").focus(); };
     view.querySelectorAll("[data-q]").forEach((b) => (b.onclick = () => { S.quick.game = b.dataset.q; localStorage.setItem("quickGame", S.quick.game); haptic(); renderHome(); }));
     $("#quick-play").onclick = () => startSearch();
