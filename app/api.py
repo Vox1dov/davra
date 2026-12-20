@@ -147,6 +147,10 @@ async def room_socket(ws: WebSocket, code: str):
                 elif kind == "card":
                     await manager.card_action(room.code, uid, msg.get("kind", ""), msg.get("cards") or [],
                                               msg.get("suit"))
+                elif kind == "chess":
+                    await manager.chess_move(room.code, uid, str(msg.get("move", "")))
+                elif kind == "draw":
+                    await manager.chess_draw(room.code, uid, str(msg.get("action", "")))
                 elif kind == "resign":
                     await manager.resign(room.code, uid)
                 elif kind == "ping":

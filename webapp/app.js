@@ -15,7 +15,7 @@
       g_shashka: "Shashka", g_shashka_d: "Rus shashkasi: 8×8 taxta, urish majburiy, damka uzoqdan uradi.",
       g_cards: "Karta o'yinlari", g_cards_d: "Bura (4 karta) va 108 tayyor. Durak tez kunda.",
       g_domino: "Domino", g_domino_d: "Kozyol, Bozorli domino, Telefon.",
-      g_chess: "Shaxmat", g_chess_d: "Klassik shaxmat, shaxmat soati bilan.",
+      g_chess: "Shaxmat", g_chess_d: "Klassik shaxmat: soat, 3 darajali bot, durang taklifi va yurishlar tarixi.",
       g_narda: "Narda", g_narda_d: "Uzun narda, ikkita zar.",
       g_words: "So'z o'yinlari", g_words_d: "Begona: so'zni ta'riflang, begonani toping.",
       g_party: "Davra o'yinlari", g_party_d: "Mafia: katta davra uchun.",
@@ -90,6 +90,20 @@
       k_st_drawn: "Olingan kartani tashlang yoki o'tkazing", k_st_pen: "Sizga {n} ta karta jarima! Qaytaring yoki oling",
       k_st_cover: "Ochiq kartani yoping", k_out: "chiqdi", k_zero: "0 ga tushdi!", k_exact_ev: "Aynan 108!",
       k_suit_now: "Hozirgi mast", k_pen_info: "Jarima: {n} ta karta", k_pts: "{n} ochko",
+      c_color: "Siz qaysi rangda o'ynaysiz", c_w: "Oq", c_b: "Qora", c_random: "Tasodifiy",
+      c_time: "Vaqt nazorati", tc_none: "Vaqtsiz", "tc_1+0": "1 daq", "tc_3+2": "3 + 2", "tc_5+0": "5 daq", "tc_10+0": "10 daq", "tc_15+10": "15 + 10",
+      c_time_hint: "Har bir o'yinchiga shuncha daqiqa beriladi. \"3 + 2\" bo'lsa, 3 daqiqa va har yurishdan keyin +2 soniya qo'shiladi. Vaqti tugagan yutqazadi.",
+      c_you_check: "Shoh! Shohingizni himoya qiling", c_opp_think: "{name} o'ylayapti…", c_clock_hint: "Soat ikkala tomon birinchi yurishidan keyin ishga tushadi",
+      c_draw: "½ Durang", c_draw_q: "Raqibga durang taklif qilasizmi?", c_draw_sent: "Durang taklifi yuborildi. Raqib javobini kuting.",
+      c_draw_got: "Raqib durang taklif qilmoqda", c_accept: "Qabul qilish", c_decline: "Rad etish", c_draw_declined: "Durang taklifi rad etildi",
+      c_promo: "Piyoda nimaga aylansin?", c_q: "Farzin", c_r: "Ruh", c_b2: "Fil", c_n: "Ot",
+      c_view: "Taxtani ko'rish", c_live: "Hozirgi holat ▶", c_hist: "{n}-yurishni ko'ryapsiz",
+      c_mate_win: "Mot! Raqib shohi qochib qutula olmadi", c_mate_loss: "Mot: shohingiz qochib qutula olmadi",
+      c_timeout_win: "Raqibning vaqti tugadi", c_timeout_loss: "Vaqtingiz tugadi",
+      c_r_stalemate: "Pat: yurishga joy yo'q, lekin shoh ham berilmagan", c_r_timeout_draw: "Vaqt tugadi, lekin raqibda mot qo'yishga kuch yo'q",
+      c_r_repetition: "Bir xil pozitsiya 3 marta takrorlandi", c_r_fifty: "50 yurish davomida urish ham, piyoda yurishi ham bo'lmadi",
+      c_r_material: "Ikkala tomonda ham mot qo'yishga kuch yetarli emas", c_r_agreement: "O'yinchilar durangga kelishdi",
+      c_moves_n: "{n} yurish", c_start: "Boshlang'ich holat",
     
     },
     ru: {
@@ -175,6 +189,21 @@
       k_st_drawn: "Сыграйте взятую карту или пропустите", k_st_pen: "Вам штраф {n} карт! Верните или возьмите",
       k_st_cover: "Покройте открытую карту", k_out: "выбыл", k_zero: "обнулился!", k_exact_ev: "Ровно 108!",
       k_suit_now: "Текущая масть", k_pen_info: "Штраф: {n} карт", k_pts: "{n} очков",
+      g_chess_d: "Классические шахматы: часы, бот трёх уровней, предложение ничьей и история ходов.",
+      c_color: "Каким цветом играете", c_w: "Белые", c_b: "Чёрные", c_random: "Случайно",
+      c_time: "Контроль времени", tc_none: "Без часов", "tc_1+0": "1 мин", "tc_3+2": "3 + 2", "tc_5+0": "5 мин", "tc_10+0": "10 мин", "tc_15+10": "15 + 10",
+      c_time_hint: "Каждому игроку даётся столько минут. «3 + 2» — 3 минуты и +2 секунды после каждого хода. У кого время кончилось — проиграл.",
+      c_you_check: "Шах! Защитите короля", c_opp_think: "{name} думает…", c_clock_hint: "Часы пойдут после первого хода обеих сторон",
+      c_draw: "½ Ничья", c_draw_q: "Предложить сопернику ничью?", c_draw_sent: "Предложение ничьей отправлено. Ждём ответа.",
+      c_draw_got: "Соперник предлагает ничью", c_accept: "Принять", c_decline: "Отклонить", c_draw_declined: "Предложение ничьей отклонено",
+      c_promo: "Во что превратить пешку?", c_q: "Ферзь", c_r: "Ладья", c_b2: "Слон", c_n: "Конь",
+      c_view: "Посмотреть доску", c_live: "Текущая позиция ▶", c_hist: "Вы смотрите ход {n}",
+      c_mate_win: "Мат! Королю соперника некуда уйти", c_mate_loss: "Мат: вашему королю некуда уйти",
+      c_timeout_win: "У соперника кончилось время", c_timeout_loss: "Ваше время кончилось",
+      c_r_stalemate: "Пат: ходить некуда, но шаха нет", c_r_timeout_draw: "Время кончилось, но у соперника не хватает сил для мата",
+      c_r_repetition: "Позиция повторилась 3 раза", c_r_fifty: "50 ходов без взятий и ходов пешкой",
+      c_r_material: "Ни у кого не хватает сил для мата", c_r_agreement: "Игроки согласились на ничью",
+      c_moves_n: "{n} ходов", c_start: "Начальная позиция",
     
     },
   };
@@ -195,6 +224,7 @@
       k108: { hand: 4, six: "1", seven: "2", eight: "next", king_spades: false, exact_win: false, last_seven: false,
         six_return: false, till_one: false, only_high: false, eight_until: false, ten_reverse: false, nine_zero: false,
         zero_107: false, eliminate: false },
+      chess: { time: "10+0", color: "random" },
     },
     seenRound: null,
     lbPeriod: "today",
@@ -288,7 +318,7 @@
 
   function goBack() {
     if (S.room) { closeRoom(); S.tab = S.tab === "create" ? "home" : S.tab; render(); refreshBadge(); return; }
-    if (S.tab === "create" && S.create.game !== "shashka") { S.tab = "cards"; render(); return; }
+    if (S.tab === "create" && (S.create.game === "bura" || S.create.game === "k108")) { S.tab = "cards"; render(); return; }
     if (S.tab === "create" || S.tab === "cards") { setTab("home"); }
   }
   if (tg && tg.BackButton) tg.BackButton.onClick(goBack);
@@ -296,7 +326,7 @@
   // ---------------- bosh sahifa ----------------
   const GAMES = [
     { id: "shashka", ico: "⚫", ready: true },
-    { id: "cards", ico: "🃏", ready: true }, { id: "domino", ico: "🁫" }, { id: "chess", ico: "♞" }, { id: "narda", ico: "🎲" },
+    { id: "cards", ico: "🃏", ready: true }, { id: "domino", ico: "🁫" }, { id: "chess", ico: "♞", ready: true }, { id: "narda", ico: "🎲" },
     { id: "words", ico: "💬" }, { id: "party", ico: "🕵️" }, { id: "eco", ico: "🏘️" },
   ];
 
@@ -335,13 +365,13 @@
       </div>`;
     bindCodeJoin();
     view.querySelectorAll("[data-game]").forEach((b) => (b.onclick = () => {
-      if (b.dataset.game === "shashka") { S.create.game = "shashka"; S.create.fmt = "1v1"; S.tab = "create"; render(); }
+      if (b.dataset.game === "shashka" || b.dataset.game === "chess") { S.create.game = b.dataset.game; S.create.fmt = "1v1"; S.tab = "create"; render(); }
       else if (b.dataset.game === "cards") { S.tab = "cards"; render(); }
       else toast(T("soon_toast"));
     }));
   }
 
-  const FORMATS = { shashka: ["1v1"], bura: ["1v1", "3p", "2v2", "222"], k108: ["1v1", "3p", "4p", "5p", "6p"] };
+  const FORMATS = { shashka: ["1v1"], chess: ["1v1"], bura: ["1v1", "3p", "2v2", "222"], k108: ["1v1", "3p", "4p", "5p", "6p"] };
   const CARD_GAMES = [{ id: "bura", ready: true, sample: ["KD", "7S"] }, { id: "k108", ready: true, sample: ["QS", "AH"] }, { id: "durak", sample: ["AS", "KH"] }];
   function renderCards() {
     view.innerHTML = `
@@ -393,6 +423,13 @@
             <button data-v="open" class="${c.visibility === "open" ? "on" : ""}">${T("open")}</button>
           </div>
           <div class="hint">${T(c.visibility === "open" ? "open_hint" : "private_hint")}</div></div>`}
+      ${c.game === "chess" ? `
+        <div class="field"><div class="label">${T("c_color")}</div>
+          <div class="seg c-colors" data-sel="color">${["w", "random", "b"].map((v) => `<button data-v="${v}" class="${rl.color === v ? "on" : ""}">
+            <span class="c-pick">${v === "random" ? `<img src="/static/pieces/wK.svg" class="half-l"><img src="/static/pieces/bK.svg" class="half-r">` : `<img src="/static/pieces/${v}K.svg">`}</span>${T(v === "random" ? "c_random" : "c_" + v)}</button>`).join("")}</div></div>
+        <div class="field"><div class="label">${T("c_time")}</div>
+          <div class="seg" data-sel="time">${TCS.map((v) => `<button data-v="${v}" class="${rl.time === v ? "on" : ""}">${v === "none" ? "∞ " : "⏱ "}${T("tc_" + v)}</button>`).join("")}</div>
+          <div class="hint">${T("c_time_hint")}</div></div>` : ""}
       ${isBura ? `
         <h2>${T("rules")}</h2>
         <div class="card rules-card">
@@ -439,7 +476,7 @@
     view.querySelectorAll("#seg-vis button").forEach((b) => (b.onclick = () => { c.visibility = b.dataset.v; render(); }));
     view.querySelectorAll("[data-rule]").forEach((b) => (b.onclick = () => { rl[b.dataset.rule] = !rl[b.dataset.rule]; render(); }));
     view.querySelectorAll("[data-sel]").forEach((g) => g.querySelectorAll("button").forEach((b) => (b.onclick = () => {
-      const v = b.dataset.v; rl[g.dataset.sel] = v === "true" ? true : v === "false" ? false : isNaN(+v) ? v : +v; render();
+      const v = b.dataset.v; rl[g.dataset.sel] = v === "true" ? true : v === "false" ? false : (isNaN(+v) || c.game === "chess") ? v : +v; render();
     })));
     const lim = $("#limit");
     if (lim) lim.onchange = () => { rl.limit = Math.max(1, Math.min(99, parseInt(lim.value, 10) || 12)); lim.value = rl.limit; };
@@ -447,7 +484,7 @@
       e.target.disabled = true;
       try {
         const body = { game: c.game, vs_bot: c.vs_bot, level: c.level, visibility: c.visibility, fmt: c.vs_bot ? "1v1" : c.fmt };
-        if (isCard) body.rules = rl;
+        if (isCard || c.game === "chess") body.rules = rl;
         const room = await api("/rooms", { method: "POST", body });
         openRoom(room);
       } catch (err) { toast(err.message); e.target.disabled = false; }
@@ -482,7 +519,7 @@
         </div>`).join("") : `<div class="empty">${T("no_rooms")}</div>`;
       $("#open").innerHTML = open.length ? open.map((r) => `
         <button class="card room-item" data-join="${r.code}" style="width:100%;border:0;text-align:left">
-          <div class="grow"><b>${T("g_" + r.game)}</b> <span class="muted small">· ${r.game !== "shashka" ? T("f_" + r.fmt) : T("one_v_one")}</span></div>
+          <div class="grow"><b>${T("g_" + r.game)}</b> <span class="muted small">· ${r.game === "bura" || r.game === "k108" ? T("f_" + r.fmt) : T("one_v_one")}${r.game === "chess" && r.time ? " · " + T("tc_" + r.time) : ""}</span></div>
           <span class="muted small">${esc(r.owner_name)}</span>
           <span class="pill ok">${r.players_count}/${r.capacity}</span>
         </button>`).join("") : `<div class="card empty">${T("no_open")}</div>`;
@@ -648,6 +685,9 @@
     if (S.ws) { S.wsCode = null; try { S.ws.close(); } catch (e) {} }
     S.ws = null; S.room = null; S.selected = [];
     clearTimeout(S.reconnectTimer);
+    clearInterval(S.clockTimer); S.clockTimer = null;
+    S.cSel = null; S.cView = null; S.cPending = null; S.promo = null; S.cHideResult = false;
+    try { tg && tg.enableVerticalSwipes && tg.enableVerticalSwipes(); } catch (e) {}
   }
 
   function connectWs(code) {
@@ -673,6 +713,7 @@
   function onRoomUpdate(room) {
     if (room.game === "bura") return onBuraUpdate(room);
     if (room.game === "k108") return onK108Update(room);
+    if (room.game === "chess") return onChessUpdate(room);
     const prev = S.room;
     const prevMoves = prev && prev.state ? prev.state.last_move : null;
     S.room = room;
@@ -725,6 +766,7 @@
   function renderRoom() {
     if (S.room.game === "bura") return renderBura();
     if (S.room.game === "k108") return renderK108();
+    if (S.room.game === "chess") return renderChess();
     const r = S.room;
     const me = r.players.find((p) => p.color === r.you);
     const opp = r.players.find((p) => p.color !== r.you);
@@ -1304,6 +1346,376 @@
       <div style="margin-top:12px">${table}</div>
       <div class="stack" style="margin-top:18px"><button class="btn" id="again">${T("again")}</button>
       <button class="btn secondary" id="to-home">${T("home")}</button></div></div></div>`;
+  }
+
+  // ---------------- Shaxmat ----------------
+  const TCS = ["none", "1+0", "3+2", "5+0", "10+0", "15+10"];
+  const CFILES = "abcdefgh";
+  const csq = (i) => CFILES[i % 8] + (8 - Math.floor(i / 8));
+  const cidx = (n) => (8 - +n[1]) * 8 + CFILES.indexOf(n[0]);
+  const isWhite = (p) => p !== "." && p === p.toUpperCase();
+  const pieceImg = (p) => `/static/pieces/${isWhite(p) ? "w" : "b"}${p.toUpperCase()}.svg`;
+  const PVAL = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
+
+  function chessApply(board, uci) {
+    const b = board.split("");
+    const f = cidx(uci.slice(0, 2)), t = cidx(uci.slice(2, 4)), pr = uci[4];
+    const p = b[f], white = isWhite(p);
+    if (p.toLowerCase() === "p" && f % 8 !== t % 8 && b[t] === ".") b[white ? t + 8 : t - 8] = "."; // o'tib urish
+    if (p.toLowerCase() === "k" && Math.abs(t - f) === 2) {
+      const rf = t > f ? f + 3 : f - 4, rt = t > f ? f + 1 : f - 1;
+      b[rt] = b[rf]; b[rf] = ".";
+    }
+    b[t] = pr ? (white ? pr.toUpperCase() : pr) : p; b[f] = ".";
+    return b.join("");
+  }
+
+  function fmtClock(ms) {
+    ms = Math.max(0, ms);
+    if (ms < 10000) return "0:0" + (ms / 1000).toFixed(1);
+    const s = Math.ceil(ms / 1000), m = Math.floor(s / 60);
+    return m + ":" + String(s % 60).padStart(2, "0");
+  }
+  function clockLeft(st, color) {
+    const c = st.clock;
+    if (!c) return null;
+    let v = c[color];
+    if (c.running === color && !S.cPending) v -= performance.now() - (S.clockAt || performance.now());
+    return v;
+  }
+  function tickClocks() {
+    const r = S.room;
+    if (!r || r.game !== "chess" || !r.state || !r.state.clock) return;
+    document.querySelectorAll("[data-clock]").forEach((el) => {
+      const col = el.dataset.clock, left = clockLeft(r.state, col);
+      el.textContent = fmtClock(left);
+      el.classList.toggle("low", left < 20000);
+    });
+  }
+
+  function sanHtml(san, color) {
+    const m = san.match(/^([KQRBN])(.*)$/);
+    let out = m ? `<img class="fig" src="/static/pieces/${color}${m[1]}.svg" alt="${m[1]}">${esc(m[2])}` : esc(san);
+    out = out.replace(/=([QRBN])/, (_, q) => `=<img class="fig" src="/static/pieces/${color}${q}.svg" alt="${q}">`);
+    return out;
+  }
+
+  function onChessUpdate(room) {
+    const prev = S.room && S.room.code === room.code ? S.room : null;
+    const pst = prev && prev.state;
+    const st = room.state;
+    const firstOpen = !prev;
+    S.room = room;
+    S.cPending = null;
+    if (st && (!pst || pst.move_count !== st.move_count)) {
+      S.cSel = null; S.cView = null; S.promo = null;
+      if (pst && st.move_count > pst.move_count) {
+        const last = st.ucis[st.ucis.length - 1];
+        const san = st.sans[st.sans.length - 1] || "";
+        const pieces = (b) => b.replace(/\./g, "").length;
+        const capture = pieces(st.boards[st.boards.length - 1]) < pieces(st.boards[st.boards.length - 2]);
+        if (S.cDragged !== last) S.cAnim = last;
+        if (san.includes("#")) { beep(880, 0.2); haptic("heavy"); }
+        else if (san.includes("+")) { beep(760, 0.1); haptic("medium"); }
+        else if (capture) { beep(340, 0.08); haptic("medium"); }
+        else { beep(560, 0.05); haptic(); }
+      }
+      S.cDragged = null;
+    }
+    if (st && pst && st.draw_note && JSON.stringify(pst.draw_note) !== JSON.stringify(st.draw_note) && st.draw_note.declined_by !== room.you) toast(T("c_draw_declined"));
+    if (st && pst && st.draw_offer && st.draw_offer !== room.you && pst.draw_offer !== st.draw_offer) { beep(660, 0.12); haptic("medium"); }
+    if (prev && prev.status !== "finished" && room.status === "finished") {
+      S.cHideResult = false;
+      const won = st && st.winner === room.you;
+      beep(won ? 880 : 220, 0.25);
+      try { tg && tg.HapticFeedback && tg.HapticFeedback.notificationOccurred(won ? "success" : st.winner === "draw" ? "warning" : "error"); } catch (e) {}
+    }
+    if (firstOpen) S.cHideResult = false;
+    S.clockAt = performance.now();
+    render();
+  }
+
+  function chessSend(uci) {
+    const st = S.room.state;
+    S.ws && S.ws.send(JSON.stringify({ type: "chess", move: uci }));
+    S.cPending = { uci, board: chessApply(st.board, uci) };
+    S.cSel = null; S.promo = null;
+    beep(560, 0.05); haptic();
+    renderChess();
+  }
+
+  function chessTry(from, to, dragged) {
+    const st = S.room.state;
+    const cands = st.moves.filter((m) => m.slice(0, 2) === csq(from) && m.slice(2, 4) === csq(to));
+    if (!cands.length) return false;
+    if (cands.length > 1) { S.promo = { from, to }; S.cSel = from; renderChess(); return true; }
+    if (dragged) S.cDragged = cands[0];
+    chessSend(cands[0]);
+    return true;
+  }
+
+  function chessBar(r, p, color, st) {
+    const online = new Set(r.online || []);
+    if (!p) return `<div class="player-bar c-bar"><span class="avatar" style="background:var(--line)">?</span><span class="grow muted">${T("wait_opponent")}…</span></div>`;
+    const isMe = p.color === r.you;
+    const turn = r.status === "playing" && st.turn === color && !S.cPending;
+    const caps = (st.captured[color] || []).slice().sort((a, b) => PVAL[b.toLowerCase()] - PVAL[a.toLowerCase()]);
+    const adv = color === "w" ? st.material : -st.material;
+    const left = clockLeft(st, color);
+    return `<div class="player-bar c-bar ${turn ? "turn" : ""}">${avatarHtml(p.name, p.photo_url, "", p.is_bot)}
+      <div class="grow"><div class="pname">${isMe ? T("you") : esc(p.name)}${!p.is_bot && !isMe && online.has(p.user_id) ? '<span class="dot-online"></span>' : ""}</div>
+        <div class="capt">${caps.map((c) => `<img src="${pieceImg(c)}" alt="">`).join("")}${adv > 0 ? `<b>+${adv}</b>` : ""}</div></div>
+      ${st.clock ? `<div class="clock ${st.clock.running === color && !S.cPending ? "run" : ""} ${left < 20000 ? "low" : ""}" data-clock="${color}">${fmtClock(left)}</div>` : ""}</div>`;
+  }
+
+  function chessWaiting(r, head) {
+    view.innerHTML = head + `<div class="card waiting-box">
+      <div class="c-wait-kings"><img src="/static/pieces/wK.svg"><img src="/static/pieces/bK.svg"></div>
+      <h2 style="margin:6px 0">${T("wait_opponent")}</h2>
+      <div class="muted">${T("share_code")}</div>
+      <div class="big-code">${r.code}</div>
+      <div class="muted small" style="margin:-6px 0 14px">${T("tc_" + (r.rules.time || "none"))} · ${T("c_" + (r.you || "w"))}</div>
+      <div class="stack"><button class="btn" id="invite">${T("invite")}</button>
+        <button class="btn secondary" id="copy">${T("copy")}</button></div></div>
+      <div style="height:14px"></div><button class="btn danger" id="close-room">${T("del_room")}</button>`;
+    $("#back").onclick = goBack;
+    $("#invite").onclick = shareRoom;
+    $("#share") && ($("#share").onclick = shareRoom);
+    $("#copy").onclick = () => { navigator.clipboard && navigator.clipboard.writeText(r.code); toast(T("copied")); };
+    $("#close-room").onclick = async () => { try { await api("/rooms/" + r.code, { method: "DELETE" }); goBack(); } catch (e) { toast(e.message); } };
+  }
+
+  function chessReason(r) {
+    const st = r.state, res = r.result || {};
+    const w = st.winner, won = w === r.you;
+    if (st.reason === "resign") return res.resigned === r.you || (w !== r.you && w !== "draw") ? T("you_resigned") : T("opp_resigned");
+    if (st.reason === "mate") return T(won ? "c_mate_win" : "c_mate_loss");
+    if (st.reason === "timeout") return T(won ? "c_timeout_win" : "c_timeout_loss");
+    return T("c_r_" + st.reason);
+  }
+  function chessTitle(r) {
+    const w = r.state.winner;
+    if (w === "draw") return ["🤝", T("draw_res")];
+    return w === r.you ? ["🏆", T("you_won")] : ["😔", T("you_lost")];
+  }
+  function chessDelta(r) {
+    const mine = ((r.result || {}).players || []).find((p) => S.me && p.user_id === S.me.id);
+    return mine && !r.vs_bot && mine.rating_delta ? T("rating_delta", { d: (mine.rating_delta > 0 ? "+" : "") + mine.rating_delta }) : "";
+  }
+
+  function renderChess() {
+    const r = S.room, st = r.state;
+    const head = `<div class="room-top"><button class="icon-btn" id="back">‹</button>
+      <div class="grow"><div class="title">${T("g_chess")} <span class="muted small">· ${r.vs_bot ? T("vs_bot_short") + " · " + T(r.level) : T("tc_" + (r.rules.time || "none"))}</span></div>
+        <div class="small muted">${r.code}${r.vs_bot && r.rules.time !== "none" ? " · " + T("tc_" + r.rules.time) : ""}</div></div>
+      ${!r.vs_bot && r.status !== "finished" ? `<button class="icon-btn" id="share">📨</button>` : ""}</div>`;
+    if (r.status === "waiting" || !st) return chessWaiting(r, head);
+    try { tg && tg.disableVerticalSwipes && tg.disableVerticalSwipes(); } catch (e) {}
+
+    const you = r.you || "w";
+    const flip = you === "b";
+    const me = r.players.find((p) => p.color === you);
+    const opp = r.players.find((p) => p.color !== you);
+    const oppColor = you === "w" ? "b" : "w";
+    const total = st.boards.length - 1;
+    const live = S.cView === null || S.cView >= total;
+    const ply = live ? total : S.cView;
+    let board = st.boards[ply], last = ply > 0 ? st.ucis[ply - 1] : null;
+    if (live && S.cPending) { board = S.cPending.board; last = S.cPending.uci; }
+    const myTurn = live && !S.cPending && r.status === "playing" && st.turn === you;
+    const moves = myTurn ? st.moves : [];
+    const sel = myTurn ? S.cSel : null;
+    const targets = new Set(sel !== null && sel !== undefined ? moves.filter((m) => m.slice(0, 2) === csq(sel)).map((m) => cidx(m.slice(2, 4))) : []);
+    const lastSq = new Set(last ? [cidx(last.slice(0, 2)), cidx(last.slice(2, 4))] : []);
+    let checkSq = -1;
+    if (live && !S.cPending) { if (st.check) checkSq = cidx(st.check); }
+    else if (ply > 0 && /[+#]/.test(st.sans[ply - 1] || "")) checkSq = board.indexOf(ply % 2 === 0 ? "K" : "k");
+
+    let cells = "";
+    for (let i = 0; i < 64; i++) {
+      const idx = flip ? 63 - i : i;
+      const row = Math.floor(idx / 8), col = idx % 8;
+      const light = (row + col) % 2 === 0;
+      const p = board[idx];
+      const cls = ["sq", light ? "l" : "d"];
+      if (lastSq.has(idx)) cls.push("last");
+      if (idx === sel) cls.push("sel");
+      if (idx === checkSq) cls.push("check");
+      if (targets.has(idx)) cls.push(p !== "." || (board[sel] || "").toLowerCase() === "p" && col !== sel % 8 ? "cap" : "dot");
+      const coordR = i % 8 === 0 ? `<i class="co r">${8 - row}</i>` : "";
+      const coordF = i >= 56 ? `<i class="co f">${CFILES[col]}</i>` : "";
+      cells += `<div class="${cls.join(" ")}" data-i="${idx}">${coordR}${coordF}${p !== "." ? `<img class="pz" src="${pieceImg(p)}" alt="" draggable="false">` : ""}</div>`;
+    }
+
+    // holat qatori
+    let status = "";
+    if (r.status === "playing") {
+      if (!live) status = `${T("c_hist", { n: ply })} <button class="link-btn" id="to-live">${T("c_live")}</button>`;
+      else if (S.cPending) status = T("c_opp_think", { name: esc(opp ? opp.name : "") });
+      else if (st.turn === you) status = `<span class="${st.check ? "warn-t" : ""}">${T(st.check ? "c_you_check" : "turn_you")}</span>`;
+      else status = T("c_opp_think", { name: esc(opp ? opp.name : "") });
+    } else if (r.status === "finished") {
+      status = live ? `<b>${chessTitle(r)[1]}</b>` : `${T("c_hist", { n: ply })} <button class="link-btn" id="to-live">${T("c_live")}</button>`;
+    }
+    const hint = r.status === "playing" && st.clock && !st.clock.running && st.move_count < 2 ? `<div class="hint c-hint">⏱ ${T("c_clock_hint")}</div>` : "";
+
+    // yurishlar ro'yxati
+    let mv = `<button class="mv ${ply === 0 ? "on" : ""}" data-ply="0">⌂</button>`;
+    for (let i = 0; i < st.sans.length; i++) {
+      if (i % 2 === 0) mv += `<span class="mn">${i / 2 + 1}.</span>`;
+      mv += `<button class="mv ${ply === i + 1 ? "on" : ""}" data-ply="${i + 1}">${sanHtml(st.sans[i], i % 2 === 0 ? "w" : "b")}</button>`;
+    }
+
+    const offer = r.status === "playing" && st.draw_offer && st.draw_offer !== you ? `<div class="card c-offer"><div class="grow"><b>½ ${T("c_draw_got")}</b></div>
+      <button class="btn small" id="draw-yes">${T("c_accept")}</button><button class="btn small secondary" id="draw-no">${T("c_decline")}</button></div>` : "";
+    const sent = r.status === "playing" && st.draw_offer === you ? `<div class="hint c-hint">${T("c_draw_sent")}</div>` : "";
+
+    let promo = "";
+    if (S.promo) {
+      const col = you;
+      promo = `<div class="overlay" id="promo-ov"><div class="card"><h2 style="margin:0 0 14px">${T("c_promo")}</h2><div class="c-promo">
+        ${["q", "r", "b", "n"].map((q) => `<button data-q="${q}"><img src="/static/pieces/${col}${q.toUpperCase()}.svg"><span>${T(q === "b" ? "c_b2" : "c_" + q)}</span></button>`).join("")}
+        </div><button class="btn secondary" id="promo-x" style="margin-top:14px">${T("back")}</button></div></div>`;
+    }
+
+    let result = "";
+    if (r.status === "finished") {
+      const [emoji, title] = chessTitle(r), delta = chessDelta(r);
+      const body = `<div class="muted">${chessReason(r)}</div>${delta ? `<div style="font-weight:800;margin-top:6px">${delta}</div>` : ""}`;
+      if (!S.cHideResult) {
+        result = `<div class="overlay"><div class="card"><div class="emoji">${emoji}</div><h2>${title}</h2>${body}
+          <div class="muted small" style="margin-top:6px">${T("c_moves_n", { n: Math.ceil(st.move_count / 2) })}</div>
+          <div class="stack" style="margin-top:18px"><button class="btn" id="again">${T("again")}</button>
+          <button class="btn secondary" id="c-view">${T("c_view")}</button>
+          <button class="btn secondary" id="to-home">${T("home")}</button></div></div></div>`;
+      } else {
+        result = `<div class="card c-final"><div class="row"><span style="font-size:30px">${emoji}</span><div class="grow"><b>${title}</b>${body}</div></div>
+          <div class="row" style="margin-top:12px"><button class="btn" id="again">${T("again")}</button><button class="btn secondary" id="to-home">${T("home")}</button></div></div>`;
+      }
+    }
+
+    view.innerHTML = head + chessBar(r, opp, oppColor, st) +
+      `<div class="status-line">${status}</div>${offer}
+      <div class="cboard-wrap"><div class="cboard" id="cboard">${cells}</div></div>` +
+      chessBar(r, me, you, st) + hint + sent +
+      `<div class="c-nav"><button class="icon-btn" data-nav="first">⏮</button><button class="icon-btn" data-nav="prev">◀</button>
+        <div class="c-moves" id="cmoves">${mv}</div>
+        <button class="icon-btn" data-nav="next">▶</button><button class="icon-btn" data-nav="last">⏭</button></div>` +
+      (r.status === "playing" ? `<div class="row c-actions"><button class="btn secondary" id="draw" ${st.draw_offer ? "disabled" : ""}>${T("c_draw")}</button>
+        <button class="btn danger" id="resign">🏳 ${T("resign")}</button></div>` : "") +
+      result + promo;
+
+    // yurishlar ro'yxatini faol yurishgacha aylantirish
+    const ml = $("#cmoves"), on = ml && ml.querySelector(".mv.on");
+    if (on) ml.scrollLeft = on.offsetLeft - ml.clientWidth / 2 + on.clientWidth / 2;
+
+    // yurish animatsiyasi
+    if (S.cAnim && live) {
+      const a = S.cAnim; S.cAnim = null;
+      const from = view.querySelector(`.sq[data-i="${cidx(a.slice(0, 2))}"]`), to = view.querySelector(`.sq[data-i="${cidx(a.slice(2, 4))}"]`);
+      const img = to && to.querySelector(".pz");
+      if (from && img) {
+        const fr = from.getBoundingClientRect(), tr = to.getBoundingClientRect();
+        img.style.transition = "none";
+        img.style.transform = `translate(${fr.left - tr.left}px, ${fr.top - tr.top}px)`;
+        img.getBoundingClientRect();
+        img.style.transition = "transform .22s ease";
+        img.style.transform = "";
+      }
+    }
+
+    // soat
+    clearInterval(S.clockTimer); S.clockTimer = null;
+    if (st.clock && st.clock.running) S.clockTimer = setInterval(tickClocks, 200);
+
+    $("#back").onclick = goBack;
+    $("#share") && ($("#share").onclick = shareRoom);
+    const toLive = $("#to-live"); if (toLive) toLive.onclick = () => { S.cView = null; renderChess(); };
+    view.querySelectorAll("[data-ply]").forEach((b) => (b.onclick = () => { S.cView = +b.dataset.ply; S.cSel = null; renderChess(); }));
+    view.querySelectorAll("[data-nav]").forEach((b) => (b.onclick = () => {
+      const n = b.dataset.nav;
+      let v = live ? total : S.cView;
+      v = n === "first" ? 0 : n === "prev" ? v - 1 : n === "next" ? v + 1 : total;
+      v = Math.max(0, Math.min(total, v));
+      S.cView = v >= total ? null : v; S.cSel = null; haptic(); renderChess();
+    }));
+    const dr = $("#draw");
+    if (dr) dr.onclick = () => {
+      const doIt = (ok) => ok && S.ws && S.ws.send(JSON.stringify({ type: "draw", action: "offer" }));
+      if (tg && tg.showConfirm) tg.showConfirm(T("c_draw_q"), doIt); else doIt(confirm(T("c_draw_q")));
+    };
+    const dy = $("#draw-yes"); if (dy) dy.onclick = () => S.ws && S.ws.send(JSON.stringify({ type: "draw", action: "accept" }));
+    const dn = $("#draw-no"); if (dn) dn.onclick = () => S.ws && S.ws.send(JSON.stringify({ type: "draw", action: "decline" }));
+    const rs = $("#resign");
+    if (rs) rs.onclick = () => {
+      const doIt = (ok) => ok && S.ws && S.ws.send(JSON.stringify({ type: "resign" }));
+      if (tg && tg.showConfirm) tg.showConfirm(T("resign_q"), doIt); else doIt(confirm(T("resign_q")));
+    };
+    view.querySelectorAll("[data-q]").forEach((b) => (b.onclick = () => {
+      const pr = S.promo; if (!pr) return;
+      chessSend(csq(pr.from) + csq(pr.to) + b.dataset.q);
+    }));
+    const px = $("#promo-x"); if (px) px.onclick = () => { S.promo = null; renderChess(); };
+    const cv = $("#c-view"); if (cv) cv.onclick = () => { S.cHideResult = true; renderChess(); };
+    const again = $("#again");
+    if (again) again.onclick = async () => {
+      if (r.vs_bot) {
+        try { const room = await api("/rooms", { method: "POST", body: { game: "chess", vs_bot: true, level: r.level, rules: r.rules } }); openRoom(room); }
+        catch (e) { toast(e.message); }
+      } else { closeRoom(); S.create.game = "chess"; S.create.vs_bot = false; S.tab = "create"; render(); }
+    };
+    const home = $("#to-home"); if (home) home.onclick = () => setTab("home");
+
+    bindChessBoard(board, moves, you);
+  }
+
+  // bosish va sudrab yurish
+  function bindChessBoard(board, moves, you) {
+    const el = $("#cboard");
+    if (!el || !moves.length) return;
+    const own = (i) => board[i] !== "." && (isWhite(board[i]) ? "w" : "b") === you && moves.some((m) => m.slice(0, 2) === csq(i));
+    el.onpointerdown = (e) => {
+      const sqEl = e.target.closest(".sq");
+      if (!sqEl) return;
+      const i = +sqEl.dataset.i;
+      if (S.cSel !== null && S.cSel !== undefined && S.cSel !== i && chessTry(S.cSel, i, false)) return;
+      if (!own(i)) { if (S.cSel !== null) { S.cSel = null; renderChess(); } return; }
+      e.preventDefault();
+      const wasSel = S.cSel === i;
+      if (!wasSel) { S.cSel = i; haptic(); renderChess(); }
+      const img = $(`#cboard .sq[data-i="${i}"] .pz`);
+      if (!img) return;
+      const rect = img.getBoundingClientRect();
+      const ghost = img.cloneNode();
+      ghost.className = "pz ghost";
+      ghost.style.width = rect.width * 1.15 + "px"; ghost.style.height = rect.height * 1.15 + "px";
+      const sx = e.clientX, sy = e.clientY;
+      let moved = false;
+      const place = (x, y) => { ghost.style.left = x - rect.width * 0.575 + "px"; ghost.style.top = y - rect.height * 0.9 + "px"; };
+      const onMove = (ev) => {
+        if (!moved && Math.hypot(ev.clientX - sx, ev.clientY - sy) < 6) return;
+        if (!moved) { moved = true; document.body.appendChild(ghost); const cur = $(`#cboard .sq[data-i="${i}"] .pz`); cur && cur.classList.add("lifted"); }
+        place(ev.clientX, ev.clientY);
+        document.querySelectorAll("#cboard .sq.hover").forEach((x) => x.classList.remove("hover"));
+        const under = document.elementFromPoint(ev.clientX, ev.clientY);
+        const usq = under && under.closest && under.closest("#cboard .sq");
+        if (usq) usq.classList.add("hover");
+      };
+      const onUp = (ev) => {
+        window.removeEventListener("pointermove", onMove);
+        window.removeEventListener("pointerup", onUp);
+        window.removeEventListener("pointercancel", onUp);
+        ghost.remove();
+        if (!moved) { if (wasSel) { S.cSel = null; renderChess(); } return; }
+        const under = document.elementFromPoint(ev.clientX, ev.clientY);
+        const usq = under && under.closest && under.closest("#cboard .sq");
+        if (usq && chessTry(i, +usq.dataset.i, true)) return;
+        renderChess();
+      };
+      window.addEventListener("pointermove", onMove);
+      window.addEventListener("pointerup", onUp);
+      window.addEventListener("pointercancel", onUp);
+    };
   }
 
   function shareRoom() {

@@ -1,0 +1,3 @@
+Shaxmat shakllari: "cburnett" to'plami (Colin M.L. Burnett).
+Litsenziya: CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0/
+Manba: https://github.com/lichess-org/lila/tree/master/public/piece/cburnett

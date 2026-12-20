@@ -48,6 +48,7 @@ TEXTS = {
         "game_shashka": "Shashka",
         "game_bura": "Bura (4 karta)",
         "game_k108": "108",
+        "game_chess": "Shaxmat",
     },
     "ru": {
         "welcome": "Привет, {name}! 🎲 Добро пожаловать в <b>Davra</b>: здесь вы играете с друзьями в онлайн-игры. "
@@ -96,6 +97,7 @@ TEXTS = {
         "game_shashka": "Шашки",
         "game_bura": "Бура (4 карты)",
         "game_k108": "108",
+        "game_chess": "Шахматы",
     },
 }
 

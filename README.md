@@ -15,8 +15,9 @@ Telegram bot va Mini App. O'yinlar: **Shashka** (rus shashkasi) **Bura (4 karta)
 - Ochiq xona yaratilsa, guruhga e'lon chiqadi (`ANNOUNCE_CHAT_ID` sozlangan bo'lsa)
 
 **Mini App:**
-- **Bosh sahifa**: kod bilan kirish, o'yinlar katalogi (Shashka va Karta o'yinlari → Bura va 108 tayyor, qolganlari "Tez kunda")
+- **Bosh sahifa**: kod bilan kirish, o'yinlar katalogi (Shashka, Shaxmat va Karta o'yinlari → Bura va 108 tayyor, qolganlari "Tez kunda")
 - **Bura**: 1 ga 1, 3 kishilik, 2 ga 2, 2:2:2 jamoalar yoki bot bilan (3 daraja); qoidalar sozlanadi
+- **Shaxmat**: to'liq qoidalar (rokirovka, o'tib urish, mot, pat, durang qoidalari), shaxmat soati, durang taklifi, yurishlar tarixi, 3 darajali bot
 - **108**: 2–6 kishilik yoki bot bilan; 6, 7, 8 va boshqa qoidalarni xona egasi tanlaydi
   (5 karta, urish majburiy, pishgan qo'l, Moskva, 4 konca, jarima chegarasi va h.k.)
 - **Xona yaratish**: 1 ga 1 yoki bot bilan (oson, o'rta, qiyin), xususiy yoki ochiq xona
@@ -126,6 +127,7 @@ app/
   checkers.py  # shashka qoidalari va kompyuter raqib
   bura.py      # Bura (4 karta) qoidalari, jarimalar va kompyuter raqib
   k108.py      # 108 qoidalari, ochkolar va kompyuter raqib
+  chess.py     # Shaxmat qoidalari, soat va kompyuter raqib (alfa-beta qidiruv)
   db.py        # SQLite baza
   auth.py      # Telegram initData imzosini tekshirish
 webapp/        # Mini App (HTML/CSS/JS)
@@ -137,4 +139,6 @@ tests/         # testlar
 - Davom etayotgan xonalar server xotirasida saqlanadi. Server qayta ishga tushsa, ular yo'qoladi
   (tugagan o'yinlar natijasi bazada qoladi).
 - Yurish uchun vaqt cheklovi va reytingli tasodifiy raqib qidirish hali yo'q.
-- Keyingi o'yinlar: Domino, Durak, Shaxmat va boshqalar. Ular shu tuzilmaga qo'shiladi.
+- Keyingi o'yinlar: Domino, Durak, Narda va boshqalar. Ular shu tuzilmaga qo'shiladi.
+
+Shaxmat shakllari: cburnett to'plami (Colin M.L. Burnett), CC BY-SA 3.0 — `webapp/pieces/LICENSE.txt`.
