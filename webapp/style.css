@@ -707,3 +707,4 @@ input[type=range].vol::-webkit-slider-thumb { -webkit-appearance: none; width: 2
   .plmid .small { display: none; }
 }
 .pc.dimc { filter: brightness(.55) saturate(.6); }
+.games .game:last-child:nth-child(odd) { grid-column: 1 / -1; }
