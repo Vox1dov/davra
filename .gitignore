@@ -6,3 +6,4 @@ __pycache__/
 backups/
 *.db-wal
 *.db-shm
+*.log
