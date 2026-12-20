@@ -619,8 +619,40 @@
         setTimeout(() => old.forEach((s) => { try { s.stop(); } catch (e) {} }), 1500);
       }
     }
-    function update() { try { want() ? start() : stop(); } catch (e) {} }
+    function update() { try { want() ? start() : stop(); } catch (e) {} try { Amb.update(); } catch (e) {} }
     document.addEventListener("visibilitychange", update);
+    return { update };
+  })();
+
+  // bilyard zali muhiti: faqat bilyard xonasida, juda past ovozda, "Musiqa" sozlamasi yoqilganda
+  const Amb = (() => {
+    let buf = null, loading = false, src = null, g = null;
+    function want() { return S.music && S.sound && S.room && S.room.game === "pool" && !document.hidden; }
+    function start() {
+      if (src) return;
+      const a = actx();
+      if (a.state === "suspended") return;
+      if (!buf) {
+        if (!loading) {
+          loading = true;
+          fetch("/static/music/amb.mp3?v=1").then((r) => r.arrayBuffer())
+            .then((b) => new Promise((res, rej) => { const p = a.decodeAudioData(b, res, rej); if (p && p.then) p.then(res, rej); }))
+            .then((b) => { buf = b; update(); }).catch(() => { loading = false; });
+        }
+        return;
+      }
+      g = a.createGain(); g.gain.value = 0.0001; g.connect(master);
+      src = a.createBufferSource(); src.buffer = buf; src.loop = true;
+      src.loopStart = 0.03; src.loopEnd = buf.duration - 0.03; // mp3 chetidagi bo'shliqni chetlab o'tish
+      src.connect(g); src.start();
+      g.gain.setTargetAtTime(0.16, a.currentTime, 0.8);
+    }
+    function stop() {
+      if (!src) return;
+      const s0 = src, g0 = g; src = null; g = null;
+      try { g0.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.25); setTimeout(() => { try { s0.stop(); } catch (e) {} }, 1200); } catch (e) {}
+    }
+    function update() { try { want() ? start() : stop(); } catch (e) {} }
     return { update };
   })();
 
