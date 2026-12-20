@@ -142,3 +142,4 @@ tests/         # testlar
 - Keyingi o'yinlar: Domino, Durak, Narda va boshqalar. Ular shu tuzilmaga qo'shiladi.
 
 Shaxmat shakllari: cburnett to'plami (Colin M.L. Burnett), CC BY-SA 3.0 — `webapp/pieces/LICENSE.txt`.
+Tovushlar: Kenney (www.kenney.nl), CC0 — `webapp/sounds/LICENSE.txt`.

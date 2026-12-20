@@ -277,8 +277,32 @@
       master.connect(comp); comp.connect(audioCtx.destination);
     }
     if (audioCtx.state === "suspended") audioCtx.resume();
+    loadSamples(audioCtx);
     return audioCtx;
   }
+  // yozib olingan tovushlar (Kenney, CC0)
+  const SAMPLE_NAMES = ["move1", "move2", "move3", "capture", "bell", "notify", "card", "slide", "take"];
+  const samples = {};
+  let samplesLoading = false;
+  function loadSamples(a) {
+    if (samplesLoading) return;
+    samplesLoading = true;
+    SAMPLE_NAMES.forEach((n) => {
+      fetch(`/static/sounds/${n}.wav?v=1`).then((r) => r.arrayBuffer()).then((buf) => new Promise((res, rej) => {
+        const p = a.decodeAudioData(buf, res, rej);
+        if (p && p.then) p.then(res, rej);
+      })).then((b) => { samples[n] = b; }).catch(() => {});
+    });
+  }
+  function play(a, name, t, gain = 1) {
+    const b = samples[name];
+    if (!b) return false;
+    const src = a.createBufferSource(), g = a.createGain();
+    src.buffer = b; g.gain.value = gain;
+    src.connect(g); g.connect(master); src.start(t);
+    return true;
+  }
+  let moveN = 0;
   // iPhone'da ovoz faqat birinchi teginishdan keyin ochiladi
   ["touchstart", "pointerdown"].forEach((ev) => window.addEventListener(ev, () => { if (S.sound) { try { actx(); } catch (e) {} } }, { once: true, passive: true }));
   function noise(a) {
@@ -316,6 +340,14 @@
     if (!S.sound) return;
     try {
       const a = actx(), t = a.currentTime + 0.01;
+      const mv = () => "move" + (1 + (moveN++ % 3));
+      if (kind === "move" && play(a, mv(), t)) return;
+      if (kind === "capture" && play(a, "capture", t)) return;
+      if (kind === "check" && samples.bell && play(a, mv(), t)) { play(a, "bell", t + 0.04, 0.45); return; }
+      if (kind === "card" && play(a, moveN++ % 2 ? "card" : "slide", t)) return;
+      if (kind === "take" && play(a, "take", t)) return;
+      if (kind === "tap" && play(a, "move3", t, 0.4)) return;
+      if (kind === "notify" && play(a, "notify", t, 0.7)) return;
       switch (kind) {
         case "move": knock(a, t, { freq: 2100, gain: 0.55, dur: 0.045, thump: 190 }); break;
         case "capture": knock(a, t, { freq: 1300, gain: 0.85, dur: 0.07, thump: 140 }); knock(a, t + 0.03, { freq: 2600, gain: 0.35, dur: 0.03, thump: 0 }); break;
