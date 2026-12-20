@@ -228,6 +228,9 @@ async def room_socket(ws: WebSocket, code: str):
                     await manager.chess_draw(room.code, uid, str(msg.get("action", "")))
                 elif kind == "resign":
                     await manager.resign(room.code, uid)
+                elif kind == "react":
+                    if rate_ok(f"react{uid}", 3, 4):
+                        await manager.react(room, uid, str(msg.get("emoji", "")))
                 elif kind == "ping":
                     await ws.send_json({"type": "pong"})
             except RoomError as e:

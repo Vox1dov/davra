@@ -58,6 +58,18 @@
       share_text: "Davra'da {g} o'ynaymiz! Xona kodi: {c}", hide: "Yashirish",
       captured: "Urgan: {n}", del_room: "Xonani yopish",
       g_bura: "Bura (4 karta)", g_bura_d: "Ball yig'ish o'yini: 36 karta, kozer, urish yoki pastlash. 12 jarimaga birinchi yetgan yutqazadi.",
+      g_domino: "Domino", g_domino_d: "Klassik domino: 28 tosh, 0 dan 6 gacha. 1 ga 1 yoki 2 ga 2 jamoa bo'lib.", gs_domino: "1 ga 1 · 2 ga 2",
+      dm_variant: "Yurish bo'lmasa", dm_v_draw: "Bozordan olinadi", dm_v_block: "Navbat o'tadi", dm_variant_d: "2 ga 2 da hamma tosh tarqatiladi, bozor bo'lmaydi.",
+      dm_target: "Hisob", dm_t0: "Bitta raund", dm_t51: "51 gacha", dm_t101: "101 gacha", dm_target_d: "Raund g'olibi raqiblar qo'lida qolgan nuqtalar yig'indisini oladi.",
+      dm_round: "{n}-raund", dm_one_round: "Bitta raund", dm_bone: "Bozor: {n}", dm_us: "Bizning jamoa", dm_them: "Raqiblar", dm_partner: "sherik",
+      dm_empty: "Taxta bo'sh", dm_opening_hint: "{t} dubl bilan boshlanadi", dm_you_open: "Siz boshlaysiz: {t} toshini qo'ying",
+      dm_your_turn: "Navbatingiz: mos toshni tanlang yoki sudrang", dm_pick_end: "Qaysi uchga qo'yasiz?", dm_must_draw: "Mos tosh yo'q: bozordan oling",
+      dm_wait: "{name} yurmoqda…", dm_left: "Chapga", dm_right: "O'ngga", dm_draw_btn: "Bozordan olish ({n})", dm_cant: "Bu tosh uchlarga mos kelmaydi",
+      dm_b_pass: "Yurish yo'q", dm_b_draw: "Bozordan oldi", dm_you_pass: "Mos tosh yo'q: navbat o'tdi", dm_turn_tag: "navbat", dm_pips: "{n} ochko",
+      dm_round_end: "{n}-raund yakunlandi", dm_round_won: "Raund sizniki! 🎉", dm_round_lost: "Raundni raqib oldi", dm_round_draw: "Raund durang",
+      dm_fish: "Baliq: yo'l yopildi, kam ochko yutdi", dm_domino_by: "{name} toshlarini tugatdi", dm_win: "G'alaba! 🎉", dm_lose: "Mag'lubiyat", dm_draw_res: "Durang",
+      dm_share: "Natijani ulashish", dm_look: "Taxtani ko'rish", dm_exit_q: "O'yindan chiqasizmi? Siz (va jamoangiz) mag'lub hisoblanasiz.",
+      dm_share_win: "DAVRA'da {g} o'yinida {a}:{b} hisobida yutdim! 🏆 Sen ham kuchingni sinab ko'r:", dm_share_lose: "DAVRA'da {g} o'ynadim, hisob {a}:{b}. Qasos olishga yordam ber:", dm_share_draw: "DAVRA'da {g}: {a}:{b} durang! Sen ham qo'shil:",
       g_durak: "Durak", g_durak_d: "Oddiy durak: 2–6 kishi, har kim o'zi uchun. Oxirida kartasi qolgan durak bo'ladi.",
       d_perevod: "Perevod (o'tkazish)", d_perevod_d: "Himoyachi bir xil qiymatli karta qo'yib hujumni keyingi o'yinchiga o'tkaza oladi",
       d_bot_hint: "1 ga 1, kompyuterga qarshi. Natijalar do'stlar bilan o'yinlar statistikasiga qo'shilmaydi.",
@@ -188,6 +200,18 @@
       share_text: "Сыграем в Davra: {g}! Код комнаты: {c}", hide: "Скрыть",
       captured: "Сбито: {n}", del_room: "Закрыть комнату",
       g_bura: "Бура (4 карты)", g_bura_d: "Игра на очки: 36 карт, козырь, бить или сбрасывать. Кто первым наберёт 12 штрафов, проигрывает.",
+      g_domino: "Домино", g_domino_d: "Классическое домино: 28 костей от 0 до 6. 1 на 1 или 2 на 2 командами.", gs_domino: "1 на 1 · 2 на 2",
+      dm_variant: "Если нечем ходить", dm_v_draw: "Брать из базара", dm_v_block: "Пропуск хода", dm_variant_d: "В 2 на 2 раздаются все кости, базара нет.",
+      dm_target: "Счёт", dm_t0: "Один раунд", dm_t51: "До 51", dm_t101: "До 101", dm_target_d: "Победитель раунда получает сумму очков в руках соперников.",
+      dm_round: "Раунд {n}", dm_one_round: "Один раунд", dm_bone: "Базар: {n}", dm_us: "Наша команда", dm_them: "Соперники", dm_partner: "партнёр",
+      dm_empty: "Стол пуст", dm_opening_hint: "Начинается с дубля {t}", dm_you_open: "Вы начинаете: положите {t}",
+      dm_your_turn: "Ваш ход: выберите или перетащите кость", dm_pick_end: "К какому концу положить?", dm_must_draw: "Нечем ходить: возьмите из базара",
+      dm_wait: "Ходит {name}…", dm_left: "Влево", dm_right: "Вправо", dm_draw_btn: "Взять из базара ({n})", dm_cant: "Эта кость не подходит к концам",
+      dm_b_pass: "Нет хода", dm_b_draw: "Взял из базара", dm_you_pass: "Нечем ходить: ход пропущен", dm_turn_tag: "ход", dm_pips: "{n} очков",
+      dm_round_end: "Раунд {n} окончен", dm_round_won: "Раунд ваш! 🎉", dm_round_lost: "Раунд за соперником", dm_round_draw: "Ничья в раунде",
+      dm_fish: "Рыба: ходов нет, победили меньшие очки", dm_domino_by: "{name} выложил все кости", dm_win: "Победа! 🎉", dm_lose: "Поражение", dm_draw_res: "Ничья",
+      dm_share: "Поделиться результатом", dm_look: "Посмотреть стол", dm_exit_q: "Выйти из игры? Вам (и команде) засчитается поражение.",
+      dm_share_win: "Выиграл в {g} в DAVRA со счётом {a}:{b}! 🏆 Попробуй и ты:", dm_share_lose: "Сыграл в {g} в DAVRA, счёт {a}:{b}. Помоги отыграться:", dm_share_draw: "{g} в DAVRA: ничья {a}:{b}! Присоединяйся:",
       g_durak: "Дурак", g_durak_d: "Обычный дурак: 2–6 игроков, каждый сам за себя. Кто остался с картами — дурак.",
       d_perevod: "Переводной", d_perevod_d: "Защитник может перевести атаку на следующего, положив карту того же достоинства",
       d_bot_hint: "1 на 1 против компьютера. Результаты не идут в статистику игр с друзьями.",
@@ -292,6 +316,7 @@
         zero_107: false, eliminate: false },
       chess: { time: "10+0", color: "random" },
       durak: { perevod: false },
+      domino: { variant: "draw", target: 0 },
     },
     seenRound: null,
     lbPeriod: "today",
@@ -587,6 +612,7 @@
   // ---------------- bosh sahifa ----------------
   const ICON = {
     durak: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c3 4 7 6.5 7 10a4 4 0 0 1-6.2 3.3L14 21h-4l1.2-5.7A4 4 0 0 1 5 12c0-3.5 4-6 7-10z"/></svg>`,
+    domino: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M7 12h10"/><circle cx="12" cy="7.2" r="1.3" fill="currentColor" stroke="none"/><circle cx="10" cy="15.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="14" cy="18" r="1.2" fill="currentColor" stroke="none"/></svg>`,
     chess: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 3h6l-1 3 3 2-1 4h2v3H6v-3h2L7 8l3-2z"/><rect x="5" y="17" width="14" height="4" rx="1"/></svg>`,
     shashka: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/></svg>`,
     bura: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="5" width="11" height="15" rx="2"/><path d="M9 3.5l9 2.4a2 2 0 0 1 1.4 2.4L16.6 19"/></svg>`,
@@ -595,9 +621,9 @@
     play: `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>`,
     chev: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>`,
   };
-  const GAMES = ["durak", "chess", "shashka", "bura", "k108"];
-  const QUICK = [{ game: "durak" }, { game: "chess", time: "10+0" }, { game: "shashka" }, { game: "bura" }, { game: "k108" }];
-  const CARD_SET = new Set(["bura", "k108", "durak"]);
+  const GAMES = ["durak", "domino", "chess", "shashka", "bura", "k108"];
+  const QUICK = [{ game: "durak" }, { game: "domino" }, { game: "chess", time: "10+0" }, { game: "shashka" }, { game: "bura" }, { game: "k108" }];
+  const CARD_SET = new Set(["bura", "k108", "durak", "domino"]);
   // eski nom: karta sahifasidagi ro'yxat
   const GAMES_OLD = GAMES;
 
@@ -622,6 +648,7 @@
   const SPADE = "M12 2C9 6.5 3.5 9.5 3.5 13.6A4.3 4.3 0 0 0 11 16.4L9.8 21h4.4L13 16.4a4.3 4.3 0 0 0 7.5-2.8C20.5 9.5 15 6.5 12 2z";
   const HERO_ART = {
     durak: CARDS_ART("A", "", HEART, true),
+    domino: `<g transform="rotate(14 80 64)"><rect x="54" y="14" width="50" height="98" rx="10" fill="#f4f1e8"/><rect x="54" y="14" width="50" height="98" rx="10" fill="none" stroke="#d6a84e" stroke-width="1.5"/><path d="M60 63h38" stroke="#bdb39c" stroke-width="2"/><g fill="#16181c"><circle cx="66" cy="26" r="4.5"/><circle cx="79" cy="38.5" r="4.5"/><circle cx="92" cy="51" r="4.5"/><circle cx="66" cy="76" r="4.5"/><circle cx="92" cy="76" r="4.5"/><circle cx="66" cy="99" r="4.5"/><circle cx="92" cy="99" r="4.5"/></g></g><g transform="rotate(-10 40 90)" opacity=".85"><rect x="14" y="62" width="40" height="78" rx="8" fill="#2a2d33" stroke="#d6a84e" stroke-width="1.5"/><path d="M18 101h32" stroke="#d6a84e" stroke-width="1.5" opacity=".6"/><g fill="#f0cd7d"><circle cx="34" cy="81" r="4"/><circle cx="24" cy="112" r="3.6"/><circle cx="44" cy="130" r="3.6"/></g></g>`,
     bura: CARDS_ART("10", "", SPADE, false),
     k108: CARDS_ART("Q", "", SPADE, false),
     chess: `<g transform="translate(38 10) scale(.82)" stroke="#d6a84e" stroke-width="1.8"><defs><linearGradient id="hk" x1="0" x2="1"><stop offset="0" stop-color="#40444c"/><stop offset=".5" stop-color="#1d2026"/><stop offset="1" stop-color="#0d0e11"/></linearGradient></defs><g fill="url(#hk)"><path d="M46 6h8v8h8v8h-8v8h-8v-8h-8v-8h8z"/><path d="M28 52c0-14 10-22 22-22s22 8 22 22c0 7-4 12-8 15H36c-4-3-8-8-8-15z"/><path d="M36 70h28l6 48H30z"/><rect x="24" y="118" width="52" height="10" rx="3"/><rect x="16" y="128" width="68" height="14" rx="5"/></g></g>`,
@@ -692,6 +719,7 @@
   // ---------------- tezkor o'yin: raqib qidirish ----------------
   async function startSearch() {
     const q = QUICK.find((x) => x.game === S.quick.game) || QUICK[0];
+    await Ads.show("before_game");
     S.search = { game: q.game, time: q.time, since: Date.now(), active: true };
     S.tab = "search"; render();
     sfx("click");
@@ -788,7 +816,7 @@
     }, 550);
   }
 
-  const FORMATS = { shashka: ["1v1"], chess: ["1v1"], bura: ["1v1", "3p", "2v2", "222"], k108: ["1v1", "3p", "4p", "5p", "6p"], durak: ["1v1", "3p", "4p", "5p", "6p"] };
+  const FORMATS = { shashka: ["1v1"], chess: ["1v1"], bura: ["1v1", "3p", "2v2", "222"], k108: ["1v1", "3p", "4p", "5p", "6p"], durak: ["1v1", "3p", "4p", "5p", "6p"], domino: ["1v1", "2v2"] };
   const CARD_GAMES = [{ id: "bura", ready: true, sample: ["KD", "7S"] }, { id: "k108", ready: true, sample: ["QS", "AH"] }, { id: "durak", ready: true, sample: ["AS", "KH"] }];
   function renderCards() {
     view.innerHTML = `
@@ -815,7 +843,8 @@
     const isBura = c.game === "bura";
     const isK = c.game === "k108";
     const isD = c.game === "durak";
-    const isCard = isBura || isK || isD;
+    const isDm = c.game === "domino";
+    const isCard = isBura || isK || isD || isDm;
     const fmts = FORMATS[c.game].concat(["bot"]);
     const curFmt = c.vs_bot ? "bot" : c.fmt;
     const rl = S.rulesBy[c.game] || {};
@@ -864,6 +893,12 @@
           ${sel("over", "r_over", "", [["most", T("over_most")], ["all", T("over_all")]])}
           ${sel("next", "r_next", "", [["taker", T("nx_taker")], ["rotate", T("nx_rotate")], ["random", T("nx_random")]])}
         </div>` : ""}
+      ${isDm ? `
+        <h2>${T("rules")}</h2>
+        <div class="card rules-card">
+          ${!c.vs_bot && c.fmt === "2v2" ? `<div class="hint" style="margin-top:0">${T("dm_variant_d")}</div>` : sel("variant", "dm_variant", "", [["draw", T("dm_v_draw")], ["block", T("dm_v_block")]])}
+          ${sel("target", "dm_target", "dm_target_d", [[0, T("dm_t0")], [51, T("dm_t51")], [101, T("dm_t101")]])}
+        </div>` : ""}
       ${isD ? `
         <h2>${T("rules")}</h2>
         <div class="card rules-card">${sw("perevod", "d_perevod", "d_perevod_d")}</div>` : ""}
@@ -906,6 +941,7 @@
       try {
         const body = { game: c.game, vs_bot: c.vs_bot, level: c.level, visibility: c.visibility, fmt: c.vs_bot ? "1v1" : c.fmt };
         if (isCard || c.game === "chess") body.rules = rl;
+        await Ads.show("before_game");
         const room = await api("/rooms", { method: "POST", body });
         openRoom(room);
       } catch (err) { toast(err.message); e.target.disabled = false; }
@@ -940,7 +976,7 @@
         </div>`).join("") : `<div class="empty">${T("no_rooms")}</div>`;
       $("#open").innerHTML = open.length ? open.map((r) => `
         <button class="card room-item" data-join="${r.code}" style="width:100%;border:0;text-align:left">
-          <div class="grow"><b>${T("g_" + r.game)}</b> <span class="muted small">· ${r.game === "bura" || r.game === "k108" || r.game === "durak" ? T("f_" + r.fmt) : T("one_v_one")}${r.game === "chess" && r.time ? " · " + T("tc_" + r.time) : ""}</span></div>
+          <div class="grow"><b>${T("g_" + r.game)}</b> <span class="muted small">· ${r.game === "bura" || r.game === "k108" || r.game === "durak" || r.game === "domino" ? T("f_" + r.fmt) : T("one_v_one")}${r.game === "chess" && r.time ? " · " + T("tc_" + r.time) : ""}</span></div>
           <span class="muted small">${esc(r.owner_name)}</span>
           <span class="pill ok">${r.players_count}/${r.capacity}</span>
         </button>`).join("") : `<div class="card empty">${T("no_open")}</div>`;
@@ -1142,6 +1178,7 @@
       const msg = JSON.parse(ev.data);
       if (S.wsFails) { S.wsFails = 0; netbar(false); toast(T("net_back")); }
       if (msg.type === "room") onRoomUpdate(msg.room);
+      else if (msg.type === "react") onReact(msg);
       else if (msg.type === "error") { toast(msg.message === "auth" ? T("open_in_tg") : msg.message); S.selected = []; }
     };
     ws.onclose = () => {
@@ -1188,6 +1225,7 @@
     if (room.game === "bura") return onBuraUpdate(room);
     if (room.game === "k108") return onK108Update(room);
     if (room.game === "durak") return onDurakUpdate(room);
+    if (room.game === "domino") return onDominoUpdate(room);
     if (room.game === "chess") return onChessUpdate(room);
     const prev = S.room;
     const prevMoves = prev && prev.state ? prev.state.last_move : null;
@@ -1242,6 +1280,7 @@
     if (S.room.game === "bura") return renderBura();
     if (S.room.game === "k108") return renderK108();
     if (S.room.game === "durak") return renderDurak();
+    if (S.room.game === "domino") return renderDomino();
     if (S.room.game === "chess") return renderChess();
     const r = S.room;
     const me = r.players.find((p) => p.color === r.you);
@@ -1462,7 +1501,7 @@
       }).join("");
       const isOwner = S.me && r.players.length && r.players[0].user_id === S.me.id && r.seat === 0;
       view.innerHTML = head + `<div class="card waiting-box">
-        <div style="font-size:42px">🃏</div><h2 style="margin:6px 0">${T("players_n", { n: r.players_count, c: cap })}</h2>
+        <div style="font-size:42px">${r.game === "domino" ? `<span style="display:inline-block;width:44px;height:44px;color:var(--accent)">${ICON.domino}</span>` : "🃏"}</div><h2 style="margin:6px 0">${T("players_n", { n: r.players_count, c: cap })}</h2>
         <div class="muted">${T("share_code")}</div>
         <div class="big-code">${r.code}</div>
         <div class="stack"><button class="btn" id="invite">${T("invite")}</button>
@@ -1634,6 +1673,10 @@
       <div class="stack" style="margin-top:18px"><button class="btn" id="again">${T("again")}</button>
       <button class="btn secondary" id="to-home">${T("home")}</button></div></div></div>`;
   }
+
+  const REACT_SET = ["👍", "😂", "😮", "😡", "🔥", "👏", "🤝", "😢"];
+  // reklama moduli (ads.js) yuklanmagan bo'lsa ham o'yin ishlayveradi
+  const Ads = window.DavraAds || { show: () => Promise.resolve(false) };
 
   // ---------------- Durak ----------------
   const D_ORDER = "6789TJQKA";
@@ -1953,6 +1996,406 @@
       <button class="btn secondary" id="look">${T("d_look")}</button>
       <button class="btn secondary" id="to-home">${T("home")}</button></div></div></div>`;
   }
+
+  // ---------------- Domino ----------------
+  // nuqtalar 3x3 to'rda: 0..8 (chapdan o'ngga, yuqoridan pastga)
+  const PIPS = { 0: [], 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
+  function halfHtml(v, rot) {
+    return `<span class="dh${rot ? " rot" : ""}">${PIPS[v].map((i) => `<i style="grid-area:${1 + Math.floor(i / 3)}/${1 + (i % 3)}"></i>`).join("")}</span>`;
+  }
+  // a = chap/yuqori yarim, b = o'ng/pastki yarim
+  function tileHtml(a, b, vertical, cls = "", attrs = "") {
+    return `<div class="dt ${vertical ? "v" : "h"} ${a === b ? "dbl" : ""} ${cls}" ${attrs}>${halfHtml(a, !vertical)}<span class="dl"></span>${halfHtml(b, !vertical)}</div>`;
+  }
+  const tParse = (k) => k.split("-").map(Number);
+
+  function dmBubble(seat, text) {
+    S.dmBub = S.dmBub || {};
+    S.dmBub[seat] = { text, t: Date.now() };
+    setTimeout(() => { if (S.room && S.room.game === "domino") renderDomino(); }, 2600);
+  }
+
+  function onReact(msg) {
+    if (!S.room || msg.seat == null) return;
+    S.reacts = S.reacts || {};
+    S.reacts[msg.seat] = { e: msg.emoji, t: Date.now() };
+    if (msg.seat !== S.room.seat) { sfx("tap"); haptic("light"); }
+    if (S.room.game === "domino") renderDomino();
+    setTimeout(() => { if (S.room && S.room.game === "domino") renderDomino(); }, 2700);
+  }
+
+  function onDominoUpdate(room) {
+    const prev = S.room;
+    const ps = prev && prev.code === room.code ? prev.state : null;
+    const st = room.state;
+    S.room = room;
+    if (st) {
+      if (!ps && st.move_count === 0 && S.dmDealt !== room.code) {
+        S.dmDealt = room.code; sfx("shuffle"); S.dmHandNew = new Set(st.hand);
+      }
+      if (ps && ps.move_count !== st.move_count) {
+        const last = st.last || {};
+        if (st.round !== ps.round || last.type === "round") {
+          // raund tugadi: oxirgi qo'yilgan tosh tovushi va qisqa natija
+          if (ps.chain.length) sfx("move");
+          const lr = st.last_round;
+          if (lr && room.status !== "finished") { S.dmRoundShow = { ...lr, t: Date.now() }; sfxAt("notify", 350); S.dmHandNew = new Set(st.hand); }
+          S.dmSel = null;
+        } else if (last.type === "play") {
+          S.dmNew = { tile: last.tile, mine: last.seat === room.seat };
+          sfx("move"); haptic(last.seat === room.seat ? "medium" : "light");
+          if (S.dmSel === last.tile) S.dmSel = null;
+        } else if (last.type === "draw") {
+          sfx("cdeal");
+          if (last.seat === room.seat) { const had = new Set(ps.hand); S.dmHandNew = new Set(st.hand.filter((k) => !had.has(k))); }
+          else dmBubble(last.seat, T("dm_b_draw"));
+        }
+        if (last.type === "pass" && last.seat !== room.seat) dmBubble(last.seat, T("dm_b_pass"));
+        if (last.type === "pass" && last.seat === room.seat) toast(T("dm_you_pass"));
+        if (st.turn === room.seat && ps.turn !== room.seat && room.status === "playing") haptic("medium");
+      }
+      if (S.dmSel && !st.hand.includes(S.dmSel)) S.dmSel = null;
+      if (st.turn !== room.seat) S.dmSel = null;
+    }
+    if (prev && prev.status !== "finished" && room.status === "finished" && st) {
+      const mySide = st.teams[room.seat];
+      const res = st.match_winner == null ? "draw" : st.match_winner === mySide ? "win" : "lose";
+      setTimeout(() => sfx(res), 450);
+      try { tg && tg.HapticFeedback && tg.HapticFeedback.notificationOccurred(res === "win" ? "success" : res === "lose" ? "error" : "warning"); } catch (e) {}
+    }
+    render();
+  }
+
+  function dmSend(kind, tile, end) {
+    if (!S.ws) return;
+    S.ws.send(JSON.stringify({ type: "card", kind, cards: tile ? [tile] : [], target: end ?? null }));
+    S.dmSel = null;
+    haptic("medium");
+  }
+
+  // Zanjirni "ilon" shaklida joylash: birinchi qo'yilgan tosh markazda, o'ng tomon pastga, chap tomon yuqoriga o'raladi.
+  function dmLayout(st, W, H, ghosts) {
+    const chain = st.chain;
+    const anchor = Math.min(st.anchor || 0, Math.max(0, chain.length - 1));
+    for (let s = 30; s >= 11; s--) {
+      const gap = Math.max(2, Math.round(s / 8));
+      const rowH = 2 * s + gap * 3;
+      const half = W / 2 - 4;
+      const items = [];
+      const size = (t) => (t[0] === t[1] ? [s, 2 * s] : [2 * s, s]);
+      let ok = true, minRow = 0, maxRow = 0;
+      if (!chain.length) {
+        if (ghosts.length) items.push({ ghost: 1, end: 1, x: -s, w: 2 * s, h: s, row: 0 });
+        return { s, items, rowH, minRow: 0, maxRow: 0 };
+      }
+      const a = chain[anchor];
+      const [aw, ah] = size(a);
+      items.push({ t: a, i: anchor, x: -aw / 2, w: aw, h: ah, row: 0, flip: false });
+      // o'ng tomon
+      const walk = (start, step, dirSign) => {
+        let row = 0, dir = dirSign, edge = dirSign > 0 ? aw / 2 : -aw / 2;
+        const out = [];
+        const seq = [];
+        for (let i = start; i >= 0 && i < chain.length; i += step) seq.push({ t: chain[i], i });
+        if (ghosts.includes(step > 0 ? 1 : 0)) seq.push({ ghost: 1, end: step > 0 ? 1 : 0, t: [7, 8] });
+        for (const it of seq) {
+          const [w, h] = it.ghost ? [2 * s, s] : size(it.t);
+          let x = dir > 0 ? edge + gap : edge - gap - w;
+          if ((dir > 0 && x + w > half) || (dir < 0 && x < -half)) {
+            row += step > 0 ? 1 : -1;
+            dir = -dir;
+            x = dir > 0 ? -half : half - w;
+          }
+          edge = dir > 0 ? x + w : x;
+          // o'ngga ketayotgan qatorda mantiqiy tartib, chapga ketayotganda teskari
+          out.push({ ...it, x, w, h, row, flip: step > 0 ? dir < 0 : dir > 0 });
+        }
+        return out;
+      };
+      const right = walk(anchor + 1, 1, 1);
+      const left = walk(anchor - 1, -1, -1);
+      for (const it of right.concat(left)) { items.push(it); minRow = Math.min(minRow, it.row); maxRow = Math.max(maxRow, it.row); }
+      if ((maxRow - minRow + 1) * rowH > H) ok = false;
+      if (ok) return { s, items, rowH, minRow, maxRow };
+    }
+    return null;
+  }
+
+  function dmBoardHtml(st, ghosts, W, H) {
+    const L = dmLayout(st, W, H, ghosts);
+    if (!L) return "";
+    const { s, items, rowH, minRow, maxRow } = L;
+    const totalH = (maxRow - minRow + 1) * rowH;
+    const top0 = (H - totalH) / 2 - minRow * rowH;
+    const nw = S.dmNew;
+    return items.map((it) => {
+      const cx = W / 2 + it.x;
+      const cy = top0 + it.row * rowH + (rowH - it.h) / 2;
+      const style = `left:${Math.round(cx)}px;top:${Math.round(cy)}px;--s:${s}px`;
+      if (it.ghost) return `<div class="dt ghost h" data-end="${it.end}" style="${style}"><span>${it.end === 0 && st.chain.length ? "◀" : "▶"}</span></div>`;
+      const [l, r] = it.t;
+      const dbl = l === r;
+      const [a, b] = it.flip ? [r, l] : [l, r];
+      const fresh = nw && nw.tile === `${Math.min(l, r)}-${Math.max(l, r)}` ? (nw.mine ? "new up" : "new down") : "";
+      return tileHtml(a, b, dbl, fresh, `style="${style}"`);
+    }).join("");
+  }
+
+  function dmSideName(r, side) {
+    const st = r.state;
+    if (st.n === 2) {
+      const seat = side;
+      return seat === r.seat ? T("you") : esc(seatName(r, seat));
+    }
+    return side === st.teams[r.seat] ? T("dm_us") : T("dm_them");
+  }
+
+  function renderDomino() {
+    const r = S.room;
+    if (r.status === "waiting") return renderBura();
+    const st = r.state;
+    const me = r.seat;
+    const n = st.n;
+    const playing = r.status === "playing";
+    const myTurn = playing && st.turn === me;
+    const online = new Set(r.online || []);
+    const legal = st.legal || [];
+    const playable = new Set(legal.map((m) => m[0]));
+    const sel = S.dmSel && playable.has(S.dmSel) ? S.dmSel : null;
+    const selEnds = sel ? [...new Set(legal.filter((m) => m[0] === sel).map((m) => m[1]))] : [];
+    const now = Date.now();
+
+    const sub = r.vs_bot ? `${T("vs_bot_short")} · ${T(r.level)}` : `${T("f_" + r.fmt)} · ${r.code}`;
+    const head = `<div class="room-top"><button class="icon-btn" id="back">‹</button>
+      <div class="grow" style="min-width:0"><div class="title">${T("g_domino")}</div><div class="small muted ell">${sub}</div></div>
+      ${playing ? `<button class="icon-btn" id="react-btn" aria-label="emoji">😊</button>` : ""}
+      ${!r.vs_bot ? `<button class="icon-btn" id="share">📨</button>` : ""}${soundBtn()}
+      ${playing ? `<button class="icon-btn" id="exit" aria-label="exit">${ICON_EXIT}</button>` : ""}</div>`;
+
+    // hisob paneli
+    const mySide = st.teams[me];
+    const el = Math.max(0, Math.floor((now - (st.started || now)) / 1000));
+    const score = `<div class="dmscore">
+      ${[mySide, 1 - mySide].map((side) => `<div class="sb ${side === mySide ? "mine" : ""}"><div class="sb-name ell">${dmSideName(r, side)}</div><div class="sb-num num">${st.scores[side]}${st.target ? `<span class="muted small">/${st.target}</span>` : ""}</div></div>`).join('<div class="dmvs">:</div>')}
+      <div class="dminfo"><div>${st.target ? T("dm_round", { n: st.round }) : T("dm_one_round")}</div><div class="num" id="dm-clock">${Math.floor(el / 60)}:${String(el % 60).padStart(2, "0")}</div></div></div>`;
+
+    // raqiblar
+    const bub = S.dmBub || {}, rx = S.reacts || {};
+    const others = Array.from({ length: n - 1 }, (_, i) => (me + 1 + i) % n);
+    const opp = `<div class="dmopps n${others.length}">${others.map((seat) => {
+      const p = seatPlayer(r, seat) || {};
+      const turn = playing && st.turn === seat;
+      const partner = n === 4 && st.teams[seat] === mySide;
+      const cnt = st.hand_counts[seat];
+      const b = bub[seat] && now - bub[seat].t < 2500 ? bub[seat].text : "";
+      const e = rx[seat] && now - rx[seat].t < 2600 ? rx[seat].e : "";
+      return `<div class="dmopp ${turn ? "turn" : ""} ${partner ? "partner" : ""}">
+        ${e ? `<div class="rxb">${e}</div>` : b ? `<div class="dbub">${esc(b)}</div>` : ""}
+        ${avatarHtml(p.name, p.photo_url, "sm", p.is_bot)}
+        <div class="opp-name ell">${esc(p.name || "?")}${!p.is_bot && online.has(p.user_id) ? '<span class="dot-online"></span>' : ""}</div>
+        ${partner ? `<span class="dtag att">${T("dm_partner")}</span>` : ""}
+        <div class="dmbacks">${Array.from({ length: Math.min(cnt, 8) }, () => '<span class="dtb"></span>').join("")}<span class="dcnt">${cnt}</span></div></div>`;
+    }).join("")}</div>`;
+
+    // taxta
+    const W = Math.min(window.innerWidth - 32, 528) - 16;
+    const H = Math.max(200, Math.min(330, window.innerHeight - 470));
+    const ghosts = myTurn && sel ? selEnds : [];
+    const board = `<div class="dmboard" id="dm-board" style="height:${H + 16}px">
+      <div class="dmboard-in" style="width:${W}px;height:${H}px">${st.chain.length || ghosts.length ? dmBoardHtml(st, ghosts, W, H) : `<div class="dmempty">${st.opening ? T("dm_opening_hint", { t: st.opening.replace("-", "|") }) : T("dm_empty")}</div>`}</div>
+      ${st.rules.variant === "draw" ? `<div class="dmbone">${T("dm_bone", { n: st.boneyard })}</div>` : ""}
+      ${st.ends ? `<div class="dmends"><b>${st.ends[0]}</b> · <b>${st.ends[1]}</b></div>` : ""}</div>`;
+
+    // holat
+    let status = "";
+    if (playing) {
+      if (myTurn) {
+        if (st.can_draw) status = T("dm_must_draw");
+        else if (st.opening && !st.chain.length) status = T("dm_you_open", { t: st.opening.replace("-", "|") });
+        else if (sel && selEnds.length > 1) status = T("dm_pick_end");
+        else status = T("dm_your_turn");
+      } else status = T("dm_wait", { name: esc(seatName(r, st.turn)) });
+    }
+
+    // qo'l
+    const hand = st.hand;
+    const HW = Math.min(window.innerWidth - 32, 528);
+    const perRow = Math.min(hand.length, hand.length > 10 ? Math.ceil(hand.length / 2) : 10);
+    const tw = Math.max(26, Math.min(52, Math.floor((HW - (perRow - 1) * 6) / Math.max(perRow, 1))));
+    const fresh = S.dmHandNew || new Set();
+    const myRx = rx[me] && now - rx[me].t < 2600 ? rx[me].e : "";
+    const handHtml = `<div class="dmhand ${myTurn ? "active" : ""}" style="--s:${Math.round(tw / 2)}px">${hand.map((k, i) => {
+      const [a, b] = tParse(k);
+      const cls = `${k === sel ? "sel" : ""} ${myTurn ? (playable.has(k) ? "can" : "dim") : ""} ${fresh.has(k) ? "deal" : ""}`;
+      return tileHtml(a, b, true, cls, `data-tile="${k}" style="animation-delay:${fresh.has(k) ? 120 + i * 50 : 0}ms"`);
+    }).join("")}</div>`;
+    const myBar = `<div class="dme">${myRx ? `<span class="rxb me">${myRx}</span>` : ""}<span class="dme-name">${T("you")}</span>
+      ${myTurn ? `<span class="dtag att">${T("dm_turn_tag")}</span>` : ""}<span class="grow"></span>
+      <span class="small muted">${T("dm_pips", { n: hand.reduce((s, k) => s + tParse(k)[0] + tParse(k)[1], 0) })}</span></div>`;
+
+    let actions = "";
+    if (myTurn && st.can_draw) actions = `<button class="btn" id="dm-draw">${T("dm_draw_btn", { n: st.boneyard })}</button>`;
+    else if (myTurn && sel && selEnds.length > 1) actions = `<button class="btn secondary" data-end="0">◀ ${T("dm_left")}</button><button class="btn secondary" data-end="1">${T("dm_right")} ▶</button>`;
+
+    const tray = S.dmTray && playing ? `<div class="rxtray">${REACT_SET.map((e) => `<button data-rx="${e}">${e}</button>`).join("")}</div>` : "";
+    const roundPop = S.dmRoundShow && now - S.dmRoundShow.t < 4200 && r.status === "playing" ? dmRoundPop(r, S.dmRoundShow) : "";
+
+    view.innerHTML = `<div class="domino">` + head + score + opp + board +
+      `<div class="dhint ${myTurn ? "mine" : ""}">${status || "&nbsp;"}</div>` + myBar + handHtml +
+      `<div class="actions dacts">${actions}</div>${tray}</div>` + roundPop +
+      (r.status === "finished" && !S.dmHideResult ? dominoResult(r) : "");
+    S.dmNew = null; S.dmHandNew = null;
+
+    $("#back").onclick = goBack;
+    $("#share") && ($("#share").onclick = shareRoom);
+    const ex = $("#exit");
+    if (ex) ex.onclick = () => {
+      const doIt = (ok) => ok && S.ws && S.ws.send(JSON.stringify({ type: "resign" }));
+      if (tg && tg.showConfirm) tg.showConfirm(T("dm_exit_q"), doIt); else doIt(confirm(T("dm_exit_q")));
+    };
+    const rb = $("#react-btn");
+    if (rb) rb.onclick = () => { S.dmTray = !S.dmTray; renderDomino(); };
+    view.querySelectorAll("[data-rx]").forEach((b) => (b.onclick = () => {
+      S.dmTray = false;
+      S.ws && S.ws.send(JSON.stringify({ type: "react", emoji: b.dataset.rx }));
+      haptic("light"); renderDomino();
+    }));
+    const dr = $("#dm-draw");
+    if (dr) dr.onclick = () => dmSend("draw");
+    view.querySelectorAll("[data-end]").forEach((b) => (b.onclick = () => { if (sel) dmSend("play", sel, +b.dataset.end); }));
+    const rp = $("#round-pop");
+    if (rp) rp.onclick = () => { S.dmRoundShow = null; renderDomino(); };
+    if (roundPop) setTimeout(() => { if (S.dmRoundShow && Date.now() - S.dmRoundShow.t >= 4200 && S.room && S.room.game === "domino") { S.dmRoundShow = null; renderDomino(); } }, 4300);
+
+    const tapTile = (k) => {
+      if (!myTurn) { haptic("rigid"); return; }
+      if (st.can_draw) { toast(T("dm_must_draw")); return; }
+      if (!playable.has(k)) { haptic("rigid"); toast(T("dm_cant")); return; }
+      const ends = [...new Set(legal.filter((m) => m[0] === k).map((m) => m[1]))];
+      if (S.dmSel === k && ends.length === 1) return dmSend("play", k, ends[0]); // ikkinchi bosish: qo'yadi
+      S.dmSel = S.dmSel === k && ends.length > 1 ? null : k;
+      haptic(); sfx("tap"); renderDomino();
+    };
+    dmBindDrag(tapTile, legal, myTurn);
+    const again = $("#again");
+    if (again) again.onclick = async () => {
+      await Ads.show("before_game");
+      if (r.vs_bot) {
+        try { const room = await api("/rooms", { method: "POST", body: { game: "domino", vs_bot: true, level: r.level, rules: st.rules } }); openRoom(room); }
+        catch (e) { toast(e.message); }
+      } else { closeRoom(); S.create.game = "domino"; S.create.vs_bot = false; S.create.fmt = r.fmt; S.rulesBy.domino = { ...st.rules }; S.tab = "create"; render(); }
+    };
+    const shr = $("#share-res");
+    if (shr) shr.onclick = () => shareResult(r);
+    const home = $("#to-home");
+    if (home) home.onclick = () => { Ads.show("after_game"); setTab("home"); };
+    const look = $("#look");
+    if (look) look.onclick = () => { S.dmHideResult = true; renderDomino(); };
+  }
+
+  // bosish va sudrab qo'yish
+  function dmBindDrag(tapTile, legal, myTurn) {
+    view.querySelectorAll(".dmhand [data-tile]").forEach((el) => {
+      el.onpointerdown = (e) => {
+        const k = el.dataset.tile;
+        const sx = e.clientX, sy = e.clientY;
+        let ghost = null;
+        const ends = [...new Set(legal.filter((m) => m[0] === k).map((m) => m[1]))];
+        const move = (ev) => {
+          if (!myTurn || !ends.length) return;
+          const dx = ev.clientX - sx, dy = ev.clientY - sy;
+          if (!ghost && Math.hypot(dx, dy) > 10) {
+            if (S.dmSel !== k) { S.dmSel = k; renderDomino(); }
+            ghost = el.cloneNode(true);
+            ghost.classList.add("dragging");
+            document.body.appendChild(ghost);
+          }
+          if (ghost) {
+            ghost.style.left = ev.clientX - 22 + "px"; ghost.style.top = ev.clientY - 44 + "px";
+            const over = document.elementFromPoint(ev.clientX, ev.clientY);
+            view.querySelectorAll(".dt.ghost").forEach((g) => g.classList.toggle("hot", !!(over && over.closest && over.closest(".dt.ghost") === g)));
+          }
+        };
+        const up = (ev) => {
+          window.removeEventListener("pointermove", move);
+          window.removeEventListener("pointerup", up);
+          window.removeEventListener("pointercancel", up);
+          if (!ghost) return tapTile(k);
+          ghost.remove();
+          const over = document.elementFromPoint(ev.clientX, ev.clientY);
+          const slot = over && over.closest && over.closest("[data-end]");
+          const onBoard = over && over.closest && over.closest("#dm-board");
+          if (slot) return dmSend("play", k, +slot.dataset.end);
+          if (onBoard && ends.length === 1) return dmSend("play", k, ends[0]);
+          renderDomino();
+        };
+        window.addEventListener("pointermove", move);
+        window.addEventListener("pointerup", up);
+        window.addEventListener("pointercancel", up);
+      };
+    });
+    view.querySelectorAll("#dm-board .dt.ghost").forEach((g) => (g.onclick = () => { if (S.dmSel) dmSend("play", S.dmSel, +g.dataset.end); }));
+  }
+
+  function dmRoundPop(r, lr) {
+    const st = r.state;
+    const mySide = st.teams[r.seat];
+    const title = lr.winner == null ? T("dm_round_draw") : lr.winner === mySide ? T("dm_round_won") : T("dm_round_lost");
+    const why = lr.reason === "blocked" ? T("dm_fish") : T("dm_domino_by", { name: esc(lr.seat === r.seat ? T("you") : seatName(r, lr.seat)) });
+    return `<div class="dmround" id="round-pop"><div class="k">${T("dm_round_end", { n: lr.no })}</div><b>${title}</b>
+      <div class="small muted">${why}${lr.points ? ` · +${lr.points}` : ""}</div>
+      <div class="num" style="font-size:20px;font-weight:800;margin-top:4px">${lr.scores[mySide]} : ${lr.scores[1 - mySide]}</div></div>`;
+  }
+
+  function dominoResult(r) {
+    const st = r.state;
+    const res = r.result || {};
+    const mySide = st.teams[r.seat];
+    const draw = st.match_winner == null;
+    const won = !draw && st.match_winner === mySide;
+    const title = draw ? T("dm_draw_res") : won ? T("dm_win") : T("dm_lose");
+    let sub = "";
+    if (res.resigned != null) sub = String(res.resigned) === String(r.seat) ? (res.timeout ? T("t_timeout_you") : T("you_resigned")) : (res.timeout ? T("t_timeout_opp") : T("opp_resigned"));
+    else if (st.last_round) sub = st.last_round.reason === "blocked" ? T("dm_fish") : T("dm_domino_by", { name: esc(st.last_round.seat === r.seat ? T("you") : seatName(r, st.last_round.seat)) });
+    const mine = (res.players || []).find((p) => p.user_id && S.me && p.user_id === S.me.id);
+    const delta = mine && !r.vs_bot && mine.rating_delta ? T("rating_delta", { d: (mine.rating_delta > 0 ? "+" : "") + mine.rating_delta }) : "";
+    const left = st.hands_left || {};
+    const rows = Array.from({ length: st.n }, (_, seat) => {
+      const h = left[seat] || left[String(seat)] || [];
+      const pip = h.reduce((s, k) => s + tParse(k)[0] + tParse(k)[1], 0);
+      return `<div style="padding:7px 0;border-bottom:1px solid var(--line)"><div class="row">
+        <span class="grow ell" style="text-align:left">${seat === r.seat ? `<b>${T("you")}</b>` : esc(seatName(r, seat))}${st.n === 4 ? ` <span class="muted small">· ${st.teams[seat] === mySide ? T("dm_us") : T("dm_them")}</span>` : ""}</span>
+        <span class="small muted">${h.length ? T("dm_pips", { n: pip }) : "✓"}</span></div>
+        ${h.length ? `<div class="dmmini" style="--s:9px">${h.map((k) => { const [a, b] = tParse(k); return tileHtml(a, b, false); }).join("")}</div>` : ""}</div>`;
+    }).join("");
+    return `<div class="overlay"><div class="card"><div class="emoji">${draw ? "🤝" : won ? "🏆" : "😔"}</div><h2>${title}</h2>
+      <div class="muted">${sub}</div>
+      <div class="num" style="font-size:28px;font-weight:800;margin-top:8px">${st.scores[mySide]} : ${st.scores[1 - mySide]}</div>
+      ${delta ? `<div style="font-weight:800;margin-top:4px">${delta}</div>` : ""}
+      <div style="margin-top:10px">${rows}</div>
+      <div class="stack" style="margin-top:18px"><button class="btn" id="again">${T("again")}</button>
+      <button class="btn secondary" id="share-res">${T("dm_share")}</button>
+      <button class="btn secondary" id="look">${T("dm_look")}</button>
+      <button class="btn secondary" id="to-home">${T("home")}</button></div></div></div>`;
+  }
+
+  function shareResult(r) {
+    const st = r.state;
+    const mySide = st.teams[r.seat];
+    const draw = st.match_winner == null;
+    const won = !draw && st.match_winner === mySide;
+    const link = S.botUsername ? `https://t.me/${S.botUsername}` : location.origin;
+    const text = T(draw ? "dm_share_draw" : won ? "dm_share_win" : "dm_share_lose", { a: st.scores[mySide], b: st.scores[1 - mySide], g: T("g_" + r.game) });
+    const url = `https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(text)}`;
+    if (tg && tg.openTelegramLink) tg.openTelegramLink(url); else window.open(url, "_blank");
+  }
+  setInterval(() => {
+    const c = document.getElementById("dm-clock");
+    const r = S.room;
+    if (!c || !r || !r.state || r.status !== "playing") return;
+    const el = Math.max(0, Math.floor((Date.now() - r.state.started) / 1000));
+    c.textContent = `${Math.floor(el / 60)}:${String(el % 60).padStart(2, "0")}`;
+  }, 1000);
 
   // ---------------- 108 ----------------
   function onK108Update(room) {

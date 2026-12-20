@@ -14,9 +14,9 @@ from typing import Awaitable, Callable
 
 from fastapi import WebSocket
 
-from . import bura, checkers, chess, db, durak, k108
+from . import bura, checkers, chess, db, domino, durak, k108
 
-CARD_GAMES = {"bura": bura, "k108": k108, "durak": durak}
+CARD_GAMES = {"bura": bura, "k108": k108, "durak": durak, "domino": domino}
 
 log = logging.getLogger("davra.rooms")
 
@@ -24,11 +24,12 @@ CODE_ALPHABET = "".join(ch for ch in string.ascii_uppercase + string.digits if c
 BOT_NAMES = ["Botir", "Malika", "Bekzod", "Iroda", "Sardor", "Nodira", "Jasur", "Dilnoza", "Otabek", "Shahlo"]
 LEVELS = ("easy", "medium", "hard")
 ELO_K = 32
+REACTIONS = ("👍", "😂", "😮", "😡", "🔥", "👏", "🤝", "😢")
 
 # Navbat uchun vaqt (soniya). Vaqt tugasa harakat avtomatik qilinadi,
 # ketma-ket AFK_LIMIT marta tugasa o'yinchi mag'lub bo'ladi. Bot bilan o'yinda taymer yo'q.
-TURN_LIMIT = {"shashka": 120, "chess": 180, "bura": 45, "k108": 40, "durak": 40}
-AFK_LIMIT = {"shashka": 2, "chess": 2, "bura": 2, "k108": 2, "durak": 2}
+TURN_LIMIT = {"shashka": 120, "chess": 180, "bura": 45, "k108": 40, "durak": 40, "domino": 40}
+AFK_LIMIT = {"shashka": 2, "chess": 2, "bura": 2, "k108": 2, "durak": 2, "domino": 2}
 
 # main.py tomonidan o'rnatiladi: (user_id, room_code, game) -> navbat xabari
 Notifier = Callable[[int, str, str], Awaitable[None]]
@@ -108,6 +109,8 @@ class Room:
             return k108.FORMATS[self.fmt]
         if self.game_type == "durak":
             return durak.FORMATS[self.fmt]
+        if self.game_type == "domino":
+            return domino.FORMATS[self.fmt]
         return 2
 
     def turn_player(self) -> Player | None:
@@ -191,7 +194,7 @@ class RoomManager:
     async def create(self, user: dict, game_type: str = "shashka", vs_bot: bool = False,
                      level: str = "medium", visibility: str = "private",
                      fmt: str = "1v1", rules: dict | None = None) -> Room:
-        if game_type not in ("shashka", "chess", "bura", "k108", "durak"):
+        if game_type not in ("shashka", "chess", "bura", "k108", "durak", "domino"):
             raise RoomError("Bu o'yin hali tayyor emas")
         mod = CARD_GAMES.get(game_type)
         if not mod or fmt not in mod.FORMATS or vs_bot:
@@ -318,6 +321,9 @@ class RoomManager:
                 elif room.game_type == "durak":
                     tgt = int(target) if isinstance(target, (int, float, str)) and str(target).lstrip("-").isdigit() else None
                     room.game.action(me.seat, str(kind), [str(c) for c in cards][:6], tgt)
+                elif room.game_type == "domino":
+                    end = target if target in (0, 1) else None
+                    room.game.action(me.seat, str(kind), str(cards[0]) if cards else None, end)
                 else:
                     card = str(cards[0]) if cards else None
                     room.game.action(me.seat, str(kind), card, str(choose) if choose else None)
@@ -533,6 +539,8 @@ class RoomManager:
             return await self._after_k108(room, resigned)
         if room.game_type == "durak":
             return await self._after_durak(room, resigned)
+        if room.game_type == "domino":
+            return await self._after_domino(room, resigned)
         room.status = "finished"
         room.finished_at = time.time()
         players_out = []
@@ -624,6 +632,28 @@ class RoomManager:
         except Exception:
             log.exception("O'yin natijasini saqlab bo'lmadi")
 
+    async def _after_domino(self, room: Room, resigned: str | None):
+        game: domino.Game = room.game
+        room.status = "finished"
+        room.finished_at = time.time()
+        win = game.match_winner
+        deltas = {}
+        if not room.vs_bot and room.fmt == "1v1" and win is not None:
+            deltas = await self._elo(list(room.players), 1.0 if win == 0 else 0.0)
+        players_out = []
+        for p in room.players:
+            side = game.teams[p.seat]
+            res = "draw" if win is None else ("win" if side == win else "loss")
+            players_out.append({"user_id": p.user_id, "name": p.name, "is_bot": p.is_bot,
+                                "score": game.scores[side], "result": res,
+                                "rating_delta": deltas.get(p.user_id, 0)})
+        room.result = {"winner": "done", "side": win, "scores": list(game.scores),
+                       "resigned": resigned, "players": players_out}
+        try:
+            await db.save_game(room.game_type, room.code, room.vs_bot, game.move_count, players_out)
+        except Exception:
+            log.exception("O'yin natijasini saqlab bo'lmadi")
+
     async def _elo(self, pair: list[Player], score_a: float) -> dict[int, int]:
         a, b = pair
         ua, ub = await db.get_user(a.user_id), await db.get_user(b.user_id)
@@ -650,6 +680,19 @@ class RoomManager:
         return {a.user_id: delta, b.user_id: -delta}
 
     # ---------- WebSocket ----------
+
+    async def react(self, room: Room, user_id: int, emoji: str):
+        """Tayyor emoji reaksiyasi: saqlanmaydi, faqat xonadagilarga yuboriladi."""
+        me = room.player(user_id)
+        if not me or emoji not in REACTIONS:
+            return
+        msg = {"type": "react", "user_id": user_id, "seat": me.seat, "color": me.color, "emoji": emoji}
+        for socks in list(room.sockets.values()):
+            for ws in list(socks):
+                try:
+                    await ws.send_json(msg)
+                except Exception:
+                    socks.discard(ws)
 
     async def connect(self, room: Room, user_id: int, ws: WebSocket):
         room.sockets.setdefault(user_id, set()).add(ws)
@@ -710,7 +753,9 @@ class RoomManager:
         """O'yinchi o'rniga eng oddiy harakat (vaqt tugaganda)."""
         g = room.game
         gt = room.game_type
-        if gt == "durak":
+        if gt == "domino":
+            g.action(tp.seat, *domino.bot_action(g, tp.seat, "medium" if g.legal(tp.seat) else "easy"))
+        elif gt == "durak":
             ph = g.phase()
             if ph == "defend":
                 g.action(tp.seat, "take")
