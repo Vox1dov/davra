@@ -214,7 +214,7 @@ async def cb_settings(cb: CallbackQuery):
         return
     if action in ("lang_uz", "lang_ru"):
         await db.update_user(cb.from_user.id, lang=action[-2:])
-        await cb.message.answer("✅", reply_markup=main_menu(action[-2:]))
+        await cb.message.answer(t(action[-2:], "lang_changed"), reply_markup=main_menu(action[-2:]))
     elif action == "notify":
         await db.update_user(cb.from_user.id, notify=0 if user["notify"] else 1)
     text, kb = await settings_view(cb.from_user.id)
