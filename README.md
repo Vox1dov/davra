@@ -1,6 +1,6 @@
 # 🎲 Davra: Online telegram o'yinlari
 
-Telegram bot va Mini App. O'yinlar: **Shashka** (rus shashkasi), **Shaxmat**, **Bura (4 karta)** va **108**, do'stlar bilan yoki bot bilan.
+Telegram bot va Mini App. O'yinlar: **Shashka** (rus shashkasi), **Shaxmat**, **Bura (4 karta)**, **108** va **Durak**, do'stlar bilan yoki bot bilan.
 
 ## Nimalar tayyor
 
@@ -15,10 +15,11 @@ Telegram bot va Mini App. O'yinlar: **Shashka** (rus shashkasi), **Shaxmat**, **
 - Ochiq xona yaratilsa, guruhga e'lon chiqadi (`ANNOUNCE_CHAT_ID` sozlangan bo'lsa)
 
 **Mini App:**
-- **Bosh sahifa**: kod bilan kirish, o'yinlar katalogi (Shashka, Shaxmat va Karta o'yinlari → Bura va 108 tayyor, qolganlari "Tez kunda")
+- **Bosh sahifa**: kod bilan kirish, o'yinlar katalogi (Shashka, Shaxmat va Karta o'yinlari → Bura, 108 va Durak tayyor, qolganlari "Tez kunda")
 - **Bura**: 1 ga 1, 3 kishilik, 2 ga 2, 2:2:2 jamoalar yoki bot bilan (3 daraja); qoidalar sozlanadi
 - **Shaxmat**: to'liq qoidalar (rokirovka, o'tib urish, mot, pat, durang qoidalari), shaxmat soati, durang taklifi, yurishlar tarixi, 3 darajali bot
 - **108**: 2–6 kishilik yoki bot bilan; 6, 7, 8 va boshqa qoidalarni xona egasi tanlaydi
+- **Durak**: 2–6 kishilik yoki bot bilan (Oson / O'rta / Qiyin), "Perevod" (o'tkazish) qoidasi, xonada ovozni o'chirish tugmasi
   (5 karta, urish majburiy, pishgan qo'l, Moskva, 4 konca, jarima chegarasi va h.k.)
 - **Xona yaratish**: 1 ga 1 yoki bot bilan (oson, o'rta, qiyin), xususiy yoki ochiq xona
 - **O'yin**: real vaqtda (WebSocket), urish majburiy, damka, ketma-ket urish, taslim bo'lish,
@@ -127,6 +128,7 @@ app/
   checkers.py  # shashka qoidalari va kompyuter raqib
   bura.py      # Bura (4 karta) qoidalari, jarimalar va kompyuter raqib
   k108.py      # 108 qoidalari, ochkolar va kompyuter raqib
+  durak.py     # Durak qoidalari (perevod bilan) va kompyuter raqib
   chess.py     # Shaxmat qoidalari, soat va kompyuter raqib (alfa-beta qidiruv)
   db.py        # SQLite baza
   auth.py      # Telegram initData imzosini tekshirish
@@ -142,4 +144,4 @@ tests/         # testlar
 - Keyingi o'yinlar: Domino, Durak, Narda va boshqalar. Ular shu tuzilmaga qo'shiladi.
 
 Shaxmat shakllari: cburnett to'plami (Colin M.L. Burnett), CC BY-SA 3.0 — `webapp/pieces/LICENSE.txt`.
-Tovushlar: Kenney (www.kenney.nl), CC0 — `webapp/sounds/LICENSE.txt`.
+Tovushlar: Kenney (www.kenney.nl) — "Impact Sounds" va "Casino Audio", CC0 — `webapp/sounds/LICENSE.txt`.

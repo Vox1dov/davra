@@ -13,9 +13,9 @@ from typing import Awaitable, Callable
 
 from fastapi import WebSocket
 
-from . import bura, checkers, chess, db, k108
+from . import bura, checkers, chess, db, durak, k108
 
-CARD_GAMES = {"bura": bura, "k108": k108}
+CARD_GAMES = {"bura": bura, "k108": k108, "durak": durak}
 
 log = logging.getLogger("davra.rooms")
 
@@ -76,6 +76,8 @@ class Room:
             return bura.FORMATS[self.fmt][0]
         if self.game_type == "k108":
             return k108.FORMATS[self.fmt]
+        if self.game_type == "durak":
+            return durak.FORMATS[self.fmt]
         return 2
 
     def turn_player(self) -> Player | None:
@@ -147,7 +149,7 @@ class RoomManager:
     async def create(self, user: dict, game_type: str = "shashka", vs_bot: bool = False,
                      level: str = "medium", visibility: str = "private",
                      fmt: str = "1v1", rules: dict | None = None) -> Room:
-        if game_type not in ("shashka", "chess", "bura", "k108"):
+        if game_type not in ("shashka", "chess", "bura", "k108", "durak"):
             raise RoomError("Bu o'yin hali tayyor emas")
         mod = CARD_GAMES.get(game_type)
         if not mod or fmt not in mod.FORMATS or vs_bot:
@@ -257,7 +259,8 @@ class RoomManager:
 
     # ---------- o'yin harakatlari ----------
 
-    async def card_action(self, code: str, user_id: int, kind: str, cards: list, choose: str | None = None) -> None:
+    async def card_action(self, code: str, user_id: int, kind: str, cards: list, choose: str | None = None,
+                          target: int | None = None) -> None:
         room = self.get(code)
         async with room.lock:
             me = room.player(user_id)
@@ -266,6 +269,9 @@ class RoomManager:
             try:
                 if room.game_type == "bura":
                     room.game.action(me.seat, str(kind), [str(c) for c in cards][:5])
+                elif room.game_type == "durak":
+                    tgt = int(target) if isinstance(target, (int, float, str)) and str(target).lstrip("-").isdigit() else None
+                    room.game.action(me.seat, str(kind), [str(c) for c in cards][:6], tgt)
                 else:
                     card = str(cards[0]) if cards else None
                     room.game.action(me.seat, str(kind), card, str(choose) if choose else None)
@@ -469,6 +475,8 @@ class RoomManager:
             return await self._after_bura(room, resigned)
         if room.game_type == "k108":
             return await self._after_k108(room, resigned)
+        if room.game_type == "durak":
+            return await self._after_durak(room, resigned)
         room.status = "finished"
         room.finished_at = time.time()
         players_out = []
@@ -529,6 +537,32 @@ class RoomManager:
             "rating_delta": deltas.get(p.user_id, 0),
         } for p in room.players]
         room.result = {"winner": "done", "winners": game.winners, "resigned": resigned, "players": players_out}
+        try:
+            await db.save_game(room.game_type, room.code, room.vs_bot, game.move_count, players_out)
+        except Exception:
+            log.exception("O'yin natijasini saqlab bo'lmadi")
+
+    async def _after_durak(self, room: Room, resigned: str | None):
+        game: durak.Game = room.game
+        room.status = "finished"
+        room.finished_at = time.time()
+        deltas = {}
+        if not room.vs_bot and room.fmt == "1v1" and game.durak is not None:
+            deltas = await self._elo(list(room.players), 0.0 if game.durak == 0 else 1.0)
+        players_out = []
+        for p in room.players:
+            if game.durak is None:
+                res = "draw"
+            else:
+                res = "loss" if p.seat == game.durak else "win"
+            place = game.out.index(p.seat) + 1 if p.seat in game.out else None
+            players_out.append({
+                "user_id": p.user_id, "name": p.name, "is_bot": p.is_bot,
+                "score": place or 0, "result": res,
+                "rating_delta": deltas.get(p.user_id, 0),
+            })
+        room.result = {"winner": "done", "durak": game.durak, "out": list(game.out),
+                       "resigned": resigned, "players": players_out}
         try:
             await db.save_game(room.game_type, room.code, room.vs_bot, game.move_count, players_out)
         except Exception:

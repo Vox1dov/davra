@@ -46,7 +46,25 @@
       share_text: "Davra'da {g} o'ynaymiz! Xona kodi: {c}", hide: "Yashirish",
       captured: "Urgan: {n}", del_room: "Xonani yopish",
       g_bura: "Bura (4 karta)", g_bura_d: "Ball yig'ish o'yini: 36 karta, kozer, urish yoki pastlash. 12 jarimaga birinchi yetgan yutqazadi.",
-      g_durak: "Durak", g_durak_d: "Oddiy durak: 2–6 kishi.", g_108: "108", g_108_d: "Kartalardan birinchi bo'lib quting.",
+      g_durak: "Durak", g_durak_d: "Oddiy durak: 2–6 kishi, har kim o'zi uchun. Oxirida kartasi qolgan durak bo'ladi.",
+      d_perevod: "Perevod (o'tkazish)", d_perevod_d: "Himoyachi bir xil qiymatli karta qo'yib hujumni keyingi o'yinchiga o'tkaza oladi",
+      d_bot_hint: "1 ga 1, kompyuterga qarshi. Natijalar do'stlar bilan o'yinlar statistikasiga qo'shilmaydi.",
+      d_level: "Bot darajasi: {l}", d_attack: "hujum", d_defend: "himoya", d_out: "chiqdi", d_durak_tag: "durak",
+      d_trump: "Kozir", d_bito: "Bito: {n}", d_take: "Ko'taraman", d_beat: "Yopish", d_transfer: "O'tkazish", d_bito_btn: "Bito",
+      d_pass: "Pas", d_throw: "Tashlash", d_go: "Yurish",
+      d_st_lead: "Sizning yurishingiz: kartani tanlang",
+      d_st_defend: "Yoping: kartani tanlang, keyin stoldagi kartani bosing",
+      d_st_defend_tr: "Yoping yoki shu qiymatli karta bilan o'tkazing",
+      d_st_throw: "Qo'shib tashlang yoki \"Bito\" bosing",
+      d_st_throw_take: "{name} ko'taryapti: yana qo'shasizmi?",
+      d_st_waiting_take: "Ko'tarasiz. Boshqalar qo'shib tashlashi mumkin…",
+      d_st_wait: "{name} yuryapti…", d_st_wait_def: "{name} yopyapti…",
+      d_first: "{name} eng kichik kozir {c} bilan boshlaydi", d_you_out: "Siz chiqdingiz! O'yin davom etmoqda…",
+      d_b_take: "Olaman", d_b_pass: "Pas", d_b_bito: "Bito!", d_b_transfer: "O'tkazdi",
+      d_win: "Siz durak emassiz! 🎉", d_lose: "Siz durak bo'ldingiz", d_draw: "Durang: hamma qutuldi",
+      d_durak_is: "Durak: {name}", d_place: "{n}-o'rin", d_cards_left: "Qolgan kartalar",
+      d_cant_beat: "Bu karta bilan yopib bo'lmaydi", d_look: "Stolni ko'rish", d_pick_card: "Avval qo'lingizdan karta tanlang",
+      exit_q: "Xonadan chiqasizmi? O'yin to'xtaydi va siz durak hisoblanasiz.", sound_on: "Ovoz yoqildi", sound_off: "Ovoz o'chirildi", g_108: "108", g_108_d: "Kartalardan birinchi bo'lib quting.",
       cards_title: "Karta o'yinlari",
       f_1v1: "1 ga 1", f_3p: "3 kishilik", f_2v2: "2 ga 2", f_222: "2:2:2 (jamoalar)", rules: "Qoidalar",
       r_five: "Qo'lda 5 ta karta", r_five_d: "Har kimga 5 tadan karta. 5 ta bir mast navbatsiz yuradi, Moskva va 4 konca bu variantda yo'q",
@@ -145,7 +163,25 @@
       share_text: "Сыграем в Davra: {g}! Код комнаты: {c}", hide: "Скрыть",
       captured: "Сбито: {n}", del_room: "Закрыть комнату",
       g_bura: "Бура (4 карты)", g_bura_d: "Игра на очки: 36 карт, козырь, бить или сбрасывать. Кто первым наберёт 12 штрафов, проигрывает.",
-      g_durak: "Дурак", g_durak_d: "Обычный дурак: 2–6 игроков.", g_108: "108", g_108_d: "Избавьтесь от карт первым.",
+      g_durak: "Дурак", g_durak_d: "Обычный дурак: 2–6 игроков, каждый сам за себя. Кто остался с картами — дурак.",
+      d_perevod: "Переводной", d_perevod_d: "Защитник может перевести атаку на следующего, положив карту того же достоинства",
+      d_bot_hint: "1 на 1 против компьютера. Результаты не идут в статистику игр с друзьями.",
+      d_level: "Уровень бота: {l}", d_attack: "атака", d_defend: "защита", d_out: "вышел", d_durak_tag: "дурак",
+      d_trump: "Козырь", d_bito: "Бито: {n}", d_take: "Беру", d_beat: "Побить", d_transfer: "Перевести", d_bito_btn: "Бито",
+      d_pass: "Пас", d_throw: "Подкинуть", d_go: "Ходить",
+      d_st_lead: "Ваш ход: выберите карту",
+      d_st_defend: "Отбивайтесь: выберите карту, затем нажмите карту на столе",
+      d_st_defend_tr: "Отбейтесь или переведите картой того же достоинства",
+      d_st_throw: "Подкиньте или нажмите «Бито»",
+      d_st_throw_take: "{name} берёт: подкинете ещё?",
+      d_st_waiting_take: "Вы берёте. Остальные могут подкинуть…",
+      d_st_wait: "{name} ходит…", d_st_wait_def: "{name} отбивается…",
+      d_first: "{name} начинает с младшего козыря {c}", d_you_out: "Вы вышли! Игра продолжается…",
+      d_b_take: "Беру", d_b_pass: "Пас", d_b_bito: "Бито!", d_b_transfer: "Перевёл",
+      d_win: "Вы не дурак! 🎉", d_lose: "Вы остались дураком", d_draw: "Ничья: все вышли",
+      d_durak_is: "Дурак: {name}", d_place: "{n}-е место", d_cards_left: "Оставшиеся карты",
+      d_cant_beat: "Этой картой не побить", d_look: "Посмотреть стол", d_pick_card: "Сначала выберите карту из руки",
+      exit_q: "Выйти из комнаты? Игра остановится, и вы будете считаться дураком.", sound_on: "Звук включён", sound_off: "Звук выключен", g_108: "108", g_108_d: "Избавьтесь от карт первым.",
       cards_title: "Карточные игры",
       f_1v1: "1 на 1", f_3p: "На троих", f_2v2: "2 на 2", f_222: "2:2:2 (команды)", rules: "Правила",
       r_five: "5 карт в руке", r_five_d: "Каждому по 5 карт. 5 одной масти ходят вне очереди, Москвы и 4 концов нет",
@@ -225,6 +261,7 @@
         six_return: false, till_one: false, only_high: false, eight_until: false, ten_reverse: false, nine_zero: false,
         zero_107: false, eliminate: false },
       chess: { time: "10+0", color: "random" },
+      durak: { perevod: false },
     },
     seenRound: null,
     lbPeriod: "today",
@@ -281,7 +318,8 @@
     return audioCtx;
   }
   // yozib olingan tovushlar (Kenney, CC0)
-  const SAMPLE_NAMES = ["move1", "move2", "move3", "capture", "bell", "notify", "card", "slide", "take"];
+  const SAMPLE_NAMES = ["move1", "move2", "move3", "capture", "bell", "notify", "card", "slide", "take",
+    "cplace1", "cplace2", "cplace3", "cslide1", "cslide2", "cshove", "cfan", "shuffle"];
   const samples = {};
   let samplesLoading = false;
   function loadSamples(a) {
@@ -348,6 +386,13 @@
       if (kind === "take" && play(a, "take", t)) return;
       if (kind === "tap" && play(a, "move3", t, 0.4)) return;
       if (kind === "notify" && play(a, "notify", t, 0.7)) return;
+      if (kind === "cplace" && play(a, "cplace" + (1 + (moveN++ % 3)), t)) return;
+      if (kind === "cdeal" && play(a, "cslide" + (1 + (moveN++ % 2)), t, 0.7)) return;
+      if (kind === "ctake" && play(a, "cshove", t)) return;
+      if (kind === "bito" && play(a, "cfan", t, 0.9)) return;
+      if (kind === "shuffle" && play(a, "shuffle", t, 0.8)) return;
+      if (kind === "cplace" || kind === "cdeal") kind = "card";
+      if (kind === "ctake" || kind === "bito" || kind === "shuffle") kind = "take";
       switch (kind) {
         case "move": knock(a, t, { freq: 2100, gain: 0.55, dur: 0.045, thump: 190 }); break;
         case "capture": knock(a, t, { freq: 1300, gain: 0.85, dur: 0.07, thump: 140 }); knock(a, t + 0.03, { freq: 2600, gain: 0.35, dur: 0.03, thump: 0 }); break;
@@ -363,6 +408,25 @@
       }
     } catch (e) {}
   }
+
+  function sfxAt(kind, ms) { setTimeout(() => sfx(kind), ms); }
+
+  // xona sarlavhasidagi ovoz tugmasi
+  const ICON_SND_ON = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>`;
+  const ICON_SND_OFF = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg>`;
+  function soundBtn() {
+    return `<button class="icon-btn snd ${S.sound ? "" : "off"}" data-snd aria-label="sound">${S.sound ? ICON_SND_ON : ICON_SND_OFF}</button>`;
+  }
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest && e.target.closest("[data-snd]");
+    if (!b) return;
+    S.sound = !S.sound;
+    localStorage.setItem("sound", S.sound ? "1" : "0");
+    document.querySelectorAll("[data-snd]").forEach((x) => { x.classList.toggle("off", !S.sound); x.innerHTML = S.sound ? ICON_SND_ON : ICON_SND_OFF; });
+    toast(T(S.sound ? "sound_on" : "sound_off"));
+    haptic("light");
+    if (S.sound) sfx("cplace");
+  });
 
   function applyTheme() {
     const root = document.documentElement;
@@ -402,7 +466,7 @@
 
   function goBack() {
     if (S.room) { closeRoom(); S.tab = S.tab === "create" ? "home" : S.tab; render(); refreshBadge(); return; }
-    if (S.tab === "create" && (S.create.game === "bura" || S.create.game === "k108")) { S.tab = "cards"; render(); return; }
+    if (S.tab === "create" && (S.create.game === "bura" || S.create.game === "k108" || S.create.game === "durak")) { S.tab = "cards"; render(); return; }
     if (S.tab === "create" || S.tab === "cards") { setTab("home"); }
   }
   if (tg && tg.BackButton) tg.BackButton.onClick(goBack);
@@ -455,8 +519,8 @@
     }));
   }
 
-  const FORMATS = { shashka: ["1v1"], chess: ["1v1"], bura: ["1v1", "3p", "2v2", "222"], k108: ["1v1", "3p", "4p", "5p", "6p"] };
-  const CARD_GAMES = [{ id: "bura", ready: true, sample: ["KD", "7S"] }, { id: "k108", ready: true, sample: ["QS", "AH"] }, { id: "durak", sample: ["AS", "KH"] }];
+  const FORMATS = { shashka: ["1v1"], chess: ["1v1"], bura: ["1v1", "3p", "2v2", "222"], k108: ["1v1", "3p", "4p", "5p", "6p"], durak: ["1v1", "3p", "4p", "5p", "6p"] };
+  const CARD_GAMES = [{ id: "bura", ready: true, sample: ["KD", "7S"] }, { id: "k108", ready: true, sample: ["QS", "AH"] }, { id: "durak", ready: true, sample: ["AS", "KH"] }];
   function renderCards() {
     view.innerHTML = `
       <div class="row"><button class="icon-btn" id="back">‹</button><h1 class="grow" style="margin:0">${T("cards_title")}</h1></div>
@@ -481,7 +545,8 @@
     const c = S.create;
     const isBura = c.game === "bura";
     const isK = c.game === "k108";
-    const isCard = isBura || isK;
+    const isD = c.game === "durak";
+    const isCard = isBura || isK || isD;
     const fmts = FORMATS[c.game].concat(["bot"]);
     const curFmt = c.vs_bot ? "bot" : c.fmt;
     const rl = S.rulesBy[c.game] || {};
@@ -500,7 +565,7 @@
         <div class="field"><div class="label">${T("level")}</div>
           <div class="seg" id="seg-level">
             ${["easy", "medium", "hard"].map((l) => `<button data-v="${l}" class="${c.level === l ? "on" : ""}">${T(l)}</button>`).join("")}
-          </div></div>` : `
+          </div>${isD ? `<div class="hint">${T("d_bot_hint")}</div>` : ""}</div>` : `
         <div class="field"><div class="label">${T("room_type")}</div>
           <div class="seg" id="seg-vis">
             <button data-v="private" class="${c.visibility === "private" ? "on" : ""}">${T("private")}</button>
@@ -530,6 +595,9 @@
           ${sel("over", "r_over", "", [["most", T("over_most")], ["all", T("over_all")]])}
           ${sel("next", "r_next", "", [["taker", T("nx_taker")], ["rotate", T("nx_rotate")], ["random", T("nx_random")]])}
         </div>` : ""}
+      ${isD ? `
+        <h2>${T("rules")}</h2>
+        <div class="card rules-card">${sw("perevod", "d_perevod", "d_perevod_d")}</div>` : ""}
       ${isK ? `
         <h2>${T("rules")}</h2>
         <div class="card rules-card">
@@ -603,7 +671,7 @@
         </div>`).join("") : `<div class="empty">${T("no_rooms")}</div>`;
       $("#open").innerHTML = open.length ? open.map((r) => `
         <button class="card room-item" data-join="${r.code}" style="width:100%;border:0;text-align:left">
-          <div class="grow"><b>${T("g_" + r.game)}</b> <span class="muted small">· ${r.game === "bura" || r.game === "k108" ? T("f_" + r.fmt) : T("one_v_one")}${r.game === "chess" && r.time ? " · " + T("tc_" + r.time) : ""}</span></div>
+          <div class="grow"><b>${T("g_" + r.game)}</b> <span class="muted small">· ${r.game === "bura" || r.game === "k108" || r.game === "durak" ? T("f_" + r.fmt) : T("one_v_one")}${r.game === "chess" && r.time ? " · " + T("tc_" + r.time) : ""}</span></div>
           <span class="muted small">${esc(r.owner_name)}</span>
           <span class="pill ok">${r.players_count}/${r.capacity}</span>
         </button>`).join("") : `<div class="card empty">${T("no_open")}</div>`;
@@ -771,6 +839,7 @@
     clearTimeout(S.reconnectTimer);
     clearInterval(S.clockTimer); S.clockTimer = null;
     S.cSel = null; S.cView = null; S.cPending = null; S.promo = null; S.cHideResult = false;
+    S.dBubbles = {}; S.dGhost = null; S.dNew = null; S.dHandNew = null; S.dHideResult = false;
     try { tg && tg.enableVerticalSwipes && tg.enableVerticalSwipes(); } catch (e) {}
   }
 
@@ -797,6 +866,7 @@
   function onRoomUpdate(room) {
     if (room.game === "bura") return onBuraUpdate(room);
     if (room.game === "k108") return onK108Update(room);
+    if (room.game === "durak") return onDurakUpdate(room);
     if (room.game === "chess") return onChessUpdate(room);
     const prev = S.room;
     const prevMoves = prev && prev.state ? prev.state.last_move : null;
@@ -850,6 +920,7 @@
   function renderRoom() {
     if (S.room.game === "bura") return renderBura();
     if (S.room.game === "k108") return renderK108();
+    if (S.room.game === "durak") return renderDurak();
     if (S.room.game === "chess") return renderChess();
     const r = S.room;
     const me = r.players.find((p) => p.color === r.you);
@@ -878,7 +949,7 @@
     const head = `<div class="room-top"><button class="icon-btn" id="back">‹</button>
       <div class="grow"><div class="title">${T("g_shashka")}${r.vs_bot ? ` <span class="muted small">· ${T("vs_bot_short")}</span>` : ""}</div>
         <div class="small muted">${r.code}</div></div>
-      ${!r.vs_bot && r.status !== "finished" ? `<button class="icon-btn" id="share">📨</button>` : ""}</div>`;
+      ${!r.vs_bot && r.status !== "finished" ? `<button class="icon-btn" id="share">📨</button>` : ""}${soundBtn()}</div>`;
 
     if (r.status === "waiting") {
       view.innerHTML = head + `<div class="card waiting-box">
@@ -965,7 +1036,7 @@
   }
 
   // ---------------- Bura (karta) ----------------
-  const SUIT = { S: "♠", H: "♥", D: "♦", C: "♣" };
+  const SUIT = { S: "♠\uFE0E", H: "♥\uFE0E", D: "♦\uFE0E", C: "♣\uFE0E" };
   const RANKL = { T: "10", J: "J", Q: "Q", K: "K", A: "A" };
   function cardHtml(c, cls = "", extra = "") {
     if (!c || c === "XX") return `<span class="pc back ${cls}" ${extra}></span>`;
@@ -1057,7 +1128,7 @@
     const head = `<div class="room-top"><button class="icon-btn" id="back">‹</button>
       <div class="grow"><div class="title">${T("g_" + r.game)} <span class="muted small">· ${r.vs_bot ? T("vs_bot_short") : T("f_" + r.fmt)}</span></div>
         <div class="small muted">${r.code}</div></div>
-      ${!r.vs_bot && r.status !== "finished" ? `<button class="icon-btn" id="share">📨</button>` : ""}</div>`;
+      ${!r.vs_bot && r.status !== "finished" ? `<button class="icon-btn" id="share">📨</button>` : ""}${soundBtn()}</div>`;
 
     if (r.status === "waiting") {
       const cap = r.capacity;
@@ -1243,6 +1314,325 @@
       <button class="btn secondary" id="to-home">${T("home")}</button></div></div></div>`;
   }
 
+  // ---------------- Durak ----------------
+  const D_ORDER = "6789TJQKA";
+  function dBeats(att, def, trump) {
+    if (def[1] === att[1]) return D_ORDER.indexOf(def[0]) > D_ORDER.indexOf(att[0]);
+    return def[1] === trump && att[1] !== trump;
+  }
+  const ICON_EXIT = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M9 8l-4 4 4 4"/><path d="M5 12h10"/></svg>`;
+
+  function dBubble(seat, key) {
+    S.dBubbles = S.dBubbles || {};
+    S.dBubbles[seat] = { text: T(key), t: Date.now() };
+    setTimeout(() => { if (S.room && S.room.game === "durak") renderDurak(); }, 2300);
+  }
+
+  function onDurakUpdate(room) {
+    const prev = S.room;
+    const ps = prev && prev.code === room.code ? prev.state : null;
+    const st = room.state;
+    S.room = room;
+    if (st) {
+      const mine = room.seat;
+      // birinchi ko'rinish: aralashtirish va tarqatish tovushi
+      if (!ps && st.move_count === 0 && S.dShuffled !== room.code) {
+        S.dShuffled = room.code;
+        sfx("shuffle");
+        for (let i = 0; i < 4; i++) sfxAt("cdeal", 650 + i * 110);
+        S.dHandNew = new Set(st.hand);
+      }
+      if (ps && ps.move_count !== st.move_count) {
+        const last = st.last || {};
+        const prevTable = new Set(ps.table.flat().filter(Boolean));
+        const fromMe = last.seat === mine;
+        if (last.type === "attack" || last.type === "transfer" || last.type === "beat") {
+          const fresh = st.table.flat().filter((c) => c && !prevTable.has(c));
+          S.dNew = { cards: new Set(fresh), up: fromMe };
+          fresh.forEach((_, i) => sfxAt("cplace", i * 110));
+          if (last.type === "transfer") dBubble(last.seat, "d_b_transfer");
+          haptic("light");
+        } else if (last.type === "taking") {
+          dBubble(last.seat, "d_b_take");
+          sfx("tap");
+        } else if (last.type === "pass") {
+          dBubble(last.seat, "d_b_pass");
+        } else if (last.type === "bito" || last.type === "take") {
+          // stol yig'iladi: oxirgi yopilgan karta ham ko'rinib o'tsin
+          const pairs = ps.table.map((p) => [p[0], p[1]]);
+          const extra = (last.cards || []).filter((c) => !prevTable.has(c));
+          extra.forEach((c) => { const pr = pairs.find((p) => !p[1]); if (pr) pr[1] = c; });
+          let delay = 0;
+          if (extra.length) { sfx("cplace"); delay = 260; }
+          S.dGhost = { pairs, kind: last.type, toMe: last.seat === mine, t: Date.now() + delay };
+          setTimeout(() => { S.dGhost = null; if (S.room && S.room.game === "durak") renderDurak(); }, delay + 750);
+          if (last.type === "bito") { sfxAt("bito", delay); if (last.seat !== mine) dBubble(last.seat, "d_b_bito"); }
+          else sfxAt("ctake", delay);
+          const had = new Set(ps.hand);
+          const got = st.hand.filter((c) => !had.has(c) && !(last.type === "take" && last.seat === mine && (last.cards || []).includes(c)));
+          S.dHandNew = new Set(got);
+          const dealt = Math.min(4, ps.deck_left - st.deck_left);
+          for (let i = 0; i < dealt; i++) sfxAt("cdeal", delay + 520 + i * 100);
+        }
+        if (st.turn === mine && ps.turn !== mine) haptic("medium");
+      }
+      // tanlangan kartalar qo'lda qolganini tekshiramiz
+      const hand = new Set(st.hand);
+      S.selected = (S.selected || []).filter((c) => typeof c === "string" && hand.has(c));
+      if (!ps || ps.turn !== st.turn || ps.phase !== st.phase) S.selected = [];
+    }
+    if (prev && prev.status !== "finished" && room.status === "finished" && st) {
+      const won = st.durak !== room.seat;
+      const draw = st.durak == null;
+      setTimeout(() => sfx(draw ? "draw" : won ? "win" : "lose"), 500);
+      try { tg && tg.HapticFeedback && tg.HapticFeedback.notificationOccurred(won ? "success" : "error"); } catch (e) {}
+    }
+    render();
+  }
+
+  function dSend(kind, cards, target) {
+    if (!S.ws) return;
+    S.ws.send(JSON.stringify({ type: "card", kind, cards: cards || [], target: target ?? null }));
+    S.selected = [];
+    haptic("medium");
+  }
+
+  function dRole(st, seat) {
+    if (st.out.includes(seat)) return ["out", T("d_out")];
+    if (seat === st.defender) return ["def", T("d_defend")];
+    if (seat === st.attacker) return ["att", T("d_attack")];
+    return ["", ""];
+  }
+
+  function dHandHtml(st, sel, playable, active) {
+    const n = st.hand.length;
+    const W = Math.min(window.innerWidth - 36, 520);
+    const w = n > 12 ? 58 : n > 8 ? 64 : 74;
+    const ang = n > 1 ? Math.min(4, 24 / n) : 0;
+    const spread = (W - w * 1.15) / Math.max(n - 1, 1);
+    const step = n > 1 ? Math.min(w * 0.72, spread) : 0;
+    const mid = (n - 1) / 2;
+    const fresh = S.dHandNew || new Set();
+    return `<div class="dhand ${active ? "active" : ""}" style="--w:${w}px;height:${Math.round(w * 1.42 + 30)}px">${st.hand.map((c, i) => {
+      const off = i - mid;
+      const x = Math.round(off * step);
+      const y = Math.round(off * off * (n > 8 ? 0.5 : 1.3));
+      const cls = `${sel.includes(c) ? "sel" : ""} ${active && playable && !playable.has(c) ? "dim" : ""} ${active && playable && playable.has(c) ? "can" : ""} ${fresh.has(c) ? "deal" : ""}`;
+      return cardHtml(c, cls, `data-card="${c}" style="--x:${x}px;--y:${y}px;--r:${(off * ang).toFixed(1)}deg;z-index:${i + 1};animation-delay:${fresh.has(c) ? 400 + i * 60 : 0}ms"`);
+    }).join("")}</div>`;
+  }
+
+  function renderDurak() {
+    const r = S.room;
+    if (r.status === "waiting") return renderBura();
+    const st = r.state;
+    const online = new Set(r.online || []);
+    const me = r.seat;
+    const n = st.n;
+    const playing = r.status === "playing";
+    const myTurn = playing && st.turn === me;
+    const iAmOut = st.out.includes(me);
+    const sel = S.selected || [];
+    const red = (su) => (su === "H" || su === "D" ? "red-t" : "");
+
+    const sub = r.vs_bot ? T("d_level", { l: T(r.level) }) : `${T("f_" + r.fmt)} · ${r.code}`;
+    const head = `<div class="room-top"><button class="icon-btn" id="back">‹</button>
+      <div class="grow" style="min-width:0"><div class="title">${T("g_durak")}</div><div class="small muted ell">${sub}</div></div>
+      ${!r.vs_bot && playing ? `<button class="icon-btn" id="share">📨</button>` : ""}${soundBtn()}
+      ${playing && !iAmOut ? `<button class="icon-btn" id="exit" aria-label="exit">${ICON_EXIT}</button>` : ""}</div>`;
+
+    // raqiblar
+    const bub = S.dBubbles || {};
+    const others = [];
+    for (let i = 1; i < n; i++) others.push((me + i) % n);
+    const opp = `<div class="dopps n${others.length}">${others.map((seat) => {
+      const p = seatPlayer(r, seat) || {};
+      const turn = playing && st.turn === seat;
+      const [rc, rl] = dRole(st, seat);
+      const cnt = st.hand_counts[seat];
+      const isDurak = r.status === "finished" && st.durak === seat;
+      const b = bub[seat] && Date.now() - bub[seat].t < 2200 ? bub[seat].text : "";
+      return `<div class="dopp ${turn ? "turn" : ""} ${rc === "out" ? "out" : ""}">
+        ${b ? `<div class="dbub">${esc(b)}</div>` : ""}
+        <div class="row" style="gap:6px;justify-content:center">${avatarHtml(p.name, p.photo_url, "sm", p.is_bot)}
+          <div style="min-width:0;text-align:left"><div class="opp-name">${esc(p.name || "?")}${!p.is_bot && online.has(p.user_id) ? '<span class="dot-online"></span>' : ""}</div>
+          ${isDurak ? `<span class="dtag durak">${T("d_durak_tag")}</span>` : rl ? `<span class="dtag ${rc}">${rl}</span>` : ""}</div></div>
+        <div class="dbacks">${Array.from({ length: Math.min(cnt, 7) }, (_, i) => cardHtml("XX", "xs", `style="--r:${((i - (Math.min(cnt, 7) - 1) / 2) * 7).toFixed(0)}deg"`)).join("")}
+          ${cnt ? `<span class="dcnt">${cnt}</span>` : ""}</div></div>`;
+    }).join("")}</div>`;
+
+    // stol
+    const defending = myTurn && st.phase === "defend";
+    const selCard = sel.length === 1 ? sel[0] : null;
+    const und = st.table.map((p, i) => (p[1] ? -1 : i)).filter((i) => i >= 0);
+    const targets = new Set(defending && selCard ? und.filter((i) => dBeats(st.table[i][0], selCard, st.trump)) : []);
+    const nw = S.dNew;
+    const flyCls = (c) => (nw && nw.cards.has(c) ? (nw.up ? "fly-up" : "fly-down") : "");
+    const pairsHtml = st.table.map(([a, d], i) => `<div class="dpair ${targets.has(i) ? "target" : ""}" data-pair="${i}">
+        ${cardHtml(a, "att " + flyCls(a))}${d ? cardHtml(d, "def " + flyCls(d)) : ""}</div>`).join("");
+    let ghost = "";
+    if (S.dGhost) {
+      const g = S.dGhost;
+      const dir = g.kind === "bito" ? "g-bito" : g.toMe ? "g-down" : "g-up";
+      ghost = `<div class="dghost ${dir}" style="animation-delay:${Math.max(0, g.t - Date.now())}ms">${g.pairs.map(([a, d]) => `<div class="dpair">${cardHtml(a, "att")}${d ? cardHtml(d, "def") : ""}</div>`).join("")}</div>`;
+    }
+    const deckHtml = `<div class="ddeck">
+        ${st.deck_left ? `<div class="ddeck-stack">${cardHtml(st.trump_card, "trump")}${st.deck_left > 1 ? cardHtml("XX", "back1") + (st.deck_left > 6 ? cardHtml("XX", "back2") : "") : ""}</div>
+          <div class="dleft">${st.deck_left}</div>` : `<div class="dtrump-big ${red(st.trump)}">${SUIT[st.trump]}</div>`}
+      </div>`;
+    const felt = `<div class="dfelt">
+      <div class="dfelt-top"><span class="dchip">${T("d_trump")} <b class="${red(st.trump)}">${SUIT[st.trump]}</b></span>
+        ${st.rules.perevod ? `<span class="dchip soft">⇄ ${T("d_perevod").split(" ")[0]}</span>` : ""}
+        <span class="dchip">${T("d_bito", { n: st.discard })}</span></div>
+      <div class="dfelt-main">${deckHtml}<div class="dtable n${st.table.length}">${pairsHtml}${ghost}</div></div></div>`;
+
+    // holat matni
+    let status = "";
+    const name = (seat) => esc(seatName(r, seat));
+    if (playing) {
+      if (iAmOut) status = T("d_you_out");
+      else if (myTurn) {
+        if (st.phase === "lead") status = st.first_trump && st.first_trump[0] === me ? T("d_first", { name: T("you"), c: `${RANKL[st.first_trump[1][0]] || st.first_trump[1][0]}${SUIT[st.first_trump[1][1]]}` }) : T("d_st_lead");
+        else if (st.phase === "defend") status = (st.can_transfer || []).length ? T("d_st_defend_tr") : T("d_st_defend");
+        else status = st.taking ? T("d_st_throw_take", { name: name(st.defender) }) : T("d_st_throw");
+      } else if (st.taking && st.defender === me) status = T("d_st_waiting_take");
+      else if (st.phase === "defend") status = T("d_st_wait_def", { name: name(st.turn) });
+      else if (st.phase === "lead" && st.first_trump) status = T("d_first", { name: name(st.first_trump[0]), c: `${RANKL[st.first_trump[1][0]] || st.first_trump[1][0]}${SUIT[st.first_trump[1][1]]}` });
+      else status = T("d_st_wait", { name: name(st.turn) });
+    }
+
+    // qaysi kartalarni bosish mumkin
+    let playable = null;
+    if (myTurn) {
+      if (st.phase === "lead") playable = new Set(st.hand);
+      else if (st.phase === "throw") playable = new Set(st.can_throw || []);
+      else if (st.phase === "defend") {
+        const canTr = new Set(st.can_transfer || []);
+        playable = new Set(st.hand.filter((c) => canTr.has(c) || und.some((i) => dBeats(st.table[i][0], c, st.trump))));
+      }
+    }
+    const [myRc, myRl] = dRole(st, me);
+    const myBar = `<div class="dme"><span class="dme-name">${T("you")}</span>${myRl ? `<span class="dtag ${myRc}">${myRl}</span>` : ""}
+      <span class="grow"></span><span class="small muted">${st.hand.length ? T("cards_n", { n: st.hand.length }) : ""}</span></div>`;
+
+    // tugmalar
+    let actions = "";
+    if (myTurn) {
+      const maxLead = Math.min(6, st.hand_counts[st.defender]);
+      if (st.phase === "lead") {
+        const ok = sel.length > 0 && new Set(sel.map((c) => c[0])).size === 1 && sel.length <= maxLead;
+        actions = `<button class="btn" data-d="attack" ${ok ? "" : "disabled"}>${T("d_go")}${sel.length > 1 ? ` (${sel.length})` : ""}</button>`;
+      } else if (st.phase === "throw") {
+        const can = new Set(st.can_throw || []);
+        const ok = sel.length > 0 && sel.every((c) => can.has(c)) && sel.length <= st.slots;
+        actions = `${sel.length ? `<button class="btn secondary" data-d="attack" ${ok ? "" : "disabled"}>${T("d_throw")}${sel.length > 1 ? ` (${sel.length})` : ""}</button>` : ""}
+          <button class="btn green" data-d="pass">${st.taking ? T("d_pass") : T("d_bito_btn")}</button>`;
+      } else if (st.phase === "defend") {
+        const canTr = new Set(st.can_transfer || []);
+        const beatOk = selCard && targets.size > 0;
+        actions = `<button class="btn red" data-d="take">${T("d_take")}</button>
+          ${canTr.size ? `<button class="btn secondary" data-d="transfer" ${selCard && canTr.has(selCard) ? "" : "disabled"}>${T("d_transfer")}</button>` : ""}
+          <button class="btn" data-d="beat" ${beatOk ? "" : "disabled"}>${T("d_beat")}</button>`;
+      }
+    }
+
+    view.innerHTML = `<div class="durak">` + head + opp + felt +
+      `<div class="dhint ${myTurn ? "mine" : ""}">${status || "&nbsp;"}</div>` +
+      myBar + dHandHtml(st, sel, playable, myTurn) + `<div class="actions dacts">${actions}</div></div>` +
+      (r.status === "finished" && !S.dHideResult ? durakResult(r) : "");
+    S.dNew = null; S.dHandNew = null;
+
+    $("#back").onclick = goBack;
+    $("#share") && ($("#share").onclick = shareRoom);
+    const ex = $("#exit");
+    if (ex) ex.onclick = () => {
+      const doIt = (ok) => ok && S.ws && S.ws.send(JSON.stringify({ type: "resign" }));
+      if (tg && tg.showConfirm) tg.showConfirm(T("exit_q"), doIt); else doIt(confirm(T("exit_q")));
+    };
+
+    const beatTarget = (card) => und.filter((i) => dBeats(st.table[i][0], card, st.trump));
+    view.querySelectorAll(".dhand [data-card]").forEach((el) => (el.onclick = () => {
+      if (!myTurn) return;
+      const c = el.dataset.card;
+      if (playable && !playable.has(c)) { haptic("rigid"); if (st.phase === "defend") toast(T("d_cant_beat")); return; }
+      const i = sel.indexOf(c);
+      if (st.phase === "defend") {
+        if (i >= 0) {
+          // ikkinchi bosish: bitta nishon bo'lsa darhol yopadi
+          const tg2 = beatTarget(c);
+          if (tg2.length === 1) return dSend("beat", [c], tg2[0]);
+          if (!tg2.length && (st.can_transfer || []).includes(c)) return dSend("transfer", [c]);
+          S.selected = [];
+        } else S.selected = [c];
+      } else if (i >= 0) {
+        // tanlangan kartani yana bossangiz - yuradi
+        const okLead = st.phase === "lead" && new Set(sel.map((x) => x[0])).size === 1;
+        if (okLead || st.phase === "throw") return dSend("attack", [...sel]);
+        sel.splice(i, 1); S.selected = sel;
+      } else if (st.phase === "lead") {
+        S.selected = sel.length && sel[0][0] === c[0] ? sel.concat([c]) : [c];
+      } else {
+        S.selected = sel.length < st.slots ? sel.concat([c]) : [c];
+      }
+      haptic(); sfx("tap"); renderDurak();
+    }));
+    view.querySelectorAll("[data-pair]").forEach((el) => (el.onclick = () => {
+      if (!defending) return;
+      const i = +el.dataset.pair;
+      if (!selCard) { if (st.table[i][1] == null) toast(T("d_pick_card")); return; }
+      if (targets.has(i)) dSend("beat", [selCard], i);
+      else if (st.table[i][1] == null) { haptic("rigid"); toast(T("d_cant_beat")); }
+    }));
+    view.querySelectorAll("[data-d]").forEach((b) => (b.onclick = () => {
+      const a = b.dataset.d;
+      if (a === "take" || a === "pass") return dSend(a, []);
+      if (a === "beat") { const t = beatTarget(selCard); return t.length ? dSend("beat", [selCard], t[0]) : null; }
+      if (a === "transfer") return dSend("transfer", [selCard]);
+      dSend("attack", [...sel]);
+    }));
+    const again = $("#again");
+    if (again) again.onclick = async () => {
+      if (r.vs_bot) {
+        try { const room = await api("/rooms", { method: "POST", body: { game: "durak", vs_bot: true, level: r.level, rules: st.rules } }); openRoom(room); }
+        catch (e) { toast(e.message); }
+      } else { closeRoom(); S.create.game = "durak"; S.create.vs_bot = false; S.create.fmt = r.fmt; S.rulesBy.durak = { ...st.rules }; S.tab = "create"; render(); }
+    };
+    const home = $("#to-home");
+    if (home) home.onclick = () => setTab("home");
+    const look = $("#look");
+    if (look) look.onclick = () => { S.dHideResult = true; renderDurak(); };
+  }
+
+  function durakResult(r) {
+    const st = r.state;
+    const res = r.result || {};
+    const draw = st.durak == null;
+    const lost = st.durak === r.seat;
+    const title = draw ? T("d_draw") : lost ? T("d_lose") : T("d_win");
+    let sub = "";
+    if (res.resigned != null) sub = String(res.resigned) === String(r.seat) ? T("you_resigned") : T("opp_resigned");
+    else if (!draw && !lost) sub = T("d_durak_is", { name: esc(seatName(r, st.durak)) });
+    const mine = (res.players || []).find((p) => p.user_id && S.me && p.user_id === S.me.id);
+    const delta = mine && !r.vs_bot && mine.rating_delta ? T("rating_delta", { d: (mine.rating_delta > 0 ? "+" : "") + mine.rating_delta }) : "";
+    const order = st.out.concat(Array.from({ length: st.n }, (_, i) => i).filter((i) => !st.out.includes(i)));
+    const left = st.hands_left || {};
+    const rows = order.map((seat) => {
+      const isD = seat === st.durak;
+      const place = st.out.indexOf(seat);
+      const h = left[seat] || left[String(seat)] || [];
+      return `<div style="padding:6px 0;border-bottom:1px solid var(--line)"><div class="row">
+        <span class="grow" style="text-align:left">${esc(seatName(r, seat))}</span>
+        ${isD ? `<span class="dtag durak">${T("d_durak_tag")}</span>` : place >= 0 ? `<span class="pill ok">${T("d_place", { n: place + 1 })}</span>` : ""}</div>
+        ${h.length ? `<div class="play-cards" style="margin-top:4px">${h.map((c) => cardHtml(c, "xs")).join("")}</div>` : ""}</div>`;
+    }).join("");
+    return `<div class="overlay"><div class="card"><div class="emoji">${draw ? "🤝" : lost ? "🃏" : "🏆"}</div><h2>${title}</h2>
+      <div class="muted">${sub}</div>${delta ? `<div style="font-weight:800;margin-top:6px">${delta}</div>` : ""}
+      <div style="margin-top:10px">${rows}</div>
+      <div class="stack" style="margin-top:18px"><button class="btn" id="again">${T("again")}</button>
+      <button class="btn secondary" id="look">${T("d_look")}</button>
+      <button class="btn secondary" id="to-home">${T("home")}</button></div></div></div>`;
+  }
+
   // ---------------- 108 ----------------
   function onK108Update(room) {
     const prev = S.room;
@@ -1276,7 +1666,7 @@
     const head = `<div class="room-top"><button class="icon-btn" id="back">‹</button>
       <div class="grow"><div class="title">108 <span class="muted small">· ${r.vs_bot ? T("vs_bot_short") : T("f_" + r.fmt)}</span></div>
         <div class="small muted">${r.code}</div></div>
-      ${!r.vs_bot && r.status !== "finished" ? `<button class="icon-btn" id="share">📨</button>` : ""}</div>`;
+      ${!r.vs_bot && r.status !== "finished" ? `<button class="icon-btn" id="share">📨</button>` : ""}${soundBtn()}</div>`;
 
     const score = `<div class="score-board wrap">${Array.from({ length: n }, (_, seat) => {
       const sc = st.scores[seat];
@@ -1597,7 +1987,7 @@
     const head = `<div class="room-top"><button class="icon-btn" id="back">‹</button>
       <div class="grow"><div class="title">${T("g_chess")} <span class="muted small">· ${r.vs_bot ? T("vs_bot_short") + " · " + T(r.level) : T("tc_" + (r.rules.time || "none"))}</span></div>
         <div class="small muted">${r.code}${r.vs_bot && r.rules.time !== "none" ? " · " + T("tc_" + r.rules.time) : ""}</div></div>
-      ${!r.vs_bot && r.status !== "finished" ? `<button class="icon-btn" id="share">📨</button>` : ""}</div>`;
+      ${!r.vs_bot && r.status !== "finished" ? `<button class="icon-btn" id="share">📨</button>` : ""}${soundBtn()}</div>`;
     if (r.status === "waiting" || !st) return chessWaiting(r, head);
     try { tg && tg.disableVerticalSwipes && tg.disableVerticalSwipes(); } catch (e) {}
 
