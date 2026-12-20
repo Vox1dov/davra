@@ -131,7 +131,7 @@
       d_durak_is: "Durak: {name}", d_place: "{n}-o'rin", d_cards_left: "Qolgan kartalar",
       t_yours: "Sizning navbatingiz", t_theirs: "Raqib navbati", t_timeout: "Vaqt tugadi", t_timeout_opp: "Raqib vaqtida yurmadi", t_timeout_you: "Siz vaqtida yurmadingiz",
       d_cant_beat: "Bu karta bilan yopib bo'lmaydi", d_look: "Stolni ko'rish", d_pick_card: "Avval qo'lingizdan karta tanlang",
-      exit_q: "Xonadan chiqasizmi? O'yin to'xtaydi va siz durak hisoblanasiz.", sound_on: "Ovoz yoqildi", sound_off: "Ovoz o'chirildi", g_108: "108", g_108_d: "Kartalardan birinchi bo'lib quting.",
+      exit_q: "Xonadan chiqasizmi? O'yin to'xtaydi va siz durak hisoblanasiz.", gmus_on: "Musiqa yoqildi", gmus_off: "Musiqa o'chirildi", sound_on: "Ovoz yoqildi", sound_off: "Ovoz o'chirildi", g_108: "108", g_108_d: "Kartalardan birinchi bo'lib quting.",
       cards_title: "Karta o'yinlari",
       f_1v1: "1 ga 1", f_3p: "3 kishilik", f_2v2: "2 ga 2", f_222: "2:2:2 (jamoalar)", rules: "Qoidalar",
       r_five: "Qo'lda 5 ta karta", r_five_d: "Har kimga 5 tadan karta. 5 ta bir mast navbatsiz yuradi, Moskva va 4 konca bu variantda yo'q",
@@ -291,7 +291,7 @@
       d_durak_is: "Дурак: {name}", d_place: "{n}-е место", d_cards_left: "Оставшиеся карты",
       t_yours: "Ваш ход", t_theirs: "Ход соперника", t_timeout: "Время вышло", t_timeout_opp: "Соперник не сходил вовремя", t_timeout_you: "Вы не сходили вовремя",
       d_cant_beat: "Этой картой не побить", d_look: "Посмотреть стол", d_pick_card: "Сначала выберите карту из руки",
-      exit_q: "Выйти из комнаты? Игра остановится, и вы будете считаться дураком.", sound_on: "Звук включён", sound_off: "Звук выключен", g_108: "108", g_108_d: "Избавьтесь от карт первым.",
+      exit_q: "Выйти из комнаты? Игра остановится, и вы будете считаться дураком.", sound_on: "Звук включён", sound_off: "Звук выключен", gmus_on: "Музыка включена", gmus_off: "Музыка выключена", g_108: "108", g_108_d: "Избавьтесь от карт первым.",
       cards_title: "Карточные игры",
       f_1v1: "1 на 1", f_3p: "На троих", f_2v2: "2 на 2", f_222: "2:2:2 (команды)", rules: "Правила",
       r_five: "5 карт в руке", r_five_d: "Каждому по 5 карт. 5 одной масти ходят вне очереди, Москвы и 4 концов нет",
@@ -365,6 +365,7 @@
     quick: { game: localStorage.getItem("quickGame") || "durak" },
     boardStyle: localStorage.getItem("board") || "marble",
     pcStyle: localStorage.getItem("pcs") || "p3",
+    gMusic: localStorage.getItem("gmus") !== "0",
     sound: localStorage.getItem("sound") !== "0",
     tab: "home",
     me: null, record: null, botUsername: "",
@@ -553,6 +554,7 @@
     toast(T(S.sound ? "sound_on" : "sound_off"));
     haptic("light");
     if (S.sound) sfx("cplace");
+    Music.update();
   });
 
   // ---------------- fon musiqasi (o'zimiz sintez qilamiz, mualliflik huquqisiz) ----------------
@@ -627,36 +629,67 @@
   })();
 
   // bilyard zali muhiti: faqat bilyard xonasida, juda past ovozda, "Musiqa" sozlamasi yoqilganda
+  // o'yin xonasi fon ovozi: bilyardda zal muhiti ("Musiqa" sozlamasi bilan),
+  // shashkada sokin pianino (xona tepasidagi ♪ tugmasi bilan o'chadi, boshida yoqiq)
+  const AMB_TRACKS = {
+    pool: { url: "/static/music/amb.mp3?v=1", gain: 0.16, on: () => S.music },
+    shashka: { url: "/static/music/shashka.mp3?v=1", gain: 0.1, on: () => S.gMusic && S.room.status === "playing" }, // faqat o'yin ketayotganda
+  };
   const Amb = (() => {
-    let buf = null, loading = false, src = null, g = null;
-    function want() { return S.music && S.sound && S.room && S.room.game === "pool" && !document.hidden; }
-    function start() {
-      if (src) return;
+    const bufs = {}, loading = {};
+    let src = null, g = null, cur = null;
+    function wantKey() {
+      const k = S.room && S.room.game;
+      const t = AMB_TRACKS[k];
+      return t && S.sound && !document.hidden && t.on() ? k : null;
+    }
+    function start(k) {
+      if (src && cur === k) return;
+      if (src) stop();
       const a = actx();
       if (a.state === "suspended") return;
-      if (!buf) {
-        if (!loading) {
-          loading = true;
-          fetch("/static/music/amb.mp3?v=1").then((r) => r.arrayBuffer())
+      const t = AMB_TRACKS[k];
+      if (!bufs[k]) {
+        if (!loading[k]) {
+          loading[k] = true;
+          fetch(t.url).then((r) => r.arrayBuffer())
             .then((b) => new Promise((res, rej) => { const p = a.decodeAudioData(b, res, rej); if (p && p.then) p.then(res, rej); }))
-            .then((b) => { buf = b; update(); }).catch(() => { loading = false; });
+            .then((b) => { bufs[k] = b; update(); }).catch(() => { loading[k] = false; });
         }
         return;
       }
+      const buf = bufs[k];
       g = a.createGain(); g.gain.value = 0.0001; g.connect(master);
       src = a.createBufferSource(); src.buffer = buf; src.loop = true;
       src.loopStart = 0.03; src.loopEnd = buf.duration - 0.03; // mp3 chetidagi bo'shliqni chetlab o'tish
-      src.connect(g); src.start();
-      g.gain.setTargetAtTime(0.16, a.currentTime, 0.8);
+      src.connect(g); src.start(); cur = k;
+      g.gain.setTargetAtTime(t.gain, a.currentTime, 0.8);
     }
     function stop() {
       if (!src) return;
-      const s0 = src, g0 = g; src = null; g = null;
+      const s0 = src, g0 = g; src = null; g = null; cur = null;
       try { g0.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.25); setTimeout(() => { try { s0.stop(); } catch (e) {} }, 1200); } catch (e) {}
     }
-    function update() { try { want() ? start() : stop(); } catch (e) {} }
+    function update() { try { const k = wantKey(); k ? start(k) : stop(); } catch (e) {} }
     return { update };
   })();
+
+  // xona tepasidagi musiqa tugmasi (hozircha shashkada)
+  const ICON_MUS_ON = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/></svg>`;
+  const ICON_MUS_OFF = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/><path d="M3 3l18 18"/></svg>`;
+  function musBtn() {
+    return `<button class="icon-btn snd ${S.gMusic ? "" : "off"}" data-gmus aria-label="music">${S.gMusic ? ICON_MUS_ON : ICON_MUS_OFF}</button>`;
+  }
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest && e.target.closest("[data-gmus]");
+    if (!b) return;
+    S.gMusic = !S.gMusic;
+    localStorage.setItem("gmus", S.gMusic ? "1" : "0");
+    document.querySelectorAll("[data-gmus]").forEach((x) => { x.classList.toggle("off", !S.gMusic); x.innerHTML = S.gMusic ? ICON_MUS_ON : ICON_MUS_OFF; });
+    toast(T(S.gMusic ? "gmus_on" : "gmus_off"));
+    haptic("light");
+    Amb.update();
+  });
 
   function confetti() {
     const box = document.createElement("div");
@@ -1619,7 +1652,7 @@
     const head = `<div class="room-top"><button class="icon-btn" id="back">‹</button>
       <div class="grow"><div class="title">${T("g_shashka")}${r.vs_bot ? ` <span class="muted small">· ${T("vs_bot_short")}</span>` : ""}</div>
         <div class="small muted">${r.code}</div></div>
-      ${!r.vs_bot && r.status !== "finished" ? `<button class="icon-btn" id="share">📨</button>` : ""}${soundBtn()}</div>`;
+      ${!r.vs_bot && r.status !== "finished" ? `<button class="icon-btn" id="share">📨</button>` : ""}${musBtn()}${soundBtn()}</div>`;
 
     if (r.status === "waiting") {
       view.innerHTML = head + `<div class="card waiting-box">
@@ -1802,7 +1835,7 @@
     const head = `<div class="room-top"><button class="icon-btn" id="back">‹</button>
       <div class="grow"><div class="title">${T("g_" + r.game)} <span class="muted small">· ${r.vs_bot ? T("vs_bot_short") : T("f_" + r.fmt)}</span></div>
         <div class="small muted">${r.code}</div></div>
-      ${!r.vs_bot && r.status !== "finished" ? `<button class="icon-btn" id="share">📨</button>` : ""}${soundBtn()}</div>`;
+      ${!r.vs_bot && r.status !== "finished" ? `<button class="icon-btn" id="share">📨</button>` : ""}${musBtn()}${soundBtn()}</div>`;
 
     if (r.status === "waiting") {
       const cap = r.capacity;
