@@ -70,7 +70,7 @@
       games_wins: "{p} ta o'yin, {w} ta yutuq · {r}%", recent: "So'nggi o'yinlar", no_games: "Hali o'yin o'ynamadingiz",
       win: "Yutdi", loss: "Yutqazdi", draw: "Durang", you: "Siz", moves: "{n} yurish", since: "{d} dan beri o'ynaydi",
       settings: "Sozlamalar", language: "Til", theme: "Mavzu", light: "Yorug'", dark: "Qorong'i", board: "Taxta rangi",
-      b_green: "Yashil", b_wood: "Yog'och", b_blue: "Ko'k", sound: "Ovoz effektlari", on: "Yoqilgan", off: "O'chirilgan",
+      b_green: "Yashil", b_wood: "Yog'och", b_blue: "Ko'k", b_marble: "Marmar", sound: "Ovoz effektlari", on: "Yoqilgan", off: "O'chirilgan",
       notify: "Navbatim kelganda bot xabar bersin", write_admin: "✉️ Adminga yozish (muammo yoki taklif)",
       wait_opponent: "Raqib kutilmoqda", share_code: "Do'stingizga kodni yuboring yoki havolani ulashing:",
       invite: "📨 Do'stni taklif qilish", copy: "Nusxalash", copied: "Nusxalandi",
@@ -230,7 +230,7 @@
       games_wins: "{p} игр, {w} побед · {r}%", recent: "Последние игры", no_games: "Вы ещё не играли",
       win: "Победа", loss: "Поражение", draw: "Ничья", you: "Вы", moves: "{n} ходов", since: "играет с {d}",
       settings: "Настройки", language: "Язык", theme: "Тема", light: "Светлая", dark: "Тёмная", board: "Цвет доски",
-      b_green: "Зелёная", b_wood: "Дерево", b_blue: "Синяя", sound: "Звуки", on: "Вкл", off: "Выкл",
+      b_green: "Зелёная", b_wood: "Дерево", b_blue: "Синяя", b_marble: "Мрамор", sound: "Звуки", on: "Вкл", off: "Выкл",
       notify: "Сообщать, когда мой ход", write_admin: "✉️ Написать админу (проблема или идея)",
       wait_opponent: "Ждём соперника", share_code: "Отправьте другу код или поделитесь ссылкой:",
       invite: "📨 Пригласить друга", copy: "Копировать", copied: "Скопировано",
@@ -687,6 +687,7 @@
     root.classList.add("dark");
     root.classList.toggle("board-wood", S.boardStyle === "wood");
     root.classList.toggle("board-blue", S.boardStyle === "blue");
+    root.classList.toggle("board-marble", S.boardStyle === "marble");
     if (tg && tg.setHeaderColor) {
       try { tg.setHeaderColor("#0a0b0d"); tg.setBackgroundColor("#0a0b0d"); tg.setBottomBarColor && tg.setBottomBarColor("#0a0b0d"); } catch (e) {}
     }
@@ -1354,7 +1355,7 @@
         <div class="li" style="flex-wrap:wrap"><span class="ico">${SET_ICO.lang}</span><span class="t grow">${T("s_lang")}</span>
           <div class="seg" id="set-lang"><button data-v="uz" class="${S.lang === "uz" ? "on" : ""}">O'zbekcha</button><button data-v="ru" class="${S.lang === "ru" ? "on" : ""}">Русский</button></div></div>
         <div class="li" style="flex-wrap:wrap"><span class="ico">${SET_ICO.board}</span><span class="t grow">${T("s_board")}</span>
-          <div class="seg" id="set-board">${["green", "wood", "blue"].map((b) => `<button data-v="${b}" class="${S.boardStyle === b ? "on" : ""}">${T("b_" + b)}</button>`).join("")}</div></div>
+          <div class="seg" id="set-board">${["green", "wood", "marble", "blue"].map((b) => `<button data-v="${b}" class="${S.boardStyle === b ? "on" : ""}">${T("b_" + b)}</button>`).join("")}</div></div>
         ${S.botUsername ? `<div class="li" data-act id="write-admin" style="cursor:pointer"><span class="ico">${SET_ICO.msg}</span><span class="t grow">${T("write_admin")}</span>${ICON.chev}</div>` : ""}
       </div>`;
 
