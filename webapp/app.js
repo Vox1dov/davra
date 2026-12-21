@@ -42,7 +42,7 @@
       cancel: "Bekor qilish", play_bot: "🤖 Bot bilan o'ynash", opp_found: "RAQIB TOPILDI", starting: "O'yin boshlanmoqda",
       with_you: "Siz", vs_friends: "Do'st bilan yoki bot bilan",
       s_effects: "Ovoz effektlari", s_music: "Fon musiqasi", s_music_d: "Menyuda yengil musiqa, o'yin paytida o'chadi", s_vibe: "Vibratsiya",
-      s_board: "Taxta rangi", s_pcs: "Shashka toshlari", sh_style: "Doska va toshlar", change: "O'zgartirish", pc_std: "Oddiy", pc_p1: "Klassik", pc_uz: "O'zbekona", pc_p2: "Marmar", pc_p3: "Oltin", s_lang: "Til", wins: "G'alaba", draws: "Durang", losses: "Mag'lubiyat", history: "O'yinlar tarixi",
+      s_board: "Taxta rangi", s_pcs: "Shashka toshlari", sh_style: "Doska va toshlar", sh_quiet: "durangga {n} yurish", sh_draw_agree: "Kelishuv bo'yicha durang", sh_draw_quiet: "Ko'p yurishdan beri urish bo'lmadi — durang", change: "O'zgartirish", pc_std: "Oddiy", pc_p1: "Klassik", pc_uz: "O'zbekona", pc_p2: "Marmar", pc_p3: "Oltin", s_lang: "Til", wins: "G'alaba", draws: "Durang", losses: "Mag'lubiyat", history: "O'yinlar tarixi",
       net_lost: "Internet uzildi. Qayta ulanmoqda…", net_retry: "Qayta ulanish", net_back: "Aloqa tiklandi", net_offline: "Internet yo'q. Ulanishni tekshiring",
       load_err: "Ulanib bo'lmadi. Internetni tekshirib, ilovani qayta oching.",
       tagline: "Online telegram o'yinlari", hero_sub: "Do'stlar bilan qiziqarli o'yinlar. Pul yo'q, faqat o'yin va kulgi.",
@@ -202,7 +202,7 @@
       cancel: "Отмена", play_bot: "🤖 Играть с ботом", opp_found: "СОПЕРНИК НАЙДЕН", starting: "Игра начинается",
       with_you: "Вы", vs_friends: "С другом или с ботом",
       s_effects: "Звуковые эффекты", s_music: "Фоновая музыка", s_music_d: "Лёгкая музыка в меню, в игре выключается", s_vibe: "Вибрация",
-      s_board: "Цвет доски", s_pcs: "Шашки", sh_style: "Доска и шашки", change: "Изменить", pc_std: "Обычные", pc_p1: "Классика", pc_uz: "Узбекские", pc_p2: "Мрамор", pc_p3: "Золото", s_lang: "Язык", wins: "Победы", draws: "Ничьи", losses: "Поражения", history: "История игр",
+      s_board: "Цвет доски", s_pcs: "Шашки", sh_style: "Доска и шашки", sh_quiet: "до ничьей {n} ходов", sh_draw_agree: "Ничья по соглашению", sh_draw_quiet: "Долго не было взятий — ничья", change: "Изменить", pc_std: "Обычные", pc_p1: "Классика", pc_uz: "Узбекские", pc_p2: "Мрамор", pc_p3: "Золото", s_lang: "Язык", wins: "Победы", draws: "Ничьи", losses: "Поражения", history: "История игр",
       net_lost: "Нет связи. Переподключаемся…", net_retry: "Повторить", net_back: "Связь восстановлена", net_offline: "Нет интернета. Проверьте подключение",
       load_err: "Не удалось подключиться. Проверьте интернет и откройте приложение заново.",
       tagline: "Онлайн-игры в Telegram", hero_sub: "Интересные игры с друзьями. Без денег, только игра и веселье.",
@@ -1540,6 +1540,9 @@
     S.room = room;
     // o'yin boshlanishi: doskaga toshlar terilgan ovoz
     if (room.status === "playing" && room.state && !room.state.last_move && S.shStart !== room.code) { S.shStart = room.code; sfxAt("sstart", 150); }
+    const st0 = room.state, pst0 = prev && prev.code === room.code ? prev.state : null;
+    if (st0 && pst0 && st0.draw_note && JSON.stringify(pst0.draw_note) !== JSON.stringify(st0.draw_note) && st0.draw_note.declined_by !== room.you) toast(T("c_draw_declined"));
+    if (st0 && pst0 && st0.draw_offer && st0.draw_offer !== room.you && pst0.draw_offer !== st0.draw_offer) { sfx("notify"); haptic("medium"); }
     const lm = room.state && room.state.last_move;
     if (lm && JSON.stringify(lm) !== JSON.stringify(prevMoves)) {
       S.selected = [];
@@ -1554,8 +1557,9 @@
       const steps = S.shAnim ? S.shAnim.path.length - 1 : 0;
       const wait = steps ? steps * 230 + 650 : 0;
       S.shResAt = Date.now() + wait;
-      sfxAt(won ? "win" : "lose", wait);
-      try { tg && tg.HapticFeedback && tg.HapticFeedback.notificationOccurred(won ? "success" : "error"); } catch (e) {}
+      const drawn = room.state && room.state.winner === "draw";
+      sfxAt(drawn ? "draw" : won ? "win" : "lose", wait);
+      try { tg && tg.HapticFeedback && tg.HapticFeedback.notificationOccurred(won ? "success" : drawn ? "warning" : "error"); } catch (e) {}
     }
     render();
   }
@@ -1729,6 +1733,9 @@
       const mine = st.turn === r.you;
       const mustCapture = mine && st.moves.some((m) => m.captured.length);
       status = mine ? T("turn_you") + (mustCapture ? " · " + T("must_capture") : "") : T("turn_opp");
+      // faqat damkalar yurayotgan bo'lsa: avtomatik durangga qancha yurish qolgani
+      const left = (st.draw_plies || 30) - (st.quiet || 0);
+      if (st.quiet >= 6 && left > 0) status += ` <span class="sh-quiet">· ${T("sh_quiet", { n: left })}</span>`;
     }
 
     const head = `<div class="room-top"><button class="icon-btn" id="back">‹</button>
@@ -1788,7 +1795,11 @@
       opp: bar(opp, opp ? opp.color : (r.you === "w" ? "b" : "w")),
       st: status,
       me: bar(me, r.you),
-      act: r.status === "playing" ? `<button class="btn danger" id="resign" style="margin-top:6px">${T("resign")}</button>` : "",
+      act: r.status === "playing" ? (st.draw_offer && st.draw_offer !== r.you ? `<div class="card c-offer"><div class="grow"><b>½ ${T("c_draw_got")}</b></div>
+          <button class="btn small" id="draw-yes">${T("c_accept")}</button><button class="btn small secondary" id="draw-no">${T("c_decline")}</button></div>` : "") +
+        (st.draw_offer === r.you ? `<div class="hint c-hint">${T("c_draw_sent")}</div>` : "") +
+        `<div class="row c-actions sh-actions"><button class="btn secondary" id="draw" ${st.draw_offer ? "disabled" : ""}>${T("c_draw")}</button>
+          <button class="btn danger" id="resign">🏳 ${T("resign")}</button></div>` : "",
       res: showRes ? resultOverlay(r) : "",
     };
     const key = "sh:" + r.code;
@@ -1826,10 +1837,18 @@
       const sq = e.target.closest(".sq");
       if (sq) onSquareTap(+sq.dataset.r, +sq.dataset.c);
     };
-    const rs = $("#resign");
-    if (rs) rs.onclick = () => {
-      const doIt = (ok) => ok && S.ws && S.ws.send(JSON.stringify({ type: "resign" }));
-      if (tg && tg.showConfirm) tg.showConfirm(T("resign_q"), doIt); else doIt(confirm(T("resign_q")));
+    // tugmalar yamash paytida qayta chiziladi, shuning uchun bosish konteynerda ushlanadi
+    $("#sh-act").onclick = (e) => {
+      const b = e.target.closest("button"); if (!b || b.disabled) return;
+      const send = (o) => S.ws && S.ws.send(JSON.stringify(o));
+      if (b.id === "resign") {
+        const doIt = (ok) => ok && send({ type: "resign" });
+        if (tg && tg.showConfirm) tg.showConfirm(T("resign_q"), doIt); else doIt(confirm(T("resign_q")));
+      } else if (b.id === "draw") {
+        const doIt = (ok) => ok && send({ type: "draw", action: "offer" });
+        if (tg && tg.showConfirm) tg.showConfirm(T("c_draw_q"), doIt); else doIt(confirm(T("c_draw_q")));
+      } else if (b.id === "draw-yes") send({ type: "draw", action: "accept" });
+      else if (b.id === "draw-no") send({ type: "draw", action: "decline" });
     };
     const again = $("#again");
     if (again) again.onclick = async () => {
@@ -1849,6 +1868,7 @@
     if (w && w !== "draw") { const won = w === r.you; emoji = won ? "🏆" : "😔"; title = won ? T("you_won") : T("you_lost"); }
     let sub = "";
     if (res.resigned) sub = res.resigned === r.you ? ((r.result || {}).timeout ? T("t_timeout_you") : T("you_resigned")) : ((r.result || {}).timeout ? T("t_timeout_opp") : T("opp_resigned"));
+    else if (w === "draw") sub = T(res.reason === "agreement" ? "sh_draw_agree" : "sh_draw_quiet");
     const mine = (res.players || []).find((p) => p.user_id && S.me && p.user_id === S.me.id) || (res.players || []).find((p) => !p.is_bot && r.players.find((x) => x.user_id === p.user_id && x.color === r.you));
     const delta = mine && !r.vs_bot && mine.rating_delta ? T("rating_delta", { d: (mine.rating_delta > 0 ? "+" : "") + mine.rating_delta }) : "";
     return `<div class="overlay"><div class="card"><div class="emoji">${emoji}</div><h2>${title}</h2>

@@ -185,6 +185,12 @@ def count_pieces(board, color: str) -> int:
 class Game:
     """Bitta shashka partiyasi holati."""
 
+    # durang taklifi (sinf darajasidagi qiymatlar: eski saqlangan o'yinlar ham ishlasin)
+    draw_offer: str | None = None
+    draw_note: dict | None = None
+    offer_ply: dict | None = None
+    reason: str | None = None
+
     def __init__(self):
         self.board = initial_board()
         self.turn = "w"
@@ -216,14 +222,38 @@ class Game:
         else:
             self.quiet_king_plies += 1
         self.turn = other(self.turn)
+        self.draw_offer = None  # javobsiz taklif yurish bilan bekor bo'ladi
         if not legal_moves(self.board, self.turn):
             self.winner = other(self.turn)
         elif self.quiet_king_plies >= DRAW_PLIES:
-            self.winner = "draw"
+            self.winner, self.reason = "draw", "quiet"
 
     def resign(self, color: str):
         if self.winner is None:
             self.winner = other(color)
+
+    def offer_draw(self, color: str):
+        if self.winner is not None:
+            raise ValueError("O'yin tugagan")
+        if self.draw_offer == color:
+            raise ValueError("Taklif allaqachon yuborilgan")
+        if self.draw_offer and self.draw_offer != color:
+            self.winner, self.reason = "draw", "agreement"  # ikkalasi ham taklif qildi
+            return
+        ply = self.offer_ply or {}
+        if color in ply and ply[color] >= self.move_count - 1:
+            raise ValueError("Durangni har yurishda taklif qilib bo'lmaydi")
+        self.offer_ply = {**ply, color: self.move_count}
+        self.draw_offer = color
+
+    def answer_draw(self, color: str, accept: bool):
+        if self.winner is not None or not self.draw_offer or self.draw_offer == color:
+            raise ValueError("Durang taklifi yo'q")
+        if accept:
+            self.winner, self.reason = "draw", "agreement"
+        else:
+            self.draw_note = {"declined_by": color, "ply": self.move_count, "n": (self.draw_note or {}).get("n", 0) + 1}
+        self.draw_offer = None
 
     def captured_by(self, color: str) -> int:
         """Shu rang urgan raqib donalari soni."""
@@ -237,10 +267,29 @@ class Game:
             "last_move": self.last_move.to_json() if self.last_move else None,
             "moves": [m.to_json() for m in self.moves()],
             "captured": {"w": self.captured_by("w"), "b": self.captured_by("b")},
+            "draw_offer": self.draw_offer,
+            "draw_note": self.draw_note,
+            "quiet": self.quiet_king_plies,
+            "draw_plies": DRAW_PLIES,
         }
 
 
 # ---------------- Kompyuter raqib ----------------
+
+def bot_accepts_draw(board, color: str, move_count: int = 0) -> bool:
+    """Bot durangni qabul qiladimi.
+
+    - o'zi yutqazayotgan bo'lsa (taxminan bir tosh kam) — ha;
+    - faqat damkalar qolgan va bot aniq ustun bo'lmasa (masalan 2 damka vs 1) — ha;
+    - uzoq davom etgan teng o'yinda — ha; boshqa hollarda o'ynashda davom etadi.
+    """
+    score = evaluate(board, color)
+    if score <= -90:
+        return True
+    only_kings = all(c in ".WB" for row in board for c in row)
+    if only_kings and score < 150:
+        return True
+    return move_count >= 60 and abs(score) < 60
 
 def evaluate(board, color: str) -> float:
     score = 0.0

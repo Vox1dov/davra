@@ -499,7 +499,7 @@ class RoomManager:
         bot_answer = False
         async with room.lock:
             me = room.player(user_id)
-            if not me or room.status != "playing" or room.game_type != "chess":
+            if not me or room.status != "playing" or room.game_type not in ("chess", "shashka"):
                 raise RoomError("Hozir mumkin emas")
             try:
                 if action == "offer":
@@ -523,8 +523,12 @@ class RoomManager:
             bot = next((p for p in room.players if p.is_bot), None)
             if room.status != "playing" or not bot or game.draw_offer != ("w" if bot.color == "b" else "b"):
                 return
-            pos, hist = copy.deepcopy(game.pos), game.history_keys()
-        accept = await asyncio.to_thread(chess.bot_accepts_draw, pos, hist, bot.color == "w")
+            if room.game_type == "shashka":
+                accept = checkers.bot_accepts_draw(game.board, bot.color, game.move_count)
+            else:
+                pos, hist = copy.deepcopy(game.pos), game.history_keys()
+        if room.game_type != "shashka":
+            accept = await asyncio.to_thread(chess.bot_accepts_draw, pos, hist, bot.color == "w")
         async with room.lock:
             if room.status != "playing" or not room.game.draw_offer or room.game.draw_offer == bot.color:
                 return

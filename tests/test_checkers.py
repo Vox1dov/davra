@@ -100,3 +100,49 @@ def test_bot_returns_legal_move():
         m = best_move(g.board, g.turn, "medium")
         assert g.find_move(m.path) is not None
         g.play(m)
+
+
+def test_draw_offer_and_answer():
+    import pickle
+    import pytest
+    from app.checkers import bot_accepts_draw
+    g = Game()
+    g.offer_draw("w")
+    assert g.to_json()["draw_offer"] == "w"
+    with pytest.raises(ValueError):
+        g.offer_draw("w")  # takror
+    g.answer_draw("b", False)
+    assert g.draw_offer is None and g.draw_note["declined_by"] == "b"
+    with pytest.raises(ValueError):
+        g.offer_draw("w")  # darhol qayta taklif qilib bo'lmaydi
+    g.play(g.moves()[0])
+    g.offer_draw("b")
+    g.play(g.moves()[0])  # yurish javobsiz taklifni bekor qiladi
+    assert g.draw_offer is None
+    g.offer_draw("w")
+    g.answer_draw("b", True)
+    assert g.winner == "draw" and g.reason == "agreement"
+    # eski saqlangan o'yin (yangi maydonlarsiz) ham ishlaydi
+    old = Game()
+    for k in ("draw_offer", "draw_note", "offer_ply", "reason"):
+        old.__dict__.pop(k, None)
+    old = pickle.loads(pickle.dumps(old))
+    assert old.to_json()["draw_offer"] is None
+    old.offer_draw("b")
+    # bot: 2 damka vs 1 damkada (bot kuchsiz tomonda) qabul qiladi, katta ustunlikda yo'q
+    b = empty()
+    b[0][1] = "W"; b[2][3] = "W"; b[7][6] = "B"
+    assert bot_accepts_draw(b, "b") and not bot_accepts_draw(b, "w")
+    assert not bot_accepts_draw(initial_board(), "b")  # boshida teng — o'ynaydi
+
+
+def test_quiet_king_draw_reason():
+    from app.checkers import DRAW_PLIES
+    g = Game()
+    b = empty()
+    b[7][2] = "W"; b[0][1] = "B"; b[0][5] = "B"
+    g.board = b
+    g.quiet_king_plies = DRAW_PLIES - 1
+    assert g.to_json()["quiet"] == DRAW_PLIES - 1
+    g.play([m for m in g.moves() if not m.captured][0])
+    assert g.winner == "draw" and g.reason == "quiet"
