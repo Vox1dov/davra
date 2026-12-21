@@ -74,7 +74,7 @@ def test_straight_pot_and_cushion_and_stop():
     balls = {0: (1.0, 0.56), 3: (1.4, 0.56)}
     def cue_xs(spin):
         sim = P.simulate(balls, (1, 0), 0.35, spin=spin)
-        return [f[0] / 1000 for f in sim.frames if f[0] >= 0][:20]
+        return [f[0] / 1000 for f in sim.frames if f[0] >= 0][:int(20 * P.FPS / 30)]
     xs = cue_xs(-1)
     hit = next(i for i, x in enumerate(xs) if x > 1.33)
     assert min(xs[hit:]) < 1.25            # orqaga qaytdi
