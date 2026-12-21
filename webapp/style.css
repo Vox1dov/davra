@@ -279,6 +279,13 @@ input[type=range].vol::-webkit-slider-thumb { -webkit-appearance: none; width: 2
 :root.board-green .board .sq.l { background: url("/static/board/green_l.jpg?v=1") var(--tx) var(--ty) / 400% no-repeat #f0efd4; }
 :root.board-green .board .sq.d { background: url("/static/board/green_d.jpg?v=1") var(--tx) var(--ty) / 400% no-repeat #0a3c17; }
 :root.board-green .board .sq.last { box-shadow: inset 0 0 0 100px rgba(255, 205, 90, .3); }
+/* ko'k doska: och va to'q ko'k lak yog'och, to'q ko'k ramka + oltin chiziq */
+:root.board-blue .board { border: 0; padding: 3.2%; border-radius: 12px;
+  background: linear-gradient(rgba(0,6,30,.45), rgba(0,6,30,.45)), url("/static/board/blue_d.jpg?v=1") center / 220% no-repeat #071a4a;
+  box-shadow: inset 0 0 0 2px rgba(214,168,78,.55), inset 0 1px 0 rgba(255,255,255,.18), 0 10px 28px rgba(0,0,0,.6); }
+:root.board-blue .board .sq.l { background: url("/static/board/blue_l.jpg?v=1") var(--tx) var(--ty) / 400% no-repeat #c7e3f3; }
+:root.board-blue .board .sq.d { background: url("/static/board/blue_d.jpg?v=1") var(--tx) var(--ty) / 400% no-repeat #0c2a6e; }
+:root.board-blue .board .sq.last { box-shadow: inset 0 0 0 100px rgba(255, 205, 90, .3); }
 /* marmar doska: oq va qora marmar, qora marmar ramka + oltin chiziq */
 :root.board-marble { --sq-light: #e9e9e9; --sq-dark: #1c1a17; }
 :root.board-marble .board { border: 0; padding: 3.2%; border-radius: 12px;
@@ -300,7 +307,7 @@ input[type=range].vol::-webkit-slider-thumb { -webkit-appearance: none; width: 2
 .bmini { display: grid; grid-template-columns: 1fr 1fr; width: 40px; height: 40px; border-radius: 6px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,.4); }
 .bmini b { display: block; }
 .bm-green .l { background: url("/static/board/green_l.jpg?v=1") 30% 30% / 300%; } .bm-green .d { background: url("/static/board/green_d.jpg?v=1") 50% 50% / 300%; }
-.bm-blue .l { background: #d6dde8; } .bm-blue .d { background: #4f6688; }
+.bm-blue .l { background: url("/static/board/blue_l.jpg?v=1") 30% 30% / 300%; } .bm-blue .d { background: url("/static/board/blue_d.jpg?v=1") 50% 50% / 300%; }
 .bm-wood .l { background: url("/static/board/wood_l.jpg?v=1") 30% 30% / 300%; } .bm-wood .d { background: url("/static/board/wood_d.jpg?v=1") 60% 40% / 300%; }
 .bm-marble .l { background: url("/static/board/marble_l.jpg?v=1") 30% 30% / 300%; } .bm-marble .d { background: url("/static/board/marble_d.jpg?v=1") 50% 50% / 300%; }
 .bm-rishton .l { background: url("/static/board/rish_l.jpg?v=1") center / cover; } .bm-rishton .d { background: url("/static/board/rish_d.jpg?v=1") center / cover; }
