@@ -575,7 +575,7 @@
   const Music = (() => {
     let bus = null, timer = null, step = 0;
     const CH = [[220, 277.18, 329.63, 415.3], [174.61, 220, 261.63, 329.63], [196, 246.94, 293.66, 369.99], [164.81, 207.65, 246.94, 329.63]];
-    function want() { return S.music && S.sound && !S.room && !document.hidden; }
+    function want() { return false; } // menyu (asosiy sahifa) musiqasi butunlay o'chirilgan
     function chord() {
       const a = actx(), t = a.currentTime + 0.05, notes = CH[step++ % CH.length];
       notes.forEach((f, i) => {
@@ -645,7 +645,6 @@
   // o'yin xonasi fon ovozi: bilyardda zal muhiti ("Musiqa" sozlamasi bilan),
   // shashkada sokin pianino (xona tepasidagi ♪ tugmasi bilan o'chadi, boshida yoqiq)
   const AMB_TRACKS = {
-    pool: { url: "/static/music/amb.mp3?v=1", gain: 0.16, on: () => S.music },
     shashka: { url: "/static/music/shashka.mp3?v=1", gain: 0.1, on: () => S.gMusic && S.room.status === "playing" }, // faqat o'yin ketayotganda
   };
   const Amb = (() => {
@@ -1406,7 +1405,6 @@
       <div class="list">
         <div class="li" style="flex-wrap:wrap"><span class="ico">${SET_ICO.snd}</span><span class="t grow">${T("s_effects")}</span>${sw("set-sound", S.sound)}
           <input type="range" class="vol" id="set-vol" min="0" max="100" value="${Math.round(S.vol * 100)}" ${S.sound ? "" : "disabled"}></div>
-        <div class="li"><span class="ico">${SET_ICO.music}</span><div class="grow"><div class="t">${T("s_music")}</div><div class="tiny muted">${T("s_music_d")}</div></div>${sw("set-music", S.music)}</div>
         <div class="li"><span class="ico">${SET_ICO.vibe}</span><span class="t grow">${T("s_vibe")}</span>${sw("set-vibe", S.vibe)}</div>
         <div class="li"><span class="ico">${SET_ICO.bell}</span><span class="t grow">${T("notify")}</span>${sw("set-notify", !!u.notify)}</div>
         <div class="li" style="flex-wrap:wrap"><span class="ico">${SET_ICO.lang}</span><span class="t grow">${T("s_lang")}</span>
@@ -1427,7 +1425,6 @@
     $("#set-sound").onclick = () => { S.sound = !S.sound; localStorage.setItem("sound", S.sound ? "1" : "0"); drawAccount(); Music.update(); if (S.sound) sfx("notify"); };
     $("#set-vol").oninput = (e) => { S.vol = e.target.value / 100; localStorage.setItem("vol", S.vol); if (master) master.gain.value = S.vol; };
     $("#set-vol").onchange = () => sfx("cplace");
-    $("#set-music").onclick = () => { S.music = !S.music; localStorage.setItem("music", S.music ? "1" : "0"); if (S.music && !S.sound) { S.sound = true; localStorage.setItem("sound", "1"); } drawAccount(); try { actx().resume().then(() => Music.update()); } catch (e) {} };
     $("#set-vibe").onclick = () => { S.vibe = !S.vibe; localStorage.setItem("vibe", S.vibe ? "1" : "0"); drawAccount(); haptic("medium"); };
     $("#set-notify").onclick = async (e) => {
       const on = !e.currentTarget.classList.contains("on");
