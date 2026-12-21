@@ -316,6 +316,13 @@ class Game:
         if self.clock is not None:
             self.turn_started = now if self.winner is None and self.move_count >= 2 else None
 
+    def abandon(self):
+        """Ikkala o'yinchi ham o'yindan chiqib ketdi — durang."""
+        if self.winner is None:
+            self._freeze()
+            self.winner, self.reason = "draw", "abandon"
+            self.draw_offer = None
+
     def resign(self, color: str):
         if self.winner is None:
             self._freeze()

@@ -382,3 +382,64 @@ def test_shashka_leave_settings_timeout():
             assert br.status == "finished" and br.result["timeout"] and br.result["reason"] == "timeout"
             await m.flush()
         asyncio.run(run())
+
+
+def test_shashka_both_leave_draw_and_rejoin():
+    """Ikkalasi chiqib ketsa durang; do'st xonasi 10 daqiqa saqlanadi, ikkalasi qaytsa yangi o'yin boshlanadi."""
+    import asyncio
+    import os
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        from app import config, db
+        from app import rooms as R
+        config.DB_PATH = os.path.join(d, "t.db")
+
+        async def run():
+            await db.init()
+            for uid in (1, 2):
+                await db.upsert_user(uid, f"U{uid}", "", "", "")
+            m = R.RoomManager()
+
+            async def tick():
+                await m.tick(); await asyncio.sleep(0.3)
+
+            room = await m.create({"id": 1, "first_name": "U1"}, "shashka", rules={"time": "5"})
+            await m.join(room.code, {"id": 2, "first_name": "U2"})
+            colors = {p.user_id: p.color for p in room.players}
+            room.sockets[1] = set(); room.sockets[2] = set()
+            await tick()
+            room.left_at[1] -= R.LEAVE_LIMIT + 1   # 1-o'yinchi birinchi chiqdi, 2-si ham kutmasdan chiqdi
+            room.left_at[2] -= 5
+            await tick()
+            assert room.status == "finished" and room.result["winner"] == "draw" and room.result["reason"] == "abandon"
+            # ro'yxatda "qaytish mumkin"
+            assert room in m.user_rooms(1) and room.summary(1)["rejoin"]
+            # natija ekranida ikkalasi turgan bo'lsa (hech kim chiqmagan) - yangi o'yin o'zi boshlanmaydi
+            r2 = await m.create({"id": 1, "first_name": "U1"}, "shashka", rules={"time": "5"})
+            await m.join(r2.code, {"id": 2, "first_name": "U2"})
+            r2.game.resign("w"); await m._after_move(r2, resigned="w")
+            r2.sockets[1] = {object()}; r2.sockets[2] = {object()}
+            await tick()
+            assert r2.next_code is None
+            # birinchi xona: ikkalasi chiqib ketgan (STEP_OUT dan ko'p), keyin qaytdi -> yangi o'yin, ranglar almashgan
+            await tick()
+            for uid in (1, 2):
+                room.left_at[uid] -= R.STEP_OUT + 1
+            await tick()
+            assert room.stepped_out == {1, 2} and room.next_code is None
+            room.sockets[1] = {object()}; room.sockets[2] = {object()}
+            await tick()
+            nr = m.rooms[room.next_code]
+            assert nr.status == "playing" and {p.user_id: p.color for p in nr.players} == {u: ("b" if c == "w" else "w") for u, c in colors.items()}
+            assert nr.rules == room.rules and room not in m.user_rooms(1)
+            # tashlab ketilgan tugagan do'st xonasi 10 daqiqadan keyin o'chadi
+            r2.sockets[1] = set(); r2.sockets[2] = set()
+            await tick()
+            r2.away_since -= R.FINISHED_KEEP + 5
+            await tick()
+            assert r2.code in m.rooms  # 1 daqiqa emas, 10 daqiqa saqlanadi
+            r2.away_since -= R.REJOIN_KEEP
+            await tick()
+            assert r2.code not in m.rooms
+            await m.flush()
+        asyncio.run(run())
