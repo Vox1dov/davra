@@ -4134,8 +4134,15 @@
     const showRes = r.status === "finished" && !S.dmHideResult && (!S.plResultAt || Date.now() >= S.plResultAt);
     view.innerHTML = `<div class="pool ${land ? "land" : ""}">${head}${bar}
       <div class="plwrap" id="pl-wrap"><canvas id="pl-cv"></canvas><div class="plmsg" id="pl-msg"></div>
-        ${hint && hint !== "&nbsp;" ? `<div class="plhint ${mine ? "mine" : ""}">${hint}</div>` : ""}</div>
+        ${hint && hint !== "&nbsp;" && P.hintShot !== st.shot_no + ":" + st.turn ? `<div class="plhint ${mine ? "mine" : ""}">${hint}</div>` : ""}</div>
       ${ctl}</div>${tray}${spinPop}${showRes ? poolResult(r) : ""}`;
+    // izoh nishonni to'smasin: stolga tegilgan zahoti yoki 4 soniyadan keyin yo'qoladi
+    const hintEl = view.querySelector(".plhint");
+    if (hintEl) {
+      const hideHint = () => { P.hintShot = st.shot_no + ":" + st.turn; const h = view.querySelector(".plhint"); if (h) h.remove(); };
+      view.querySelector(".pool").addEventListener("pointerdown", hideHint, { once: true });
+      clearTimeout(S.plHintT); S.plHintT = setTimeout(hideHint, 4000);
+    }
     if (r.status === "finished" && !showRes && !S.dmHideResult) setTimeout(() => { if (S.room === r) renderPool(); }, Math.max(50, S.plResultAt - Date.now()));
 
     // kanvas o'lchami
