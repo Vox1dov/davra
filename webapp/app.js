@@ -1375,7 +1375,7 @@
         await Ads.show("before_game");
         const room = await api("/rooms", { method: "POST", body });
         openRoom(room);
-      } catch (err) { toast(err.message); e.target.disabled = false; }
+      } catch (err) { toast(err.message); showErr("create: " + (err && err.message)); e.target.disabled = false; }
     };
   }
 
@@ -1602,10 +1602,24 @@
     } catch (e) { toast(e.message); }
   }
 
+  // diagnostika: kutilmagan xato bo'lsa ekranda qizil yozuv chiqadi (bosilsa yopiladi), skrinshot yuborish uchun
+  function showErr(msg) {
+    try {
+      let el = document.getElementById("errbar");
+      if (!el) {
+        el = document.createElement("div"); el.id = "errbar";
+        el.style.cssText = "position:fixed;left:8px;right:8px;top:70px;z-index:9999;background:#7a1010;color:#fff;font:12px/1.35 monospace;padding:8px 10px;border-radius:10px;word-break:break-all;box-shadow:0 4px 16px rgba(0,0,0,.5)";
+        el.onclick = () => el.remove(); document.body.appendChild(el);
+      }
+      el.textContent = String(msg).slice(0, 400); clearTimeout(el._t); el._t = setTimeout(() => el.remove(), 30000);
+    } catch (e) {}
+  }
+  window.addEventListener("error", (e) => showErr("JS: " + e.message + " (" + String(e.filename || "").split("/").pop() + ":" + e.lineno + ")"));
+  window.addEventListener("unhandledrejection", (e) => showErr("JS: " + (e.reason && e.reason.message || e.reason)));
   function openRoom(room) {
     S.room = room; S.selected = []; S.roundModal = null;
-    connectWs(room.code);
-    render();
+    try { connectWs(room.code); render(); }
+    catch (e) { showErr("openRoom: " + (e && e.message) + " | " + String((e && e.stack) || "").split("\n").slice(0, 2).join(" ; ")); throw e; }
   }
 
   function closeRoom() {
