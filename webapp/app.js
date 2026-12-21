@@ -482,7 +482,7 @@
   }
   // yozib olingan tovushlar (Kenney, CC0)
   // shashka namunalari ro'yxatda birinchi: brauzer ularni birinchi navbatda yuklaydi
-  const SAMPLE_NAMES = ["cmove", "ccap", "ccheck", "cmate", "smove2", "scap2", "sking", "swin", "slose", "smove1", "scap1", "sstart", "ssel", "bell", "win", "lose",
+  const SAMPLE_NAMES = ["pwin", "plose", "cmove", "ccap", "ccheck", "cmate", "smove2", "scap2", "sking", "swin", "slose", "smove1", "scap1", "sstart", "ssel", "bell", "win", "lose",
     "move1", "move2", "move3", "capture", "notify", "card", "slide", "take",
     "cplace1", "cplace2", "cplace3", "cslide1", "cslide2", "cshove", "cfan", "shuffle",
     "pball4", "pcue3", "prail3", "ppocket3", "pball1", "pball2", "pball3", "pcue1", "pcue2", "prail1", "prail2", "ppocket1", "ppocket2"];
@@ -4142,7 +4142,10 @@
     if (prev && prev.code === room.code && prev.status !== "finished" && room.status === "finished" && st) {
       const won = st.winner === room.seat;
       const delay = P.anim ? Math.max(0, P.anim.last.dur - (performance.now() - P.anim.t0)) + 300 : 300;
-      setTimeout(() => sfx(won ? "win" : "lose"), delay);
+      setTimeout(() => { // bilyard g'alaba/mag'lubiyat (ElevenLabs); yuklanmagan bo'lsa umumiy tovush
+        try { if (S.sound && play(actx(), won ? "pwin" : "plose", actx().currentTime + 0.005, 0.95)) return; } catch (e) {}
+        sfx(won ? "win" : "lose");
+      }, delay);
       S.plResultAt = Date.now() + delay;
       try { tg && tg.HapticFeedback && tg.HapticFeedback.notificationOccurred(won ? "success" : "error"); } catch (e) {}
     }
