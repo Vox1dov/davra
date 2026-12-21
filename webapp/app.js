@@ -482,7 +482,7 @@
   }
   // yozib olingan tovushlar (Kenney, CC0)
   // shashka namunalari ro'yxatda birinchi: brauzer ularni birinchi navbatda yuklaydi
-  const SAMPLE_NAMES = ["pwin", "plose", "cmove", "ccap", "ccheck", "cmate", "smove2", "scap2", "sking", "swin", "slose", "smove1", "scap1", "sstart", "ssel", "bell", "win", "lose",
+  const SAMPLE_NAMES = ["ktake", "kbito", "kwin", "klose", "kturn", "pwin", "plose", "cmove", "ccap", "ccheck", "cmate", "smove2", "scap2", "sking", "swin", "slose", "smove1", "scap1", "sstart", "ssel", "bell", "win", "lose",
     "move1", "move2", "move3", "capture", "notify", "card", "slide", "take",
     "cplace1", "cplace2", "cplace3", "cslide1", "cslide2", "cshove", "cfan", "shuffle",
     "pball4", "pcue3", "prail3", "ppocket3", "pball1", "pball2", "pball3", "pcue1", "pcue2", "prail1", "prail2", "ppocket1", "ppocket2"];
@@ -600,8 +600,12 @@
       if (kind === "notify" && play(a, "notify", t, 0.7)) return;
       if (kind === "cplace" && play(a, "cplace" + (1 + (moveN++ % 3)), t)) return;
       if (kind === "cdeal" && play(a, "cslide" + (1 + (moveN++ % 2)), t, 0.7)) return;
-      if (kind === "ctake" && play(a, "cshove", t)) return;
-      if (kind === "bito" && play(a, "cfan", t, 0.9)) return;
+      if (kind === "ctake" && (play(a, "ktake", t) || play(a, "cshove", t))) return;
+      if (kind === "bito" && (play(a, "kbito", t, 1.3) || play(a, "cfan", t, 0.9))) return;
+      if (kind === "kturn" && play(a, "kturn", t, 0.9)) return;
+      if ((kind === "kwin" || kind === "klose") && play(a, kind, t, 0.95)) return;
+      if (kind === "kwin") kind = "win";
+      if (kind === "klose") kind = "lose";
       if (kind === "shuffle" && play(a, "shuffle", t, 0.8)) return;
       if (kind === "cplace" || kind === "cdeal") kind = "card";
       if (kind === "ctake" || kind === "bito" || kind === "shuffle") kind = "take";
@@ -2314,7 +2318,7 @@
     }
     if (prev && prev.status !== "finished" && room.status === "finished") {
       const lost = st && st.losers.includes(st.teams[room.seat]);
-      sfx(lost ? "lose" : "win");
+      sfx(lost ? "klose" : "kwin");
       try { tg && tg.HapticFeedback && tg.HapticFeedback.notificationOccurred(lost ? "error" : "success"); } catch (e) {}
     }
     render();
@@ -2624,7 +2628,7 @@
           const dealt = Math.min(4, ps.deck_left - st.deck_left);
           for (let i = 0; i < dealt; i++) sfxAt("cdeal", delay + 520 + i * 100);
         }
-        if (st.turn === mine && ps.turn !== mine) haptic("medium");
+        if (st.turn === mine && ps.turn !== mine) { haptic("medium"); sfxAt("kturn", 450); }
       }
       // tanlangan kartalar qo'lda qolganini tekshiramiz
       const hand = new Set(st.hand);
@@ -2634,7 +2638,7 @@
     if (prev && prev.status !== "finished" && room.status === "finished" && st) {
       const won = st.durak !== room.seat;
       const draw = st.durak == null;
-      setTimeout(() => sfx(draw ? "draw" : won ? "win" : "lose"), 500);
+      setTimeout(() => sfx(draw ? "draw" : won ? "kwin" : "klose"), 500);
       try { tg && tg.HapticFeedback && tg.HapticFeedback.notificationOccurred(won ? "success" : "error"); } catch (e) {}
     }
     render();
@@ -4493,7 +4497,7 @@
     }
     if (prev && prev.status !== "finished" && room.status === "finished") {
       const won = st && st.winners.includes(room.seat);
-      sfx(won ? "win" : "lose");
+      sfx(won ? "kwin" : "klose");
       try { tg && tg.HapticFeedback && tg.HapticFeedback.notificationOccurred(won ? "success" : "error"); } catch (e) {}
     }
     render();
