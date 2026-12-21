@@ -445,7 +445,7 @@
 
   // ---------------- tovushlar (WebAudio bilan sintez) ----------------
   // Shinalar: master (boshqa o'yinlar effektlari) · shBus (shashka effektlari, yumshoq limiter) · musicBus (musiqa, alohida ovoz)
-  let audioCtx = null, master = null, noiseBuf = null, shBus = null, musicBus = null;
+  let audioCtx = null, master = null, noiseBuf = null, shBus = null, shSynth = null, musicBus = null;
   function actx() {
     if (!audioCtx) {
       audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -457,6 +457,8 @@
       const lim = audioCtx.createDynamicsCompressor();
       lim.threshold.value = -6; lim.knee.value = 4; lim.ratio.value = 20; lim.attack.value = 0.002; lim.release.value = 0.12;
       shBus.connect(lim); lim.connect(audioCtx.destination);
+      // sintez zaxira ovozlari: limiter oldidan pasaytiriladi (umumiy kompressorsiz ular balandroq chiqadi)
+      shSynth = audioCtx.createGain(); shSynth.gain.value = 0.6; shSynth.connect(shBus);
       musicBus = audioCtx.createGain(); musicBus.gain.value = S.mvol; musicBus.connect(audioCtx.destination);
       audioCtx.onstatechange = () => { dwarn("audio state", audioCtx.state); if (audioCtx.state === "running") { try { Music.update(); } catch (e) {} } };
     }
@@ -478,23 +480,31 @@
     "move1", "move2", "move3", "capture", "notify", "card", "slide", "take",
     "cplace1", "cplace2", "cplace3", "cslide1", "cslide2", "cshove", "cfan", "shuffle",
     "pball1", "pball2", "pball3", "pcue1", "pcue2", "prail1", "prail2", "ppocket1", "ppocket2"];
-  const samples = {}, sampleTry = {};
-  let samplesLoading = false;
-  function fetchSample(a, n) {
-    sampleTry[n] = (sampleTry[n] || 0) + 1;
+  // har fayl holati: "loading" | "ok" | "fail". Yuklangan fayl qayta so'ralmaydi; 3 urinishdan keyin ham
+  // yuklanmagani 30 soniyadan so'ng (keyingi ovoz chaqirilganda) yana sinab ko'riladi.
+  const samples = {}, sampleSt = {};
+  function fetchSample(a, n, attempt = 1) {
+    sampleSt[n] = { s: "loading" };
     fetch(`/static/sounds/${n}.wav?v=1`).then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.arrayBuffer(); })
       .then((buf) => new Promise((res, rej) => { const p = a.decodeAudioData(buf, res, rej); if (p && p.then) p.then(res, rej); }))
-      .then((b) => { samples[n] = b; })
-      .catch((e) => { dwarn("sample", n, e); if (sampleTry[n] < 3) setTimeout(() => fetchSample(a, n), 1500 * sampleTry[n]); });
+      .then((b) => { samples[n] = b; sampleSt[n] = { s: "ok" }; })
+      .catch((e) => {
+        dwarn("sample", n, "urinish " + attempt, e);
+        if (attempt < 3) setTimeout(() => fetchSample(a, n, attempt + 1), 1500 * attempt);
+        else sampleSt[n] = { s: "fail", at: Date.now() };
+      });
   }
   function loadSamples(a) {
-    if (samplesLoading) return;
-    samplesLoading = true;
-    SAMPLE_NAMES.forEach((n) => fetchSample(a, n));
+    const now = Date.now();
+    for (const n of SAMPLE_NAMES) {
+      const st = sampleSt[n];
+      if (!st || (st.s === "fail" && now - st.at > 30000)) fetchSample(a, n);
+    }
   }
   // shashka namunalari balandligi o'lchab tenglashtirilgan (eng baland 100 ms RMS bo'yicha)
   const SH_GAIN = { smove1: 0.69, smove2: 0.84, smove3: 0.84, scap1: 0.83, scap2: 1, scap3: 1, scapx: 0.79, sstart: 0.68, ssel: 1, bell: 0.72, win: 0.77, lose: 0.82 };
   let voices = 0; const lastAt = {};
+  let synthOut = null; // shashka zaxira ovozlari uchun vaqtincha chiqish (shSynth), aks holda master
   function play(a, name, t, gain = 1, rate = 1, bus = null) {
     const b = samples[name];
     if (!b) return false;
@@ -506,7 +516,7 @@
     }
     const src = a.createBufferSource(), g = a.createGain();
     src.buffer = b; g.gain.value = gain; src.playbackRate.value = rate;
-    src.connect(g); g.connect(bus || master); src.start(t);
+    src.connect(g); g.connect(bus || synthOut || master); src.start(t);
     voices++;
     src.onended = () => { voices--; try { src.disconnect(); g.disconnect(); } catch (e) {} };
     return true;
@@ -539,12 +549,12 @@
     const src = a.createBufferSource(); src.buffer = noise(a);
     const bp = a.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = freq; bp.Q.value = q;
     const g = a.createGain(); g.gain.setValueAtTime(gain, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-    src.connect(bp); bp.connect(g); g.connect(master); src.start(t); src.stop(t + dur + 0.02);
+    src.connect(bp); bp.connect(g); g.connect(synthOut || master); src.start(t); src.stop(t + dur + 0.02);
     if (thump) {
       const o = a.createOscillator(), g2 = a.createGain();
       o.type = "sine"; o.frequency.setValueAtTime(thump, t); o.frequency.exponentialRampToValueAtTime(thump * 0.55, t + 0.09);
       g2.gain.setValueAtTime(gain * 0.9, t); g2.gain.exponentialRampToValueAtTime(0.001, t + 0.1);
-      o.connect(g2); g2.connect(master); o.start(t); o.stop(t + 0.12);
+      o.connect(g2); g2.connect(synthOut || master); o.start(t); o.stop(t + 0.12);
     }
   }
   // qo'ng'iroqsimon ohang
@@ -554,7 +564,7 @@
       o.type = k === 1 ? type : "sine"; o.frequency.value = freq * k;
       g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + 0.012);
       g.gain.exponentialRampToValueAtTime(0.0001, t + dur / k);
-      o.connect(g); g.connect(master); o.start(t); o.stop(t + dur + 0.05);
+      o.connect(g); g.connect(synthOut || master); o.start(t); o.stop(t + dur + 0.05);
     });
   }
   function sfx(kind) {
@@ -620,13 +630,19 @@
         case "cap": ok = P(pick("scap"), 0.9); break;              // bitta urish
         case "capx": ok = P("scapx", 0.85); break;                 // ketma-ket urishning yakuni
         case "king": ok = P("bell", 0.5); P("bell", 0.16, 1.5, 0.09); break; // damka: qo'ng'iroq + yuqori jarang
-        case "start": P("sstart", 0.8); return;                    // yuklanmagan bo'lsa jim
+        case "start": ok = P("sstart", 0.8); break;               // yuklanmagan bo'lsa: uchta yumshoq "tosh terish" zarbasi
         case "win": ok = P("win", 0.85); break; // vizual bezak g'alaba ekranining o'zida
         case "lose": ok = P("lose", 0.8); break;
         case "draw": ok = P("bell", 0.38, 0.75); P("bell", 0.3, 0.89, 0.24); break; // ikki yumshoq past qo'ng'iroq
       }
-      if (!ok) sfx(SH_FALLBACK[kind]);
-    } catch (e) { dwarn("shSfx", kind, e); }
+      if (!ok) {
+        synthOut = shSynth; // zaxira ovoz ham shashka shinasi va limiteridan o'tadi
+        try {
+          if (kind === "start") [0, 0.09, 0.17].forEach((d, i) => knock(a, t + d, { freq: 1500 + i * 120, gain: 0.32, dur: 0.05, thump: 150 }));
+          else sfx(SH_FALLBACK[kind]);
+        } finally { synthOut = null; }
+      }
+    } catch (e) { synthOut = null; dwarn("shSfx", kind, e); }
   }
   // shashka xonasidagi kechiktirilgan tovush/tebranishlar: xonadan chiqilganda bekor qilinadi
   let shTimers = [];
@@ -1861,7 +1877,7 @@
       const isMe = p.color === r.you;
       const left = st ? st.board.reduce((n, row) => n + [...row].filter((ch) => ch.toLowerCase() === p.color).length, 0) : 12;
       return `<div class="player-bar sh-pbar ${turn ? "turn" : r.status === "playing" ? "idle" : ""}">${avatarHtml(p.name, p.photo_url, "", p.is_bot)}
-        <div class="grow"><div class="pname">${isMe ? T("you") : esc(p.name)}${!p.is_bot && !isMe && online.has(p.user_id) ? '<span class="dot-online"></span>' : ""}${turn ? `<span class="sh-turn">${T("sh_turn")}</span>` : ""}</div>
+        <div class="grow"><div class="pname"><span class="pn">${isMe ? T("you") : esc(p.name)}</span>${!p.is_bot && !isMe && online.has(p.user_id) ? '<span class="dot-online"></span>' : ""}${turn ? `<span class="sh-turn">${T("sh_turn")}</span>` : ""}</div>
           <div class="small muted">${st ? shCaps(st.captured[p.color], p.color === "w" ? "b" : "w") : ""}</div></div>
         <span class="sh-left"><span class="chip pc ${color}"></span><b>${left}</b></span></div>`;
     };

@@ -984,3 +984,7 @@ html:has(.pool) body::after { content: ""; position: fixed; inset: 0; z-index: -
   .vic-stats .vs b { font-size: 21px; }
   .vic-btns .btn { padding-top: 12px; padding-bottom: 12px; }
 }
+/* uzun ismlar panelni buzmasin */
+.shroom .sh-pbar .grow { min-width: 0; }
+.shroom .sh-pbar .pn { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.shroom .sh-pbar .sh-turn, .shroom .sh-pbar .dot-online { flex: none; }
