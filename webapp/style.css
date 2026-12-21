@@ -801,10 +801,10 @@ html:has(.pool) body::after { content: ""; position: fixed; inset: 0; z-index: -
 /* tanlash va majburiy urish: katak ichida yoritish (doira kesilmasin), tosh biroz ko'tariladi */
 :root[class*="pcs-"] .board .piece.can { box-shadow: none; animation: pcan 1.4s ease-in-out infinite; }
 :root[class*="pcs-"] .board .piece.sel { box-shadow: none; transform: scale(1.07) translateY(-2px); filter: drop-shadow(0 7px 5px rgba(0,0,0,.55)); }
-:root.pcs-p1 .board .piece.w, .pmini.pcs-p1 .piece.w { --pc: url("/static/checkers/p1_w.webp?v=1"); }
-:root.pcs-p1 .board .piece.b, .pmini.pcs-p1 .piece.b { --pc: url("/static/checkers/p1_b.webp?v=1"); }
-:root.pcs-p1 .board .piece.w.king { --pc: url("/static/checkers/p1_kw.webp?v=1"); }
-:root.pcs-p1 .board .piece.b.king { --pc: url("/static/checkers/p1_kb.webp?v=1"); }
+:root.pcs-p1 .board .piece.w, .pmini.pcs-p1 .piece.w { --pc: url("/static/checkers/p1_w.webp?v=3"); }
+:root.pcs-p1 .board .piece.b, .pmini.pcs-p1 .piece.b { --pc: url("/static/checkers/p1_b.webp?v=3"); }
+:root.pcs-p1 .board .piece.w.king { --pc: url("/static/checkers/p1_kw.webp?v=3"); }
+:root.pcs-p1 .board .piece.b.king { --pc: url("/static/checkers/p1_kb.webp?v=3"); }
 :root.pcs-p2 .board .piece.w, .pmini.pcs-p2 .piece.w { --pc: url("/static/checkers/p2_w.webp?v=2"); }
 :root.pcs-p2 .board .piece.b, .pmini.pcs-p2 .piece.b { --pc: url("/static/checkers/p2_b.webp?v=2"); }
 :root.pcs-p2 .board .piece.w.king { --pc: url("/static/checkers/p2_kw.webp?v=2"); }
@@ -823,7 +823,7 @@ html:has(.pool) body::after { content: ""; position: fixed; inset: 0; z-index: -
 :root.pcs-uz .board .piece.b.king { --pc: url("/static/checkers/uz_kb.webp?v=1"); }
 :root.pcs-uz { --pcw: url("/static/checkers/uz_w.webp?v=1"); --pcb: url("/static/checkers/uz_b.webp?v=1"); }
 /* tanlangan to'plam toshlari o'yinchi paneli va urilgan toshlarda ham */
-:root.pcs-p1 { --pcw: url("/static/checkers/p1_w.webp?v=1"); --pcb: url("/static/checkers/p1_b.webp?v=1"); }
+:root.pcs-p1 { --pcw: url("/static/checkers/p1_w.webp?v=3"); --pcb: url("/static/checkers/p1_b.webp?v=3"); }
 :root.pcs-p2 { --pcw: url("/static/checkers/p2_w.webp?v=2"); --pcb: url("/static/checkers/p2_b.webp?v=2"); }
 :root.pcs-p3 { --pcw: url("/static/checkers/p3_w.webp?v=1"); --pcb: url("/static/checkers/p3_b.webp?v=1"); }
 :root[class*="pcs-"] .chip.pc.w, :root[class*="pcs-"] .shcaps i.w { background: var(--pcw) center / contain no-repeat; border: 0; }

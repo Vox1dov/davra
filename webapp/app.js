@@ -1723,7 +1723,8 @@
     return `<div class="bpicks" id="set-board">${BOARDS.map((b) => `<button data-v="${b}" class="bpick ${S.boardStyle === b ? "on" : ""}"><i class="bmini bm-${b}"><b class="l"></b><b class="d"></b><b class="d"></b><b class="l"></b></i><span>${T("b_" + b)}</span></button>`).join("")}</div>`;
   }
   // tosh namunasi: rasm to'plamlarida <img> (darhol yuklanadi, bo'sh qolmaydi)
-  const pcUrl = (x, k) => `/static/checkers/${x}_${k}.webp?v=${x === "p2" ? 2 : 1}`;
+  const PC_VER = { p1: 3, p2: 2 }; // rasm yangilanganda versiya oshadi (eski kesh ishlatilmasin)
+  const pcUrl = (x, k) => `/static/checkers/${x}_${k}.webp?v=${PC_VER[x] || 1}`;
   function pcMini(x) {
     if (x === "std") return `<i class="pmini pcs-std"><span class="piece w"></span><span class="piece b"></span></i>`;
     return `<i class="pmini img"><img class="w" src="${pcUrl(x, "w")}" alt=""><img class="b" src="${pcUrl(x, "b")}" alt=""></i>`;
@@ -1745,7 +1746,7 @@
     if (shPre) return; shPre = true;
     const L = ["board/wood_l.jpg", "board/wood_d.jpg", "board/marble_l.jpg", "board/marble_d.jpg", "board/rish_l.jpg", "board/rish_d.jpg"];
     PCS.filter((x) => x !== "std").forEach((x) => ["w", "b", "kw", "kb"].forEach((k) => L.push(`checkers/${x}_${k}.webp`)));
-    L.forEach((u) => { const im = new Image(); im.src = "/static/" + u + (u.includes("p2_") ? "?v=2" : "?v=1"); shPreImgs.push(im); });
+    L.forEach((u) => { const m = u.match(/checkers\/(\w+?)_/); const im = new Image(); im.src = "/static/" + u + "?v=" + ((m && PC_VER[m[1]]) || 1); shPreImgs.push(im); });
   }
   function openShStyle(onClose) {
     const old = document.getElementById("sh-style-sheet"); if (old) old.remove();
