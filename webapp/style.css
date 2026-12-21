@@ -814,6 +814,11 @@ html:has(.pool) body::after { content: ""; position: fixed; inset: 0; z-index: -
 .pmini .piece { position: absolute; width: 26px !important; height: 26px !important; }
 .pmini .piece.w { left: 0; top: 0; } .pmini .piece.b { right: 0; bottom: 0; z-index: 2; }
 
+:root.pcs-uz .board .piece.w, .pmini.pcs-uz .piece.w { --pc: url("/static/checkers/uz_w.webp?v=1"); }
+:root.pcs-uz .board .piece.b, .pmini.pcs-uz .piece.b { --pc: url("/static/checkers/uz_b.webp?v=1"); }
+:root.pcs-uz .board .piece.w.king { --pc: url("/static/checkers/uz_kw.webp?v=1"); }
+:root.pcs-uz .board .piece.b.king { --pc: url("/static/checkers/uz_kb.webp?v=1"); }
+:root.pcs-uz { --pcw: url("/static/checkers/uz_w.webp?v=1"); --pcb: url("/static/checkers/uz_b.webp?v=1"); }
 /* tanlangan to'plam toshlari o'yinchi paneli va urilgan toshlarda ham */
 :root.pcs-p1 { --pcw: url("/static/checkers/p1_w.webp?v=1"); --pcb: url("/static/checkers/p1_b.webp?v=1"); }
 :root.pcs-p2 { --pcw: url("/static/checkers/p2_w.webp?v=2"); --pcb: url("/static/checkers/p2_b.webp?v=2"); }
@@ -826,3 +831,12 @@ html:has(.pool) body::after { content: ""; position: fixed; inset: 0; z-index: -
 .board .sq.target::after { width: 40%; height: 40%; background: radial-gradient(circle, rgba(255,230,160,.95) 0 38%, rgba(240,200,110,.55) 42% 60%, rgba(240,200,110,0) 64%); box-shadow: none; }
 .board .sq.target:has(> .piece)::after { display: none; }
 @keyframes pcan { 0%, 100% { filter: drop-shadow(0 3px 2px rgba(0,0,0,.45)) drop-shadow(0 0 0 rgba(240,200,110,0)); } 50% { filter: drop-shadow(0 3px 2px rgba(0,0,0,.45)) drop-shadow(0 0 7px rgba(240,200,110,.95)); } }
+/* shashka: doska va toshlar oynasi */
+.shstyle .card { text-align: left; padding: 22px 16px 18px; }
+.shstyle h2 { text-align: center; font-size: 21px; margin: 0 0 6px; }
+.shs-t { font-weight: 700; font-size: 13px; color: var(--muted); margin-top: 14px; }
+.shstyle .btn { width: 100%; }
+/* oyna pastda, doska ko'rinib tursin: tanlov darhol orqada ko'rinadi */
+.overlay.shstyle { background: rgba(5,6,8,.25); backdrop-filter: none; -webkit-backdrop-filter: none; align-items: flex-end; padding-bottom: calc(12px + var(--sb, 0px)); }
+.shstyle .card { box-shadow: 0 -10px 40px rgba(0,0,0,.6); }
+.shstyle h2 { font-size: 18px; }
