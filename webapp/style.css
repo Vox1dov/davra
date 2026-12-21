@@ -817,6 +817,12 @@ html:has(.pool) body::after { content: ""; position: fixed; inset: 0; z-index: -
 .pmini .piece { position: absolute; width: 26px !important; height: 26px !important; }
 .pmini .piece.w { left: 0; top: 0; } .pmini .piece.b { right: 0; bottom: 0; z-index: 2; }
 
+:root.pcs-std .board .piece.w { --pc: url("/static/checkers/std_w.webp?v=1"); }
+:root.pcs-std .board .piece.b { --pc: url("/static/checkers/std_b.webp?v=1"); }
+:root.pcs-std .board .piece.w.king { --pc: url("/static/checkers/std_kw.webp?v=1"); }
+:root.pcs-std .board .piece.b.king { --pc: url("/static/checkers/std_kb.webp?v=1"); }
+:root.pcs-std { --pcw: url("/static/checkers/std_w.webp?v=1"); --pcb: url("/static/checkers/std_b.webp?v=1"); }
+:root.pcs-std .board .piece.b { filter: drop-shadow(0 0 1.2px rgba(255,236,200,.6)) drop-shadow(0 3px 2px rgba(0,0,0,.5)); }
 :root.pcs-uz .board .piece.w, .pmini.pcs-uz .piece.w { --pc: url("/static/checkers/uz_w.webp?v=1"); }
 :root.pcs-uz .board .piece.b, .pmini.pcs-uz .piece.b { --pc: url("/static/checkers/uz_b.webp?v=1"); }
 :root.pcs-uz .board .piece.w.king { --pc: url("/static/checkers/uz_kw.webp?v=1"); }

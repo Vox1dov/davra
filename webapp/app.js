@@ -853,7 +853,7 @@
     root.classList.toggle("board-blue", ef.b === "blue");
     root.classList.toggle("board-marble", ef.b === "marble");
     root.classList.toggle("board-rishton", ef.b === "rishton");
-    PCS.forEach((x) => root.classList.toggle("pcs-" + x, ef.p === x && x !== "std"));
+    PCS.forEach((x) => root.classList.toggle("pcs-" + x, ef.p === x));
     if (tg && tg.setHeaderColor) {
       try { tg.setHeaderColor("#0a0b0d"); tg.setBackgroundColor("#0a0b0d"); tg.setBottomBarColor && tg.setBottomBarColor("#0a0b0d"); } catch (e) {}
     }
@@ -1726,7 +1726,6 @@
   const PC_VER = { p1: 3, p2: 2 }; // rasm yangilanganda versiya oshadi (eski kesh ishlatilmasin)
   const pcUrl = (x, k) => `/static/checkers/${x}_${k}.webp?v=${PC_VER[x] || 1}`;
   function pcMini(x) {
-    if (x === "std") return `<i class="pmini pcs-std"><span class="piece w"></span><span class="piece b"></span></i>`;
     return `<i class="pmini img"><img class="w" src="${pcUrl(x, "w")}" alt=""><img class="b" src="${pcUrl(x, "b")}" alt=""></i>`;
   }
   function pcsPicks() {
@@ -1745,7 +1744,7 @@
   function shPreload() {
     if (shPre) return; shPre = true;
     const L = ["board/wood_l.jpg", "board/wood_d.jpg", "board/marble_l.jpg", "board/marble_d.jpg", "board/rish_l.jpg", "board/rish_d.jpg"];
-    PCS.filter((x) => x !== "std").forEach((x) => ["w", "b", "kw", "kb"].forEach((k) => L.push(`checkers/${x}_${k}.webp`)));
+    PCS.forEach((x) => ["w", "b", "kw", "kb"].forEach((k) => L.push(`checkers/${x}_${k}.webp`)));
     L.forEach((u) => { const m = u.match(/checkers\/(\w+?)_/); const im = new Image(); im.src = "/static/" + u + "?v=" + ((m && PC_VER[m[1]]) || 1); shPreImgs.push(im); });
   }
   function openShStyle(onClose) {
@@ -2109,7 +2108,7 @@
   // natijadagi tosh belgisi: foydalanuvchi tanlagan to'plamdagi haqiqiy tosh rasmi
   function shPieceIco(color) {
     const p = shEff().p;
-    return p && p !== "std" ? `<img class="vs-pc" src="${pcUrl(p, color)}" alt="">` : `<span class="vs-pc piece ${color}"></span>`;
+    return p ? `<img class="vs-pc" src="${pcUrl(p, color)}" alt="">` : `<span class="vs-pc piece ${color}"></span>`;
   }
   const ICO_SWORDS = `<svg class="vs-sw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="m13 19 6-6"/><path d="m16 16 4 4"/><path d="m19 21 2-2"/><path d="M9.5 6.5 14 2h3v3l-4.5 4.5"/><path d="m5 13 6 6"/><path d="m3 19 2 2"/><path d="m5 21-2-2"/><path d="m8 16-4 4"/></svg>`;
   // toj va dafna gulchambari (SVG, barglar yoy bo'ylab)
