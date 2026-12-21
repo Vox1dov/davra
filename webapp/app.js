@@ -482,7 +482,7 @@
   }
   // yozib olingan tovushlar (Kenney, CC0)
   // shashka namunalari ro'yxatda birinchi: brauzer ularni birinchi navbatda yuklaydi
-  const SAMPLE_NAMES = ["smove2", "scap2", "sking", "swin", "slose", "smove1", "scap1", "sstart", "ssel", "bell", "win", "lose",
+  const SAMPLE_NAMES = ["cmove", "ccap", "ccheck", "cmate", "smove2", "scap2", "sking", "swin", "slose", "smove1", "scap1", "sstart", "ssel", "bell", "win", "lose",
     "move1", "move2", "move3", "capture", "notify", "card", "slide", "take",
     "cplace1", "cplace2", "cplace3", "cslide1", "cslide2", "cshove", "cfan", "shuffle",
     "pball4", "pcue3", "prail3", "ppocket3", "pball1", "pball2", "pball3", "pcue1", "pcue2", "prail1", "prail2", "ppocket1", "ppocket2"];
@@ -579,6 +579,11 @@
     try {
       const a = actx(), t = a.currentTime + 0.01;
       const mv = () => "move" + (1 + (moveN++ % 3));
+      if (kind.startsWith("c_")) { // shaxmat tovushlari (ElevenLabs); yuklanmagan bo'lsa eski tovushlarga qaytadi
+        const nm = { c_move: "cmove", c_cap: "ccap", c_check: "ccheck", c_mate: "cmate" }[kind];
+        if (nm && play(a, nm, t)) return;
+        kind = { c_move: "move", c_cap: "capture", c_check: "check", c_mate: "check" }[kind] || "move";
+      }
       if (kind === "move" && play(a, mv(), t)) return;
       if (kind === "capture" && play(a, "capture", t)) return;
       // shashka tovushlari alohida: shSfx() (pastda)
@@ -4742,11 +4747,11 @@
         const pieces = (b) => b.replace(/\./g, "").length;
         const capture = pieces(st.boards[st.boards.length - 1]) < pieces(st.boards[st.boards.length - 2]);
         if (S.cDragged !== last && S.cMine !== last) S.cAnim = last; // o'z yurishim allaqachon ko'rsatilgan
-        if (S.cMine === last && /[+#]/.test(san)) sfx("check");
+        if (S.cMine === last && /[+#]/.test(san)) sfx(/#/.test(san) ? "c_mate" : "c_check");
         if (S.cMine !== last) {
-          if (/[+#]/.test(san)) { sfx("check"); haptic("heavy"); }
-          else if (capture) { sfx("capture"); haptic("medium"); }
-          else { sfx("move"); haptic(); }
+          if (/[+#]/.test(san)) { sfx(/#/.test(san) ? "c_mate" : "c_check"); haptic("heavy"); }
+          else if (capture) { sfx("c_cap"); haptic("medium"); }
+          else { sfx("c_move"); haptic(); }
         }
       }
       S.cDragged = null; S.cMine = null;
@@ -4756,7 +4761,7 @@
     if (prev && prev.status !== "finished" && room.status === "finished") {
       S.cHideResult = false;
       const won = st && st.winner === room.you;
-      setTimeout(() => sfx(st.winner === "draw" ? "draw" : won ? "win" : "lose"), 250);
+      setTimeout(() => sfx(st.winner === "draw" ? "draw" : won ? "win" : "lose"), st.reason === "mate" ? 1700 : 250);
       try { tg && tg.HapticFeedback && tg.HapticFeedback.notificationOccurred(won ? "success" : st.winner === "draw" ? "warning" : "error"); } catch (e) {}
     }
     if (firstOpen) S.cHideResult = false;
@@ -4772,7 +4777,7 @@
     S.cMine = uci;
     if (S.cDragged !== uci) S.cAnim = uci; // bosib yurilganda bir marta silliq siljiydi
     S.cSel = null; S.promo = null;
-    sfx(capture ? "capture" : "move"); haptic();
+    sfx(capture ? "c_cap" : "c_move"); haptic();
     renderChess();
   }
 
