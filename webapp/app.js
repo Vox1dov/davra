@@ -2363,6 +2363,61 @@
     haptic("medium");
   }
 
+  // ---------------- karta animatsiyalari (bura, 108) ----------------
+  function fxFly(el, from, o = {}) {
+    if (!el || !from || !el.animate) return;
+    const r = el.getBoundingClientRect();
+    const dx = from.x - (r.left + r.width / 2), dy = from.y - (r.top + r.height / 2);
+    el.animate([
+      { transform: `translate(${dx}px, ${dy}px) rotate(${o.rot ?? -14}deg) scale(${o.s ?? 0.55})`, opacity: 0, offset: 0 },
+      { opacity: 1, offset: 0.18 },
+      { transform: `translate(${-dx * 0.04}px, ${-dy * 0.04 - 4}px) rotate(1.5deg) scale(1.04)`, offset: 0.82 },
+      { transform: "none", opacity: 1 },
+    ], { duration: o.d ?? 480, delay: o.delay ?? 0, easing: "cubic-bezier(.22,.8,.25,1)", fill: "backwards" });
+  }
+  function fxCenter(el, fb) {
+    if (!el) return fb;
+    const r = el.getBoundingClientRect();
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+  }
+  function fxCards(r, game) {
+    try {
+      if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const st = r.state; if (!st) return;
+      let F = S.fx;
+      if (!F || F.code !== r.code) F = S.fx = { code: r.code, hand: null, table: null, pile: null };
+      const deckEl = view.querySelector(".felt .deck, .felt .deck-box, .felt .pc.back");
+      const deckP = fxCenter(deckEl, { x: 60, y: 300 });
+      const handEl = view.querySelector(".hand");
+      const mineP = fxCenter(handEl, { x: innerWidth / 2, y: innerHeight - 100 });
+      const seatP = (seat) => (seat === r.seat ? mineP : fxCenter(view.querySelector(`.opp[data-seat="${seat}"]`), { x: innerWidth / 2, y: 160 }));
+      // qo'lga tushgan yangi kartalar kolodadan uchib keladi
+      const hs = [...view.querySelectorAll(".hand [data-card]")];
+      const names = new Set(hs.map((e) => e.dataset.card));
+      const fresh = hs.filter((e) => !F.hand || !F.hand.has(e.dataset.card));
+      fresh.forEach((e, i) => fxFly(e, deckP, { delay: i * 90, rot: -20, s: 0.5, d: 520 }));
+      if (fresh.length >= 2 && S.sound) for (let i = 0; i < Math.min(fresh.length, 6); i++) sfxAt("cdeal", i * 90);
+      F.hand = names;
+      if (game === "bura") {
+        const sigs = new Set();
+        view.querySelectorAll(".play[data-seat]").forEach((pl) => {
+          const seat = +pl.dataset.seat, cs = [...pl.querySelectorAll(".pc")];
+          const sig = seat + ":" + cs.map((c) => c.textContent).join(",");
+          sigs.add(sig);
+          if (F.table && !F.table.has(sig)) cs.forEach((c, i) => fxFly(c, seatP(seat), { delay: i * 110, rot: seat === r.seat ? 10 : -12 }));
+        });
+        F.table = sigs;
+      } else if (game === "k108") {
+        const top = st.top, pc = view.querySelector(".pile .pc");
+        if (F.pile != null && F.pile !== top && pc) {
+          const ev = st.last_event;
+          fxFly(pc, ev && ev.type === "play" ? seatP(ev.seat) : deckP, { rot: ev && ev.seat === r.seat ? 8 : -12, d: 460 });
+        }
+        F.pile = top;
+      }
+    } catch (e) { /* animatsiya xato bersa o'yin to'xtamasin */ }
+  }
+
   function renderBura() {
     const r = S.room;
     const st = r.state;
@@ -2421,7 +2476,7 @@
       const p = seatPlayer(r, seat) || {};
       const turn = r.status === "playing" && st.turn === seat;
       const partner = teamMode && st.teams[seat] === st.teams[me];
-      return `<div class="opp ${turn ? "turn" : ""} ${partner ? "partner" : ""}">
+      return `<div class="opp ${turn ? "turn" : ""} ${partner ? "partner" : ""}" data-seat="${seat}">
         ${avatarHtml(p.name, p.photo_url, "", p.is_bot)}
         <div class="opp-name">${esc(p.name || "?")}${!p.is_bot && online.has(p.user_id) ? '<span class="dot-online"></span>' : ""}</div>
         <div class="opp-cards">${Array.from({ length: st.hand_counts[seat] }, () => cardHtml("XX", "xs")).join("")}</div>
@@ -2434,7 +2489,7 @@
       // yopiq tashlangan ("past") kartalar stol chetidagi alohida uyumga tushadi; raqibga orqa tomoni ko'rinadi
       const fresh = S.buraMc !== st.move_count; S.buraMc = st.move_count;
       const upPl = st.table.filter((pl) => pl.beat), downPl = st.table.filter((pl) => !pl.beat);
-      tableHtml = upPl.map((pl) => `<div class="play"><div class="play-who small">${esc(seatName(r, pl.seat))}</div>
+      tableHtml = upPl.map((pl) => `<div class="play" data-seat="${pl.seat}"><div class="play-who small">${esc(seatName(r, pl.seat))}</div>
         <div class="play-cards big">${pl.cards.map((c) => cardHtml(c, "")).join("")}</div></div>`).join("");
       if (downPl.length) tableHtml += `<div class="down-pile ${fresh ? "slide" : ""}" style="--dx:${downPl[0].seat === me ? "-70px" : "70px"}">${downPl.map((pl) => `<div class="dp-grp"><div class="play-who small">${esc(seatName(r, pl.seat))} · ${T("act_down").toLowerCase()}</div><div class="dp-cards">${pl.cards.map((c, i) => cardHtml(c, "dp", `style="--rot:${(i - (pl.cards.length - 1) / 2) * 9}deg"`)).join("")}</div></div>`).join("")}</div>`;
     } else if (st.last_trick) {
@@ -2492,6 +2547,7 @@
 
     $("#back").onclick = goBack;
     $("#share") && ($("#share").onclick = shareRoom);
+    fxCards(r, "bura");
     view.querySelectorAll("[data-card]").forEach((el) => (el.onclick = () => {
       if (!myTurn || st.phase === "offer") return;
       const c = el.dataset.card;
@@ -4534,7 +4590,7 @@
       const p = seatPlayer(r, seat) || {};
       const turn = r.status === "playing" && st.turn === seat;
       const out = !st.alive[seat] || !st.in_round[seat];
-      return `<div class="opp ${turn ? "turn" : ""} ${out ? "out" : ""}">
+      return `<div class="opp ${turn ? "turn" : ""} ${out ? "out" : ""}" data-seat="${seat}">
         ${avatarHtml(p.name, p.photo_url, "", p.is_bot)}
         <div class="opp-name">${esc(p.name || "?")}${!p.is_bot && online.has(p.user_id) ? '<span class="dot-online"></span>' : ""}</div>
         <div class="opp-cards">${Array.from({ length: Math.min(st.hand_counts[seat], 8) }, () => cardHtml("XX", "xs")).join("")}</div>
@@ -4607,6 +4663,7 @@
     };
     $("#back").onclick = goBack;
     $("#share") && ($("#share").onclick = shareRoom);
+    fxCards(r, "k108");
     view.querySelectorAll("[data-card]").forEach((el) => (el.onclick = () => {
       const c = el.dataset.card;
       if (!playable.has(c)) { if (myTurn) haptic("rigid"); return; }
