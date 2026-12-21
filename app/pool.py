@@ -1,4 +1,4 @@
-"""8 Ball Pool: qoidalar, navbat, foullar, g'olib va botlar.
+"""Bilyard (Rus bilyardi - Amerikanka va 8 Ball): qoidalar, navbat, foullar, g'olib va botlar.
 
 Fizika app/pool_physics.py da. O'yinchi faqat zarba parametrlarini yuboradi
 (yo'nalish, kuch, aylanish, kerak bo'lsa oq shar joyi va 8-shar uchun cho'ntak);
@@ -16,6 +16,7 @@ FORMATS = {"1v1": 2}
 SOLIDS = frozenset(range(1, 8))
 STRIPES = frozenset(range(9, 16))
 GROUPS = {"solid": SOLIDS, "stripe": STRIPES}
+RUS_WIN = 8        # Rus bilyardi (Amerikanka): 8 ta shar tushirgan yutadi
 ANIM_SLACK = 1.0   # klient animatsiyasi tugashidan oldin kelgan zarba rad etiladi (soniya)
 
 
@@ -25,7 +26,10 @@ CUES = ("classic", "blackgold", "silver", "maple", "carbon", "uz")  # kiy ko'rin
 
 def clean_rules(rules: dict | None) -> dict:
     rules = rules or {}
-    out = {"call8": rules.get("call8", True) is not False}
+    # kind: "rus" - Rus bilyardi (Amerikanka), "eight" - 8 Ball. Yangi xonalar uchun standart - Rus bilyardi.
+    kind = rules.get("kind", "rus")
+    kind = kind if kind in ("rus", "eight") else "rus"
+    out = {"kind": kind, "call8": kind == "eight" and rules.get("call8", True) is not False}
     if rules.get("table") in TABLES:
         out["table"] = rules["table"]
     return out
@@ -54,6 +58,18 @@ def _num(v, lo, hi) -> float:
 
 
 class Game:
+    # eski saqlangan o'yinlar (kind yo'q) 8 Ball bo'lib qoladi
+    scores: list | None = None
+    potted_by: list | None = None
+
+    @property
+    def rus(self) -> bool:
+        return self.rules.get("kind") == "rus"
+
+    @property
+    def table(self):
+        return P.TABLE_RUS if self.rus else P.TABLE_8
+
     def __init__(self, fmt: str = "1v1", rules: dict | None = None, seed: int | None = None):
         self.n = 2
         self.rules = clean_rules(rules)
@@ -68,6 +84,8 @@ class Game:
         self.move_count = 0
         self.shot_no = 0
         self.fouls = [0, 0]
+        self.scores = [0, 0]                  # Rus bilyardi: tushirilgan sharlar soni
+        self.potted_by: list[list[int]] = [[], []]
         self.started = int(time.time() * 1000)
         self.anim_until = 0.0
         self.last: dict | None = None
@@ -75,7 +93,7 @@ class Game:
         self._rerack()
 
     def _rerack(self):
-        self.balls = P.rack(self.rng)
+        self.balls = P.rack_rus(self.rng) if self.rus else P.rack(self.rng)
         self.is_break = True
         self.ball_in_hand = True
         self.kitchen = True
@@ -83,6 +101,8 @@ class Game:
     # ---------- yordamchilar ----------
     def target_group(self, seat: int) -> set[int]:
         """Shu o'yinchi birinchi tegishi kerak bo'lgan sharlar."""
+        if self.rus:
+            return {b for b in self.balls if b != 0}
         g = self.groups[seat]
         if g is None:
             return {b for b in self.balls if b not in (0, 8)}
@@ -90,6 +110,8 @@ class Game:
         return left or {8}
 
     def on_eight(self, seat: int) -> bool:
+        if self.rus:
+            return False
         return self.groups[seat] is not None and self.target_group(seat) == {8}
 
     def remaining(self, seat: int) -> list[int]:
@@ -127,14 +149,14 @@ class Game:
                 cx, cy = (_num(v, -1, 5) for v in params["cue"][:2])
             except (TypeError, IndexError):
                 raise ValueError("Oq shar joyi noto'g'ri")
-            if not P.place_ok(balls, cx, cy, self.kitchen):
+            if not P.place_ok(balls, cx, cy, self.kitchen, self.table):
                 raise ValueError("Oq sharni bu yerga qo'yib bo'lmaydi")
             balls[0] = (cx, cy)
         elif 0 not in balls:
             raise ValueError("Oq sharni stolga qo'ying")
         pocket = params.get("pocket")
         pocket = int(pocket) if isinstance(pocket, (int, float)) and 0 <= int(pocket) < 6 else None
-        sim = P.simulate(balls, (ax, ay), power, spin)
+        sim = P.simulate(balls, (ax, ay), power, spin, self.table)
         self._resolve(seat, balls, sim, pocket, power)
         self.last["aim"] = [round(ax, 4), round(ay, 4)]  # raqib ekranida kiy zarbasini ko'rsatish uchun
         cs = clean_cue(params.get("cs"))
@@ -165,7 +187,7 @@ class Game:
     def _free_spot(self) -> tuple[float, float]:
         x, y = P.HEAD
         for k in range(200):
-            if P.place_ok(self.balls, x, y, False):
+            if P.place_ok(self.balls, x, y, False, self.table):
                 return (x, y)
             x = P.HEAD[0] - 0.06 * (k % 5) + 0.03
             y = P.W / 2 + (k // 5 - 4) * 0.06
@@ -184,6 +206,10 @@ class Game:
             foul = "scratch"
         elif first is None:
             foul = "no_hit"
+        elif self.rus:
+            # Rus bilyardi: istalgan sharga urish mumkin; shar tushmasa, birortasi bortga tegishi kerak
+            if not was_break and not [b for b in potted if b != 0] and not sim.rail_after_hit:
+                foul = "no_rail"
         elif not was_break and first not in mine_before:
             foul = "wrong_first"
         elif not was_break and not [b for b in potted if b != 0] and not sim.rail_after_hit:
@@ -198,7 +224,18 @@ class Game:
         assigned = None
         cont = False
 
-        if 8 in potted:
+        if self.rus:
+            # Amerikanka: istalgan shar istalgan cho'ntakka; 8 ta shar tushirgan yutadi.
+            # Foul bilan tushgan sharlar ham hisoblanadi, lekin navbat raqibga o'tadi (oq shar qo'lda).
+            obj = [b for b in potted if b != 0]
+            self.scores[seat] += len(obj)
+            self.potted_by[seat].extend(obj)
+            if self.scores[seat] >= RUS_WIN:
+                result = "win"
+                self.reason = "rus8"
+            elif not foul:
+                cont = bool(obj)
+        elif 8 in potted:
             if was_break:
                 result = "rerack"
             else:
@@ -209,7 +246,7 @@ class Game:
                     result = "lose"
                     self.reason = ("eight_foul" if foul else "eight_early" if not was_on_eight
                                    else "eight_pocket")
-        if result is None:
+        if result is None and not self.rus:
             obj = [b for b in potted if b not in (0, 8)]
             if not foul:
                 if self.groups[seat] is None and not was_break and obj:
@@ -236,7 +273,7 @@ class Game:
             self.fouls[seat] += 1
 
         if result == "win":
-            self._end(seat, "eight")
+            self._end(seat, "rus8" if self.rus else "eight")
         elif result == "lose":
             self._end(1 - seat, self.reason)
         elif result == "rerack":
@@ -282,6 +319,8 @@ class Game:
             "is_break": self.is_break,
             "on_eight": [self.on_eight(0), self.on_eight(1)],
             "targets": sorted(self.target_group(self.turn)),
+            "scores": self.scores or [0, 0],
+            "potted_by": self.potted_by or [[], []],
             "shot_no": self.shot_no,
             "move_count": self.move_count,
             "fouls": self.fouls,
@@ -293,8 +332,8 @@ class Game:
             "resigned": self.resigned,
             "started": self.started,
             "rules": self.rules,
-            "table": {"L": P.L, "W": P.W, "R": P.R, "pockets": P.POCKET_AIM, "head_x": P.HEAD_X,
-                      "corner": P.CORNER_CUT, "side": P.SIDE_HALF},
+            "table": {"L": P.L, "W": P.W, "R": P.R, "pockets": self.table.POCKET_AIM, "head_x": P.HEAD_X,
+                      "corner": self.table.CORNER_CUT, "side": self.table.SIDE_HALF},
         }
 
 
@@ -334,14 +373,15 @@ def _power_for(dist_cue: float, dist_obj: float, cut_cos: float) -> float:
     return min(max(p, 0.12), 0.95)
 
 
-def _candidates(balls, targets, cue):
+def _candidates(balls, targets, cue, table=None):
+    table = table or P.TABLE_8
     out = []
     cx, cy = cue
     for b in targets:
         if b not in balls:
             continue
         bx, by = balls[b]
-        for k, (px, py) in enumerate(P.POCKET_AIM):
+        for k, (px, py) in enumerate(table.POCKET_AIM):
             ux, uy = px - bx, py - by
             d_obj = math.hypot(ux, uy)
             if d_obj < 1e-6:
@@ -376,13 +416,13 @@ def _cue_spot(game: Game, balls, cand_targets) -> tuple[float, float]:
         if b not in balls:
             continue
         bx, by = balls[b]
-        for k, (px, py) in enumerate(P.POCKET_AIM):
+        for k, (px, py) in enumerate(game.table.POCKET_AIM):
             ux, uy = px - bx, py - by
             d = math.hypot(ux, uy)
             ux, uy = ux / d, uy / d
             for back in (0.22, 0.32, 0.45, 0.16):
                 x, y = bx - ux * (P.D + back), by - uy * (P.D + back)
-                if not P.place_ok(balls, x, y, game.kitchen):
+                if not P.place_ok(balls, x, y, game.kitchen, game.table):
                     continue
                 if not _clear_path(balls, x, y, bx - ux * P.D, by - uy * P.D, {0, b}):
                     continue
@@ -419,7 +459,7 @@ def _evaluate(game: Game, seat: int, params: dict) -> float:
         # keyingi zarba imkoniyati
         cue = g.balls.get(0)
         if cue:
-            nxt = _candidates(g.balls, g.target_group(seat), cue)
+            nxt = _candidates(g.balls, g.target_group(seat), cue, g.table)
             score += 6 if nxt else -4
             if nxt:
                 score -= nxt[0]["diff"]
@@ -427,9 +467,11 @@ def _evaluate(game: Game, seat: int, params: dict) -> float:
         score -= 5
         cue = g.balls.get(0)
         if cue:
-            opp = _candidates(g.balls, g.target_group(1 - seat), cue)
+            opp = _candidates(g.balls, g.target_group(1 - seat), cue, g.table)
             score -= 8 if opp else -6
-    if mine:
+    if game.rus:
+        score += 4 * (g.scores[seat] - game.scores[seat])
+    elif mine:
         score += 2 * (len(game.remaining(seat)) - len(g.remaining(seat)))
         score -= 1.5 * (len(game.remaining(1 - seat)) - len(g.remaining(1 - seat)))
     return score
@@ -444,7 +486,7 @@ def bot_action(game: Game, seat: int, level: str = "medium") -> tuple:
     if game.ball_in_hand:
         if game.is_break:
             cue = (P.HEAD[0] - 0.05, P.W / 2 + rng.uniform(-0.15, 0.15))
-            if not P.place_ok(balls, *cue, True):
+            if not P.place_ok(balls, *cue, True, game.table):
                 cue = P.HEAD
         else:
             cue = _cue_spot(game, balls, targets)
@@ -459,7 +501,7 @@ def bot_action(game: Game, seat: int, level: str = "medium") -> tuple:
         params.update(ax=ax / ln, ay=ay / ln, power=0.92 + rng.uniform(0, 0.08))
         return ("shot", params)
 
-    cands = _candidates(balls, targets, cue)
+    cands = _candidates(balls, targets, cue, game.table)
     noise = BOT_NOISE[level]
     sims, budget = BOT_SIMS[level], BOT_TIME[level]
     chosen = None
@@ -491,10 +533,10 @@ def bot_action(game: Game, seat: int, level: str = "medium") -> tuple:
         ax, ay = balls[b][0] - cue[0], balls[b][1] - cue[1]
         ln = math.hypot(ax, ay) or 1
         chosen = {"ax": ax / ln, "ay": ay / ln, "power": min(0.75, 0.25 + ln * 0.25), "spin": 0.0, "pocket": None}
-        if 8 in targets:
+        if 8 in targets and not game.rus:
             # 8-shar uchun eng yaqin cho'ntakni e'lon qilamiz
             bx, by = balls.get(8, cue)
-            chosen["pocket"] = min(range(6), key=lambda k: math.dist(P.POCKET_AIM[k], (bx, by)))
+            chosen["pocket"] = min(range(6), key=lambda k: math.dist(game.table.POCKET_AIM[k], (bx, by)))
     # inson kabi xato
     ang = math.atan2(chosen["ay"], chosen["ax"]) + math.radians(rng.gauss(0, noise))
     chosen["ax"], chosen["ay"] = math.cos(ang), math.sin(ang)

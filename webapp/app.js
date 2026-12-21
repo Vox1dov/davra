@@ -94,7 +94,8 @@
       dm_fish: "Baliq: yo'l yopildi, kam ochko yutdi", dm_domino_by: "{name} toshlarini tugatdi", dm_win: "G'alaba! 🎉", dm_lose: "Mag'lubiyat", dm_draw_res: "Durang",
       dm_share: "Natijani ulashish", dm_look: "Taxtani ko'rish", dm_exit_q: "O'yindan chiqasizmi? Siz (va jamoangiz) mag'lub hisoblanasiz.",
       dm_share_win: "DAVRA'da {g} o'yinida {a}:{b} hisobida yutdim! 🏆 Sen ham kuchingni sinab ko'r:", dm_share_lose: "DAVRA'da {g} o'ynadim, hisob {a}:{b}. Qasos olishga yordam ber:", dm_share_draw: "DAVRA'da {g}: {a}:{b} durang! Sen ham qo'shil:",
-      g_pool: "Bilyard", g_pool_d: "8 Ball Pool: 15 ta shar, solid va striped. O'z guruhingizni tushirib, oxirida 8-sharni tushirgan yutadi.", gs_pool: "8 Ball · 1 ga 1",
+      g_pool: "Bilyard", g_pool_d: "Rus bilyardi (Amerikanka): 15 ta shar, istalgan sharni istalgan cho'ntakka tushiring. 8 ta shar tushirgan yutadi.", gs_pool: "Rus bilyardi · 1 ga 1",
+      pl_rus_rules: "Amerikanka: istalgan shar istalgan cho'ntakka. 8 ta shar tushirgan yutadi. Foul bo'lsa, raqib oq sharni xohlagan joyga qo'yadi.", pl_r_rus8_you: "8 ta shar tushirdingiz", pl_r_rus8_opp: "Raqib 8 ta shar tushirdi",
       pl_call8: "8-shar uchun cho'ntak e'lon qilinsin", pl_call8_d: "8-shar e'lon qilinmagan cho'ntakka tushsa — mag'lubiyat.",
       pl_rerack: "8-shar break'da tushdi — sharlar qayta teriladi", pl_foul_scratch: "Foul: oq shar tushdi", pl_foul_no_hit: "Foul: hech bir sharga tegilmadi",
       pl_foul_wrong_first: "Foul: avval o'z sharingizga tegish kerak", pl_foul_no_rail: "Foul: zarbadan keyin hech bir shar bortga tegmadi", pl_foul_timeout: "Foul: vaqt tugadi",
@@ -109,7 +110,7 @@
       pl_r_eight_foul_you: "8-shar foul bilan tushdi", pl_r_eight_foul_opp: "Raqib 8-sharni foul bilan tushirdi",
       pl_r_eight_pocket_you: "8-shar e'lon qilinmagan cho'ntakka tushdi", pl_r_eight_pocket_opp: "Raqibning 8-shari boshqa cho'ntakka tushdi",
       pl_potted_lbl: "tushirilgan sharlar", pl_shots: "{n} zarba", pl_look: "Stolni ko'rish",
-      pl_share_win: "DAVRA'da bilyard (8 Ball Pool) o'ynab yutdim! 🎱🏆 Sen ham kuchingni sinab ko'r:", pl_share_lose: "DAVRA'da bilyard (8 Ball Pool) o'ynadim 🎱 Qasos olishga yordam ber:",
+      pl_share_win: "DAVRA'da Rus bilyardi o'ynab yutdim! 🎱🏆 Sen ham kuchingni sinab ko'r:", pl_share_lose: "DAVRA'da Rus bilyardi o'ynadim 🎱 Qasos olishga yordam ber:",
       leave_q: "O'yindan chiqib, xonani yopasizmi? Sizga mag'lubiyat yoziladi.", leave_q_bot: "Bot bilan o'yinni yopasizmi? O'yin mag'lubiyat bilan tugaydi.",
       week: "Hafta", lb_all_games: "Hammasi", lb_wl: "{w} G · {l} M · {p}%",
       g_durak: "Durak", g_durak_d: "Oddiy durak: 2–6 kishi, har kim o'zi uchun. Oxirida kartasi qolgan durak bo'ladi.",
@@ -254,7 +255,8 @@
       dm_fish: "Рыба: ходов нет, победили меньшие очки", dm_domino_by: "{name} выложил все кости", dm_win: "Победа! 🎉", dm_lose: "Поражение", dm_draw_res: "Ничья",
       dm_share: "Поделиться результатом", dm_look: "Посмотреть стол", dm_exit_q: "Выйти из игры? Вам (и команде) засчитается поражение.",
       dm_share_win: "Выиграл в {g} в DAVRA со счётом {a}:{b}! 🏆 Попробуй и ты:", dm_share_lose: "Сыграл в {g} в DAVRA, счёт {a}:{b}. Помоги отыграться:", dm_share_draw: "{g} в DAVRA: ничья {a}:{b}! Присоединяйся:",
-      g_pool: "Бильярд", g_pool_d: "8 Ball Pool: 15 шаров, сплошные и полосатые. Забей свою группу и последним — шар 8.", gs_pool: "8 Ball · 1 на 1",
+      g_pool: "Бильярд", g_pool_d: "Русский бильярд (Американка): 15 шаров, любой шар в любую лузу. Кто забил 8 шаров — выиграл.", gs_pool: "Русский бильярд · 1 на 1",
+      pl_rus_rules: "Американка: любой шар в любую лузу. Кто забил 8 шаров — выиграл. После фола соперник ставит биток куда угодно.", pl_r_rus8_you: "Вы забили 8 шаров", pl_r_rus8_opp: "Соперник забил 8 шаров",
       pl_call8: "Заказывать лузу для шара 8", pl_call8_d: "Если 8 упадёт не в заказанную лузу — поражение.",
       pl_rerack: "Шар 8 упал на разбое — расстановка заново", pl_foul_scratch: "Фол: биток в лузе", pl_foul_no_hit: "Фол: ни один шар не задет",
       pl_foul_wrong_first: "Фол: сначала нужно задеть свой шар", pl_foul_no_rail: "Фол: после удара ни один шар не коснулся борта", pl_foul_timeout: "Фол: время вышло",
@@ -269,7 +271,7 @@
       pl_r_eight_foul_you: "Шар 8 забит с фолом", pl_r_eight_foul_opp: "Соперник забил шар 8 с фолом",
       pl_r_eight_pocket_you: "Шар 8 упал не в заказанную лузу", pl_r_eight_pocket_opp: "Шар 8 соперника упал не в ту лузу",
       pl_potted_lbl: "забитые шары", pl_shots: "{n} ударов", pl_look: "Посмотреть стол",
-      pl_share_win: "Выиграл в бильярд (8 Ball Pool) в DAVRA! 🎱🏆 Попробуй и ты:", pl_share_lose: "Сыграл в бильярд (8 Ball Pool) в DAVRA 🎱 Помоги отыграться:",
+      pl_share_win: "Выиграл в бильярд в DAVRA! 🎱🏆 Попробуй и ты:", pl_share_lose: "Сыграл в бильярд (8 Ball Pool) в DAVRA 🎱 Помоги отыграться:",
       leave_q: "Выйти из игры и закрыть комнату? Вам засчитается поражение.", leave_q_bot: "Закрыть игру с ботом? Игра закончится поражением.",
       week: "Неделя", lb_all_games: "Все", lb_wl: "{w} П · {l} Пр · {p}%",
       g_durak: "Дурак", g_durak_d: "Обычный дурак: 2–6 игроков, каждый сам за себя. Кто остался с картами — дурак.",
@@ -385,7 +387,7 @@
       shashka: { time: "10" },
       durak: { perevod: false },
       domino: { variant: "draw", target: 0 },
-      pool: { call8: true },
+      pool: { kind: "rus", call8: false },
     },
     seenRound: null,
     lbPeriod: "today",
@@ -1257,7 +1259,7 @@
         </div>` : ""}
       ${isPl ? `
         <h2>${T("rules")}</h2>
-        <div class="card rules-card">${sw("call8", "pl_call8", "pl_call8_d")}</div>` : ""}
+        <div class="card rules-card"><div class="hint" style="margin:0">${T("pl_rus_rules")}</div></div>` : ""}
       ${isDm ? `
         <h2>${T("rules")}</h2>
         <div class="card rules-card">
@@ -3271,6 +3273,7 @@
       S.pl = { code: r.code, ax: 1, ay: 0, power: 0, spin: 0, cue: null, pocket: null, pocketManual: false,
         seen: null, anim: null, phase: {}, opp: null, msg: null, waiting: false, aimFor: null, dirty: true, lastAimSent: 0 };
     }
+    S.pl.rus = !!(r.state && r.state.rules && r.state.rules.kind === "rus"); // Rus bilyardi: hamma shar oq, raqamli
     return S.pl;
   }
   const plTable = (st) => st.table;
@@ -3482,8 +3485,10 @@
     // ---------- cho'ntaklar: oltin qoplama, chuqur teshik ----------
     const pk = [[-0.02, -0.02, 0.062], [t.L / 2, -0.036, 0.056], [t.L + 0.02, -0.02, 0.062], [-0.02, t.W + 0.02, 0.062], [t.L / 2, t.W + 0.036, 0.056], [t.L + 0.02, t.W + 0.02, 0.062]];
     pk.forEach(([a, b, r]) => {
-      const [px, py] = P(a, b), R = r * s, Rc = R * 1.3;
-      const side = Math.abs(a - t.L / 2) < 0.01, cap = PL_TEX[side ? "capS" : "capC"];
+      const sideP = Math.abs(a - t.L / 2) < 0.01;
+      // cho'ntak kengligi stolga qarab (Rus bilyardida tor): 8 Ball stoli = 1
+      const [px, py] = P(a, b), R = r * s * (sideP ? t.side / 0.066 : t.corner / 0.088), Rc = R * 1.3;
+      const side = sideP, cap = PL_TEX[side ? "capS" : "capC"];
       if (cap) { // oltin qopqoq rasmi: faqat yog'och ustida, teshigi cho'ntakka mos
         const cf = PL_CAP[side ? "capS" : "capC"];
         let ox = Math.abs(px - W / 2) < 2 ? 0 : Math.sign(px - W / 2), oy = Math.abs(py - H / 2) < 2 ? 0 : Math.sign(py - H / 2);
@@ -3565,10 +3570,10 @@
     g.fillStyle = gr; g.fillRect(0, 0, size, size);
     return (PB_SH[size] = c);
   }
-  function pbRender(spr, n, m, lx, ly, lz) {
+  function pbRender(spr, n, m, lx, ly, lz, rus) {
     const S = spr.width, g = spr.getContext("2d");
     const img = spr._img || (spr._img = g.createImageData(S, S)), d = img.data;
-    const base = pbRgb(n), white = [246, 243, 234], stripe = n > 8, tex = n > 0 ? pbNumTex(n) : null;
+    const base = rus && n > 0 ? [238, 233, 218] : pbRgb(n), white = [246, 243, 234], stripe = !rus && n > 8, tex = n > 0 ? pbNumTex(n) : null;
     // yarim vektor (yaltirash uchun), ko'ruvchi (0,0,1)
     let hx = lx, hy = ly, hz = lz + 1; const hl = Math.hypot(hx, hy, hz); hx /= hl; hy /= hl; hz /= hl;
     const R = S / 2;
@@ -3582,7 +3587,7 @@
         const qx = m[0] * u + m[3] * v + m[6] * nz, qy = m[1] * u + m[4] * v + m[7] * nz, qz = m[2] * u + m[5] * v + m[8] * nz;
         let col = stripe ? (Math.abs(qy) < 0.56 ? base : white) : base;
         if (tex && Math.abs(qz) > 0.83) { // raqam doirasi (ikki tomonda), kattaroq — raqam o'qiladi
-          col = white;
+          col = rus ? [250, 247, 238] : white;
           const tx = ((qz > 0 ? qx : -qx) / 0.56 + 1) * 24, ty = (qy / 0.56 + 1) * 24;
           const ti = (ty | 0) * 48 + (tx | 0);
           if (tx >= 0 && ty >= 0 && tx < 48 && ty < 48 && tex[ti] > 0) {
@@ -3614,7 +3619,8 @@
     const ll = Math.hypot(lx, ly, lz); lx /= ll; ly /= ll; lz /= ll;
     let sp = P.spr[n];
     if (!sp || sp.width !== S) { sp = P.spr[n] = document.createElement("canvas"); sp.width = sp.height = S; moved = true; }
-    if (moved || !sp._ok) { pbRender(sp, n, m, lx, ly, lz); sp._ok = true; }
+    if (sp._rus !== !!P.rus) { sp._rus = !!P.rus; sp._ok = false; }
+    if (moved || !sp._ok) { pbRender(sp, n, m, lx, ly, lz, !!P.rus); sp._ok = true; }
     // soya: chiroqdan teskari tomonga
     const shs = pbShadow(64);
     x.drawImage(shs, px - lx * r * 0.45 - r * 1.15, py - ly * r * 0.45 - r * 1.0 + r * 0.25, r * 2.3, r * 2.3);
@@ -4068,6 +4074,10 @@
 
   // ---- ekran ----
   function plGroupHtml(st, seat) {
+    if (st.rules && st.rules.kind === "rus") {
+      const sc = (st.scores || [0, 0])[seat];
+      return `<div class="plgrp">${Array.from({ length: 8 }, (_, i) => `<i class="pbm rus ${i < sc ? "" : "gone"}"></i>`).join("")}<b class="plsc">${sc}/8</b></div>`;
+    }
     const g = st.groups[seat];
     if (!g) return `<div class="plgrp open">${T("pl_open")}</div>`;
     const nums = g === "solid" ? [1, 2, 3, 4, 5, 6, 7] : [9, 10, 11, 12, 13, 14, 15];
@@ -4321,11 +4331,12 @@
     if (st.reason === "resign") {
       const iRes = st.resigned === r.seat;
       why = iRes ? (res.timeout ? T("t_timeout_you") : T("you_resigned")) : (res.timeout ? T("t_timeout_opp") : T("opp_resigned"));
-    } else if (st.reason === "eight") why = T(won ? "pl_r_eight_you" : "pl_r_eight_opp");
+    } else if (st.reason === "rus8") why = T(won ? "pl_r_rus8_you" : "pl_r_rus8_opp");
+    else if (st.reason === "eight") why = T(won ? "pl_r_eight_you" : "pl_r_eight_opp");
     else why = T(`pl_r_${st.reason}_${won ? "opp" : "you"}`);
     const mine = (res.players || []).find((p) => p.user_id && S.me && p.user_id === S.me.id);
     const delta = mine && !r.vs_bot && mine.rating_delta ? T("rating_delta", { d: (mine.rating_delta > 0 ? "+" : "") + mine.rating_delta }) : "";
-    const pot = (seat) => { const g = st.groups[seat]; if (!g) return 0; const nums = g === "solid" ? [1, 2, 3, 4, 5, 6, 7] : [9, 10, 11, 12, 13, 14, 15]; return nums.filter((n) => !st.balls[String(n)]).length; };
+    const pot = (seat) => { if (st.rules && st.rules.kind === "rus") return (st.scores || [0, 0])[seat]; const g = st.groups[seat]; if (!g) return 0; const nums = g === "solid" ? [1, 2, 3, 4, 5, 6, 7] : [9, 10, 11, 12, 13, 14, 15]; return nums.filter((n) => !st.balls[String(n)]).length; };
     return `<div class="overlay"><div class="card"><div class="emoji">${won ? "🏆" : "😔"}</div><h2>${won ? T("dm_win") : T("dm_lose")}</h2>
       <div class="muted">${why}</div>
       <div class="num" style="font-size:28px;font-weight:800;margin-top:8px">${pot(r.seat)} : ${pot(1 - r.seat)}</div>
