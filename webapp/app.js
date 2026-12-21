@@ -42,7 +42,7 @@
       cancel: "Bekor qilish", play_bot: "🤖 Bot bilan o'ynash", opp_found: "RAQIB TOPILDI", starting: "O'yin boshlanmoqda",
       with_you: "Siz", vs_friends: "Do'st bilan yoki bot bilan",
       s_effects: "Ovoz effektlari", s_music: "Fon musiqasi", s_music_d: "Menyuda yengil musiqa, o'yin paytida o'chadi", s_vibe: "Vibratsiya",
-      s_board: "Taxta rangi", s_pcs: "Shashka toshlari", pc_std: "Oddiy", pc_p1: "Klassik", pc_p2: "Marmar", pc_p3: "Oltin", s_lang: "Til", wins: "G'alaba", draws: "Durang", losses: "Mag'lubiyat", history: "O'yinlar tarixi",
+      s_board: "Taxta rangi", s_pcs: "Shashka toshlari", sh_style: "Doska va toshlar", pc_std: "Oddiy", pc_p1: "Klassik", pc_p2: "Marmar", pc_p3: "Oltin", s_lang: "Til", wins: "G'alaba", draws: "Durang", losses: "Mag'lubiyat", history: "O'yinlar tarixi",
       net_lost: "Internet uzildi. Qayta ulanmoqda…", net_retry: "Qayta ulanish", net_back: "Aloqa tiklandi", net_offline: "Internet yo'q. Ulanishni tekshiring",
       load_err: "Ulanib bo'lmadi. Internetni tekshirib, ilovani qayta oching.",
       tagline: "Online telegram o'yinlari", hero_sub: "Do'stlar bilan qiziqarli o'yinlar. Pul yo'q, faqat o'yin va kulgi.",
@@ -202,7 +202,7 @@
       cancel: "Отмена", play_bot: "🤖 Играть с ботом", opp_found: "СОПЕРНИК НАЙДЕН", starting: "Игра начинается",
       with_you: "Вы", vs_friends: "С другом или с ботом",
       s_effects: "Звуковые эффекты", s_music: "Фоновая музыка", s_music_d: "Лёгкая музыка в меню, в игре выключается", s_vibe: "Вибрация",
-      s_board: "Цвет доски", s_pcs: "Шашки", pc_std: "Обычные", pc_p1: "Классика", pc_p2: "Мрамор", pc_p3: "Золото", s_lang: "Язык", wins: "Победы", draws: "Ничьи", losses: "Поражения", history: "История игр",
+      s_board: "Цвет доски", s_pcs: "Шашки", sh_style: "Доска и шашки", pc_std: "Обычные", pc_p1: "Классика", pc_p2: "Мрамор", pc_p3: "Золото", s_lang: "Язык", wins: "Победы", draws: "Ничьи", losses: "Поражения", history: "История игр",
       net_lost: "Нет связи. Переподключаемся…", net_retry: "Повторить", net_back: "Связь восстановлена", net_offline: "Нет интернета. Проверьте подключение",
       load_err: "Не удалось подключиться. Проверьте интернет и откройте приложение заново.",
       tagline: "Онлайн-игры в Telegram", hero_sub: "Интересные игры с друзьями. Без денег, только игра и веселье.",
@@ -1405,9 +1405,9 @@
         <div class="li" style="flex-wrap:wrap"><span class="ico">${SET_ICO.lang}</span><span class="t grow">${T("s_lang")}</span>
           <div class="seg" id="set-lang"><button data-v="uz" class="${S.lang === "uz" ? "on" : ""}">O'zbekcha</button><button data-v="ru" class="${S.lang === "ru" ? "on" : ""}">Русский</button></div></div>
         <div class="li" style="flex-wrap:wrap"><span class="ico">${SET_ICO.board}</span><span class="t grow">${T("s_board")}</span>
-          <div class="bpicks" id="set-board">${["green", "wood", "marble", "rishton", "blue"].map((b) => `<button data-v="${b}" class="bpick ${S.boardStyle === b ? "on" : ""}"><i class="bmini bm-${b}"><b class="l"></b><b class="d"></b><b class="d"></b><b class="l"></b></i><span>${T("b_" + b)}</span></button>`).join("")}</div></div>
+          ${boardPicks()}</div>
         <div class="li" style="flex-wrap:wrap"><span class="ico">${SET_ICO.board}</span><span class="t grow">${T("s_pcs")}</span>
-          <div class="bpicks" id="set-pcs">${PCS.map((x) => `<button data-v="${x}" class="bpick ${S.pcStyle === x ? "on" : ""}"><i class="pmini pcs-${x}"><span class="piece w"></span><span class="piece b"></span></i><span>${T("pc_" + x)}</span></button>`).join("")}</div></div>
+          ${pcsPicks()}</div>
         ${S.botUsername ? `<div class="li" data-act id="write-admin" style="cursor:pointer"><span class="ico">${SET_ICO.msg}</span><span class="t grow">${T("write_admin")}</span>${ICON.chev}</div>` : ""}
       </div>`;
 
@@ -1416,8 +1416,7 @@
       api("/me/settings", { method: "POST", body: { lang: S.lang } }).catch(() => {});
       applyTheme(); drawAccount();
     }));
-    view.querySelectorAll("#set-pcs button").forEach((b) => (b.onclick = () => { S.pcStyle = b.dataset.v; localStorage.setItem("pcs", S.pcStyle); applyTheme(); drawAccount(); haptic(); }));
-    view.querySelectorAll("#set-board button").forEach((b) => (b.onclick = () => { S.boardStyle = b.dataset.v; localStorage.setItem("board", S.boardStyle); applyTheme(); drawAccount(); }));
+    bindPicks(view, drawAccount);
     $("#set-sound").onclick = () => { S.sound = !S.sound; localStorage.setItem("sound", S.sound ? "1" : "0"); drawAccount(); Music.update(); if (S.sound) sfx("notify"); };
     $("#set-vol").oninput = (e) => { S.vol = e.target.value / 100; localStorage.setItem("vol", S.vol); if (master) master.gain.value = S.vol; };
     $("#set-vol").onchange = () => sfx("cplace");
@@ -1554,6 +1553,38 @@
     render();
   }
 
+  // doska va tosh tanlash (Sozlamalarda va shashka xonasidagi 🎨 oynasida bir xil)
+  const BOARDS = ["marble", "wood", "rishton", "green", "blue"];
+  function boardPicks() {
+    return `<div class="bpicks" id="set-board">${BOARDS.map((b) => `<button data-v="${b}" class="bpick ${S.boardStyle === b ? "on" : ""}"><i class="bmini bm-${b}"><b class="l"></b><b class="d"></b><b class="d"></b><b class="l"></b></i><span>${T("b_" + b)}</span></button>`).join("")}</div>`;
+  }
+  function pcsPicks() {
+    return `<div class="bpicks" id="set-pcs">${PCS.map((x) => `<button data-v="${x}" class="bpick ${S.pcStyle === x ? "on" : ""}"><i class="pmini pcs-${x}"><span class="piece w"></span><span class="piece b"></span></i><span>${T("pc_" + x)}</span></button>`).join("")}</div>`;
+  }
+  function bindPicks(root, after) {
+    const mark = () => {
+      root.querySelectorAll("#set-board button").forEach((x) => x.classList.toggle("on", x.dataset.v === S.boardStyle));
+      root.querySelectorAll("#set-pcs button").forEach((x) => x.classList.toggle("on", x.dataset.v === S.pcStyle));
+    };
+    root.querySelectorAll("#set-board button").forEach((b) => (b.onclick = () => { S.boardStyle = b.dataset.v; localStorage.setItem("board", S.boardStyle); applyTheme(); mark(); haptic(); after && after(); }));
+    root.querySelectorAll("#set-pcs button").forEach((b) => (b.onclick = () => { S.pcStyle = b.dataset.v; localStorage.setItem("pcs", S.pcStyle); applyTheme(); mark(); haptic(); after && after(); }));
+  }
+  function openShStyle() {
+    const old = document.getElementById("sh-style-sheet"); if (old) old.remove();
+    const el = document.createElement("div");
+    el.className = "overlay shstyle"; el.id = "sh-style-sheet";
+    el.innerHTML = `<div class="card"><h2>${T("sh_style")}</h2>
+      <div class="shs-t">${T("s_board")}</div>${boardPicks()}
+      <div class="shs-t">${T("s_pcs")}</div>${pcsPicks()}
+      <button class="btn" id="shs-done" style="margin-top:18px">${T("ready")}</button></div>`;
+    document.body.appendChild(el);
+    bindPicks(el);
+    const close = () => el.remove();
+    el.querySelector("#shs-done").onclick = close;
+    el.onclick = (e) => { if (e.target === el) close(); };
+    haptic();
+  }
+
   // urilgan toshlar: kichik toshlar qatori
   function shCaps(n, color) {
     if (!n) return T("captured", { n: 0 });
@@ -1681,7 +1712,7 @@
     const head = `<div class="room-top"><button class="icon-btn" id="back">‹</button>
       <div class="grow"><div class="title">${T("g_shashka")}${r.vs_bot ? ` <span class="muted small">· ${T("vs_bot_short")}</span>` : ""}</div>
         <div class="small muted">${r.code}</div></div>
-      ${!r.vs_bot && r.status !== "finished" ? `<button class="icon-btn" id="share">📨</button>` : ""}${musBtn()}${soundBtn()}</div>`;
+      ${!r.vs_bot && r.status !== "finished" ? `<button class="icon-btn" id="share">📨</button>` : ""}<button class="icon-btn" id="sh-style" aria-label="style">${SET_ICO.board}</button>${musBtn()}${soundBtn()}</div>`;
 
     if (r.status === "waiting") {
       view.innerHTML = head + `<div class="card waiting-box">
@@ -1767,6 +1798,7 @@
 
     $("#back").onclick = goBack;
     $("#share") && ($("#share").onclick = shareRoom);
+    $("#sh-style") && ($("#sh-style").onclick = openShStyle);
     $("#board").onclick = (e) => {
       const sq = e.target.closest(".sq");
       if (sq) onSquareTap(+sq.dataset.r, +sq.dataset.c);
