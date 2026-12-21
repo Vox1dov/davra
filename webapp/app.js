@@ -2375,6 +2375,46 @@
       { transform: "none", opacity: 1 },
     ], { duration: o.d ?? 480, delay: o.delay ?? 0, easing: "cubic-bezier(.22,.8,.25,1)", fill: "backwards" });
   }
+  // 3D: orqa tomoni bilan uchib kelib, aylanib yuzini ochadi
+  function fxFlip(el, from, o = {}) {
+    if (!el || !from || !el.animate) return;
+    const r = el.getBoundingClientRect();
+    if (!r.width) return;
+    const dx = from.x - (r.left + r.width / 2), dy = from.y - (r.top + r.height / 2);
+    const d = o.d ?? 640, delay = o.delay ?? 0, half = d * 0.55;
+    const P = "perspective(700px)";
+    const back = document.createElement("span");
+    back.className = "pc back fxclone";
+    back.style.cssText = `position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;--w:${r.width}px;margin:0;z-index:60;pointer-events:none;`;
+    document.body.appendChild(back);
+    const a = back.animate([
+      { transform: `${P} translate(${dx}px, ${dy}px) rotate(-14deg) scale(.55) rotateY(0deg)`, opacity: 0, offset: 0 },
+      { opacity: 1, offset: 0.14 },
+      { transform: `${P} translate(${dx * 0.25}px, ${dy * 0.25 - 14}px) rotate(3deg) scale(1.12) rotateY(0deg)`, offset: 0.62 },
+      { transform: `${P} translate(0px, 0px) rotate(0deg) scale(1.04) rotateY(90deg)`, opacity: 1 },
+    ], { duration: half, delay, easing: "cubic-bezier(.22,.8,.25,1)", fill: "both" });
+    a.onfinish = a.oncancel = () => back.remove();
+    el.style.visibility = "hidden";
+    setTimeout(() => {
+      el.style.visibility = "";
+      el.animate([{ rotate: "y -90deg", scale: "1.04" }, { rotate: "y 0deg", scale: "1" }], { duration: d - half, easing: "cubic-bezier(.2,.9,.3,1.25)" });
+    }, delay + half - 8);
+  }
+  // 3D: qo'ldagi kartalar yelpig'ich shaklida
+  function fxFan(hand) {
+    if (!hand) return;
+    const cs = [...hand.querySelectorAll(".pc")], n = cs.length;
+    if (n < 2 || n > 9) { hand.classList.remove("fan"); cs.forEach((c) => { c.style.removeProperty("--r"); c.style.removeProperty("--y"); }); return; }
+    hand.classList.add("fan");
+    const w = cs[0].getBoundingClientRect().width || 62, avail = Math.max(200, hand.clientWidth - 8);
+    hand.style.setProperty("--ov", Math.max(10, (w * n - avail) / (n - 1)) + "px");
+    const spread = Math.min(7, 44 / (n - 1));
+    cs.forEach((c, i) => {
+      const t = i - (n - 1) / 2;
+      c.style.setProperty("--r", (t * spread).toFixed(1) + "deg");
+      c.style.setProperty("--y", (Math.abs(t) * Math.abs(t) * 1.6).toFixed(1) + "px");
+    });
+  }
   function fxCenter(el, fb) {
     if (!el) return fb;
     const r = el.getBoundingClientRect();
@@ -2395,7 +2435,8 @@
       const hs = [...view.querySelectorAll(".hand [data-card]")];
       const names = new Set(hs.map((e) => e.dataset.card));
       const fresh = hs.filter((e) => !F.hand || !F.hand.has(e.dataset.card));
-      fresh.forEach((e, i) => fxFly(e, deckP, { delay: i * 90, rot: -20, s: 0.5, d: 520 }));
+      fxFan(handEl);
+      fresh.forEach((e, i) => fxFlip(e, deckP, { delay: i * 100, d: 680 }));
       if (fresh.length >= 2 && S.sound) for (let i = 0; i < Math.min(fresh.length, 6); i++) sfxAt("cdeal", i * 90);
       F.hand = names;
       if (game === "bura") {
@@ -2404,14 +2445,15 @@
           const seat = +pl.dataset.seat, cs = [...pl.querySelectorAll(".pc")];
           const sig = seat + ":" + cs.map((c) => c.textContent).join(",");
           sigs.add(sig);
-          if (F.table && !F.table.has(sig)) cs.forEach((c, i) => fxFly(c, seatP(seat), { delay: i * 110, rot: seat === r.seat ? 10 : -12 }));
+          if (F.table && !F.table.has(sig)) cs.forEach((c, i) => (seat === r.seat ? fxFly(c, seatP(seat), { delay: i * 110, rot: 10 }) : fxFlip(c, seatP(seat), { delay: i * 120 })));
         });
         F.table = sigs;
       } else if (game === "k108") {
         const top = st.top, pc = view.querySelector(".pile .pc");
         if (F.pile != null && F.pile !== top && pc) {
           const ev = st.last_event;
-          fxFly(pc, ev && ev.type === "play" ? seatP(ev.seat) : deckP, { rot: ev && ev.seat === r.seat ? 8 : -12, d: 460 });
+          if (ev && ev.type === "play" && ev.seat !== r.seat) fxFlip(pc, seatP(ev.seat), { d: 620 });
+          else fxFly(pc, ev && ev.type === "play" ? seatP(ev.seat) : deckP, { rot: 8, d: 460 });
         }
         F.pile = top;
       }

@@ -1110,3 +1110,15 @@ html:has(.pool) body::after { content: ""; position: fixed; inset: 0; z-index: -
 .cpmini > span:first-child { background: #6b4226; } .cpmini > span:last-child { background: #e8cf9f; }
 .cpmini img { width: 24px; height: 24px; }
 #set-board .bpick, #set-cpcs .bpick { font-size: 10px; letter-spacing: -.1px; }
+
+/* ---------- 3D: stol perspektivasi, yelpig'ich, ag'darilish ---------- */
+.felt { perspective: 820px; perspective-origin: 50% 8%; }
+.felt .table-area, .felt .pile, .felt .deck-box { transform: rotateX(18deg); transform-origin: 50% 100%; transform-style: preserve-3d; }
+.felt .pc { box-shadow: 0 1px 0 rgba(255,255,255,.7) inset, 0 6px 12px rgba(60,40,10,.38); }
+.hand { perspective: 700px; }
+.hand.fan { flex-wrap: nowrap; padding-top: 26px; padding-bottom: 10px; }
+.hand.fan .pc { margin-left: calc(-1 * var(--ov, 0px)); transform-origin: 50% 130%; transform: translateY(var(--y, 0px)) rotate(var(--r, 0deg)); }
+.hand.fan .pc:first-child { margin-left: 0; }
+.hand.fan .pc.sel { transform: translateY(-22px) rotate(0deg) scale(1.08); z-index: 5; box-shadow: 0 0 0 2px #e9b04c, 0 14px 22px rgba(0,0,0,.4); }
+.hand.fan .pc:active { transform: translateY(-12px) rotate(0deg) scale(1.05); z-index: 4; }
+.fxclone { transform-style: preserve-3d; backface-visibility: hidden; }
