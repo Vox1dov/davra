@@ -1,2 +1,3 @@
-felt.jpg, rail.jpg: OpenAI gpt-image-2 yordamida DAVRA uchun yaratilgan (2026-12), qayta ishlangan.
-Qolganlari: oldingi manbalar.
+felt*.jpg, rail*.jpg, cue_*.png: OpenAI gpt-image-2 yordamida DAVRA uchun yaratilgan (2026-12), qayta ishlangan
+(choksiz qilingan, qirqilgan, fon olib tashlangan).
+cue.png, cap_*.png, room.jpg: oldingi manbalar.

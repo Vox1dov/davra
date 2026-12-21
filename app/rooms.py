@@ -473,6 +473,9 @@ class RoomManager:
         try:
             msg = {"type": "aim", "seat": me.seat, "ax": round(float(data.get("ax", 0)), 4),
                    "ay": round(float(data.get("ay", 0)), 4), "power": round(min(max(float(data.get("power", 0)), 0), 1), 3)}
+            cs = pool.clean_cue(data.get("cs"))
+            if cs:
+                msg["cs"] = cs
             cue = data.get("cue")
             if isinstance(cue, list) and len(cue) >= 2:
                 msg["cue"] = [round(float(cue[0]), 4), round(float(cue[1]), 4)]
@@ -1088,16 +1091,18 @@ class RoomManager:
         await self.broadcast(room)
 
     async def shashka_settings(self, code: str, user_id: int, rules: dict) -> None:
-        """Xona egasi keyingi o'yin uchun vaqt, doska va toshlarni o'zgartiradi (o'yin tugagach)."""
+        """Xona egasi keyingi o'yin uchun sozlamalarni o'zgartiradi (o'yin tugagach):
+        shashka — vaqt, doska, toshlar; bilyard — stol."""
         room = self.get(code)
         async with room.lock:
-            if room.game_type != "shashka" or room.owner_id != user_id:
+            if room.game_type not in ("shashka", "pool") or room.owner_id != user_id:
                 raise RoomError("Sozlamalarni faqat xona egasi o'zgartiradi")
             if room.status == "playing":
                 raise RoomError("O'yin paytida sozlamalarni o'zgartirib bo'lmaydi")
             if room.next_code or room.rematch:
                 raise RoomError("Revansh so'ralgan: sozlamalar o'zgarmaydi")
-            room.rules = checkers.clean_rules({**room.rules, **(rules or {})})
+            mod = checkers if room.game_type == "shashka" else pool
+            room.rules = mod.clean_rules({**room.rules, **(rules or {})})
             self.mark(room)
         await self.broadcast(room)
 
