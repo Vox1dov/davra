@@ -1226,6 +1226,7 @@
     const isPl = c.game === "pool";
     const isCard = isBura || isK || isD || isDm || isPl;
     const isSh = c.game === "shashka"; // shashka: ixcham ekran, tushuntirish matnlarisiz
+    const compact = isSh || isPl; // bilyard ham shashka kabi ixcham
     const fmts = FORMATS[c.game].concat(["bot"]);
     const curFmt = c.vs_bot ? "bot" : c.fmt;
     const rl = S.rulesBy[c.game] || {};
@@ -1290,17 +1291,17 @@
     const rulesBlock = !isCard ? "" : `
       <div class="card rules-sum">
         <div class="grow"><div class="rt">${T(changed ? "rules_changed" : "rules_std", { n: changed })}</div>
-          <div class="hint" style="margin-top:2px">${T(changed ? "rules_changed_d" : "rules_std_d")}</div></div>
+          ${compact ? "" : `<div class="hint" style="margin-top:2px">${T(changed ? "rules_changed_d" : "rules_std_d")}</div>`}</div>
         <button class="btn secondary small" id="rules-toggle">${open ? T("rules_hide") : "⚙️ " + T("rules_setup")}</button>
       </div>
       ${open ? advanced + (changed ? `<button class="btn secondary small" id="rules-reset" style="margin-top:10px">↺ ${T("rules_reset")}</button>` : "") : ""}`;
-    view.classList.toggle("cr-compact", isSh);
+    view.classList.toggle("cr-compact", compact);
     view.innerHTML = `
       <div class="row"><button class="icon-btn" id="back">‹</button><h1 class="grow" style="margin:0">${T("g_" + c.game)}</h1></div>
-      ${isSh ? "" : `<p class="muted">${T("g_" + c.game + "_d")}</p>`}
+      ${compact ? "" : `<p class="muted">${T("g_" + c.game + "_d")}</p>`}
       <div class="field"><div class="label">${T("format")}</div>
         <div class="seg" id="seg-format">
-          ${fmts.map((f) => `<button data-v="${f}" class="${curFmt === f ? "on" : ""}">${f === "bot" ? T("with_bot") : isSh ? "👥 " + T("with_friend") : T(isCard ? "f_" + f : "one_v_one")}</button>`).join("")}
+          ${fmts.map((f) => `<button data-v="${f}" class="${curFmt === f ? "on" : ""}">${f === "bot" ? T("with_bot") : compact ? "👥 " + T("with_friend") : T(isCard ? "f_" + f : "one_v_one")}</button>`).join("")}
         </div></div>
       ${c.vs_bot ? `
         <div class="field"><div class="label">${T("level")}</div>
@@ -1312,7 +1313,7 @@
             <button data-v="private" class="${c.visibility === "private" ? "on" : ""}">${T("private")}</button>
             <button data-v="open" class="${c.visibility === "open" ? "on" : ""}">${T("open")}</button>
           </div>
-          ${isSh ? "" : `<div class="hint">${T(c.visibility === "open" ? "open_hint" : "private_hint")}</div>`}</div>`}
+          ${compact ? "" : `<div class="hint">${T(c.visibility === "open" ? "open_hint" : "private_hint")}</div>`}</div>`}
       ${c.game === "chess" ? `
         <div class="field"><div class="label">${T("c_color")}</div>
           <div class="seg c-colors" data-sel="color">${["w", "random", "b"].map((v) => `<button data-v="${v}" class="${rl.color === v ? "on" : ""}">
@@ -1330,12 +1331,8 @@
             <span class="grow">${T("b_" + S.boardStyle)} · ${T("pc_" + S.pcStyle)}</span><span class="shs-ch">${T("change")}</span></button></div>` : ""}
       ${c.game === "pool" ? `
         <div class="field"><div class="label">${T("pl_style")}</div>
-          <button class="plbig" id="pl-style-c">
-            <span class="plbig-row">
-              <span class="plbig-it">${plTableMini(S.plTablePref)}<small>${T("pl_table")}</small><b>${T("t_" + S.plTablePref)}</b></span>
-              <span class="plbig-it">${plCueMini(S.plCue)}<small>${T("pl_cue")}</small><b>${T("cue_" + S.plCue)}</b></span>
-            </span>
-            <span class="plbig-btn">✎ ${T("change")}</span></button></div>` : ""}
+          <button class="shs-pick" id="pl-style-c">${plTableMini(S.plTablePref)}${plCueMini(S.plCue)}
+            <span class="grow">${T("t_" + S.plTablePref)} · ${T("cue_" + S.plCue)}</span><span class="shs-ch">${T("change")}</span></button></div>` : ""}
       ${rulesBlock}
       <div style="height:22px"></div>
       <button class="btn" id="create-btn">${T("create")}</button>`;
