@@ -1345,7 +1345,7 @@
       ${rulesBlock}
       <div style="height:22px"></div>
       <button class="btn" id="create-btn">${T("create")}</button>`;
-    if (c.game === "chess") { bindPicks(view); bindChessPcs(view); }
+    if (c.game === "chess") { bindPicks(view); bindChessPcs(view); chPreload(S.cPcs); }
     $("#pl-style-c") && ($("#pl-style-c").onclick = () => openPlStyle(null, () => renderCreate()));
     $("#sh-style-c") && ($("#sh-style-c").onclick = () => openShStyle(() => renderCreate()));
     if (c.game === "shashka") setTimeout(shPreload, 600);
@@ -1618,7 +1618,7 @@
   window.addEventListener("unhandledrejection", (e) => showErr("JS: " + (e.reason && e.reason.message || e.reason)));
   function openRoom(room) {
     S.room = room; S.selected = []; S.roundModal = null;
-    try { connectWs(room.code); render(); }
+    try { if (room.game === "chess") chPreload(S.cPcs); connectWs(room.code); render(); }
     catch (e) { showErr("openRoom: " + (e && e.message) + " | " + String((e && e.stack) || "").split("\n").slice(0, 2).join(" ; ")); throw e; }
   }
 
@@ -4668,13 +4668,19 @@
   const CH_PCS = ["cburnett", "fantasy", "celtic", "spatial", "chessnut", "rhosgfx"];
   const chPcSrc = (set, col, t) => `/static/pieces/${set === "cburnett" ? "" : set + "/"}${col}${t}.svg`;
   const chPc = (col, t) => chPcSrc(S.cPcs, col, t);
+  // dona rasmlarini oldindan yuklab qo'yish: o'yin ochilganda yarim-bo'sh taxta ko'rinmasin
+  const chPre = {};
+  function chPreload(set) {
+    if (chPre[set]) return; chPre[set] = [];
+    for (const c of ["w", "b"]) for (const t of "KQRBNP") { const im = new Image(); im.src = chPcSrc(set, c, t); chPre[set].push(im); }
+  }
   const pieceImg = (p) => chPc(isWhite(p) ? "w" : "b", p.toUpperCase());
   function chPcsPicks() {
     return `<div class="bpicks" id="set-cpcs">${CH_PCS.map((x) => `<button data-v="${x}" class="bpick ${S.cPcs === x ? "on" : ""}"><i class="cpmini"><span><img src="${chPcSrc(x, "w", "N")}" alt=""></span><span><img src="${chPcSrc(x, "b", "N")}" alt=""></span></i><span>${T("cp_" + x)}</span></button>`).join("")}</div>`;
   }
   function bindChessPcs(root) {
     root.querySelectorAll("#set-cpcs button").forEach((b) => (b.onclick = () => {
-      S.cPcs = b.dataset.v; localStorage.setItem("cpcs", S.cPcs);
+      S.cPcs = b.dataset.v; localStorage.setItem("cpcs", S.cPcs); chPreload(S.cPcs);
       root.querySelectorAll("#set-cpcs button").forEach((x) => x.classList.toggle("on", x.dataset.v === S.cPcs));
       haptic();
     }));
@@ -4948,6 +4954,12 @@
       const a = S.cAnim; S.cAnim = null;
       try { chessMoveFx(a, S.cPending ? st.boards[total] : ply > 0 ? st.boards[ply - 1] : null); } catch (e) { dwarn("chessFx", e); }
     }
+    // yuklanmay qolgan dona rasmlari bo'lsa, bir marta qayta so'raladi
+    setTimeout(() => {
+      view.querySelectorAll("#cboard .pz").forEach((im) => {
+        if (im.complete && im.naturalWidth === 0 && !im.dataset.retry) { im.dataset.retry = "1"; im.src = im.getAttribute("src").split("?")[0] + "?r=" + Date.now(); }
+      });
+    }, 1800);
     if (mateSq >= 0 && S.cMateFx !== r.code) { S.cMateFx = r.code; try { chessMateFx(mateSq); } catch (e) { dwarn("mateFx", e); } }
 
     // soat
