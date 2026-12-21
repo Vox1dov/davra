@@ -484,9 +484,10 @@
   // har fayl holati: "loading" | "ok" | "fail". Yuklangan fayl qayta so'ralmaydi; 3 urinishdan keyin ham
   // yuklanmagani 30 soniyadan so'ng (keyingi ovoz chaqirilganda) yana sinab ko'riladi.
   const samples = {}, sampleSt = {};
+  const SND_VER = { ssel: 2 }; // almashtirilgan ovozlar keshdan yangilanishi uchun
   function fetchSample(a, n, attempt = 1) {
     sampleSt[n] = { s: "loading" };
-    fetch(`/static/sounds/${n}.wav?v=1`).then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.arrayBuffer(); })
+    fetch(`/static/sounds/${n}.wav?v=${SND_VER[n] || 1}`).then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.arrayBuffer(); })
       .then((buf) => new Promise((res, rej) => { const p = a.decodeAudioData(buf, res, rej); if (p && p.then) p.then(res, rej); }))
       .then((b) => { samples[n] = b; sampleSt[n] = { s: "ok" }; })
       .catch((e) => {
