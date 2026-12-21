@@ -99,7 +99,7 @@
       pl_call8: "8-shar uchun cho'ntak e'lon qilinsin", pl_call8_d: "8-shar e'lon qilinmagan cho'ntakka tushsa — mag'lubiyat.",
       pl_rerack: "8-shar break'da tushdi — sharlar qayta teriladi", pl_foul_scratch: "Foul: oq shar tushdi", pl_foul_no_hit: "Foul: hech bir sharga tegilmadi",
       pl_foul_wrong_first: "Foul: avval o'z sharingizga tegish kerak", pl_foul_no_rail: "Foul: zarbadan keyin hech bir shar bortga tegmadi", pl_foul_timeout: "Foul: vaqt tugadi",
-      pl_bih: "{name} — erkin shar", pl_assigned: "{name}: {g}", pl_solids: "Solid (1–7)", pl_stripes: "Striped (9–15)", pl_cont: "{name} davom etadi",
+      pl_bih: "{name} — erkin shar", pl_assigned: "{name}: {g}", pl_solids: "Solid (1–7)", pl_stripes: "Striped (9–15)", pl_cont: "{name} davom etadi", pl_cont_you: "Siz davom etasiz",
       pl_bad_place: "Oq sharni bu yerga qo'yib bo'lmaydi", pl_open: "Ochiq stol", pl_shot: "{n}-zarba",
       pl_h_break: "Break: oq sharni chiziq ortida suring, nishon oling va kuchni torting", pl_h_bih: "Erkin shar: oq sharni istalgan joyga suring",
       pl_h_eight: "8-shar: cho'ntakni tanlang (cho'ntakni bosing)", pl_h_aim: "Stolni bosing yoki suring — nishon; pastda kuchni o'ngga torting", pl_h_wait: "{name} zarba bermoqda…",
@@ -260,7 +260,7 @@
       pl_call8: "Заказывать лузу для шара 8", pl_call8_d: "Если 8 упадёт не в заказанную лузу — поражение.",
       pl_rerack: "Шар 8 упал на разбое — расстановка заново", pl_foul_scratch: "Фол: биток в лузе", pl_foul_no_hit: "Фол: ни один шар не задет",
       pl_foul_wrong_first: "Фол: сначала нужно задеть свой шар", pl_foul_no_rail: "Фол: после удара ни один шар не коснулся борта", pl_foul_timeout: "Фол: время вышло",
-      pl_bih: "{name} — шар с руки", pl_assigned: "{name}: {g}", pl_solids: "Сплошные (1–7)", pl_stripes: "Полосатые (9–15)", pl_cont: "{name} продолжает",
+      pl_bih: "{name} — шар с руки", pl_assigned: "{name}: {g}", pl_solids: "Сплошные (1–7)", pl_stripes: "Полосатые (9–15)", pl_cont: "{name} продолжает", pl_cont_you: "Вы продолжаете",
       pl_bad_place: "Сюда нельзя поставить биток", pl_open: "Стол открыт", pl_shot: "Удар {n}",
       pl_h_break: "Разбой: двигайте биток за линией, цельтесь и тяните силу", pl_h_bih: "Шар с руки: передвиньте биток куда угодно",
       pl_h_eight: "Шар 8: выберите лузу (нажмите на лузу)", pl_h_aim: "Нажмите или ведите по столу — прицел; внизу тяните силу вправо", pl_h_wait: "{name} бьёт…",
@@ -3994,7 +3994,7 @@
     if (m.foul) return `${T("pl_foul_" + m.foul)} · ${T("pl_bih", { name: who(1 - m.seat) })}`;
     const parts = [];
     if (m.assigned) parts.push(T("pl_assigned", { name: who(m.seat), g: T(m.assigned === "solid" ? "pl_solids" : "pl_stripes") }));
-    if (m.cont) parts.push(T("pl_cont", { name: who(m.seat) }));
+    if (m.cont) parts.push(m.seat === r.seat ? T("pl_cont_you") : T("pl_cont", { name: who(m.seat) }));
     return parts.join(" · ");
   }
   function plShowMsg(r) {
