@@ -251,6 +251,15 @@ def test_bot_room_autoclose():
             m.touch(fresh)
             await m.tick()
             assert fresh.code in m.rooms
+            # tugagan bot xonasi: natija ekrani ochiq turganda qoladi, chiqilgach o'chadi
+            fresh.status = "finished"
+            await m.tick()
+            assert fresh.code in m.rooms
+            fresh.sockets[1] = set()
+            await m.tick()
+            fresh.away_since = _t.time() - R.BOT_AWAY - 1
+            await m.tick()
+            assert fresh.code not in m.rooms and pvp.code in m.rooms
             # natija bazaga o'yin sifatida yozilmagan
             await m.flush()
         asyncio.run(run())

@@ -959,6 +959,14 @@ class RoomManager:
                     await self.close_bot_room(room, "away")
                 elif now - max(room.act_at, room.created_at) >= BOT_IDLE:
                     await self.close_bot_room(room, "idle")
+            elif room.vs_bot and room.status == "finished":
+                # natija allaqachon yozilgan: o'yinchi natija ekranidan chiqib ketgach xona ro'yxatdan o'chadi
+                if any(room.sockets.values()):
+                    room.away_since = None
+                elif room.away_since is None:
+                    room.away_since = now
+                elif now - room.away_since >= BOT_AWAY:
+                    self.forget(room.code)
 
     def touch(self, room: Room):
         """O'yinchi biror harakat qildi (yurish, karta, zarba...)."""
