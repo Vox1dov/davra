@@ -244,7 +244,9 @@ async def admin_home_text() -> str:
         f"🟢 Hozir ilovada: {online}\n"
         f"🎮 Xonalar: {playing} ta o'yinda, {waiting} ta kutmoqda\n"
         f"💬 Izohlar jami: {s['feedback']}\n\n"
-        f"📊 7 kunda o'yinlar bo'yicha:\n{games}"
+        f"📊 7 kunda o'yinlar bo'yicha:\n{games}\n\n"
+        # vaqt har safar o'zgaradi: "Yangilash" bosilganda xabar doim yangilanadi (Toshkent vaqti, UTC+5)
+        f"<i>🔄 Yangilandi: {time.strftime('%H:%M:%S', time.gmtime(time.time() + 5 * 3600))}</i>"
     )
 
 
@@ -260,8 +262,9 @@ async def cb_admin(cb: CallbackQuery):
     if not is_admin(cb):
         await cb.answer()
         return
-    await cb.answer()
     what = cb.data.split(":", 1)[1]
+    # bosilganini darhol ko'rsatamiz (Yangilash uchun qisqa xabar)
+    await cb.answer("Yangilandi ✅" if what == "home" and "Yangilandi" in (cb.message.text or "") else None)
     if what == "open":  # xush kelibsiz xabaridan: panelni yangi xabar qilib ochamiz
         await cb.message.answer(await admin_home_text(), reply_markup=admin_keyboard())
         return
@@ -307,8 +310,9 @@ async def cb_admin(cb: CallbackQuery):
         kb = back
     try:
         await cb.message.edit_text(text, reply_markup=kb)
-    except Exception:  # matn o'zgarmagan bo'lsa Telegram xato beradi
-        pass
+    except Exception as e:
+        if "not modified" not in str(e):  # boshqa xatolar yashirilmaydi, logga yoziladi
+            log.warning("admin panelni yangilab bo'lmadi: %s", e)
 
 
 @router.message(Command("xabar"), F.chat.type == ChatType.PRIVATE)
