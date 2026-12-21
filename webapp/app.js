@@ -991,7 +991,7 @@
       </div>`: ""}
       <div id="daily">${dailyHtml()}</div>
       <div id="resume"></div>
-      <div class="sec"><h3>${T("games_h")}</h3><button class="link" id="code-toggle">${T("join_by_code")}</button></div>
+      <div class="sec"><h3>${T("games_h")}</h3>${CODE_JOIN_ON ? `<button class="link" id="code-toggle">${T("join_by_code")}</button>` : ""}</div>
       <div class="codebox" id="codebox" hidden>${codeJoinHtml()}<div style="height:12px"></div></div>
       <div class="games">${GAMES.map((g) => {
         const n = (lobby.playing || {})[g] || 0;
@@ -999,7 +999,7 @@
       }).join("")}</div>`;
     bindCodeJoin();
     $("#home-me").onclick = () => setTab("account");
-    $("#code-toggle").onclick = () => { const b = $("#codebox"); b.hidden = !b.hidden; if (!b.hidden) $("#code-input").focus(); };
+    const ct = $("#code-toggle"); if (ct) ct.onclick = () => { const b = $("#codebox"); b.hidden = !b.hidden; if (!b.hidden) $("#code-input").focus(); };
     view.querySelectorAll("[data-q]").forEach((b) => (b.onclick = () => { S.quick.game = b.dataset.q; localStorage.setItem("quickGame", S.quick.game); haptic(); renderHome(); }));
     const qp = $("#quick-play"); if (qp) qp.onclick = () => startSearch();
     view.querySelectorAll("[data-game]").forEach((b) => (b.onclick = () => {
@@ -1015,6 +1015,7 @@
 
   // ---------------- kunlik bonus, seriya va vazifalar ----------------
   const COIN = "🪙";
+  const CODE_JOIN_ON = false; // "Kod bilan kirish" yozuvi bosh sahifada vaqtincha o'chirilgan
   const QUICK_ON = false; // "Tezkor o'yin" paneli bosh sahifada vaqtincha o'chirilgan
   const DAILY_ON = false; // kunlik bonus, 7 kunlik seriya va vazifalar bosh sahifada vaqtincha o'chirilgan
   function dailyHtml() {
