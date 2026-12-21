@@ -42,7 +42,7 @@
       cancel: "Bekor qilish", play_bot: "🤖 Bot bilan o'ynash", opp_found: "RAQIB TOPILDI", starting: "O'yin boshlanmoqda",
       with_you: "Siz", vs_friends: "Do'st bilan yoki bot bilan",
       s_effects: "Ovoz effektlari", s_music: "Fon musiqasi", s_music_d: "Menyuda yengil musiqa, o'yin paytida o'chadi", s_vibe: "Vibratsiya",
-      s_board: "Taxta rangi", s_pcs: "Shashka toshlari", sh_style: "Doska va toshlar", sh_turn: "Navbat", sh_st_you: "Siz urgan", sh_st_opp: "Raqib urgan", sh_st_moves: "Yurishlar", s_gmusic: "O'yin musiqasi", s_gmusic_d: "Shashka o'yini paytidagi sokin musiqa", rm_btn: "Revansh", rm_new: "Yangi o'yin", rm_wait: "Raqib javobini kutyapmiz…", rm_got: "Raqib revansh so'ramoqda", rm_declined: "Raqib revanshdan voz kechdi", rm_start: "Revansh boshlandi! Ranglar almashdi", sh_victory: "G'ALABA", sh_quiet: "durangga {n} yurish", sh_draw_agree: "Kelishuv bo'yicha durang", sh_draw_quiet: "Ko'p yurishdan beri urish bo'lmadi — durang", change: "O'zgartirish", pc_std: "Oddiy", pc_p1: "Klassik", pc_uz: "O'zbekona", pc_p2: "Marmar", pc_p3: "Oltin", s_lang: "Til", wins: "G'alaba", draws: "Durang", losses: "Mag'lubiyat", history: "O'yinlar tarixi",
+      s_board: "Taxta rangi", s_pcs: "Shashka toshlari", sh_style: "Doska va toshlar", bot_closed: "Bot bilan o'yin faolsizlik sababli yopildi", sh_turn: "Navbat", sh_st_you: "Siz urgan", sh_st_opp: "Raqib urgan", sh_st_moves: "Yurishlar", s_gmusic: "O'yin musiqasi", s_gmusic_d: "Shashka o'yini paytidagi sokin musiqa", rm_btn: "Revansh", rm_new: "Yangi o'yin", rm_wait: "Raqib javobini kutyapmiz…", rm_got: "Raqib revansh so'ramoqda", rm_declined: "Raqib revanshdan voz kechdi", rm_start: "Revansh boshlandi! Ranglar almashdi", sh_victory: "G'ALABA", sh_quiet: "durangga {n} yurish", sh_draw_agree: "Kelishuv bo'yicha durang", sh_draw_quiet: "Ko'p yurishdan beri urish bo'lmadi — durang", change: "O'zgartirish", pc_std: "Oddiy", pc_p1: "Klassik", pc_uz: "O'zbekona", pc_p2: "Marmar", pc_p3: "Oltin", s_lang: "Til", wins: "G'alaba", draws: "Durang", losses: "Mag'lubiyat", history: "O'yinlar tarixi",
       net_lost: "Internet uzildi. Qayta ulanmoqda…", net_retry: "Qayta ulanish", net_back: "Aloqa tiklandi", net_offline: "Internet yo'q. Ulanishni tekshiring",
       load_err: "Ulanib bo'lmadi. Internetni tekshirib, ilovani qayta oching.",
       tagline: "Online telegram o'yinlari", hero_sub: "Do'stlar bilan qiziqarli o'yinlar. Pul yo'q, faqat o'yin va kulgi.",
@@ -202,7 +202,7 @@
       cancel: "Отмена", play_bot: "🤖 Играть с ботом", opp_found: "СОПЕРНИК НАЙДЕН", starting: "Игра начинается",
       with_you: "Вы", vs_friends: "С другом или с ботом",
       s_effects: "Звуковые эффекты", s_music: "Фоновая музыка", s_music_d: "Лёгкая музыка в меню, в игре выключается", s_vibe: "Вибрация",
-      s_board: "Цвет доски", s_pcs: "Шашки", sh_style: "Доска и шашки", sh_turn: "Ход", sh_st_you: "Вы взяли", sh_st_opp: "Взял соперник", sh_st_moves: "Ходы", s_gmusic: "Музыка в игре", s_gmusic_d: "Спокойная музыка во время партии в шашки", sh_victory: "ПОБЕДА", rm_btn: "Реванш", rm_new: "Новая игра", rm_wait: "Ждём ответа соперника…", rm_got: "Соперник просит реванш", rm_declined: "Соперник отказался от реванша", rm_start: "Реванш начался! Цвета поменялись", sh_quiet: "до ничьей {n} ходов", sh_draw_agree: "Ничья по соглашению", sh_draw_quiet: "Долго не было взятий — ничья", change: "Изменить", pc_std: "Обычные", pc_p1: "Классика", pc_uz: "Узбекские", pc_p2: "Мрамор", pc_p3: "Золото", s_lang: "Язык", wins: "Победы", draws: "Ничьи", losses: "Поражения", history: "История игр",
+      s_board: "Цвет доски", s_pcs: "Шашки", sh_style: "Доска и шашки", bot_closed: "Игра с ботом закрыта из-за неактивности", sh_turn: "Ход", sh_st_you: "Вы взяли", sh_st_opp: "Взял соперник", sh_st_moves: "Ходы", s_gmusic: "Музыка в игре", s_gmusic_d: "Спокойная музыка во время партии в шашки", sh_victory: "ПОБЕДА", rm_btn: "Реванш", rm_new: "Новая игра", rm_wait: "Ждём ответа соперника…", rm_got: "Соперник просит реванш", rm_declined: "Соперник отказался от реванша", rm_start: "Реванш начался! Цвета поменялись", sh_quiet: "до ничьей {n} ходов", sh_draw_agree: "Ничья по соглашению", sh_draw_quiet: "Долго не было взятий — ничья", change: "Изменить", pc_std: "Обычные", pc_p1: "Классика", pc_uz: "Узбекские", pc_p2: "Мрамор", pc_p3: "Золото", s_lang: "Язык", wins: "Победы", draws: "Ничьи", losses: "Поражения", history: "История игр",
       net_lost: "Нет связи. Переподключаемся…", net_retry: "Повторить", net_back: "Связь восстановлена", net_offline: "Нет интернета. Проверьте подключение",
       load_err: "Не удалось подключиться. Проверьте интернет и откройте приложение заново.",
       tagline: "Онлайн-игры в Telegram", hero_sub: "Интересные игры с друзьями. Без денег, только игра и веселье.",
@@ -1577,12 +1577,14 @@
       else if (msg.type === "react") { onReact(msg); if (S.room && S.room.game === "pool") renderPool(); }
       else if (msg.type === "aim") plOnAim(msg);
       else if (msg.type === "error") { toast(msg.message === "auth" ? T("open_in_tg") : msg.message); S.selected = []; }
+      else if (msg.type === "closed") { toast(T("bot_closed")); closeRoom(); S.tab = "home"; render(); } // bot xonasi faolsizlikdan yopildi
     };
     ws.onclose = (ev) => {
       if (S.ws !== ws) return;
       // 4403: xona a'zosi emas, 4404: xona yo'q, 4409: o'yin boshqa oynada ochildi -> qayta ulanmaymiz
       if (ev && (ev.code === 4403 || ev.code === 4404 || ev.code === 4409)) {
         if (ev.code === 4409) toast(T("ws_other"));
+        if (ev.code === 4404 && S.room && S.room.vs_bot) toast(T("bot_closed")); // ilovaga qaytganda: xona allaqachon yopilgan
         closeRoom(); render();
         return;
       }

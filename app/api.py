@@ -268,12 +268,15 @@ async def room_socket(ws: WebSocket, code: str):
                 continue
             kind = msg.get("type")
             if kind == "aim":  # nishon harakati: alohida cheklov, umumiy limitga kirmaydi
+                manager.touch(room)
                 if rate_ok(f"aim{uid}", 16, 4):
                     await manager.pool_aim(room, uid, msg)
                 continue
             if not rate_ok(f"ws{uid}", 40, 5):
                 await ws.send_json({"type": "error", "message": "Juda tez. Biroz kuting"})
                 continue
+            if kind not in ("ping", "react"):
+                manager.touch(room)  # bot xonasi faolligi
             try:
                 if kind == "move":
                     await manager.move(room.code, uid, msg.get("path") or [])

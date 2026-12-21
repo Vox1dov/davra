@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import asyncio
+import os
 import math
 import copy
 import logging
@@ -29,6 +30,11 @@ REACTIONS = ("👍", "😂", "😮", "😡", "🔥", "👏", "🤝", "😢")
 
 # Navbat uchun vaqt (soniya). Vaqt tugasa harakat avtomatik qilinadi,
 # ketma-ket AFK_LIMIT marta tugasa o'yinchi mag'lub bo'ladi. Bot bilan o'yinda taymer yo'q.
+# Bot bilan xona: o'yinchi ilovadan chiqib ketsa (ulanish yo'q) BOT_AWAY soniyada,
+# ilova ochiq bo'lsa ham hech narsa qilmasa BOT_IDLE soniyada xona yopiladi (natija yozilmaydi).
+BOT_AWAY = int(os.getenv("BOT_AWAY", "60"))
+BOT_IDLE = int(os.getenv("BOT_IDLE", "600"))
+
 TURN_LIMIT = {"shashka": 120, "chess": 180, "bura": 45, "k108": 40, "durak": 40, "domino": 40, "pool": 45}
 AFK_LIMIT = {"shashka": 2, "chess": 2, "bura": 2, "k108": 2, "durak": 2, "domino": 2, "pool": 2}
 
@@ -80,6 +86,8 @@ class Room:
     rematch: list = field(default_factory=list)  # revanch so'ragan user_id lar
     rematch_declined: int | None = None
     next_code: str | None = None  # revanch xonasi
+    act_at: float = field(default_factory=time.time)  # o'yinchining oxirgi harakati (bot xonasini yopish uchun)
+    away_since: float | None = None  # bot xonasida o'yinchi ulanmagan paytdan beri
 
     # saqlashda WebSocket, qulf va fon vazifalari tushib qoladi
     _TRANSIENT = ("sockets", "lock", "clock_task")
@@ -95,6 +103,8 @@ class Room:
         self.__dict__.setdefault("rematch", [])  # eski saqlangan xonalar
         self.__dict__.setdefault("rematch_declined", None)
         self.__dict__.setdefault("next_code", None)
+        self.__dict__.setdefault("act_at", time.time())
+        self.__dict__.setdefault("away_since", None)
         self.sockets = {}
         self.lock = asyncio.Lock()
         self.clock_task = None
@@ -934,12 +944,40 @@ class RoomManager:
             room.turn_deadline = time.time() + limit + extra
 
     async def tick(self):
-        """Har soniyada: vaqti tugagan navbatlarni topadi."""
+        """Har soniyada: vaqti tugagan navbatlarni topadi, tashlab ketilgan bot xonalarini yopadi."""
         now = time.time()
         for room in list(self.rooms.values()):
             if room.status == "playing" and room.turn_deadline and now >= room.turn_deadline:
                 room.turn_deadline = None
                 asyncio.create_task(self._safe(self._turn_timeout(room)))
+            if room.vs_bot and room.status in ("playing", "waiting"):
+                if any(room.sockets.values()):
+                    room.away_since = None
+                elif room.away_since is None:
+                    room.away_since = now
+                if room.away_since is not None and now - room.away_since >= BOT_AWAY:
+                    await self.close_bot_room(room, "away")
+                elif now - max(room.act_at, room.created_at) >= BOT_IDLE:
+                    await self.close_bot_room(room, "idle")
+
+    def touch(self, room: Room):
+        """O'yinchi biror harakat qildi (yurish, karta, zarba...)."""
+        room.act_at = time.time()
+
+    async def close_bot_room(self, room: Room, reason: str):
+        """Bot bilan tashlab ketilgan xonani yopish: o'yin natijasi yozilmaydi, xona o'chiriladi."""
+        room.status = "closed"  # bot vazifalari to'xtaydi (ular status == "playing" ni tekshiradi)
+        if room.clock_task:
+            room.clock_task.cancel()
+        for socks in list(room.sockets.values()):
+            for ws in list(socks):
+                try:
+                    await ws.send_json({"type": "closed", "reason": reason})
+                    await ws.close(code=4404)
+                except Exception:
+                    pass
+        self.forget(room.code)
+        log.info("Bot xonasi %s yopildi (%s)", room.code, reason)
 
     async def _turn_timeout(self, room: Room):
         async with room.lock:

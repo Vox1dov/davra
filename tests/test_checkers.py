@@ -207,3 +207,50 @@ def test_winner_not_decided_by_capture_count():
     g2.board = [list(r) for r in [E, ".b......", E, E, E, E, "......w.", "w......."]]
     g2.resign("w")
     assert g2.winner == "b" and g2.to_json()["captured"]["w"] == 11 and g2.to_json()["captured"]["b"] == 10
+
+
+def test_bot_room_autoclose():
+    """Bot xonasi: o'yinchi ulanmasa 1 daqiqada, harakatsiz qolsa 10 daqiqada yopiladi; boshqa xonalarga tegmaydi."""
+    import asyncio
+    import os
+    import tempfile
+    import time as _t
+    with tempfile.TemporaryDirectory() as d:
+        from app import config, db
+        from app import rooms as R
+        config.DB_PATH = os.path.join(d, "t.db")
+
+        class WS:
+            def __init__(self): self.sent, self.code = [], None
+            async def send_json(self, m): self.sent.append(m)
+            async def close(self, code=None): self.code = code
+
+        async def run():
+            await db.init()
+            for uid in (1, 2):
+                await db.upsert_user(uid, f"U{uid}", "", "", "")
+            m = R.RoomManager()
+            away = await m.create({"id": 1, "first_name": "U1"}, "shashka", vs_bot=True)
+            idle = await m.create({"id": 1, "first_name": "U1"}, "chess", vs_bot=True, rules={"time": "none"})
+            fresh = await m.create({"id": 1, "first_name": "U1"}, "shashka", vs_bot=True)
+            pvp = await m.create({"id": 1, "first_name": "U1"}, "shashka")
+            await m.join(pvp.code, {"id": 2, "first_name": "U2"})
+            ws = WS()
+            idle.sockets[1] = {ws}  # ilova ochiq, lekin harakat yo'q
+            fresh.sockets[1] = {WS()}
+            await m.tick()  # ulanmaganlar uchun hisob boshlanadi
+            away.away_since = _t.time() - R.BOT_AWAY - 1
+            idle.act_at = idle.created_at = _t.time() - R.BOT_IDLE - 1
+            pvp.away_since = 0
+            await m.tick()
+            assert away.code not in m.rooms and idle.code not in m.rooms
+            assert ws.sent and ws.sent[0] == {"type": "closed", "reason": "idle"} and ws.code == 4404
+            assert fresh.code in m.rooms and pvp.code in m.rooms  # faol bot xonasi va do'st bilan o'yin qoladi
+            # harakat qilinsa hisob yangilanadi
+            fresh.act_at = _t.time() - R.BOT_IDLE + 5
+            m.touch(fresh)
+            await m.tick()
+            assert fresh.code in m.rooms
+            # natija bazaga o'yin sifatida yozilmagan
+            await m.flush()
+        asyncio.run(run())
