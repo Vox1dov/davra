@@ -42,7 +42,7 @@
       cancel: "Bekor qilish", play_bot: "🤖 Bot bilan o'ynash", opp_found: "RAQIB TOPILDI", starting: "O'yin boshlanmoqda",
       with_you: "Siz", vs_friends: "Do'st bilan yoki bot bilan",
       s_effects: "Ovoz effektlari", s_music: "Fon musiqasi", s_music_d: "Menyuda yengil musiqa, o'yin paytida o'chadi", s_vibe: "Vibratsiya",
-      s_board: "Taxta rangi", s_pcs: "Shashka toshlari", sh_style: "Doska va toshlar", bot_closed: "O'yin faolsizlik sababli yopildi", sh_turn: "Navbat", sh_st_you: "Siz urgan", sh_st_opp: "Raqib urgan", sh_st_moves: "Yurishlar", s_gmusic: "O'yin musiqasi", s_gmusic_d: "Shashka o'yini paytidagi sokin musiqa", rm_btn: "Revansh", rm_new: "Yangi o'yin", rm_wait: "Raqib javobini kutyapmiz…", rm_got: "Raqib revansh so'ramoqda", rm_declined: "Raqib revanshdan voz kechdi", rm_start: "Revansh boshlandi! Ranglar almashdi", sh_victory: "G'ALABA", sh_quiet: "durangga {n} yurish", sh_draw_agree: "Kelishuv bo'yicha durang", sh_draw_quiet: "Ko'p yurishdan beri urish bo'lmadi — durang", change: "O'zgartirish", pc_std: "Oddiy", pc_p1: "Klassik", pc_uz: "O'zbekona", pc_p2: "Marmar", pc_p3: "Oltin", s_lang: "Til", wins: "G'alaba", draws: "Durang", losses: "Mag'lubiyat", history: "O'yinlar tarixi",
+      s_board: "Taxta rangi", s_pcs: "Shashka toshlari", sh_style: "Doska va toshlar", bot_closed: "O'yin faolsizlik sababli yopildi", sh_turn: "Navbat", sh_st_you: "Siz urgan", sh_st_opp: "Raqib urgan", sh_st_moves: "Yurishlar", s_gmusic: "O'yin musiqasi", s_gmusic_d: "Shashka o'yini paytidagi sokin musiqa", rm_btn: "Revansh", rm_new: "Yangi o'yin", rm_wait: "Raqib javobini kutyapmiz…", rm_got: "Raqib revansh so'ramoqda", rm_declined: "Raqib revanshdan voz kechdi", rm_start: "Revansh boshlandi! Ranglar almashdi", sh_victory: "G'ALABA", sh_quiet: "durangga {n} yurish", sh_draw_agree: "Kelishuv bo'yicha durang", sh_draw_quiet: "Ko'p yurishdan beri urish bo'lmadi — durang", sh_draw_lone: "3 damka yolg'iz damkani 15 yurishda yuta olmadi — durang", sh_draw_repeat: "Bir xil holat 5 marta takrorlandi — durang", change: "O'zgartirish", pc_std: "Oddiy", pc_p1: "Klassik", pc_uz: "O'zbekona", pc_p2: "Marmar", pc_p3: "Oltin", s_lang: "Til", wins: "G'alaba", draws: "Durang", losses: "Mag'lubiyat", history: "O'yinlar tarixi",
       net_lost: "Internet uzildi. Qayta ulanmoqda…", net_retry: "Qayta ulanish", net_back: "Aloqa tiklandi", net_offline: "Internet yo'q. Ulanishni tekshiring",
       load_err: "Ulanib bo'lmadi. Internetni tekshirib, ilovani qayta oching.",
       tagline: "Online telegram o'yinlari", hero_sub: "Do'stlar bilan qiziqarli o'yinlar. Pul yo'q, faqat o'yin va kulgi.",
@@ -202,7 +202,7 @@
       cancel: "Отмена", play_bot: "🤖 Играть с ботом", opp_found: "СОПЕРНИК НАЙДЕН", starting: "Игра начинается",
       with_you: "Вы", vs_friends: "С другом или с ботом",
       s_effects: "Звуковые эффекты", s_music: "Фоновая музыка", s_music_d: "Лёгкая музыка в меню, в игре выключается", s_vibe: "Вибрация",
-      s_board: "Цвет доски", s_pcs: "Шашки", sh_style: "Доска и шашки", bot_closed: "Игра закрыта из-за неактивности", sh_turn: "Ход", sh_st_you: "Вы взяли", sh_st_opp: "Взял соперник", sh_st_moves: "Ходы", s_gmusic: "Музыка в игре", s_gmusic_d: "Спокойная музыка во время партии в шашки", sh_victory: "ПОБЕДА", rm_btn: "Реванш", rm_new: "Новая игра", rm_wait: "Ждём ответа соперника…", rm_got: "Соперник просит реванш", rm_declined: "Соперник отказался от реванша", rm_start: "Реванш начался! Цвета поменялись", sh_quiet: "до ничьей {n} ходов", sh_draw_agree: "Ничья по соглашению", sh_draw_quiet: "Долго не было взятий — ничья", change: "Изменить", pc_std: "Обычные", pc_p1: "Классика", pc_uz: "Узбекские", pc_p2: "Мрамор", pc_p3: "Золото", s_lang: "Язык", wins: "Победы", draws: "Ничьи", losses: "Поражения", history: "История игр",
+      s_board: "Цвет доски", s_pcs: "Шашки", sh_style: "Доска и шашки", bot_closed: "Игра закрыта из-за неактивности", sh_turn: "Ход", sh_st_you: "Вы взяли", sh_st_opp: "Взял соперник", sh_st_moves: "Ходы", s_gmusic: "Музыка в игре", s_gmusic_d: "Спокойная музыка во время партии в шашки", sh_victory: "ПОБЕДА", rm_btn: "Реванш", rm_new: "Новая игра", rm_wait: "Ждём ответа соперника…", rm_got: "Соперник просит реванш", rm_declined: "Соперник отказался от реванша", rm_start: "Реванш начался! Цвета поменялись", sh_quiet: "до ничьей {n} ходов", sh_draw_agree: "Ничья по соглашению", sh_draw_quiet: "Долго не было взятий — ничья", sh_draw_lone: "Три дамки не поймали одну за 15 ходов — ничья", sh_draw_repeat: "Позиция повторилась 5 раз — ничья", change: "Изменить", pc_std: "Обычные", pc_p1: "Классика", pc_uz: "Узбекские", pc_p2: "Мрамор", pc_p3: "Золото", s_lang: "Язык", wins: "Победы", draws: "Ничьи", losses: "Поражения", history: "История игр",
       net_lost: "Нет связи. Переподключаемся…", net_retry: "Повторить", net_back: "Связь восстановлена", net_offline: "Нет интернета. Проверьте подключение",
       load_err: "Не удалось подключиться. Проверьте интернет и откройте приложение заново.",
       tagline: "Онлайн-игры в Telegram", hero_sub: "Интересные игры с друзьями. Без денег, только игра и веселье.",
@@ -1953,7 +1953,7 @@
       act: r.status === "playing" ? (st.draw_offer && st.draw_offer !== r.you ? `<div class="card c-offer"><div class="grow"><b>½ ${T("c_draw_got")}</b></div>
           <button class="btn small" id="draw-yes">${T("c_accept")}</button><button class="btn small secondary" id="draw-no">${T("c_decline")}</button></div>` : "") +
         (st.draw_offer === r.you ? `<div class="hint c-hint">${T("c_draw_sent")}</div>` : "") +
-        `<div class="row c-actions sh-actions"><button class="btn secondary" id="draw" ${st.draw_offer ? "disabled" : ""}>${T("c_draw")}</button>
+        `<div class="row c-actions sh-actions"><button class="btn secondary" id="draw" ${st.draw_offer || shDrawLocked(r, st) ? "disabled" : ""}>${T("c_draw")}</button>
           <button class="btn danger" id="resign">🏳 ${T("resign")}</button></div>` : "",
       res: showRes ? resultOverlay(r) : "",
       resb: showRes ? resultBtns(r) : "", // natija tugmalari alohida: revansh holati o'zgarsa faqat shu qism yangilanadi
@@ -2089,6 +2089,12 @@
     return `${rematchHtml(r)}<button class="btn secondary" id="new-game">${T("rm_new")}</button>
       <button class="btn secondary" id="to-home">${T("home")}</button>`;
   }
+  // shashka: durang 5 yurishdan keyin; do'st bilan o'yinda har o'yinchiga ko'pi bilan 3 ta taklif
+  function shDrawLocked(r, st) {
+    if ((st.ply || 0) < (st.draw_min_ply || 0)) return true;
+    return !r.vs_bot && ((st.offers || {})[r.you] || 0) >= 3;
+  }
+
   function resultOverlay(r) {
     const res = r.result || {};
     const w = res.winner;
@@ -2097,7 +2103,7 @@
     const title = kind === "draw" ? T("draw_res") : kind === "win" ? T("you_won") : T("you_lost");
     let sub = "";
     if (res.resigned) sub = res.resigned === r.you ? (res.timeout ? T("t_timeout_you") : T("you_resigned")) : (res.timeout ? T("t_timeout_opp") : T("opp_resigned"));
-    else if (w === "draw") sub = T(res.reason === "agreement" ? "sh_draw_agree" : "sh_draw_quiet");
+    else if (w === "draw") sub = T({ agreement: "sh_draw_agree", lone: "sh_draw_lone", repeat: "sh_draw_repeat" }[res.reason] || "sh_draw_quiet");
     const mine = (res.players || []).find((p) => p.user_id && S.me && p.user_id === S.me.id) || (res.players || []).find((p) => !p.is_bot && r.players.find((x) => x.user_id === p.user_id && x.color === r.you));
     const d = mine && !r.vs_bot ? mine.rating_delta : 0;
     const delta = d ? `<div class="sh-delta ${d > 0 ? "up" : "down"}">${T("rating_delta", { d: (d > 0 ? "+" : "") + d })}</div>` : "";

@@ -102,13 +102,21 @@ def test_bot_returns_legal_move():
         g.play(m)
 
 
+def _advance(g, n):
+    for _ in range(n):
+        g.play(g.moves()[0])
+
+
 def test_draw_offer_and_answer():
     import pickle
     import pytest
-    from app.checkers import bot_accepts_draw
+    from app.checkers import DRAW_MIN_PLY, bot_accepts_draw, evaluate
     g = Game()
+    with pytest.raises(ValueError):
+        g.offer_draw("w")  # 5 yurishdan oldin mumkin emas
+    _advance(g, DRAW_MIN_PLY)
     g.offer_draw("w")
-    assert g.to_json()["draw_offer"] == "w"
+    assert g.to_json()["draw_offer"] == "w" and g.to_json()["offers"] == {"w": 1}
     with pytest.raises(ValueError):
         g.offer_draw("w")  # takror
     g.answer_draw("b", False)
@@ -124,7 +132,8 @@ def test_draw_offer_and_answer():
     assert g.winner == "draw" and g.reason == "agreement"
     # eski saqlangan o'yin (yangi maydonlarsiz) ham ishlaydi
     old = Game()
-    for k in ("draw_offer", "draw_note", "offer_ply", "reason"):
+    _advance(old, DRAW_MIN_PLY)
+    for k in ("draw_offer", "draw_note", "offer_ply", "reason", "offers"):
         old.__dict__.pop(k, None)
     old = pickle.loads(pickle.dumps(old))
     assert old.to_json()["draw_offer"] is None
@@ -133,7 +142,26 @@ def test_draw_offer_and_answer():
     b = empty()
     b[0][1] = "W"; b[2][3] = "W"; b[7][6] = "B"
     assert bot_accepts_draw(b, "b") and not bot_accepts_draw(b, "w")
-    assert not bot_accepts_draw(initial_board(), "b")  # boshida teng — o'ynaydi
+    # osonroq: teng holatda rozi, bitta toshga ustun bo'lsa — yo'q
+    assert bot_accepts_draw(initial_board(), "b", 20)
+    b = initial_board(); b[5][0] = "."  # oqda bitta tosh kam
+    assert evaluate(b, "b") >= 60 and not bot_accepts_draw(b, "b", 20)
+
+
+def test_draw_offer_limit():
+    import pytest
+    from app.checkers import DRAW_MIN_PLY, DRAW_OFFERS
+    g = Game()
+    _advance(g, DRAW_MIN_PLY)
+    for _ in range(DRAW_OFFERS):
+        g.offer_draw("w", DRAW_OFFERS)
+        g.answer_draw("b", False)
+        _advance(g, 2)
+    with pytest.raises(ValueError):
+        g.offer_draw("w", DRAW_OFFERS)  # 4-taklif mumkin emas
+    g.offer_draw("b", DRAW_OFFERS)      # raqibning o'z hisobi bor
+    _advance(g, 2)
+    g.offer_draw("w")                   # bot bilan o'yinda cheklov yo'q
 
 
 def test_quiet_king_draw_reason():
@@ -167,6 +195,7 @@ def test_rematch_flow():
             await m.join(room.code, {"id": 2, "first_name": "U2"})
             with pytest.raises(Exception):
                 await m.rematch(room.code, 1, "offer")  # o'yin hali tugamagan
+            room.game.move_count = 10  # durang 5 yurishdan keyin
             await m.chess_draw(room.code, 1, "offer")
             await m.chess_draw(room.code, 2, "decline")
             assert room.status == "playing"  # rad etildi — o'yin davom etadi
@@ -266,3 +295,25 @@ def test_room_autoclose():
             assert stay.code not in m.rooms
             await m.flush()
         asyncio.run(run())
+
+
+def test_lone_king_and_repeat_draw():
+    from app.checkers import DRAW_PLIES, lone_king_case
+    # 3 damka 1 yolg'iz damkaga qarshi
+    b = empty()
+    b[7][0] = "W"; b[7][2] = "W"; b[7][4] = "W"; b[0][7] = "B"
+    assert lone_king_case(b)
+    b2 = [r[:] for r in b]; b2[7][4] = "."
+    assert not lone_king_case(b2)  # 2 damka — bu qoida emas
+    g = Game(); g.board = b; g.turn = "w"; g.lone_plies = DRAW_PLIES - 2
+    g.play(g.find_move([(7, 4), (6, 5)]))
+    assert g.winner is None
+    g.play(g.find_move([(0, 7), (1, 6)]))
+    assert g.winner == "draw" and g.reason == "lone"
+    # bir xil holat 5 marta takrorlansa
+    g = Game(); g.board = empty(); g.board[7][0] = "W"; g.board[0][1] = "B"; g.turn = "w"
+    path = [[(7, 0), (6, 1)], [(0, 1), (1, 2)], [(6, 1), (7, 0)], [(1, 2), (0, 1)]]
+    n = 0
+    while g.winner is None:
+        g.play(g.find_move(path[n % 4])); n += 1
+    assert g.reason == "repeat" and n == 17  # 1-yurishdagi holat 5-marta 17-yurishda

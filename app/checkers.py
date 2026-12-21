@@ -24,6 +24,9 @@ Square = tuple[int, int]
 DIRS = ((-1, -1), (-1, 1), (1, -1), (1, 1))
 # Damkalar bilan shuncha yarim yurish urishsiz o'tsa, durang
 DRAW_PLIES = 30
+REPEAT_LIMIT = 5  # bir xil holat 5 marta takrorlansa - durang
+DRAW_OFFERS = 3  # do'st bilan o'yinda har bir o'yinchiga durang takliflari soni
+DRAW_MIN_PLY = 10  # durangni har bir o'yinchi 5 yurish qilgandan keyin taklif qilish mumkin
 
 
 def initial_board() -> list[list[str]]:
@@ -182,6 +185,16 @@ def count_pieces(board, color: str) -> int:
     return sum(1 for row in board for p in row if color_of(p) == color)
 
 
+def lone_king_case(board) -> bool:
+    """Bir tomonda faqat 1 ta damka, boshqasida kamida 3 ta damka (15 yurishda yuta olmasa - durang)."""
+    for c in ("w", "b"):
+        mine = [p for row in board for p in row if color_of(p) == c]
+        theirs = [p for row in board for p in row if color_of(p) == other(c)]
+        if len(mine) == 1 and mine[0].isupper() and sum(1 for p in theirs if p.isupper()) >= 3:
+            return True
+    return False
+
+
 class Game:
     """Bitta shashka partiyasi holati."""
 
@@ -190,6 +203,9 @@ class Game:
     draw_note: dict | None = None
     offer_ply: dict | None = None
     reason: str | None = None
+    offers: dict | None = None  # rang -> nechta durang taklif qilgan
+    lone_plies: int = 0         # 3+ damka 1 yolg'iz damkaga qarshi holatdagi yarim yurishlar
+    reps: dict | None = None    # holat -> necha marta uchragan (takrorlanish uchun)
 
     def __init__(self):
         self.board = initial_board()
@@ -223,16 +239,26 @@ class Game:
             self.quiet_king_plies += 1
         self.turn = other(self.turn)
         self.draw_offer = None  # javobsiz taklif yurish bilan bekor bo'ladi
+        self.lone_plies = (self.lone_plies or 0) + 1 if lone_king_case(self.board) else 0
+        key = "".join("".join(r) for r in self.board) + self.turn
+        if move.captured or not was_king:
+            self.reps = {key: 1}  # urish yoki oddiy tosh yurishidan keyin eski holatlar qaytmaydi
+        else:
+            self.reps = {**(self.reps or {}), key: (self.reps or {}).get(key, 0) + 1}
         if not legal_moves(self.board, self.turn):
             self.winner = other(self.turn)
         elif self.quiet_king_plies >= DRAW_PLIES:
             self.winner, self.reason = "draw", "quiet"
+        elif self.lone_plies >= DRAW_PLIES:
+            self.winner, self.reason = "draw", "lone"
+        elif self.reps[key] >= REPEAT_LIMIT:
+            self.winner, self.reason = "draw", "repeat"
 
     def resign(self, color: str):
         if self.winner is None:
             self.winner = other(color)
 
-    def offer_draw(self, color: str):
+    def offer_draw(self, color: str, limit: int | None = None):
         if self.winner is not None:
             raise ValueError("O'yin tugagan")
         if self.draw_offer == color:
@@ -243,7 +269,13 @@ class Game:
         ply = self.offer_ply or {}
         if color in ply and ply[color] >= self.move_count - 1:
             raise ValueError("Durangni har yurishda taklif qilib bo'lmaydi")
+        if self.move_count < DRAW_MIN_PLY:
+            raise ValueError("Durangni har bir o'yinchi 5 yurish qilgandan keyin taklif qilish mumkin")
+        used = (self.offers or {}).get(color, 0)
+        if limit is not None and used >= limit:
+            raise ValueError(f"Bir o'yinda ko'pi bilan {limit} marta durang taklif qilish mumkin")
         self.offer_ply = {**ply, color: self.move_count}
+        self.offers = {**(self.offers or {}), color: used + 1}
         self.draw_offer = color
 
     def answer_draw(self, color: str, accept: bool):
@@ -270,27 +302,26 @@ class Game:
             "captured": {"w": self.captured_by("w"), "b": self.captured_by("b")},
             "draw_offer": self.draw_offer,
             "draw_note": self.draw_note,
-            "quiet": self.quiet_king_plies,
+            "offers": self.offers or {},
+            "quiet": max(self.quiet_king_plies, self.lone_plies or 0),
             "draw_plies": DRAW_PLIES,
+            "draw_min_ply": DRAW_MIN_PLY,
         }
 
 
 # ---------------- Kompyuter raqib ----------------
 
 def bot_accepts_draw(board, color: str, move_count: int = 0) -> bool:
-    """Bot durangni qabul qiladimi.
+    """Bot durangni qabul qiladimi (osonroq rozi bo'ladi).
 
-    - o'zi yutqazayotgan bo'lsa (taxminan bir tosh kam) — ha;
-    - faqat damkalar qolgan va bot aniq ustun bo'lmasa (masalan 2 damka vs 1) — ha;
-    - uzoq davom etgan teng o'yinda — ha; boshqa hollarda o'ynashda davom etadi.
+    - faqat damkalar qolgan va bot katta ustun bo'lmasa — ha;
+    - bot aniq ustun bo'lmasa (yarim toshdan kam ustunlik) yoki yutqazayotgan bo'lsa — ha.
     """
     score = evaluate(board, color)
-    if score <= -90:
-        return True
     only_kings = all(c in ".WB" for row in board for c in row)
     if only_kings and score < 150:
         return True
-    return move_count >= 60 and abs(score) < 60
+    return score < 60
 
 def evaluate(board, color: str) -> float:
     score = 0.0

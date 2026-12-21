@@ -529,7 +529,10 @@ class RoomManager:
                 raise RoomError("Hozir mumkin emas")
             try:
                 if action == "offer":
-                    room.game.offer_draw(me.color)
+                    if room.game_type == "shashka":
+                        room.game.offer_draw(me.color, None if room.vs_bot else checkers.DRAW_OFFERS)
+                    else:
+                        room.game.offer_draw(me.color)
                     bot_answer = room.vs_bot and room.game.winner is None
                 elif action in ("accept", "decline"):
                     room.game.answer_draw(me.color, action == "accept")
@@ -886,6 +889,8 @@ class RoomManager:
         rb = ub["rating"] if ub else 1000
         expected_a = 1 / (1 + 10 ** ((rb - ra) / 400))
         if room.game.winner == "draw":
+            if room.game_type == "shashka":
+                return {}  # shashkada durang reytingni o'zgartirmaydi
             score_a = 0.5
         else:
             score_a = 1.0 if room.game.winner == a.color else 0.0
