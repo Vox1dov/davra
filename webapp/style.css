@@ -862,3 +862,6 @@ html:has(.pool) body::after { content: ""; position: fixed; inset: 0; z-index: -
 .sh-actions { margin-top: 6px; }
 .sh-actions .btn { flex: 1; }
 .sh-quiet { color: var(--accent); font-weight: 700; }
+.rm-ask { border: 2px solid var(--accent); border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
+.rm-ask .row { gap: 8px; }
+.rm-ask .btn { flex: 1; }

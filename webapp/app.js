@@ -42,7 +42,7 @@
       cancel: "Bekor qilish", play_bot: "🤖 Bot bilan o'ynash", opp_found: "RAQIB TOPILDI", starting: "O'yin boshlanmoqda",
       with_you: "Siz", vs_friends: "Do'st bilan yoki bot bilan",
       s_effects: "Ovoz effektlari", s_music: "Fon musiqasi", s_music_d: "Menyuda yengil musiqa, o'yin paytida o'chadi", s_vibe: "Vibratsiya",
-      s_board: "Taxta rangi", s_pcs: "Shashka toshlari", sh_style: "Doska va toshlar", sh_quiet: "durangga {n} yurish", sh_draw_agree: "Kelishuv bo'yicha durang", sh_draw_quiet: "Ko'p yurishdan beri urish bo'lmadi — durang", change: "O'zgartirish", pc_std: "Oddiy", pc_p1: "Klassik", pc_uz: "O'zbekona", pc_p2: "Marmar", pc_p3: "Oltin", s_lang: "Til", wins: "G'alaba", draws: "Durang", losses: "Mag'lubiyat", history: "O'yinlar tarixi",
+      s_board: "Taxta rangi", s_pcs: "Shashka toshlari", sh_style: "Doska va toshlar", rm_btn: "Revanch", rm_new: "Yangi o'yin", rm_wait: "Raqib javobini kutyapmiz…", rm_got: "Raqib revanch so'ramoqda", rm_declined: "Raqib revanchdan voz kechdi", rm_start: "Revanch boshlandi! Ranglar almashdi", sh_quiet: "durangga {n} yurish", sh_draw_agree: "Kelishuv bo'yicha durang", sh_draw_quiet: "Ko'p yurishdan beri urish bo'lmadi — durang", change: "O'zgartirish", pc_std: "Oddiy", pc_p1: "Klassik", pc_uz: "O'zbekona", pc_p2: "Marmar", pc_p3: "Oltin", s_lang: "Til", wins: "G'alaba", draws: "Durang", losses: "Mag'lubiyat", history: "O'yinlar tarixi",
       net_lost: "Internet uzildi. Qayta ulanmoqda…", net_retry: "Qayta ulanish", net_back: "Aloqa tiklandi", net_offline: "Internet yo'q. Ulanishni tekshiring",
       load_err: "Ulanib bo'lmadi. Internetni tekshirib, ilovani qayta oching.",
       tagline: "Online telegram o'yinlari", hero_sub: "Do'stlar bilan qiziqarli o'yinlar. Pul yo'q, faqat o'yin va kulgi.",
@@ -202,7 +202,7 @@
       cancel: "Отмена", play_bot: "🤖 Играть с ботом", opp_found: "СОПЕРНИК НАЙДЕН", starting: "Игра начинается",
       with_you: "Вы", vs_friends: "С другом или с ботом",
       s_effects: "Звуковые эффекты", s_music: "Фоновая музыка", s_music_d: "Лёгкая музыка в меню, в игре выключается", s_vibe: "Вибрация",
-      s_board: "Цвет доски", s_pcs: "Шашки", sh_style: "Доска и шашки", sh_quiet: "до ничьей {n} ходов", sh_draw_agree: "Ничья по соглашению", sh_draw_quiet: "Долго не было взятий — ничья", change: "Изменить", pc_std: "Обычные", pc_p1: "Классика", pc_uz: "Узбекские", pc_p2: "Мрамор", pc_p3: "Золото", s_lang: "Язык", wins: "Победы", draws: "Ничьи", losses: "Поражения", history: "История игр",
+      s_board: "Цвет доски", s_pcs: "Шашки", sh_style: "Доска и шашки", rm_btn: "Реванш", rm_new: "Новая игра", rm_wait: "Ждём ответа соперника…", rm_got: "Соперник просит реванш", rm_declined: "Соперник отказался от реванша", rm_start: "Реванш начался! Цвета поменялись", sh_quiet: "до ничьей {n} ходов", sh_draw_agree: "Ничья по соглашению", sh_draw_quiet: "Долго не было взятий — ничья", change: "Изменить", pc_std: "Обычные", pc_p1: "Классика", pc_uz: "Узбекские", pc_p2: "Мрамор", pc_p3: "Золото", s_lang: "Язык", wins: "Победы", draws: "Ничьи", losses: "Поражения", history: "История игр",
       net_lost: "Нет связи. Переподключаемся…", net_retry: "Повторить", net_back: "Связь восстановлена", net_offline: "Нет интернета. Проверьте подключение",
       load_err: "Не удалось подключиться. Проверьте интернет и откройте приложение заново.",
       tagline: "Онлайн-игры в Telegram", hero_sub: "Интересные игры с друзьями. Без денег, только игра и веселье.",
@@ -1543,6 +1543,16 @@
     const st0 = room.state, pst0 = prev && prev.code === room.code ? prev.state : null;
     if (st0 && pst0 && st0.draw_note && JSON.stringify(pst0.draw_note) !== JSON.stringify(st0.draw_note) && st0.draw_note.declined_by !== room.you) toast(T("c_draw_declined"));
     if (st0 && pst0 && st0.draw_offer && st0.draw_offer !== room.you && pst0.draw_offer !== st0.draw_offer) { sfx("notify"); haptic("medium"); }
+    // revanch: raqib so'radi — ovoz; ikkalasi rozi — yangi xonaga o'tamiz
+    if (prev && prev.code === room.code) {
+      const meP = room.players.find((p) => p.color === room.you);
+      const newAsk = (room.rematch || []).filter((u) => !(prev.rematch || []).includes(u) && (!meP || u !== meP.user_id));
+      if (newAsk.length) { sfx("notify"); haptic("medium"); }
+    }
+    if (room.next_code && S.rmGo !== room.next_code) {
+      S.rmGo = room.next_code;
+      api("/rooms/" + room.next_code + "/join", { method: "POST" }).then((nr) => { if (S.room && S.room.code === room.code) { closeRoom(); toast(T("rm_start")); openRoom(nr); } }).catch((e) => toast(e.message));
+    }
     const lm = room.state && room.state.last_move;
     if (lm && JSON.stringify(lm) !== JSON.stringify(prevMoves)) {
       S.selected = [];
@@ -1850,15 +1860,30 @@
       } else if (b.id === "draw-yes") send({ type: "draw", action: "accept" });
       else if (b.id === "draw-no") send({ type: "draw", action: "decline" });
     };
-    const again = $("#again");
-    if (again) again.onclick = async () => {
-      if (r.vs_bot) {
+    // natija oynasi: revanch / yangi o'yin / bosh sahifa
+    $("#sh-res").onclick = async (e) => {
+      const b = e.target.closest("button"); if (!b || b.disabled) return;
+      const send = (o) => S.ws && S.ws.send(JSON.stringify(o));
+      if (b.id === "again") {  // bot bilan: darhol yangi partiya
         try { const room = await api("/rooms", { method: "POST", body: { game: "shashka", vs_bot: true, level: r.level } }); openRoom(room); }
-        catch (e) { toast(e.message); }
-      } else { closeRoom(); S.create.game = "shashka"; S.create.vs_bot = false; S.tab = "create"; render(); }
+        catch (err) { toast(err.message); }
+      } else if (b.id === "rm-offer" || b.id === "rm-yes") { send({ type: "rematch", action: "offer" }); haptic("light"); }
+      else if (b.id === "rm-no") send({ type: "rematch", action: "decline" });
+      else if (b.id === "new-game") { closeRoom(); S.create.game = "shashka"; S.create.vs_bot = !!r.vs_bot; S.tab = "create"; render(); }
+      else if (b.id === "to-home") setTab("home");
     };
-    const home = $("#to-home");
-    if (home) home.onclick = () => setTab("home");
+  }
+
+  function rematchHtml(r) {
+    if (r.vs_bot) return `<button class="btn" id="again">🔁 ${T("rm_btn")}</button>`;
+    const meP = r.players.find((p) => p.color === r.you), opp = r.players.find((p) => p.color !== r.you);
+    if (!meP || !opp || r.tournament) return "";
+    const asked = r.rematch || [];
+    if (r.rematch_declined && r.rematch_declined !== meP.user_id) return `<div class="hint">${T("rm_declined")}</div>`;
+    if (asked.includes(opp.user_id)) return `<div class="rm-ask"><b>🔁 ${T("rm_got")}</b>
+      <div class="row"><button class="btn" id="rm-yes">${T("c_accept")}</button><button class="btn secondary" id="rm-no">${T("c_decline")}</button></div></div>`;
+    if (asked.includes(meP.user_id)) return `<button class="btn" disabled>⏳ ${T("rm_wait")}</button>`;
+    return `<button class="btn" id="rm-offer">🔁 ${T("rm_btn")}</button>`;
   }
 
   function resultOverlay(r) {
@@ -1873,7 +1898,8 @@
     const delta = mine && !r.vs_bot && mine.rating_delta ? T("rating_delta", { d: (mine.rating_delta > 0 ? "+" : "") + mine.rating_delta }) : "";
     return `<div class="overlay"><div class="card"><div class="emoji">${emoji}</div><h2>${title}</h2>
       <div class="muted">${sub}</div>${delta ? `<div style="font-weight:800;margin-top:6px">${delta}</div>` : ""}
-      <div class="stack" style="margin-top:18px"><button class="btn" id="again">${T("again")}</button>
+      <div class="stack" style="margin-top:18px">${rematchHtml(r)}
+      <button class="btn secondary" id="new-game">${T("rm_new")}</button>
       <button class="btn secondary" id="to-home">${T("home")}</button></div></div></div>`;
   }
 

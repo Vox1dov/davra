@@ -146,3 +146,43 @@ def test_quiet_king_draw_reason():
     assert g.to_json()["quiet"] == DRAW_PLIES - 1
     g.play([m for m in g.moves() if not m.captured][0])
     assert g.winner == "draw" and g.reason == "quiet"
+
+
+def test_rematch_flow():
+    import asyncio
+    import os
+    import tempfile
+    import pytest
+    with tempfile.TemporaryDirectory() as d:
+        from app import config, db
+        from app.rooms import RoomManager
+        config.DB_PATH = os.path.join(d, "t.db")
+
+        async def run():
+            await db.init()
+            for uid in (1, 2):
+                await db.upsert_user(uid, f"U{uid}", "", "", "")
+            m = RoomManager()
+            room = await m.create({"id": 1, "first_name": "U1"}, "shashka")
+            await m.join(room.code, {"id": 2, "first_name": "U2"})
+            with pytest.raises(Exception):
+                await m.rematch(room.code, 1, "offer")  # o'yin hali tugamagan
+            await m.chess_draw(room.code, 1, "offer")
+            await m.chess_draw(room.code, 2, "decline")
+            assert room.status == "playing"  # rad etildi — o'yin davom etadi
+            await m.resign(room.code, 1)
+            assert room.status == "finished"
+            c1 = room.player(1).color
+            await m.rematch(room.code, 1, "offer")
+            assert room.to_json(2)["rematch"] == [1] and not room.next_code
+            await m.rematch(room.code, 2, "decline")
+            assert room.rematch_declined == 2 and room.rematch == []
+            with pytest.raises(Exception):
+                await m.rematch(room.code, 1, "offer")  # raqib rad etgan
+            await m.rematch(room.code, 2, "offer")  # fikrini o'zgartirdi
+            await m.rematch(room.code, 1, "offer")
+            new = m.get(room.next_code)
+            assert new.status == "playing" and new.player(1).color != c1
+            await m.rematch(room.code, 1, "offer")  # takror bosish zararsiz
+            assert room.next_code == new.code
+        asyncio.run(run())

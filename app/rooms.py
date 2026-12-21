@@ -77,6 +77,9 @@ class Room:
     turn_deadline: float | None = None  # time.time() bo'yicha
     afk: dict = field(default_factory=dict)  # user_id -> ketma-ket vaqt tugashlari
     tournament: str | None = None  # turnir uchrashuvi bo'lsa — turnir ID si
+    rematch: list = field(default_factory=list)  # revanch so'ragan user_id lar
+    rematch_declined: int | None = None
+    next_code: str | None = None  # revanch xonasi
 
     # saqlashda WebSocket, qulf va fon vazifalari tushib qoladi
     _TRANSIENT = ("sockets", "lock", "clock_task")
@@ -89,6 +92,9 @@ class Room:
     def __setstate__(self, state):
         saved_mono = state.pop("_saved_mono", None)
         self.__dict__.update(state)
+        self.__dict__.setdefault("rematch", [])  # eski saqlangan xonalar
+        self.__dict__.setdefault("rematch_declined", None)
+        self.__dict__.setdefault("next_code", None)
         self.sockets = {}
         self.lock = asyncio.Lock()
         self.clock_task = None
@@ -154,6 +160,10 @@ class Room:
             "turn_deadline": int(self.turn_deadline * 1000) if self.turn_deadline else None,
             "turn_limit": self.turn_limit(),
             "server_now": int(time.time() * 1000),
+            "rematch": list(self.rematch),
+            "rematch_declined": self.rematch_declined,
+            "next_code": self.next_code,
+            "tournament": self.tournament,
         })
         return data
 
@@ -515,6 +525,43 @@ class RoomManager:
         await self.broadcast(room)
         if bot_answer:
             asyncio.create_task(self._safe(self._bot_draw_answer(room)))
+
+    async def rematch(self, code: str, user_id: int, action: str) -> None:
+        """Revanch: ikkala o'yinchi rozi bo'lsa, ranglar almashib yangi xona ochiladi."""
+        room = self.get(code)
+        new_room = None
+        async with room.lock:
+            me = room.player(user_id)
+            if (not me or room.status != "finished" or room.vs_bot or room.tournament
+                    or room.game_type not in ("shashka", "chess")):
+                raise RoomError("Revanch mumkin emas")
+            if room.next_code:
+                return
+            if action == "decline":
+                room.rematch = []
+                room.rematch_declined = user_id
+            elif action == "offer":
+                if room.rematch_declined and room.rematch_declined != user_id:
+                    raise RoomError("Raqib revanchni rad etdi")
+                room.rematch_declined = None
+                if user_id not in room.rematch:
+                    room.rematch.append(user_id)
+                humans = [p for p in room.players if not p.is_bot]
+                if len(humans) == 2 and all(p.user_id in room.rematch for p in humans):
+                    new_room = Room(code=self._new_code(), game_type=room.game_type, owner_id=room.owner_id,
+                                    owner_name=room.owner_name, vs_bot=False, level=room.level,
+                                    visibility="private", fmt=room.fmt, rules=dict(room.rules))
+                    for p in room.players:  # ranglar almashadi
+                        new_room.players.append(Player(p.user_id, p.name, "b" if p.color == "w" else "w", p.photo_url))
+                    self._start(new_room)
+                    self.rooms[new_room.code] = new_room
+                    room.next_code = new_room.code
+                    room.hidden_for.update(p.user_id for p in humans)  # eski xona ro'yxatda qolmasin
+                    self.mark(new_room)
+            else:
+                raise RoomError("Noma'lum amal")
+            self.mark(room)
+        await self.broadcast(room)
 
     async def _bot_draw_answer(self, room: Room):
         await asyncio.sleep(1.0)
