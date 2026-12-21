@@ -1625,7 +1625,10 @@
       if (msg.type === "room") onRoomUpdate(msg.room);
       else if (msg.type === "react") { onReact(msg); if (S.room && S.room.game === "pool") renderPool(); }
       else if (msg.type === "aim") plOnAim(msg);
-      else if (msg.type === "error") { toast(msg.message === "auth" ? T("open_in_tg") : msg.message); S.selected = []; }
+      else if (msg.type === "error") {
+        toast(msg.message === "auth" ? T("open_in_tg") : msg.message); S.selected = [];
+        if (S.pl && S.pl.waiting) { S.pl.waiting = false; S.pl.cs = null; S.pl.dirty = true; if (S.room && S.room.game === "pool") { plLoop(); plCtlState(S.room); } }
+      }
       else if (msg.type === "closed") { toast(T("bot_closed")); closeRoom(); S.tab = "home"; render(); } // xona faolsizlikdan yopildi
     };
     ws.onclose = (ev) => {
@@ -3571,42 +3574,67 @@
     g.fillStyle = gr; g.fillRect(0, 0, size, size);
     return (PB_SH[size] = c);
   }
+  // Shar sprayti: geometriya va yoritish keshlanadi, har kadrda faqat rang (aylanish) hisoblanadi - tez va silliq
+  const PB_GEO = {}, PB_LIGHT = {};
+  function pbGeo(S) {
+    if (PB_GEO[S]) return PB_GEO[S];
+    const R = S / 2, idx = [], u = new Float32Array(S * S), v = new Float32Array(S * S), nz = new Float32Array(S * S), al = new Uint8Array(S * S);
+    for (let j = 0; j < S; j++) for (let i = 0; i < S; i++) {
+      const p = j * S + i, uu = (i + 0.5 - R) / R, vv = (j + 0.5 - R) / R, d2 = uu * uu + vv * vv;
+      if (d2 >= 1) continue;
+      u[p] = uu; v[p] = vv; nz[p] = Math.sqrt(1 - d2);
+      const edge = (1 - Math.sqrt(d2)) * R;   // chetni silliqlash
+      al[p] = edge >= 1 ? 255 : Math.max(0, edge) * 255;
+      idx.push(p);
+    }
+    return (PB_GEO[S] = { u, v, nz, al, idx: Int32Array.from(idx) });
+  }
+  function pbLight(S, lx, ly, lz) {
+    const key = `${S}:${lx.toFixed(2)}:${ly.toFixed(2)}`;
+    if (PB_LIGHT[key]) return PB_LIGHT[key];
+    if (Object.keys(PB_LIGHT).length > 90) for (const k in PB_LIGHT) delete PB_LIGHT[k];
+    const G = pbGeo(S), sh = new Float32Array(S * S), sp = new Float32Array(S * S), rm = new Float32Array(S * S);
+    let hx = lx, hy = ly, hz = lz + 1; const hl = Math.hypot(hx, hy, hz); hx /= hl; hy /= hl; hz /= hl;
+    for (const p of G.idx) {
+      const u = G.u[p], v = G.v[p], nz = G.nz[p];
+      const diff = Math.max(0, u * lx + v * ly + nz * lz);
+      const nh = Math.max(0, u * hx + v * hy + nz * hz);
+      const n2 = nh * nh, n4 = n2 * n2, n8 = n4 * n4, n16 = n8 * n8, n64 = n16 * n16 * n16 * n16 / 1; // nh^64
+      const n80 = n64 * n16;                                  // nh^80
+      const n12 = n8 * n4;                                    // nh^12
+      sp[p] = n80 * 0.95 + n12 * 0.12;
+      const ao = 0.72 + 0.28 * nz;          // chetlar biroz qorong'iroq (juda xira bo'lmasin)
+      sh[p] = (0.42 + 0.74 * diff) * ao;
+      const o = 1 - nz; rm[p] = o * o * o * 0.10; // mato aksi chetda
+    }
+    return (PB_LIGHT[key] = { sh, sp, rm });
+  }
   function pbRender(spr, n, m, lx, ly, lz, rus) {
     const S = spr.width, g = spr.getContext("2d");
     const img = spr._img || (spr._img = g.createImageData(S, S)), d = img.data;
-    const base = rus && n > 0 ? [238, 233, 218] : pbRgb(n), white = [246, 243, 234], stripe = !rus && n > 8, tex = n > 0 ? pbNumTex(n) : null;
-    // yarim vektor (yaltirash uchun), ko'ruvchi (0,0,1)
-    let hx = lx, hy = ly, hz = lz + 1; const hl = Math.hypot(hx, hy, hz); hx /= hl; hy /= hl; hz /= hl;
-    const R = S / 2;
-    for (let j = 0; j < S; j++) {
-      const v = (j + 0.5 - R) / R;
-      for (let i = 0; i < S; i++) {
-        const u = (i + 0.5 - R) / R, d2 = u * u + v * v, k = (j * S + i) * 4;
-        if (d2 >= 1) { d[k + 3] = 0; continue; }
-        const nz = Math.sqrt(1 - d2);
-        // lokal koordinata: Q = m^T * N
-        const qx = m[0] * u + m[3] * v + m[6] * nz, qy = m[1] * u + m[4] * v + m[7] * nz, qz = m[2] * u + m[5] * v + m[8] * nz;
-        let col = stripe ? (Math.abs(qy) < 0.56 ? base : white) : base;
-        if (tex && Math.abs(qz) > 0.83) { // raqam doirasi (ikki tomonda), kattaroq — raqam o'qiladi
-          col = rus ? [250, 247, 238] : white;
-          const tx = ((qz > 0 ? qx : -qx) / 0.56 + 1) * 24, ty = (qy / 0.56 + 1) * 24;
-          const ti = (ty | 0) * 48 + (tx | 0);
-          if (tx >= 0 && ty >= 0 && tx < 48 && ty < 48 && tex[ti] > 0) {
-            const a = tex[ti] / 255; col = [white[0] * (1 - a) + 8 * a, white[1] * (1 - a) + 8 * a, white[2] * (1 - a) + 8 * a];
-          }
+    const base = rus && n > 0 ? [238, 233, 218] : pbRgb(n), stripe = !rus && n > 8, tex = n > 0 ? pbNumTex(n) : null;
+    const G = pbGeo(S), Lt = pbLight(S, lx, ly, lz), idx = G.idx;
+    const wr = 246, wg = 243, wb = 234, dr = rus ? 250 : 246, dg = rus ? 247 : 243, db = rus ? 238 : 234;
+    const m0 = m[0], m1 = m[1], m2 = m[2], m3 = m[3], m4 = m[4], m5 = m[5], m6 = m[6], m7 = m[7], m8 = m[8];
+    const thr = rus ? 0.7 : 0.83, dk = rus ? 0.72 : 0.56;
+    for (let t = 0; t < idx.length; t++) {
+      const p = idx[t], u = G.u[p], v = G.v[p], nz = G.nz[p], k = p * 4;
+      // lokal koordinata: Q = m^T * N
+      const qx = m0 * u + m3 * v + m6 * nz, qy = m1 * u + m4 * v + m7 * nz, qz = m2 * u + m5 * v + m8 * nz;
+      let cr = base[0], cg = base[1], cb = base[2];
+      if (stripe && Math.abs(qy) >= 0.56) { cr = wr; cg = wg; cb = wb; }
+      if (tex && (qz > thr || qz < -thr)) { // raqam doirasi (ikki tomonda)
+        cr = dr; cg = dg; cb = db;
+        const tx = ((qz > 0 ? qx : -qx) / dk + 1) * 24, ty = (qy / dk + 1) * 24;
+        if (tx >= 0 && ty >= 0 && tx < 48 && ty < 48) {
+          const tv = tex[(ty | 0) * 48 + (tx | 0)];
+          if (tv > 0) { const a = tv / 255, b = 1 - a; cr = wr * b + 8 * a; cg = wg * b + 8 * a; cb = wb * b + 8 * a; }
         }
-        const diff = Math.max(0, u * lx + v * ly + nz * lz);
-        const nh = Math.max(0, u * hx + v * hy + nz * hz);
-        const spec = Math.pow(nh, 80) * 0.95 + Math.pow(nh, 12) * 0.12;
-        const ao = 0.72 + 0.28 * nz;          // chetlar biroz qorong'iroq (juda xira bo'lmasin)
-        const rim = Math.pow(1 - nz, 3) * 0.10; // mato aksi chetda
-        const sh = (0.42 + 0.74 * diff) * ao;
-        d[k] = Math.min(255, col[0] * sh + 255 * spec + 40 * rim);
-        d[k + 1] = Math.min(255, col[1] * sh + 255 * spec + 120 * rim);
-        d[k + 2] = Math.min(255, col[2] * sh + 255 * spec + 70 * rim);
-        const edge = (1 - Math.sqrt(d2)) * R;   // chetni silliqlash
-        d[k + 3] = edge >= 1 ? 255 : Math.max(0, edge) * 255;
       }
+      const sh = Lt.sh[p], sp = 255 * Lt.sp[p], rm = Lt.rm[p];
+      const r = cr * sh + sp + 40 * rm, gg = cg * sh + sp + 120 * rm, b = cb * sh + sp + 70 * rm;
+      d[k] = r > 255 ? 255 : r; d[k + 1] = gg > 255 ? 255 : gg; d[k + 2] = b > 255 ? 255 : b;
+      d[k + 3] = G.al[p];
     }
     g.putImageData(img, 0, 0);
   }
@@ -3614,13 +3642,16 @@
   function plBall3d(x, P, n, px, py, r, dpr, W, H, moved) {
     P.rot = P.rot || {}; P.spr = P.spr || {};
     const m = P.rot[n] || (P.rot[n] = pbRotInit(n));
-    const S = Math.max(24, Math.min(144, Math.round(4 * r * dpr))); // 2x o'lchamda chiziladi va kichraytiriladi: tiniq chetlar va raqamlar
-    // yorug'lik stol ustidagi chiroqdan: shar qaerda bo'lsa, yaltirash chiroq tomonga qaraydi
-    let lx = (W / 2 - px) / W * 0.9, ly = (H * 0.45 - py) / H * 0.9 - 0.25, lz = 1;
+    const S = Math.max(24, Math.min(96, Math.round(3.2 * r * dpr))); // ~1.6x o'lchamda chiziladi va kichraytiriladi: tiniq chetlar, tez chizish
+    // yorug'lik stol ustidagi chiroqdan: shar qaerda bo'lsa, yaltirash chiroq tomonga qaraydi (kesh uchun 0.12 qadamda)
+    const q = (v) => Math.round(v / 0.12) * 0.12;
+    let lx = q((W / 2 - px) / W * 0.9), ly = q((H * 0.45 - py) / H * 0.9 - 0.25), lz = 1;
     const ll = Math.hypot(lx, ly, lz); lx /= ll; ly /= ll; lz /= ll;
+    const lk = lx.toFixed(2) + ":" + ly.toFixed(2);
     let sp = P.spr[n];
     if (!sp || sp.width !== S) { sp = P.spr[n] = document.createElement("canvas"); sp.width = sp.height = S; moved = true; }
     if (sp._rus !== !!P.rus) { sp._rus = !!P.rus; sp._ok = false; }
+    if (sp._lk !== lk) { sp._lk = lk; moved = true; }
     if (moved || !sp._ok) { pbRender(sp, n, m, lx, ly, lz, !!P.rus); sp._ok = true; }
     // soya: chiroqdan teskari tomonga
     const shs = pbShadow(64);
@@ -3733,12 +3764,20 @@
     const left = st.anim_left || 0;
     const played = Math.max(0, last.dur - left - 120);
     P.anim = { last, t0: performance.now() - played, ev: 0, done: false, pot: {} };
-    // raqib zarbasi: avval kiy oldinga borib sharga uradi, keyin sharlar yuradi
+    const oppAim = P.opp; P.opp = null; P.ovis = null;   // eski nishon zarbadan keyin qayta paydo bo'lmasin
+    // kiy zarbasi: sharlar kiy tekkan paytda harakatlana boshlaydi
     if (last.seat !== r.seat && last.aim && played < 60 && last.start && last.start["0"]) {
-      const lead = 300;
-      P.anim.t0 += lead;
-      P.oppStrike = { t: performance.now(), lead, ax: last.aim[0], ay: last.aim[1], power: Math.max(0.15, last.power || 0.5), cue: last.start["0"], cs: last.cs };
-    } else P.oppStrike = null;
+      // raqib: kiy tortilgan holda biroz turadi, so'ng uradi
+      const pw = Math.max(0.15, last.power || 0.5), hold = oppAim ? 120 : 220, dur = plStrikeDur(pw);
+      const t0 = performance.now() + hold;
+      P.cs = { t0, dur, power: pw, ax: last.aim[0], ay: last.aim[1], cue: { x: last.start["0"][0], y: last.start["0"][1] }, cs: last.cs, release: t0 + dur, from: null, born: performance.now(), fadeIn: oppAim ? 0 : 180 };
+      P.anim.t0 += hold + dur;
+    } else if (last.seat === r.seat && P.cs && P.cs.release == null) {
+      // o'zimiz: zarba hali tugamagan bo'lsa, sharlar kiy tekkandan keyin yuradi
+      const wait = Math.max(0, P.cs.t0 + P.cs.dur - performance.now());
+      P.anim.t0 += wait;
+      P.cs.release = performance.now() + wait;
+    }
     // allaqachon o'tib ketgan hodisalar tovushsiz o'tkaziladi
     while (P.anim.ev < last.events.length && last.events[P.anim.ev][0] < played) P.anim.ev++;
     P.phase = P.phase || {};
@@ -3750,7 +3789,7 @@
     const A = P.anim, last = A.last;
     const e = Math.max(0, now - A.t0);
     const fr = last.frames, ids = last.ids;
-    const fpos = e / (1000 / PL_FPS);
+    const fpos = e / (1000 / (last.fps || PL_FPS));
     const k = Math.min(fr.length - 1, Math.floor(fpos));
     const k2 = Math.min(fr.length - 1, k + 1);
     const u = Math.min(1, fpos - k);
@@ -3793,7 +3832,7 @@
       const P = plS(r);
       const now = performance.now();
       const animating = P.anim && !P.anim.done;
-      if (animating || P.dirty || P.thrust || (P.opp && now - P.opp.t < 4000)) {
+      if (animating || P.dirty || P.cs || (P.opp && now - P.opp.t < 4000)) {
         plDraw(cv, r, now);
         P.dirty = false;
       }
@@ -3803,7 +3842,7 @@
         P.dirty = true;
         plCtlState(r);
       }
-      if (P.anim || P.dirty || P.thrust || (r.state.ball_in_hand && plMine(r))) S.plRaf = requestAnimationFrame(step);
+      if (P.anim || P.dirty || P.cs || (r.state.ball_in_hand && plMine(r))) S.plRaf = requestAnimationFrame(step);
       else if (P.opp && now - P.opp.t < 4000) S.plRaf = requestAnimationFrame(step);
     };
     S.plRaf = requestAnimationFrame(step);
@@ -3861,7 +3900,10 @@
       const pv = P.prev[n];
       if (animating && pv) {
         const dx = px - pv[0], dy = py - pv[1], dl = Math.hypot(dx, dy);
-        if (dl > 0.05 && dl < rs * 6) { P.rot = P.rot || {}; if (!P.rot[n]) P.rot[n] = pbRotInit(n); pbRotate(P.rot[n], -dy / dl, dx / dl, dl / rs); moved = true; }
+        if (dl > 0.05 && dl < rs * 6) { P.rot = P.rot || {}; if (!P.rot[n]) P.rot[n] = pbRotInit(n); pbRotate(P.rot[n], -dy / dl, dx / dl, dl / rs);
+          P.racc = P.racc || {}; P.racc[n] = (P.racc[n] || 0) + dl / rs;
+          if (P.racc[n] > 0.035) { P.racc[n] = 0; moved = true; } // sprayt har ~2 gradus aylanishda qayta chiziladi
+        }
       }
       P.prev[n] = [px, py];
       if (p.fade != null) { x.globalAlpha = Math.max(0, p.fade); plBall3d(x, P, n, px, py, rs * (0.6 + 0.4 * p.fade), g.dpr, W, H, moved); x.globalAlpha = 1; }
@@ -3870,7 +3912,8 @@
 
     // nishon va kiy
     const cue = pos["0"];
-    if (!animating && cue && r.status === "playing") {
+    const dt = Math.min(100, now - (P.lastT || now)); P.lastT = now;
+    if (!animating && !P.cs && cue && r.status === "playing") {
       if (mine) {
         if (st.ball_in_hand) {
           const [px, py] = g.w2s(cue.x, cue.y);
@@ -3880,22 +3923,60 @@
           x.lineWidth = 2; x.beginPath(); x.arc(px, py, rs * 2.2, 0, 7); x.stroke();
         }
         plGuide(x, g, st, P, cue, true);
-        plCue(x, g, cue, P.ax, P.ay, P.power, rs, P.thrust ? now - P.thrust : null, S.plCue);
+        const v = plSmooth(P, "vis", P.ax, P.ay, P.power, dt, 26, 55);
+        plCue(x, g, cue, v.ax, v.ay, v.power, rs, null, S.plCue);
+        if (v.moving) P.dirty = true;
       } else if (P.opp && now - P.opp.t < 4000) {
-        plGuide(x, g, st, { ax: P.opp.ax, ay: P.opp.ay }, cue, false);
-        plCue(x, g, cue, P.opp.ax, P.opp.ay, P.opp.power || 0, rs, null, P.opp.cs);
+        // raqib nishoni: 110 ms oralig'idagi yangilanishlar silliq ko'rsatiladi
+        const v = plSmooth(P, "ovis", P.opp.ax, P.opp.ay, P.opp.power || 0, dt, 70, 90);
+        plGuide(x, g, st, { ax: v.ax, ay: v.ay }, cue, false);
+        plCue(x, g, cue, v.ax, v.ay, v.power, rs, null, P.opp.cs);
+        if (v.moving) P.dirty = true;
       }
     }
-    // raqib zarbasi: kiy tortilgan holatda turadi, so'ng oldinga uriladi
-    const OS = P.oppStrike;
-    if (OS && r.status === "playing") {
-      const e = now - OS.t;
-      if (e < OS.lead + 60) {
-        const th = Math.max(0, e - (OS.lead - 130)) * (90 / 130);
-        plCue(x, g, { x: OS.cue[0], y: OS.cue[1] }, OS.ax, OS.ay, OS.power, rs, th > 0 ? th : null, OS.cs);
-      } else P.oppStrike = null;
+    // zarba: kiy tez oldinga uriladi, sharga tegadi, biroz davom etadi va asta so'nadi
+    if (P.cs && r.status !== "finished") {
+      const pose = plStrikePose(P.cs, now, rs, P);
+      if (!pose) { P.cs = null; P.dirty = true; }
+      else {
+        x.globalAlpha = pose.alpha;
+        plCueAt(x, g, P.cs.cue, P.cs.ax, P.cs.ay, pose.pull, rs, P.cs.cs);
+        x.globalAlpha = 1;
+      }
+    } else if (P.cs) P.cs = null;
+  }
+
+  // ---- kiy harakati ----
+  const plPull = (power, rs) => rs * 1.4 + power * rs * 9;                  // kiy uchi sharga qadar masofa (tortilganda)
+  const plStrikeDur = (power) => Math.round(200 - 110 * Math.max(0, Math.min(1, power))); // kuchli zarba tezroq
+  // yo'nalish va tortilishni silliqlash (eksponensial); tau - ms
+  function plSmooth(P, key, ax, ay, power, dt, tauA, tauP) {
+    let v = P[key];
+    if (!v) { v = P[key] = { ax, ay, power }; return Object.assign({ moving: false }, v); }
+    const ka = 1 - Math.exp(-dt / tauA), kp = 1 - Math.exp(-dt / tauP);
+    let nx = v.ax + (ax - v.ax) * ka, ny = v.ay + (ay - v.ay) * ka;
+    const l = Math.hypot(nx, ny) || 1; v.ax = nx / l; v.ay = ny / l;
+    v.power += (power - v.power) * kp;
+    const moving = Math.abs(ax - v.ax) + Math.abs(ay - v.ay) > 0.002 || Math.abs(power - v.power) > 0.004;
+    if (!moving) { v.ax = ax; v.ay = ay; v.power = power; }
+    return { ax: v.ax, ay: v.ay, power: v.power, moving };
+  }
+  // zarba holati: pull (uch-shar masofasi), alpha. null - tugadi
+  function plStrikePose(C, now, rs, P) {
+    if (C.from == null) {
+      const base = C.power != null ? C.power : 0.5;
+      C.from = plPull(P.vis && C.own ? P.vis.power : base, rs);
     }
-    if (P.thrust && now - P.thrust > 260) P.thrust = null;
+    const contact = rs * 1.02, follow = rs * 0.35;
+    const e = now - C.t0;
+    if (e < 0) return { pull: C.from, alpha: C.fadeIn ? Math.min(1, (now - C.born) / C.fadeIn) : 1 };
+    if (e < C.dur) { const u = e / C.dur; return { pull: C.from + (contact - C.from) * Math.pow(u, 2.2), alpha: 1 }; }
+    if (C.release == null) return { pull: contact, alpha: 1 };            // server natijasini kutyapti
+    const er = now - C.release;
+    if (er < 0) return { pull: contact, alpha: 1 };
+    if (er < 90) { const u = 1 - Math.pow(1 - er / 90, 2); return { pull: contact + (follow - contact) * u, alpha: 1 }; }
+    if (er < 90 + 320) return { pull: follow, alpha: 1 - (er - 90) / 320 };
+    return null;
   }
 
   function plGuide(x, g, st, P, cue, full) {
@@ -3955,12 +4036,11 @@
     }
   }
 
-  function plCue(x, g, cue, ax, ay, power, rs, thrustT, cs) {
+  function plCue(x, g, cue, ax, ay, power, rs, thrustT, cs) { plCueAt(x, g, cue, ax, ay, plPull(power, rs), rs, cs); }
+  function plCueAt(x, g, cue, ax, ay, pull, rs, cs) {
     const [cx, cy] = g.w2s(cue.x, cue.y);
     let [dx, dy] = g.v2s(ax, ay);
     const l = Math.hypot(dx, dy) || 1; dx /= l; dy /= l;
-    let pull = rs * 1.4 + power * rs * 9;
-    if (thrustT != null) pull = Math.max(rs * 0.9, pull * (1 - thrustT / 90));
     const len = Math.min(1.25 * g.s, 520);
     const x0 = cx - dx * pull, y0 = cy - dy * pull;
     const x1 = x0 - dx * len, y1 = y0 - dy * len;
@@ -4068,7 +4148,9 @@
     if (st.ball_in_hand && P.cue) shot.cue = P.cue;
     if (P.pocket != null) shot.pocket = P.pocket;
     S.ws.send(JSON.stringify({ type: "pool", shot }));
-    P.waiting = true; P.thrust = performance.now(); P.dirty = true;
+    P.waiting = true; P.dirty = true;
+    const c0 = st.ball_in_hand && P.cue ? P.cue : st.balls["0"];
+    P.cs = { t0: performance.now(), dur: plStrikeDur(P.power), power: P.power, ax: P.ax, ay: P.ay, cue: { x: c0[0], y: c0[1] }, cs: S.plCue, release: null, from: null, own: true };
     haptic("heavy");
     plLoop(); plCtlState(r);
   }

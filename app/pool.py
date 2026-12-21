@@ -261,7 +261,7 @@ class Game:
 
         frames_ids = sim.ids
         dur = max(0.3, sim.t)
-        self.last = {"id": self.shot_no, "seat": seat, "ids": frames_ids, "frames": sim.frames,
+        self.last = {"id": self.shot_no, "seat": seat, "ids": frames_ids, "frames": sim.frames, "fps": P.FPS,
                      "events": sim.events, "dur": int(dur * 1000), "foul": foul, "potted": potted,
                      "start": {str(k): [round(v[0], 4), round(v[1], 4)] for k, v in start.items()},
                      "power": round(power, 2), "break": was_break, "assigned": assigned,
