@@ -42,7 +42,7 @@
       cancel: "Bekor qilish", play_bot: "🤖 Bot bilan o'ynash", opp_found: "RAQIB TOPILDI", starting: "O'yin boshlanmoqda",
       with_you: "Siz", vs_friends: "Do'st bilan yoki bot bilan",
       s_effects: "Ovoz effektlari", s_music: "Fon musiqasi", s_music_d: "Menyuda yengil musiqa, o'yin paytida o'chadi", s_vibe: "Vibratsiya",
-      s_board: "Taxta rangi", s_pcs: "Shashka toshlari", sh_style: "Doska va toshlar", pc_std: "Oddiy", pc_p1: "Klassik", pc_uz: "O'zbekona", pc_p2: "Marmar", pc_p3: "Oltin", s_lang: "Til", wins: "G'alaba", draws: "Durang", losses: "Mag'lubiyat", history: "O'yinlar tarixi",
+      s_board: "Taxta rangi", s_pcs: "Shashka toshlari", sh_style: "Doska va toshlar", change: "O'zgartirish", pc_std: "Oddiy", pc_p1: "Klassik", pc_uz: "O'zbekona", pc_p2: "Marmar", pc_p3: "Oltin", s_lang: "Til", wins: "G'alaba", draws: "Durang", losses: "Mag'lubiyat", history: "O'yinlar tarixi",
       net_lost: "Internet uzildi. Qayta ulanmoqda…", net_retry: "Qayta ulanish", net_back: "Aloqa tiklandi", net_offline: "Internet yo'q. Ulanishni tekshiring",
       load_err: "Ulanib bo'lmadi. Internetni tekshirib, ilovani qayta oching.",
       tagline: "Online telegram o'yinlari", hero_sub: "Do'stlar bilan qiziqarli o'yinlar. Pul yo'q, faqat o'yin va kulgi.",
@@ -202,7 +202,7 @@
       cancel: "Отмена", play_bot: "🤖 Играть с ботом", opp_found: "СОПЕРНИК НАЙДЕН", starting: "Игра начинается",
       with_you: "Вы", vs_friends: "С другом или с ботом",
       s_effects: "Звуковые эффекты", s_music: "Фоновая музыка", s_music_d: "Лёгкая музыка в меню, в игре выключается", s_vibe: "Вибрация",
-      s_board: "Цвет доски", s_pcs: "Шашки", sh_style: "Доска и шашки", pc_std: "Обычные", pc_p1: "Классика", pc_uz: "Узбекские", pc_p2: "Мрамор", pc_p3: "Золото", s_lang: "Язык", wins: "Победы", draws: "Ничьи", losses: "Поражения", history: "История игр",
+      s_board: "Цвет доски", s_pcs: "Шашки", sh_style: "Доска и шашки", change: "Изменить", pc_std: "Обычные", pc_p1: "Классика", pc_uz: "Узбекские", pc_p2: "Мрамор", pc_p3: "Золото", s_lang: "Язык", wins: "Победы", draws: "Ничьи", losses: "Поражения", history: "История игр",
       net_lost: "Нет связи. Переподключаемся…", net_retry: "Повторить", net_back: "Связь восстановлена", net_offline: "Нет интернета. Проверьте подключение",
       load_err: "Не удалось подключиться. Проверьте интернет и откройте приложение заново.",
       tagline: "Онлайн-игры в Telegram", hero_sub: "Интересные игры с друзьями. Без денег, только игра и веселье.",
@@ -1193,9 +1193,16 @@
         <div class="field"><div class="label">${T("c_time")}</div>
           <div class="seg" data-sel="time">${TCS.map((v) => `<button data-v="${v}" class="${rl.time === v ? "on" : ""}">${v === "none" ? "∞ " : "⏱ "}${T("tc_" + v)}</button>`).join("")}</div>
           <div class="hint">${T("c_time_hint")}</div></div>` : ""}
+      ${c.game === "shashka" ? `
+        <div class="field"><div class="label">${T("sh_style")}</div>
+          <button class="shs-pick" id="sh-style-c"><i class="bmini bm-${S.boardStyle}"><b class="l"></b><b class="d"></b><b class="d"></b><b class="l"></b></i>
+            <i class="pmini pcs-${S.pcStyle}"><span class="piece w"></span><span class="piece b"></span></i>
+            <span class="grow">${T("b_" + S.boardStyle)} · ${T("pc_" + S.pcStyle)}</span><span class="shs-ch">${T("change")}</span></button></div>` : ""}
       ${rulesBlock}
       <div style="height:22px"></div>
       <button class="btn" id="create-btn">${T("create")}</button>`;
+    $("#sh-style-c") && ($("#sh-style-c").onclick = () => openShStyle(() => renderCreate()));
+    if (c.game === "shashka") setTimeout(shPreload, 600);
     $("#back").onclick = goBack;
     const rt = $("#rules-toggle");
     if (rt) rt.onclick = () => { S.rulesOpen[c.game] = !open; render(); };
@@ -1569,8 +1576,17 @@
     root.querySelectorAll("#set-board button").forEach((b) => (b.onclick = () => { S.boardStyle = b.dataset.v; localStorage.setItem("board", S.boardStyle); applyTheme(); mark(); haptic(); after && after(); }));
     root.querySelectorAll("#set-pcs button").forEach((b) => (b.onclick = () => { S.pcStyle = b.dataset.v; localStorage.setItem("pcs", S.pcStyle); applyTheme(); mark(); haptic(); after && after(); }));
   }
-  function openShStyle() {
+  // namunalar bo'sh ko'rinmasin: doska/tosh rasmlarini oldindan yuklab qo'yamiz
+  let shPre = false;
+  function shPreload() {
+    if (shPre) return; shPre = true;
+    const L = ["board/wood_l.jpg", "board/wood_d.jpg", "board/marble_l.jpg", "board/marble_d.jpg", "board/rish_l.jpg", "board/rish_d.jpg"];
+    PCS.filter((x) => x !== "std").forEach((x) => ["w", "b", "kw", "kb"].forEach((k) => L.push(`checkers/${x}_${k}.webp`)));
+    L.forEach((u) => { const im = new Image(); im.src = "/static/" + u + (u.includes("p2_") ? "?v=2" : "?v=1"); });
+  }
+  function openShStyle(onClose) {
     const old = document.getElementById("sh-style-sheet"); if (old) old.remove();
+    shPreload();
     const el = document.createElement("div");
     el.className = "overlay shstyle"; el.id = "sh-style-sheet";
     el.innerHTML = `<div class="card"><h2>${T("sh_style")}</h2>
@@ -1579,7 +1595,7 @@
       <button class="btn" id="shs-done" style="margin-top:18px">${T("ready")}</button></div>`;
     document.body.appendChild(el);
     bindPicks(el);
-    const close = () => el.remove();
+    const close = () => { el.remove(); onClose && onClose(); };
     el.querySelector("#shs-done").onclick = close;
     el.onclick = (e) => { if (e.target === el) close(); };
     haptic();
@@ -1712,7 +1728,7 @@
     const head = `<div class="room-top"><button class="icon-btn" id="back">‹</button>
       <div class="grow"><div class="title">${T("g_shashka")}${r.vs_bot ? ` <span class="muted small">· ${T("vs_bot_short")}</span>` : ""}</div>
         <div class="small muted">${r.code}</div></div>
-      ${!r.vs_bot && r.status !== "finished" ? `<button class="icon-btn" id="share">📨</button>` : ""}<button class="icon-btn" id="sh-style" aria-label="style">${SET_ICO.board}</button>${musBtn()}${soundBtn()}</div>`;
+      ${!r.vs_bot && r.status !== "finished" ? `<button class="icon-btn" id="share">📨</button>` : ""}<button class="icon-btn shs-btn" id="sh-style" aria-label="style">${SET_ICO.board}</button>${musBtn()}${soundBtn()}</div>`;
 
     if (r.status === "waiting") {
       view.innerHTML = head + `<div class="card waiting-box">
@@ -1798,7 +1814,8 @@
 
     $("#back").onclick = goBack;
     $("#share") && ($("#share").onclick = shareRoom);
-    $("#sh-style") && ($("#sh-style").onclick = openShStyle);
+    $("#sh-style") && ($("#sh-style").onclick = () => openShStyle());
+    setTimeout(shPreload, 1500);
     $("#board").onclick = (e) => {
       const sq = e.target.closest(".sq");
       if (sq) onSquareTap(+sq.dataset.r, +sq.dataset.c);
