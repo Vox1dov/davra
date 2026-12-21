@@ -728,19 +728,23 @@ input[type=range].vol::-webkit-slider-thumb { -webkit-appearance: none; width: 2
   border: 1px solid rgba(214,168,78,.4); opacity: 0; transition: opacity .25s, transform .25s var(--ease); z-index: 2; }
 .plmsg.show { opacity: 1; transform: translate(-50%, 0); }
 .plmsg.foul { border-color: rgba(255,93,93,.65); color: #ffd0d0; }
-.plctl { display: grid; grid-template-columns: 50px 1fr; grid-template-rows: auto auto; gap: 6px; margin-top: 8px; transition: opacity .2s; }
+/* boshqaruv: 2 ta teng qator — [aylanish | aniq nishon] va [kuch]; har biri o'z rangida */
+.plctl { display: grid; grid-template-columns: 112px 1fr; grid-template-rows: 48px 48px; gap: 8px; margin-top: 8px; transition: opacity .2s; }
 .plctl.off { opacity: .38; pointer-events: none; }
-.plspin { grid-row: span 2; width: 50px; height: 100%; min-height: 50px; border-radius: 16px; border: 1px solid var(--line2); background: var(--card); position: relative; }
-.plspin::before { content: ""; position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; transform: translate(-50%, -50%); border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #fff, #ddd8cb 55%, #9d988a); }
+.plspin { height: 48px; border-radius: 16px; border: 1px solid rgba(120,170,255,.45); background: linear-gradient(180deg, #1a2333, #121822);
+  display: flex; align-items: center; justify-content: center; gap: 7px; padding: 0 8px; color: #cfe0ff; font-weight: 700; font-size: 12.5px; }
+.plspin b { position: relative; flex: none; width: 28px; height: 28px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #ddd8cb 55%, #9d988a); box-shadow: 0 2px 6px rgba(0,0,0,.5); }
 .plspin i { position: absolute; left: 50%; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: #d6262d; box-shadow: 0 0 0 2px rgba(255,255,255,.6); }
-.plfine { height: 26px; border-radius: 12px; border: 1px solid var(--line2); display: grid; place-items: center; touch-action: none; font-size: 11.5px; color: var(--muted); font-weight: 700;
-  background: repeating-linear-gradient(90deg, var(--card2) 0 7px, var(--card3) 7px 9px); }
-.plfine span { background: var(--card); padding: 1px 8px; border-radius: 8px; pointer-events: none; }
-.plpow { position: relative; height: 44px; border-radius: 14px; border: 1px solid rgba(214,168,78,.45); background: var(--card); overflow: hidden; touch-action: none; display: grid; place-items: center; }
+.plspin > span { line-height: 1.1; text-align: left; }
+.plfine { height: 48px; border-radius: 16px; border: 1px solid rgba(120,170,255,.45); display: flex; align-items: center; justify-content: space-between; padding: 0 14px;
+  touch-action: none; font-size: 14px; color: #cfe0ff; font-weight: 800;
+  background: repeating-linear-gradient(90deg, rgba(120,170,255,.0) 0 10px, rgba(120,170,255,.22) 10px 12px), linear-gradient(180deg, #1a2333, #121822); }
+.plfine span { background: #141b27; padding: 4px 10px; border-radius: 10px; pointer-events: none; }
+.plfine em { font-style: normal; font-size: 16px; opacity: .8; pointer-events: none; }
+.plpow { grid-column: 1 / -1; position: relative; height: 48px; border-radius: 16px; border: 1px solid rgba(214,168,78,.6); background: linear-gradient(180deg, #2a2216, #17130d); overflow: hidden; touch-action: none; display: grid; place-items: center; }
 .plpow-fill { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(90deg, #3ccf8e, #f0cd7d 55%, #ff5d5d); opacity: .85; }
-.plpow span { position: relative; font-weight: 800; font-size: 13.5px; color: #f1dcae; pointer-events: none; white-space: nowrap; }
-@media (orientation: landscape) { .plpow span { font-size: 11.5px; } }
+.plpow > span { position: relative; font-weight: 800; font-size: 15px; color: #f1dcae; pointer-events: none; white-space: nowrap; text-shadow: 0 1px 2px rgba(0,0,0,.6); }
+@media (orientation: landscape) { .plpow > span { font-size: 12px; } .plfine { font-size: 12px; padding: 0 8px; } .plctl { grid-template-columns: 70px 1fr; } .plspin > span { display: none; } }
 .plpow.on { border-color: var(--accent); }
 .plspin-pop { position: fixed; inset: 0; z-index: 80; background: rgba(5,6,8,.7); display: grid; place-content: center; animation: viewIn .2s var(--ease); padding: 30px; }
 .plspin-ball { position: relative; width: 190px; height: 190px; margin: 0 auto; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #e3dfd2 55%, #a29d8f); box-shadow: 0 16px 40px rgba(0,0,0,.6); }

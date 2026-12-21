@@ -286,8 +286,8 @@ class Game:
 
 # ====================== BOT ======================
 
-BOT_NOISE = {"easy": 2.2, "medium": 0.75, "hard": 0.18}   # burchak xatosi (gradus, sigma)
-BOT_POWER_NOISE = {"easy": 0.12, "medium": 0.05, "hard": 0.02}
+BOT_NOISE = {"easy": 5.5, "medium": 2.1, "hard": 0.18}   # burchak xatosi (gradus, sigma)
+BOT_POWER_NOISE = {"easy": 0.2, "medium": 0.1, "hard": 0.02}
 BOT_SIMS = {"easy": 0, "medium": 4, "hard": 14}
 BOT_TIME = {"easy": 0.0, "medium": 0.6, "hard": 1.4}
 

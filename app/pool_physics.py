@@ -19,11 +19,11 @@ D = 2 * R
 DT = 1 / 120        # fizika qadami
 FRAME = 1 / 30      # yozuv kadrlari oralig'i
 MAX_SPEED = 5.2     # eng kuchli zarba, m/s
-ROLL_DECEL = 0.24   # doimiy sekinlashish (m/s^2)
-DRAG = 0.16         # tezlikka proporsional sekinlashish (1/s)
+ROLL_DECEL = 0.18   # doimiy sekinlashish (m/s^2); sharlar uzoqroq dumalaydi
+DRAG = 0.07         # tezlikka proporsional sekinlashish (1/s)
 STOP_V = 0.006
 E_BALL = 0.94       # shar-shar qaytish koeffitsienti
-E_RAIL = 0.72       # bort
+E_RAIL = 0.78       # bort (jonliroq qaytish)
 RAIL_TAN = 0.96     # bort bo'ylab sirpanishdagi yo'qotish
 MAX_TIME = 22.0
 
