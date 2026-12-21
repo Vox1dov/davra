@@ -624,11 +624,11 @@ input[type=range].vol::-webkit-slider-thumb { -webkit-appearance: none; width: 2
 .dpair.target .att { box-shadow: 0 0 0 3px #ffd54a, 0 0 16px rgba(255,213,74,.9); animation: pulse 1s ease-in-out infinite; }
 @keyframes pulse { 50% { box-shadow: 0 0 0 3px #ffd54a, 0 0 4px rgba(255,213,74,.4); } }
 .pc.fly-up { animation: flyUp .32s cubic-bezier(.2,.8,.3,1) both; }
-.pc.fly-down { animation: flyDown .32s cubic-bezier(.2,.8,.3,1) both; }
+.pc.fly-down { animation: flyDown .5s cubic-bezier(.2,.8,.3,1) both; }
 .dpair .def.fly-up, .dpair .def.fly-down { animation-name: flyDef; }
 @keyframes flyUp { from { transform: translateY(160px) scale(1.15); opacity: 0; } }
-@keyframes flyDown { from { transform: translateY(-140px) scale(.8); opacity: 0; } }
-@keyframes flyDef { from { transform: translate(10px, 120px) rotate(30deg) scale(1.1); opacity: 0; } to { transform: rotate(9deg); } }
+@keyframes flyDown { from { transform: translateY(-140px) scale(.8); rotate: y -100deg; opacity: 0; } 55% { rotate: y -40deg; opacity: 1; } }
+@keyframes flyDef { from { transform: translate(10px, 120px) rotate(30deg) scale(1.1); rotate: y -70deg; opacity: 0; } 60% { rotate: y -20deg; opacity: 1; } to { transform: rotate(9deg); } }
 .dghost { position: absolute; inset: 0; display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 6px 4px;
   pointer-events: none; animation: .55s ease-in both; }
 .dghost.g-bito { animation-name: gBito; }
@@ -653,8 +653,8 @@ input[type=range].vol::-webkit-slider-thumb { -webkit-appearance: none; width: 2
 .dhand.active .pc.dim { filter: brightness(.82) saturate(.7); }
 .dhand.active .pc.can { box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 85%, #fff), -2px 3px 8px rgba(0,0,0,.2); }
 .dhand.active .pc.sel { box-shadow: 0 0 0 3px var(--accent), 0 8px 16px rgba(233,162,59,.45); }
-.dhand .pc.deal { animation: dealIn .38s cubic-bezier(.2,.8,.3,1) both; }
-@keyframes dealIn { from { transform: translate(-40vw, -260px) rotate(-30deg) scale(.6); opacity: 0; } }
+.dhand .pc.deal { animation: dealIn .55s cubic-bezier(.2,.8,.3,1) both; }
+@keyframes dealIn { from { transform: translate(-40vw, -260px) rotate(-30deg) scale(.6); rotate: y 90deg; opacity: 0; } 60% { rotate: y 30deg; opacity: 1; } }
 .dacts { min-height: 50px; }
 .btn.red { background: #3a1719; color: #ff8a8a; border: 1px solid rgba(255,93,93,.3); box-shadow: none; }
 .btn.green { background: #13372a; color: #6ff0b4; border: 1px solid rgba(60,207,142,.3); box-shadow: none; }
@@ -1122,3 +1122,9 @@ html:has(.pool) body::after { content: ""; position: fixed; inset: 0; z-index: -
 .hand.fan .pc.sel { transform: translateY(-22px) rotate(0deg) scale(1.08); z-index: 5; box-shadow: 0 0 0 2px #e9b04c, 0 14px 22px rgba(0,0,0,.4); }
 .hand.fan .pc:active { transform: translateY(-12px) rotate(0deg) scale(1.05); z-index: 4; }
 .fxclone { transform-style: preserve-3d; backface-visibility: hidden; }
+
+/* ---------- durak 3D ---------- */
+.dfelt { perspective: 820px; perspective-origin: 50% 10%; }
+.dtable { transform: rotateX(14deg); transform-origin: 50% 100%; transform-style: preserve-3d; perspective: 700px; }
+.dfelt .pc { box-shadow: 0 1px 0 rgba(255,255,255,.7) inset, 0 6px 12px rgba(60,40,10,.38); }
+.dhand { perspective: 700px; }
