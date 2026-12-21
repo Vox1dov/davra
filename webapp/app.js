@@ -481,7 +481,7 @@
   }
   // yozib olingan tovushlar (Kenney, CC0)
   // shashka namunalari ro'yxatda birinchi: brauzer ularni birinchi navbatda yuklaydi
-  const SAMPLE_NAMES = ["smove1", "scap1", "sstart", "ssel", "bell", "win", "lose",
+  const SAMPLE_NAMES = ["smove2", "scap2", "sking", "swin", "slose", "smove1", "scap1", "sstart", "ssel", "bell", "win", "lose",
     "move1", "move2", "move3", "capture", "notify", "card", "slide", "take",
     "cplace1", "cplace2", "cplace3", "cslide1", "cslide2", "cshove", "cfan", "shuffle",
     "pball1", "pball2", "pball3", "pcue1", "pcue2", "prail1", "prail2", "ppocket1", "ppocket2"];
@@ -508,7 +508,7 @@
     }
   }
   // shashka namunalari balandligi o'lchab tenglashtirilgan (eng baland 100 ms RMS bo'yicha)
-  const SH_GAIN = { smove1: 1, scap1: 1, sstart: 0.68, ssel: 1, bell: 0.72, win: 0.77, lose: 0.82 };
+  const SH_GAIN = { smove2: 1, scap2: 1, sking: 1, swin: 1, slose: 1, smove1: 1, scap1: 1, sstart: 0.68, ssel: 1, bell: 0.72, win: 0.77, lose: 0.82 };
   let voices = 0; const lastAt = {};
   let synthOut = null; // shashka zaxira ovozlari uchun vaqtincha chiqish (shSynth), aks holda master
   function play(a, name, t, gain = 1, rate = 1, bus = null) {
@@ -629,14 +629,14 @@
       let ok = true;
       switch (kind) {
         case "select": ok = P("ssel", 0.5); break;                 // mayin "tiq"
-        case "move": ok = P("smove1", 0.9); break;                 // o'z yurishi: doim bitta bir xil ovoz
-        case "opp": ok = P("smove1", 0.7); break;                  // raqib yurishi: xuddi shu ovoz, biroz pastroq balandlikda
-        case "cap": ok = P("scap1", 0.9); break;                   // urish: doim bitta ovoz
-        case "capx": ok = P("scap1", 0.9); break;                  // ketma-ket urishda ham xuddi shu ovoz
-        case "king": ok = P("bell", 0.5); P("bell", 0.16, 1.5, 0.09); break; // damka: qo'ng'iroq + yuqori jarang
+        case "move": ok = P("smove2", 1.0); break;                 // o'z yurishi: doim bitta bir xil ovoz (ElevenLabs)
+        case "opp": ok = P("smove2", 0.8); break;                  // raqib yurishi: xuddi shu ovoz, biroz pastroq balandlikda
+        case "cap": ok = P("scap2", 1.0); break;                   // urish: doim bitta ovoz (ElevenLabs)
+        case "capx": ok = P("scap2", 1.0); break;                  // ketma-ket urishda ham xuddi shu ovoz
+        case "king": ok = P("sking", 0.9); break; // damka (ElevenLabs)
         case "start": ok = P("sstart", 0.8); break;               // yuklanmagan bo'lsa: uchta yumshoq "tosh terish" zarbasi
-        case "win": ok = P("win", 0.85); break; // vizual bezak g'alaba ekranining o'zida
-        case "lose": ok = P("lose", 0.8); break;
+        case "win": ok = P("swin", 0.9); break; // (ElevenLabs) vizual bezak g'alaba ekranining o'zida
+        case "lose": ok = P("slose", 0.85); break; // (ElevenLabs)
         case "draw": ok = P("bell", 0.38, 0.75); P("bell", 0.3, 0.89, 0.24); break; // ikki yumshoq past qo'ng'iroq
       }
       if (!ok) {
