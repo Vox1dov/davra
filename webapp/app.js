@@ -1015,9 +1015,10 @@
 
   // ---------------- kunlik bonus, seriya va vazifalar ----------------
   const COIN = "🪙";
+  const DAILY_ON = false; // kunlik bonus, 7 kunlik seriya va vazifalar bosh sahifada vaqtincha o'chirilgan
   function dailyHtml() {
     const d = S.daily;
-    if (!d) return "";
+    if (!DAILY_ON || !d) return "";
     const td = Math.max(1, d.today_day);
     const start = Math.max(1, td - 6);
     const cells = Array.from({ length: 7 }, (_, i) => {
