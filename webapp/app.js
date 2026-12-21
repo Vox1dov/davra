@@ -981,14 +981,14 @@
         <span class="chip gold">${ICON.star}<span class="num">${u.rating ?? "—"}</span></span>
         <button class="me-btn" id="home-me" aria-label="profile">${avatarHtml(name, u.photo_url, "gold")}</button>
       </div>
-      <div class="hero">
+      ${QUICK_ON ? `      <div class="hero">
         <svg class="deco" viewBox="0 0 140 140" aria-hidden="true">${HERO_ART[q] || ""}</svg>
         <div class="lbl">${T("quick_lbl")}</div>
         <h1>${T("quick_title")}</h1>
         <div class="sub">${sub}</div>
         <div class="qsel">${QUICK.map((x) => `<button data-q="${x.game}" class="${x.game === q ? "on" : ""}">${x.game === "chess" ? T("q_chess") : T("g_" + x.game)}</button>`).join("")}</div>
         <button class="btn" id="quick-play">${ICON.play}${T("play")}</button>
-      </div>
+      </div>`: ""}
       <div id="daily">${dailyHtml()}</div>
       <div id="resume"></div>
       <div class="sec"><h3>${T("games_h")}</h3><button class="link" id="code-toggle">${T("join_by_code")}</button></div>
@@ -1001,7 +1001,7 @@
     $("#home-me").onclick = () => setTab("account");
     $("#code-toggle").onclick = () => { const b = $("#codebox"); b.hidden = !b.hidden; if (!b.hidden) $("#code-input").focus(); };
     view.querySelectorAll("[data-q]").forEach((b) => (b.onclick = () => { S.quick.game = b.dataset.q; localStorage.setItem("quickGame", S.quick.game); haptic(); renderHome(); }));
-    $("#quick-play").onclick = () => startSearch();
+    const qp = $("#quick-play"); if (qp) qp.onclick = () => startSearch();
     view.querySelectorAll("[data-game]").forEach((b) => (b.onclick = () => {
       const g = b.dataset.game;
       S.create.game = g;
@@ -1015,6 +1015,7 @@
 
   // ---------------- kunlik bonus, seriya va vazifalar ----------------
   const COIN = "🪙";
+  const QUICK_ON = false; // "Tezkor o'yin" paneli bosh sahifada vaqtincha o'chirilgan
   const DAILY_ON = false; // kunlik bonus, 7 kunlik seriya va vazifalar bosh sahifada vaqtincha o'chirilgan
   function dailyHtml() {
     const d = S.daily;
