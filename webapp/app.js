@@ -3586,9 +3586,9 @@
         // lokal koordinata: Q = m^T * N
         const qx = m[0] * u + m[3] * v + m[6] * nz, qy = m[1] * u + m[4] * v + m[7] * nz, qz = m[2] * u + m[5] * v + m[8] * nz;
         let col = stripe ? (Math.abs(qy) < 0.56 ? base : white) : base;
-        if (tex && Math.abs(qz) > 0.83) { // raqam doirasi (ikki tomonda), kattaroq — raqam o'qiladi
+        if (tex && Math.abs(qz) > (rus ? 0.7 : 0.83)) { // raqam doirasi (ikki tomonda), kattaroq — raqam o'qiladi
           col = rus ? [250, 247, 238] : white;
-          const tx = ((qz > 0 ? qx : -qx) / 0.56 + 1) * 24, ty = (qy / 0.56 + 1) * 24;
+          const dk = rus ? 0.72 : 0.56, tx = ((qz > 0 ? qx : -qx) / dk + 1) * 24, ty = (qy / dk + 1) * 24;
           const ti = (ty | 0) * 48 + (tx | 0);
           if (tx >= 0 && ty >= 0 && tx < 48 && ty < 48 && tex[ti] > 0) {
             const a = tex[ti] / 255; col = [white[0] * (1 - a) + 8 * a, white[1] * (1 - a) + 8 * a, white[2] * (1 - a) + 8 * a];

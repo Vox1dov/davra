@@ -34,7 +34,9 @@ HEAD = (L / 4, W / 2)
 class Table:
     """Stol geometriyasi: cho'ntaklar va bort chiziqlari. 8 Ball va Rus bilyardida cho'ntak kengligi har xil."""
 
-    def __init__(self, corner_cut, side_half, corner_r, side_r, aim_in=0.012):
+    def __init__(self, corner_cut, side_half, corner_r, side_r, aim_in=0.012, ball_r=None):
+        self.R = ball_r or R            # shar radiusi (Rus bilyardida kattaroq)
+        self.D = 2 * self.R
         self.CORNER_CUT = corner_cut
         self.SIDE_HALF = side_half
         self.POCKETS = [
@@ -73,7 +75,7 @@ def _build_rails(c, s):
 
 
 TABLE_8 = Table(0.088, 0.066, 0.068, 0.056)      # 8 Ball: keng cho'ntaklar
-TABLE_RUS = Table(0.074, 0.054, 0.058, 0.047)    # Rus bilyardi: tor cho'ntaklar
+TABLE_RUS = Table(0.080, 0.058, 0.062, 0.050, ball_r=0.0330)    # Rus bilyardi: tor cho'ntaklar, kattaroq sharlar
 # eski nomlar (8 Ball stoli)
 CORNER_CUT, SIDE_HALF = TABLE_8.CORNER_CUT, TABLE_8.SIDE_HALF
 POCKETS, POCKET_AIM = TABLE_8.POCKETS, TABLE_8.POCKET_AIM
@@ -88,11 +90,12 @@ def in_pocket(x: float, y: float, table: "Table" = TABLE_8) -> int | None:
     return None
 
 
-def on_table(x: float, y: float) -> bool:
-    return R - 1e-9 <= x <= L - R + 1e-9 and R - 1e-9 <= y <= W - R + 1e-9
+def on_table(x: float, y: float, table: "Table" = None) -> bool:
+    r = (table or TABLE_8).R
+    return r - 1e-9 <= x <= L - r + 1e-9 and r - 1e-9 <= y <= W - r + 1e-9
 
 
-def _ball_ball_time(p, q, limit):
+def _ball_ball_time(p, q, limit, D=D):
     """Ikki shar markazi orasidagi masofa D ga teng bo'ladigan eng yaqin vaqt (yaqinlashayotgan bo'lsa)."""
     dx, dy = q[0] - p[0], q[1] - p[1]
     dvx, dvy = q[2] - p[2], q[3] - p[3]
@@ -132,7 +135,7 @@ def _point_time(b, px, py, rad, limit):
     return t if 0 <= t <= limit else None
 
 
-def _seg_time(b, seg, limit):
+def _seg_time(b, seg, limit, R=R):
     """Shar markazining bort chizig'iga R masofaga kelish vaqti (faqat kesma ichida)."""
     x1, y1, x2, y2 = seg
     ex, ey = x2 - x1, y2 - y1
@@ -228,15 +231,15 @@ class Sim:
                 for j, q in items:
                     if j == i or (j in mov and j < i):
                         continue
-                    t = _ball_ball_time(p, q, best_t)
+                    t = _ball_ball_time(p, q, best_t, self.table.D)
                     if t is not None and t < best_t:
                         best_t, best = t, ("b", i, j)
                 for k, seg in enumerate(self.table.RAILS):
-                    t = _seg_time(p, seg, best_t)
+                    t = _seg_time(p, seg, best_t, self.table.R)
                     if t is not None and t < best_t:
                         best_t, best = t, ("s", i, k)
                 for k, (px, py) in enumerate(self.table.RAIL_POINTS):
-                    t = _point_time(p, px, py, R, best_t)
+                    t = _point_time(p, px, py, self.table.R, best_t)
                     if t is not None and t < best_t:
                         best_t, best = t, ("p", i, k)
             for v in self.b.values():
@@ -344,6 +347,7 @@ class Sim:
         """Sonlarning yaxlitlanishi tufayli hosil bo'lgan juda kichik ustma-ust tushishni tuzatadi."""
         items = list(self.b.values())
         n = len(items)
+        D = self.table.D
         for a in range(n):
             p = items[a]
             for c in range(a + 1, n):
@@ -411,7 +415,7 @@ def rack(rng) -> dict[int, tuple[float, float]]:
 def rack_rus(rng) -> dict[int, tuple[float, float]]:
     """Rus bilyardi: 15 ta shar uchburchakda (tartibi tasodifiy), uchi oyoq nuqtasida; oq shar - "uy"da."""
     gap = 0.0004
-    step = D + gap
+    step = TABLE_RUS.D + gap
     spots = []
     for row in range(5):
         for j in range(row + 1):
@@ -426,7 +430,8 @@ def rack_rus(rng) -> dict[int, tuple[float, float]]:
 
 def place_ok(balls: dict[int, tuple[float, float]], x: float, y: float, kitchen: bool,
              table: "Table" = TABLE_8) -> bool:
-    if not on_table(x, y) or in_pocket(x, y, table) is not None:
+    D, R = table.D, table.R
+    if not on_table(x, y, table) or in_pocket(x, y, table) is not None:
         return False
     if kitchen and x > HEAD_X:
         return False

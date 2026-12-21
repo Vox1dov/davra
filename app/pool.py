@@ -332,7 +332,7 @@ class Game:
             "resigned": self.resigned,
             "started": self.started,
             "rules": self.rules,
-            "table": {"L": P.L, "W": P.W, "R": P.R, "pockets": self.table.POCKET_AIM, "head_x": P.HEAD_X,
+            "table": {"L": P.L, "W": P.W, "R": self.table.R, "pockets": self.table.POCKET_AIM, "head_x": P.HEAD_X,
                       "corner": self.table.CORNER_CUT, "side": self.table.SIDE_HALF},
         }
 
@@ -345,7 +345,7 @@ BOT_SIMS = {"easy": 0, "medium": 4, "hard": 14}
 BOT_TIME = {"easy": 0.0, "medium": 0.6, "hard": 1.4}
 
 
-def _clear_path(balls, ax, ay, bx, by, skip, radius=P.D):
+def _clear_path(balls, ax, ay, bx, by, skip, radius=P.D):  # radius: shar diametri (stolga qarab)
     """(ax,ay)->(bx,by) chizig'ida (skip dan tashqari) shar bormi."""
     dx, dy = bx - ax, by - ay
     ln2 = dx * dx + dy * dy
@@ -390,7 +390,7 @@ def _candidates(balls, targets, cue, table=None):
             # o'rta cho'ntakka juda o'tkir burchakda kirmaydi
             if k in (1, 4) and abs(uy) < 0.45:
                 continue
-            gx, gy = bx - ux * P.D, by - uy * P.D
+            gx, gy = bx - ux * table.D, by - uy * table.D
             ax, ay = gx - cx, gy - cy
             d_cue = math.hypot(ax, ay)
             if d_cue < 1e-6:
@@ -398,9 +398,9 @@ def _candidates(balls, targets, cue, table=None):
             cut_cos = (ax * ux + ay * uy) / d_cue
             if cut_cos < 0.2:
                 continue
-            if not _clear_path(balls, cx, cy, gx, gy, {0, b}):
+            if not _clear_path(balls, cx, cy, gx, gy, {0, b}, table.D):
                 continue
-            if not _clear_path(balls, bx, by, px, py, {0, b}):
+            if not _clear_path(balls, bx, by, px, py, {0, b}, table.D):
                 continue
             diff = (1 - cut_cos) * 3 + d_obj * 0.6 + d_cue * 0.25 + (0.3 if k in (1, 4) else 0)
             out.append({"ball": b, "pocket": k, "ax": ax / d_cue, "ay": ay / d_cue,
@@ -421,12 +421,12 @@ def _cue_spot(game: Game, balls, cand_targets) -> tuple[float, float]:
             d = math.hypot(ux, uy)
             ux, uy = ux / d, uy / d
             for back in (0.22, 0.32, 0.45, 0.16):
-                x, y = bx - ux * (P.D + back), by - uy * (P.D + back)
+                x, y = bx - ux * (game.table.D + back), by - uy * (game.table.D + back)
                 if not P.place_ok(balls, x, y, game.kitchen, game.table):
                     continue
-                if not _clear_path(balls, x, y, bx - ux * P.D, by - uy * P.D, {0, b}):
+                if not _clear_path(balls, x, y, bx - ux * game.table.D, by - uy * game.table.D, {0, b}, game.table.D):
                     continue
-                if not _clear_path(balls, bx, by, px, py, {0, b}):
+                if not _clear_path(balls, bx, by, px, py, {0, b}, game.table.D):
                     continue
                 score = d + back * 0.3 + (0.3 if k in (1, 4) else 0)
                 if score < best_d:
@@ -527,7 +527,7 @@ def bot_action(game: Game, seat: int, level: str = "medium") -> tuple:
             chosen = {"ax": c["ax"], "ay": c["ay"], "power": c["power"], "spin": 0.0, "pocket": c["pocket"]}
     if chosen is None:
         # himoya zarbasi: o'z sharlaridan biriga to'g'ri urish
-        reach = [b for b in targets if b in balls and _clear_path(balls, cue[0], cue[1], *balls[b], {0, b})]
+        reach = [b for b in targets if b in balls and _clear_path(balls, cue[0], cue[1], *balls[b], {0, b}, game.table.D)]
         pool = reach or [b for b in targets if b in balls] or [b for b in balls if b != 0]
         b = min(pool, key=lambda i: math.dist(balls[i], cue))
         ax, ay = balls[b][0] - cue[0], balls[b][1] - cue[1]
