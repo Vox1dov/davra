@@ -28,7 +28,7 @@ def aim(balls, ball, pocket):
 
 
 def game_with(balls, groups=(None, None), turn=0):
-    g = G.Game(seed=1)
+    g = G.Game(rules={"kind": "eight"}, seed=1)
     g.balls = dict(balls)
     g.groups = list(groups)
     g.turn = turn
@@ -187,7 +187,7 @@ def test_eight_ball_rules():
 
 
 def test_break_rules_and_rerack():
-    g = G.Game(seed=5)
+    g = G.Game(rules={"kind": "eight"}, seed=5)
     assert g.is_break and g.ball_in_hand and g.kitchen
     # break: oq shar faqat "uy" chizig'idan chapda
     with pytest.raises(ValueError):
@@ -196,7 +196,7 @@ def test_break_rules_and_rerack():
     g.action(s, "shot", {"ax": 1, "ay": 0.001, "power": 1.0, "cue": [0.5, 0.56]})
     assert not g.is_break and g.groups == [None, None]  # break dan keyin stol ochiq
     # 8 break da tushsa qayta teriladi
-    g = G.Game(seed=5)
+    g = G.Game(rules={"kind": "eight"}, seed=5)
     g.balls = {0: P.HEAD, 8: (P.L - 0.15, 0.06), 1: (1.5, 0.9)}
     bx, by = g.balls[8]
     g.action(g.turn, "shot", dict(aim(g.balls, 8, 2), power=0.7))
@@ -222,11 +222,70 @@ def test_duplicate_and_early_shots_rejected_and_timeout():
     assert g.turn == 1 - t and g.ball_in_hand and g.last["foul"] == "timeout"
 
 
+def test_rus_rack_and_rules():
+    b = P.rack_rus(random.Random(1))
+    assert sorted(b) == list(range(16)) and b[0] == P.HEAD
+    no_overlap(b)
+    g = G.Game(seed=3)
+    assert g.rus and g.rules["kind"] == "rus" and g.table is P.TABLE_RUS
+    js = g.to_json(0)
+    assert js["scores"] == [0, 0] and js["on_eight"] == [False, False] and len(js["targets"]) == 15
+    assert js["table"]["corner"] == P.TABLE_RUS.CORNER_CUT < P.TABLE_8.CORNER_CUT
+
+    def rus_game(balls, turn=0):
+        g = G.Game(seed=1)
+        g.balls = dict(balls); g.turn = turn
+        g.is_break = False; g.ball_in_hand = False; g.kitchen = False
+        return g
+
+    # 8-shar oddiy shar: istalgan shar istalgan cho'ntakka, guruh yo'q, navbat davom etadi
+    g = rus_game({0: (0.8, 0.56), 8: (1.2, 0.56), 3: (1.0, 0.3)})
+    sim = P.simulate(g.balls, (1, 0), 0.5, 0, g.table)
+    g._resolve(0, dict(g.balls), sim, None, 0.5)
+    assert g.groups == [None, None]
+    if 8 in [b for b, _ in sim.potted]:
+        assert g.scores[0] == 1 and g.turn == 0
+    # 8 ta tushirgan yutadi
+    g = rus_game({0: (0.8, 0.56), 5: (1.2, 0.56)})
+    g.scores = [7, 3]
+    g.potted_by = [[1, 2, 3, 4, 6, 7, 8], [9, 10, 11]]
+    sim = P.Sim(g.balls, g.table)
+    sim.potted = [(5, 0)]
+    sim.first_hit = 5
+    sim.rail_after_hit = True
+    sim.b = {0: [0.8, 0.56, 0, 0]}
+    g._resolve(0, dict(g.balls), sim, None, 0.5)
+    assert g.winner == 0 and g.reason == "rus8" and g.scores[0] == 8
+    # oq shar tushsa - foul: navbat raqibga, oq shar qo'lda; tushgan shar hisoblanadi
+    g = rus_game({0: (0.8, 0.56), 5: (1.2, 0.56), 6: (1.5, 0.3)})
+    sim = P.Sim(g.balls, g.table)
+    sim.potted = [(5, 0), (0, 1)]
+    sim.first_hit = 5
+    sim.rail_after_hit = True
+    sim.b = {6: [1.5, 0.3, 0, 0]}
+    g._resolve(0, dict(g.balls), sim, None, 0.5)
+    assert g.last["foul"] == "scratch" and g.turn == 1 and g.ball_in_hand and g.scores[0] == 1
+    # hech narsa tushmasa va bortga tegmasa - foul
+    g = rus_game({0: (0.8, 0.56), 5: (1.2, 0.56)})
+    sim = P.Sim(g.balls, g.table)
+    sim.first_hit = 5
+    sim.rail_after_hit = False
+    g._resolve(0, dict(g.balls), sim, None, 0.5)
+    assert g.last["foul"] == "no_rail" and g.turn == 1
+
+
+def test_rus_pockets_are_tighter_than_8ball():
+    for k in range(6):
+        assert P.TABLE_RUS.POCKETS[k][2] < P.TABLE_8.POCKETS[k][2]
+    assert P.TABLE_RUS.CORNER_CUT < P.TABLE_8.CORNER_CUT and P.TABLE_RUS.SIDE_HALF < P.TABLE_8.SIDE_HALF
+
+
 def test_bots_finish_games_all_levels():
     G.BOT_TIME["hard"] = 0.2
-    for lv in (("easy", "medium"), ("hard", "easy")):
-        for seed in range(3):
-            g = G.Game(seed=seed)
+    for kind, lv, seed in [(k, l, sd) for k in ("eight", "rus") for l in (("easy", "medium"), ("hard", "easy"))
+                           for sd in range(3)]:
+        if True:
+            g = G.Game(rules={"kind": kind}, seed=seed)
             n = 0
             while g.winner is None:
                 n += 1
@@ -391,8 +450,10 @@ def test_pool_table_and_cue_styles():
     import tempfile
     import pytest
     from app import pool as G
-    assert G.clean_rules({"table": "bordo", "call8": False}) == {"call8": False, "table": "bordo"}
-    assert G.clean_rules({"table": "rainbow"}) == {"call8": True}
+    assert G.clean_rules({"kind": "eight", "table": "bordo", "call8": False}) == {"kind": "eight", "call8": False, "table": "bordo"}
+    assert G.clean_rules({"kind": "eight", "table": "rainbow"}) == {"kind": "eight", "call8": True}
+    assert G.clean_rules({"table": "bordo"}) == {"kind": "rus", "call8": False, "table": "bordo"}
+    assert G.clean_rules({"kind": "x"})["kind"] == "rus"
     assert G.clean_cue("carbon") == "carbon" and G.clean_cue("x") is None
     g = G.Game(rules={"table": "blue"}, seed=1)
     assert g.rules["table"] == "blue"
@@ -418,5 +479,5 @@ def test_pool_table_and_cue_styles():
             with pytest.raises(R.RoomError):
                 await m.shashka_settings(room.code, 2, {"table": "grey"})  # faqat egasi
             await m.shashka_settings(room.code, 1, {"table": "grey"})
-            assert room.rules == {"call8": True, "table": "grey"}
+            assert room.rules == {"kind": "rus", "call8": False, "table": "grey"}
         asyncio.run(run())

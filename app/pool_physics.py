@@ -31,21 +31,24 @@ HEAD_X = L / 4      # "uy" chizig'i (break uchun oq shar shu chiziqdan chapda)
 FOOT = (L * 3 / 4, W / 2)
 HEAD = (L / 4, W / 2)
 
-# cho'ntaklar: markaz va "yutish" radiusi
-CORNER_CUT = 0.088
-SIDE_HALF = 0.066
-POCKETS = [
-    (-0.022, -0.022, 0.068), (L / 2, -0.034, 0.056), (L + 0.022, -0.022, 0.068),
-    (-0.022, W + 0.022, 0.068), (L / 2, W + 0.034, 0.056), (L + 0.022, W + 0.022, 0.068),
-]
-# klientga chizish uchun cho'ntak "og'zi" markazlari (8-sharni e'lon qilishda ham ishlatiladi)
-POCKET_AIM = [(0.012, 0.012), (L / 2, -0.004), (L - 0.012, 0.012),
-              (0.012, W - 0.012), (L / 2, W + 0.004), (L - 0.012, W - 0.012)]
+class Table:
+    """Stol geometriyasi: cho'ntaklar va bort chiziqlari. 8 Ball va Rus bilyardida cho'ntak kengligi har xil."""
+
+    def __init__(self, corner_cut, side_half, corner_r, side_r, aim_in=0.012):
+        self.CORNER_CUT = corner_cut
+        self.SIDE_HALF = side_half
+        self.POCKETS = [
+            (-0.022, -0.022, corner_r), (L / 2, -0.034, side_r), (L + 0.022, -0.022, corner_r),
+            (-0.022, W + 0.022, corner_r), (L / 2, W + 0.034, side_r), (L + 0.022, W + 0.022, corner_r),
+        ]
+        # klientga chizish uchun cho'ntak "og'zi" markazlari (e'lon qilish va bot uchun)
+        self.POCKET_AIM = [(aim_in, aim_in), (L / 2, -0.004), (L - aim_in, aim_in),
+                           (aim_in, W - aim_in), (L / 2, W + 0.004), (L - aim_in, W - aim_in)]
+        self.RAILS, self.RAIL_POINTS = _build_rails(corner_cut, side_half)
 
 
-def _build_rails():
+def _build_rails(c, s):
     """Bort chiziqlari (shar markazi ulardan R masofada to'xtaydi) va jag' uchlari."""
-    c, s = CORNER_CUT, SIDE_HALF
     jaw_c, jaw_s = 0.05, 0.05
     segs = []
     # yuqori va pastki bortlar (har biri ikki bo'lak: burchak va o'rta cho'ntak oralig'ida)
@@ -69,11 +72,16 @@ def _build_rails():
     return segs, sorted(pts)
 
 
-RAILS, RAIL_POINTS = _build_rails()
+TABLE_8 = Table(0.088, 0.066, 0.068, 0.056)      # 8 Ball: keng cho'ntaklar
+TABLE_RUS = Table(0.074, 0.054, 0.058, 0.047)    # Rus bilyardi: tor cho'ntaklar
+# eski nomlar (8 Ball stoli)
+CORNER_CUT, SIDE_HALF = TABLE_8.CORNER_CUT, TABLE_8.SIDE_HALF
+POCKETS, POCKET_AIM = TABLE_8.POCKETS, TABLE_8.POCKET_AIM
+RAILS, RAIL_POINTS = TABLE_8.RAILS, TABLE_8.RAIL_POINTS
 
 
-def in_pocket(x: float, y: float) -> int | None:
-    for i, (px, py, pr) in enumerate(POCKETS):
+def in_pocket(x: float, y: float, table: "Table" = TABLE_8) -> int | None:
+    for i, (px, py, pr) in enumerate(table.POCKETS):
         dx, dy = x - px, y - py
         if dx * dx + dy * dy < pr * pr:
             return i
@@ -151,7 +159,8 @@ def _seg_time(b, seg, limit):
 class Sim:
     """Bitta zarbaning simulyatsiyasi. balls: {id: [x, y, vx, vy]} — 0 oq shar."""
 
-    def __init__(self, balls: dict[int, tuple[float, float]]):
+    def __init__(self, balls: dict[int, tuple[float, float]], table: "Table" = TABLE_8):
+        self.table = table
         self.b = {i: [x, y, 0.0, 0.0] for i, (x, y) in balls.items()}
         self.t = 0.0
         self.first_hit: int | None = None
@@ -222,11 +231,11 @@ class Sim:
                     t = _ball_ball_time(p, q, best_t)
                     if t is not None and t < best_t:
                         best_t, best = t, ("b", i, j)
-                for k, seg in enumerate(RAILS):
+                for k, seg in enumerate(self.table.RAILS):
                     t = _seg_time(p, seg, best_t)
                     if t is not None and t < best_t:
                         best_t, best = t, ("s", i, k)
-                for k, (px, py) in enumerate(RAIL_POINTS):
+                for k, (px, py) in enumerate(self.table.RAIL_POINTS):
                     t = _point_time(p, px, py, R, best_t)
                     if t is not None and t < best_t:
                         best_t, best = t, ("p", i, k)
@@ -243,10 +252,10 @@ class Sim:
             if kind == "b":
                 self._collide(i, k)
             elif kind == "s":
-                x1, y1, x2, y2 = RAILS[k]
+                x1, y1, x2, y2 = self.table.RAILS[k]
                 self._bounce(i, -(y2 - y1), x2 - x1)
             else:
-                px, py = RAIL_POINTS[k]
+                px, py = self.table.RAIL_POINTS[k]
                 p = self.b[i]
                 self._bounce(i, p[0] - px, p[1] - py)
             moving = [m for m, v in self.b.items() if v[2] or v[3]]
@@ -309,10 +318,10 @@ class Sim:
     def _check_pockets(self):
         for i in list(self.b):
             v = self.b[i]
-            k = in_pocket(v[0], v[1])
+            k = in_pocket(v[0], v[1], self.table)
             if k is None and not (-0.1 < v[0] < L + 0.1 and -0.1 < v[1] < W + 0.1):
                 # xavfsizlik: stoldan chiqib ketgan shar eng yaqin cho'ntakka tushadi
-                k = min(range(6), key=lambda n: (POCKETS[n][0] - v[0]) ** 2 + (POCKETS[n][1] - v[1]) ** 2)
+                k = min(range(6), key=lambda n: (self.table.POCKETS[n][0] - v[0]) ** 2 + (self.table.POCKETS[n][1] - v[1]) ** 2)
             if k is not None:
                 del self.b[i]
                 self.potted.append((i, k))
@@ -355,7 +364,7 @@ class Sim:
 
 
 def simulate(balls: dict[int, tuple[float, float]], angle_vec: tuple[float, float], power: float,
-             spin: float = 0.0) -> Sim:
+             spin: float = 0.0, table: "Table" = TABLE_8) -> Sim:
     """angle_vec — yo'nalish (normallashtiriladi), power 0..1, spin -1..1."""
     dx, dy = angle_vec
     ln = math.sqrt(dx * dx + dy * dy)
@@ -363,7 +372,7 @@ def simulate(balls: dict[int, tuple[float, float]], angle_vec: tuple[float, floa
         raise ValueError("Yo'nalish noto'g'ri")
     power = min(max(power, 0.0), 1.0)
     speed = 0.25 + (MAX_SPEED - 0.25) * power ** 1.35
-    return Sim(balls).shoot(dx / ln * speed, dy / ln * speed, spin)
+    return Sim(balls, table).shoot(dx / ln * speed, dy / ln * speed, spin)
 
 
 def rack(rng) -> dict[int, tuple[float, float]]:
@@ -399,8 +408,25 @@ def rack(rng) -> dict[int, tuple[float, float]]:
     return balls
 
 
-def place_ok(balls: dict[int, tuple[float, float]], x: float, y: float, kitchen: bool) -> bool:
-    if not on_table(x, y) or in_pocket(x, y) is not None:
+def rack_rus(rng) -> dict[int, tuple[float, float]]:
+    """Rus bilyardi: 15 ta shar uchburchakda (tartibi tasodifiy), uchi oyoq nuqtasida; oq shar - "uy"da."""
+    gap = 0.0004
+    step = D + gap
+    spots = []
+    for row in range(5):
+        for j in range(row + 1):
+            spots.append((FOOT[0] + row * step * math.sqrt(3) / 2, FOOT[1] + (j - row / 2) * step))
+    order = list(range(1, 16))
+    rng.shuffle(order)
+    balls = {0: HEAD}
+    for (x, y), n in zip(spots, order):
+        balls[n] = (x + rng.uniform(-gap / 4, gap / 4), y + rng.uniform(-gap / 4, gap / 4))
+    return balls
+
+
+def place_ok(balls: dict[int, tuple[float, float]], x: float, y: float, kitchen: bool,
+             table: "Table" = TABLE_8) -> bool:
+    if not on_table(x, y) or in_pocket(x, y, table) is not None:
         return False
     if kitchen and x > HEAD_X:
         return False
@@ -410,7 +436,7 @@ def place_ok(balls: dict[int, tuple[float, float]], x: float, y: float, kitchen:
         if (bx - x) ** 2 + (by - y) ** 2 < (D + 0.0005) ** 2:
             return False
     # cho'ntak jag'iga juda yaqin bo'lmasin
-    for px, py in RAIL_POINTS:
+    for px, py in table.RAIL_POINTS:
         if (px - x) ** 2 + (py - y) ** 2 < R * R:
             return False
     return True
