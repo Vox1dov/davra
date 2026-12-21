@@ -1330,8 +1330,12 @@
             <span class="grow">${T("b_" + S.boardStyle)} · ${T("pc_" + S.pcStyle)}</span><span class="shs-ch">${T("change")}</span></button></div>` : ""}
       ${c.game === "pool" ? `
         <div class="field"><div class="label">${T("pl_style")}</div>
-          <button class="shs-pick" id="pl-style-c">${plTableMini(S.plTablePref)}${plCueMini(S.plCue)}
-            <span class="grow">${T("t_" + S.plTablePref)} · ${T("cue_" + S.plCue)}</span><span class="shs-ch">${T("change")}</span></button></div>` : ""}
+          <button class="plbig" id="pl-style-c">
+            <span class="plbig-row">
+              <span class="plbig-it">${plTableMini(S.plTablePref)}<small>${T("pl_table")}</small><b>${T("t_" + S.plTablePref)}</b></span>
+              <span class="plbig-it">${plCueMini(S.plCue)}<small>${T("pl_cue")}</small><b>${T("cue_" + S.plCue)}</b></span>
+            </span>
+            <span class="plbig-btn">✎ ${T("change")}</span></button></div>` : ""}
       ${rulesBlock}
       <div style="height:22px"></div>
       <button class="btn" id="create-btn">${T("create")}</button>`;
@@ -1807,7 +1811,9 @@
         if (r && S.pl) { S.pl.dirty = true; plLoop(); }
         haptic("light"); close(); return;
       } else return;
-      haptic(); draw();
+      // butun oynani qayta chizmaymiz (ochilish animatsiyasi qayta o'ynab, oyna tebranardi) - faqat belgini almashtiramiz
+      el.querySelectorAll(b.dataset.t ? "[data-t]" : "[data-c]").forEach((x) => x.classList.toggle("on", x === b));
+      haptic();
     };
     haptic();
   }
