@@ -48,6 +48,7 @@ async def current_user(x_init_data: str = Header(default="")) -> dict:
         raise HTTPException(401, "Telegram orqali oching")
     if not rate_ok(f"u{user['id']}", 120, 60):
         raise HTTPException(429, "Juda ko'p so'rov. Biroz kuting")
+    manager.here(user["id"])  # ilovada: xonalar avtomatik yopilmaydi
     today = db.day_str()
     if _active.get(user["id"]) != today:  # kunlik faollik (DAU/retention) - kuniga bir marta yoziladi
         _active[user["id"]] = today
@@ -187,6 +188,12 @@ async def quick_poll(user: dict = Depends(current_user)):
 @router.delete("/quick")
 async def quick_cancel(user: dict = Depends(current_user)):
     return await matcher.cancel(user["id"])
+
+
+@router.post("/here")
+async def here(user: dict = Depends(current_user)):
+    """Ilova ochiq ekanini bildiruvchi signal (har 30 soniyada)."""
+    return {"ok": True}
 
 
 @router.get("/rooms/open")

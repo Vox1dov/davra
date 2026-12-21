@@ -30,10 +30,14 @@ REACTIONS = ("👍", "😂", "😮", "😡", "🔥", "👏", "🤝", "😢")
 
 # Navbat uchun vaqt (soniya). Vaqt tugasa harakat avtomatik qilinadi,
 # ketma-ket AFK_LIMIT marta tugasa o'yinchi mag'lub bo'ladi. Bot bilan o'yinda taymer yo'q.
-# Bot bilan xona: o'yinchi ilovadan chiqib ketsa (ulanish yo'q) BOT_AWAY soniyada,
-# ilova ochiq bo'lsa ham hech narsa qilmasa BOT_IDLE soniyada xona yopiladi (natija yozilmaydi).
-BOT_AWAY = int(os.getenv("BOT_AWAY", "60"))
-BOT_IDLE = int(os.getenv("BOT_IDLE", "600"))
+# Xonani avtomatik yopish (natija yozilmaydi). O'yinchi ilovada bo'lsa (boshqa o'yinda yoki
+# harakatsiz bo'lsa ham) xona saqlanadi. Ilovadan butunlay chiqib ketilsa:
+#   bot bilan xona - BOT_AWAY soniyadan keyin, do'st bilan xona - FRIEND_AWAY soniyadan keyin
+#   (do'st bilan xonada ikkala o'yinchi ham ilovada bo'lmasa).
+BOT_AWAY = int(os.getenv("BOT_AWAY", "600"))
+FRIEND_AWAY = int(os.getenv("FRIEND_AWAY", "1200"))
+HERE_TTL = 90        # ilova har 30 soniyada "shu yerdaman" yuboradi; 90 soniya jim bo'lsa - chiqib ketgan
+FINISHED_KEEP = 60   # tugagan xona natija ekrani yopilgach shuncha soniyada o'chadi
 
 TURN_LIMIT = {"shashka": 120, "chess": 180, "bura": 45, "k108": 40, "durak": 40, "domino": 40, "pool": 45}
 AFK_LIMIT = {"shashka": 2, "chess": 2, "bura": 2, "k108": 2, "durak": 2, "domino": 2, "pool": 2}
@@ -212,6 +216,7 @@ class RoomManager:
         self._deleted: set[str] = set()
         # o'yin tugaganda chaqiriladi (masalan, turnir keyingi bosqichga o'tkazadi)
         self.finish_hooks: list[Callable[["Room"], Awaitable[None]]] = []
+        self.seen: dict[int, float] = {}  # foydalanuvchi -> ilovada oxirgi marta ko'rilgan vaqt
 
     # ---------- yaratish va qo'shilish ----------
 
@@ -316,7 +321,8 @@ class RoomManager:
         )
 
     def user_rooms(self, user_id: int) -> list[Room]:
-        rooms = [r for r in self.rooms.values() if r.player(user_id) and user_id not in r.hidden_for]
+        rooms = [r for r in self.rooms.values()
+                 if r.player(user_id) and user_id not in r.hidden_for and r.status != "finished"]
         order = {"playing": 0, "waiting": 1, "finished": 2}
         return sorted(rooms, key=lambda r: (order[r.status], -r.created_at))
 
@@ -944,36 +950,48 @@ class RoomManager:
             room.turn_deadline = time.time() + limit + extra
 
     async def tick(self):
-        """Har soniyada: vaqti tugagan navbatlarni topadi, tashlab ketilgan bot xonalarini yopadi."""
+        """Har soniyada: vaqti tugagan navbatlarni topadi, tashlab ketilgan xonalarni yopadi."""
         now = time.time()
         for room in list(self.rooms.values()):
             if room.status == "playing" and room.turn_deadline and now >= room.turn_deadline:
                 room.turn_deadline = None
                 asyncio.create_task(self._safe(self._turn_timeout(room)))
-            if room.vs_bot and room.status in ("playing", "waiting"):
+            if room.tournament:
+                continue  # turnir uchrashuvlarini turnir o'zi boshqaradi
+            if room.status == "finished":
+                # natija bazaga yozilgan: hech kim natija ekranida bo'lmasa xona o'chadi
                 if any(room.sockets.values()):
                     room.away_since = None
                 elif room.away_since is None:
                     room.away_since = now
-                if room.away_since is not None and now - room.away_since >= BOT_AWAY:
-                    await self.close_bot_room(room, "away")
-                elif now - max(room.act_at, room.created_at) >= BOT_IDLE:
-                    await self.close_bot_room(room, "idle")
-            elif room.vs_bot and room.status == "finished":
-                # natija allaqachon yozilgan: o'yinchi natija ekranidan chiqib ketgach xona ro'yxatdan o'chadi
-                if any(room.sockets.values()):
-                    room.away_since = None
-                elif room.away_since is None:
-                    room.away_since = now
-                elif now - room.away_since >= BOT_AWAY:
+                elif now - room.away_since >= FINISHED_KEEP:
                     self.forget(room.code)
+                continue
+            if room.status not in ("playing", "waiting"):
+                continue
+            humans = [p.user_id for p in room.players if not p.is_bot]
+            if any(self.present(room, uid, now) for uid in humans):
+                room.away_since = None
+            elif room.away_since is None:
+                room.away_since = now
+            elif now - room.away_since >= (BOT_AWAY if room.vs_bot else FRIEND_AWAY):
+                await self.close_room(room, "away")
+
+    def here(self, user_id: int):
+        """Foydalanuvchi ilovada (API so'rovi yoki har 30 soniyalik signal)."""
+        self.seen[user_id] = time.time()
+
+    def present(self, room: Room, user_id: int, now: float | None = None) -> bool:
+        if room.sockets.get(user_id):
+            return True
+        return (now or time.time()) - self.seen.get(user_id, 0) < HERE_TTL
 
     def touch(self, room: Room):
         """O'yinchi biror harakat qildi (yurish, karta, zarba...)."""
         room.act_at = time.time()
 
-    async def close_bot_room(self, room: Room, reason: str):
-        """Bot bilan tashlab ketilgan xonani yopish: o'yin natijasi yozilmaydi, xona o'chiriladi."""
+    async def close_room(self, room: Room, reason: str):
+        """Tashlab ketilgan xonani yopish: o'yin natijasi yozilmaydi, xona o'chiriladi."""
         room.status = "closed"  # bot vazifalari to'xtaydi (ular status == "playing" ni tekshiradi)
         if room.clock_task:
             room.clock_task.cancel()
@@ -985,7 +1003,7 @@ class RoomManager:
                 except Exception:
                     pass
         self.forget(room.code)
-        log.info("Bot xonasi %s yopildi (%s)", room.code, reason)
+        log.info("Xona %s yopildi (%s)", room.code, reason)
 
     async def _turn_timeout(self, room: Room):
         async with room.lock:

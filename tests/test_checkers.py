@@ -209,8 +209,9 @@ def test_winner_not_decided_by_capture_count():
     assert g2.winner == "b" and g2.to_json()["captured"]["w"] == 11 and g2.to_json()["captured"]["b"] == 10
 
 
-def test_bot_room_autoclose():
-    """Bot xonasi: o'yinchi ulanmasa 1 daqiqada, harakatsiz qolsa 10 daqiqada yopiladi; boshqa xonalarga tegmaydi."""
+def test_room_autoclose():
+    """Ilovadan chiqilsa: bot xonasi 10, do'st bilan xona 20 daqiqada yopiladi; ilovada bo'lsa saqlanadi.
+    Tugagan xonalar ro'yxatda ko'rinmaydi va natija ekrani yopilgach o'chadi."""
     import asyncio
     import os
     import tempfile
@@ -227,39 +228,41 @@ def test_bot_room_autoclose():
 
         async def run():
             await db.init()
-            for uid in (1, 2):
+            for uid in (1, 2, 3):
                 await db.upsert_user(uid, f"U{uid}", "", "", "")
             m = R.RoomManager()
-            away = await m.create({"id": 1, "first_name": "U1"}, "shashka", vs_bot=True)
-            idle = await m.create({"id": 1, "first_name": "U1"}, "chess", vs_bot=True, rules={"time": "none"})
-            fresh = await m.create({"id": 1, "first_name": "U1"}, "shashka", vs_bot=True)
+            gone = await m.create({"id": 1, "first_name": "U1"}, "shashka", vs_bot=True)
+            stay = await m.create({"id": 3, "first_name": "U3"}, "chess", vs_bot=True, rules={"time": "none"})
             pvp = await m.create({"id": 1, "first_name": "U1"}, "shashka")
             await m.join(pvp.code, {"id": 2, "first_name": "U2"})
+            m.here(3)  # 3-o'yinchi ilovada (boshqa sahifada), xonaga ulanmagan
+            await m.tick()
+            assert gone.away_since and pvp.away_since and stay.away_since is None
+            old = _t.time() - R.BOT_AWAY - 1
+            gone.away_since = stay.away_since = pvp.away_since = old
+            m.seen[1] = m.seen[2] = 0
+            await m.tick()
+            assert gone.code not in m.rooms          # bot xonasi: 10 daqiqa ilovada yo'q -> yopildi
+            assert stay.code in m.rooms               # ilovada -> qoladi
+            assert pvp.code in m.rooms                # do'st bilan: hali 20 daqiqa bo'lmadi
+            m.here(2)                                 # ikkinchi o'yinchi ilovaga qaytdi
+            await m.tick()
+            assert pvp.away_since is None
+            pvp.away_since = _t.time() - R.FRIEND_AWAY - 1
+            m.seen[2] = 0
             ws = WS()
-            idle.sockets[1] = {ws}  # ilova ochiq, lekin harakat yo'q
-            fresh.sockets[1] = {WS()}
-            await m.tick()  # ulanmaganlar uchun hisob boshlanadi
-            away.away_since = _t.time() - R.BOT_AWAY - 1
-            idle.act_at = idle.created_at = _t.time() - R.BOT_IDLE - 1
-            pvp.away_since = 0
             await m.tick()
-            assert away.code not in m.rooms and idle.code not in m.rooms
-            assert ws.sent and ws.sent[0] == {"type": "closed", "reason": "idle"} and ws.code == 4404
-            assert fresh.code in m.rooms and pvp.code in m.rooms  # faol bot xonasi va do'st bilan o'yin qoladi
-            # harakat qilinsa hisob yangilanadi
-            fresh.act_at = _t.time() - R.BOT_IDLE + 5
-            m.touch(fresh)
+            assert pvp.code not in m.rooms
+            # tugagan xona: ro'yxatda ko'rinmaydi, natija ekrani ochiq bo'lsa qoladi, yopilgach o'chadi
+            stay.status = "finished"
+            stay.sockets[3] = {ws}
+            assert stay not in m.user_rooms(3)
             await m.tick()
-            assert fresh.code in m.rooms
-            # tugagan bot xonasi: natija ekrani ochiq turganda qoladi, chiqilgach o'chadi
-            fresh.status = "finished"
+            assert stay.code in m.rooms
+            stay.sockets[3] = set()
             await m.tick()
-            assert fresh.code in m.rooms
-            fresh.sockets[1] = set()
+            stay.away_since = _t.time() - R.FINISHED_KEEP - 1
             await m.tick()
-            fresh.away_since = _t.time() - R.BOT_AWAY - 1
-            await m.tick()
-            assert fresh.code not in m.rooms and pvp.code in m.rooms
-            # natija bazaga o'yin sifatida yozilmagan
+            assert stay.code not in m.rooms
             await m.flush()
         asyncio.run(run())
