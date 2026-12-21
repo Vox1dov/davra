@@ -881,6 +881,13 @@ html:has(.pool) body::after { content: ""; position: fixed; inset: 0; z-index: -
   background: linear-gradient(180deg, #f6dc9a, #d6a84e); padding: 2px 7px; border-radius: 99px; }
 .sh-left { display: inline-flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
 .sh-left b { font-size: 15px; font-weight: 800; min-width: 16px; text-align: right; }
+/* shashka soati */
+.sh-clock { font-variant-numeric: tabular-nums; font-weight: 800; font-size: 15px; padding: 5px 9px; border-radius: 10px;
+  background: rgba(255,255,255,.05); border: 1px solid var(--line2); color: var(--muted); margin-right: 8px; min-width: 58px; text-align: center; }
+.sh-clock.run { color: var(--text, #fff); border-color: rgba(214,168,78,.55); background: rgba(214,168,78,.12); }
+.sh-clock.low { color: #ff6b6b; border-color: rgba(255,107,107,.6); background: rgba(255,107,107,.12); }
+.seg.sh-times { display: grid; grid-template-columns: repeat(3, 1fr); }
+.seg.sh-times button { padding: 10px 6px; }
 /* navbat ko'rsatkichi (holat qatori) */
 .shroom .sh-status { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; min-height: 28px; }
 .sh-pill { display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 99px; font-size: 13.5px; font-weight: 700;

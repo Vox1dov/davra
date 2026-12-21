@@ -18,12 +18,30 @@ Qoidalar:
 from __future__ import annotations
 
 import random
+import time
 from dataclasses import dataclass, field
 
 Square = tuple[int, int]
 DIRS = ((-1, -1), (-1, 1), (1, -1), (1, 1))
 # Damkalar bilan shuncha yarim yurish urishsiz o'tsa, durang
 DRAW_PLIES = 30
+# vaqt nazorati: har o'yinchiga umumiy vaqt (daqiqa -> soniya)
+TIME_CONTROLS = {"5": 300, "10": 600, "15": 900, "20": 1200, "30": 1800, "60": 3600}
+DEFAULT_TIME = "10"
+BOARDS = ("marble", "wood", "rishton", "green", "blue")
+PIECES = ("std", "p1", "p2", "p3", "uz")
+
+
+def clean_rules(rules: dict | None) -> dict:
+    """Xona sozlamalari: vaqt, doska va toshlar (xona egasi tanlaydi, ikkala o'yinchiga bir xil)."""
+    rules = rules or {}
+    t = str(rules.get("time", DEFAULT_TIME))
+    out = {"time": t if t in TIME_CONTROLS else DEFAULT_TIME}
+    if rules.get("board") in BOARDS:
+        out["board"] = rules["board"]
+    if rules.get("pcs") in PIECES:
+        out["pcs"] = rules["pcs"]
+    return out
 REPEAT_LIMIT = 5  # bir xil holat 5 marta takrorlansa - durang
 DRAW_OFFERS = 3  # do'st bilan o'yinda har bir o'yinchiga durang takliflari soni
 DRAW_MIN_PLY = 10  # durangni har bir o'yinchi 5 yurish qilgandan keyin taklif qilish mumkin
@@ -206,6 +224,9 @@ class Game:
     offers: dict | None = None  # rang -> nechta durang taklif qilgan
     lone_plies: int = 0         # 3+ damka 1 yolg'iz damkaga qarshi holatdagi yarim yurishlar
     reps: dict | None = None    # holat -> necha marta uchragan (takrorlanish uchun)
+    clock: dict | None = None   # rang -> qolgan vaqt (ms); None - vaqtsiz
+    total_ms: float = 0.0
+    turn_started: float | None = None  # navbat boshlangan vaqt (monotonic; server o'chiq turgan vaqt hisoblanmaydi)
 
     def __init__(self):
         self.board = initial_board()
@@ -225,9 +246,48 @@ class Game:
                 return m
         return None
 
+    # --- soat ---
+
+    def start_clock(self, seconds: int):
+        self.clock = {"w": seconds * 1000.0, "b": seconds * 1000.0}
+        self.total_ms = seconds * 1000.0
+        self.turn_started = None  # soat ikkala tomon birinchi yurishidan keyin yuradi
+
+    def clock_running(self) -> bool:
+        return bool(self.clock) and self.winner is None and self.turn_started is not None
+
+    def remaining(self, color: str, now: float | None = None) -> float | None:
+        if not self.clock:
+            return None
+        rem = self.clock[color]
+        if self.clock_running() and color == self.turn:
+            rem -= ((now or time.monotonic()) - self.turn_started) * 1000
+        return max(0.0, rem)
+
+    def _freeze(self, now: float | None = None):
+        """O'yin tugaganda soatni to'xtatadi."""
+        if self.clock and self.turn_started is not None:
+            self.clock[self.turn] = self.remaining(self.turn, now)
+        self.turn_started = None
+
+    def check_timeout(self, now: float | None = None) -> bool:
+        """Navbatdagi o'yinchining vaqti tugagan bo'lsa, u yutqazadi."""
+        if not self.clock_running() or self.remaining(self.turn, now) > 0:
+            return False
+        self.clock[self.turn] = 0.0
+        self.turn_started = None
+        self.winner, self.reason = other(self.turn), "timeout"
+        self.draw_offer = None
+        return True
+
     def play(self, move: Move):
         if self.winner is not None:
             raise ValueError("O'yin tugagan")
+        now = time.monotonic()
+        if self.check_timeout(now):
+            raise ValueError("Vaqt tugadi")
+        if self.clock_running():
+            self.clock[self.turn] = self.remaining(self.turn, now)
         sr, sc = move.path[0]
         was_king = self.board[sr][sc].isupper()
         self.board = apply_move(self.board, move)
@@ -253,9 +313,12 @@ class Game:
             self.winner, self.reason = "draw", "lone"
         elif self.reps[key] >= REPEAT_LIMIT:
             self.winner, self.reason = "draw", "repeat"
+        if self.clock is not None:
+            self.turn_started = now if self.winner is None and self.move_count >= 2 else None
 
     def resign(self, color: str):
         if self.winner is None:
+            self._freeze()
             self.winner = other(color)
 
     def offer_draw(self, color: str, limit: int | None = None):
@@ -264,6 +327,7 @@ class Game:
         if self.draw_offer == color:
             raise ValueError("Taklif allaqachon yuborilgan")
         if self.draw_offer and self.draw_offer != color:
+            self._freeze()
             self.winner, self.reason = "draw", "agreement"  # ikkalasi ham taklif qildi
             return
         ply = self.offer_ply or {}
@@ -282,6 +346,7 @@ class Game:
         if self.winner is not None or not self.draw_offer or self.draw_offer == color:
             raise ValueError("Durang taklifi yo'q")
         if accept:
+            self._freeze()
             self.winner, self.reason = "draw", "agreement"
         else:
             self.draw_note = {"declined_by": color, "ply": self.move_count, "n": (self.draw_note or {}).get("n", 0) + 1}
@@ -306,6 +371,10 @@ class Game:
             "quiet": max(self.quiet_king_plies, self.lone_plies or 0),
             "draw_plies": DRAW_PLIES,
             "draw_min_ply": DRAW_MIN_PLY,
+            "clock": None if self.clock is None else {
+                "w": round(self.remaining("w")), "b": round(self.remaining("b")),
+                "running": self.turn if self.clock_running() else None, "total": round(self.total_ms or 0),
+            },
         }
 
 

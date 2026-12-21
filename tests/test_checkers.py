@@ -317,3 +317,68 @@ def test_lone_king_and_repeat_draw():
     while g.winner is None:
         g.play(g.find_move(path[n % 4])); n += 1
     assert g.reason == "repeat" and n == 17  # 1-yurishdagi holat 5-marta 17-yurishda
+
+
+def test_shashka_clock_and_rules():
+    from app.checkers import clean_rules
+    assert clean_rules({}) == {"time": "10"}
+    assert clean_rules({"time": 20, "board": "wood", "pcs": "p1"}) == {"time": "20", "board": "wood", "pcs": "p1"}
+    assert clean_rules({"time": "1440", "board": "x"}) == {"time": "10"}  # ruxsat etilmagan qiymatlar
+    g = Game(); g.start_clock(300)
+    _advance(g, 2)
+    assert g.clock_running() and g.to_json()["clock"]["running"] == g.turn
+    g.turn_started -= 301  # navbatdagi o'yinchining vaqti tugadi
+    assert g.check_timeout() and g.reason == "timeout" and g.winner != g.turn
+    g = Game(); g.start_clock(300); _advance(g, 3)
+    g.resign("w")
+    assert not g.clock_running() and g.to_json()["clock"]["running"] is None
+
+
+def test_shashka_leave_settings_timeout():
+    """O'yindan chiqib 1 daqiqada qaytmagan yutqazadi; sozlamalarni faqat egasi va faqat o'yindan keyin o'zgartiradi."""
+    import asyncio
+    import os
+    import tempfile
+    import time as _t
+    import pytest
+    with tempfile.TemporaryDirectory() as d:
+        from app import config, db
+        from app import rooms as R
+        config.DB_PATH = os.path.join(d, "t.db")
+
+        async def settle():
+            await asyncio.sleep(0.3)  # fon vazifasi (bazaga yozish) tugasin
+
+        async def run():
+            await db.init()
+            for uid in (1, 2):
+                await db.upsert_user(uid, f"U{uid}", "", "", "")
+            m = R.RoomManager()
+            room = await m.create({"id": 1, "first_name": "U1"}, "shashka", rules={"time": "5", "board": "wood", "pcs": "p1"})
+            await m.join(room.code, {"id": 2, "first_name": "U2"})
+            assert room.game.clock and room.rules["board"] == "wood"
+            j = room.to_json(1)
+            assert j["leave_limit"] == R.LEAVE_LIMIT and j["is_owner"] and not room.to_json(2)["is_owner"]
+            assert room.turn_limit() is None  # soat bor: yurish taymeri yo'q
+            with pytest.raises(R.RoomError):
+                await m.shashka_settings(room.code, 1, {"time": "30"})  # o'yin paytida mumkin emas
+            room.sockets[1] = {object()}
+            room.sockets[2] = set()
+            await m.tick(); await settle()
+            room.left_at[2] -= R.LEAVE_LIMIT + 1
+            await m.tick(); await settle()
+            assert room.status == "finished" and room.result["left"] and room.result["resigned"] == room.player(2).color
+            with pytest.raises(R.RoomError):
+                await m.shashka_settings(room.code, 2, {"time": "30"})  # faqat xona egasi
+            await m.shashka_settings(room.code, 1, {"time": "30", "pcs": "uz"})
+            assert room.rules == {"time": "30", "board": "wood", "pcs": "uz"}
+            # bot bilan: soat tugasa yutqazadi
+            br = await m.create({"id": 1, "first_name": "U1"}, "shashka", vs_bot=True, rules={"time": "5"})
+            br.sockets[1] = {object()}
+            g = br.game
+            g.turn_started = _t.monotonic() - 400
+            g.clock[g.turn] = 1000
+            await m.tick(); await settle()
+            assert br.status == "finished" and br.result["timeout"] and br.result["reason"] == "timeout"
+            await m.flush()
+        asyncio.run(run())

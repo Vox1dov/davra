@@ -296,6 +296,8 @@ async def room_socket(ws: WebSocket, code: str):
                     await manager.chess_draw(room.code, uid, str(msg.get("action", "")))
                 elif kind == "resign":
                     await manager.resign(room.code, uid)
+                elif kind == "settings":
+                    await manager.shashka_settings(room.code, uid, msg.get("rules") or {})
                 elif kind == "rematch":
                     await manager.rematch(room.code, uid, str(msg.get("action", "")))
                 elif kind == "pool":

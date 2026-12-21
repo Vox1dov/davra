@@ -38,6 +38,8 @@ BOT_AWAY = int(os.getenv("BOT_AWAY", "600"))
 FRIEND_AWAY = int(os.getenv("FRIEND_AWAY", "1200"))
 HERE_TTL = 90        # ilova har 30 soniyada "shu yerdaman" yuboradi; 90 soniya jim bo'lsa - chiqib ketgan
 FINISHED_KEEP = 60   # tugagan xona natija ekrani yopilgach shuncha soniyada o'chadi
+# shashka: o'yin paytida o'yindan chiqib, shuncha soniyada qaytmagan o'yinchi yutqazadi
+LEAVE_LIMIT = int(os.getenv("LEAVE_LIMIT", "60"))
 
 TURN_LIMIT = {"shashka": 120, "chess": 180, "bura": 45, "k108": 40, "durak": 40, "domino": 40, "pool": 45}
 AFK_LIMIT = {"shashka": 2, "chess": 2, "bura": 2, "k108": 2, "durak": 2, "domino": 2, "pool": 2}
@@ -91,10 +93,11 @@ class Room:
     rematch_declined: int | None = None
     next_code: str | None = None  # revanch xonasi
     act_at: float = field(default_factory=time.time)  # o'yinchining oxirgi harakati (bot xonasini yopish uchun)
-    away_since: float | None = None  # bot xonasida o'yinchi ulanmagan paytdan beri
+    away_since: float | None = None
+    left_at: dict = field(default_factory=dict)  # o'yinchi -> o'yindan chiqqan vaqt (saqlanmaydi)  # bot xonasida o'yinchi ulanmagan paytdan beri
 
     # saqlashda WebSocket, qulf va fon vazifalari tushib qoladi
-    _TRANSIENT = ("sockets", "lock", "clock_task")
+    _TRANSIENT = ("sockets", "lock", "clock_task", "left_at")
 
     def __getstate__(self):
         state = {k: v for k, v in self.__dict__.items() if k not in self._TRANSIENT}
@@ -112,6 +115,7 @@ class Room:
         self.sockets = {}
         self.lock = asyncio.Lock()
         self.clock_task = None
+        self.left_at = {}
         self.updated_at = state.get("updated_at", time.time())
         # shaxmat soati monotonic vaqtda: server o'chiq turgan vaqt hisobga olinmaydi
         g = self.game
@@ -170,9 +174,13 @@ class Room:
             "state": self._state_json(me),
             "result": self.result,
             "rules": self.rules,
+            "is_owner": bool(me and me.user_id == self.owner_id),
             "online": [uid for uid, socks in self.sockets.items() if socks],
             "turn_deadline": int(self.turn_deadline * 1000) if self.turn_deadline else None,
             "turn_limit": self.turn_limit(),
+            # shashka: o'yindan chiqqan o'yinchi shuncha soniyada qaytmasa yutqazadi
+            "leave_limit": LEAVE_LIMIT if (self.game_type == "shashka" and self.status == "playing"
+                                           and getattr(self.game, "clock", None)) else None,
             "server_now": int(time.time() * 1000),
             "rematch": list(self.rematch),
             "rematch_declined": self.rematch_declined,
@@ -185,8 +193,8 @@ class Room:
     def turn_limit(self) -> int | None:
         if self.vs_bot or self.status != "playing" or not self.game:
             return None
-        if self.game_type == "chess" and getattr(self.game, "clock", None) is not None:
-            return None  # shaxmat soati bor
+        if self.game_type in ("chess", "shashka") and getattr(self.game, "clock", None) is not None:
+            return None  # soat bor
         return TURN_LIMIT.get(self.game_type)
 
     def _state_json(self, me: Player | None) -> dict | None:
@@ -239,7 +247,7 @@ class RoomManager:
         elif game_type == "chess":
             rules = chess.clean_rules(rules)
         else:
-            rules = {}
+            rules = checkers.clean_rules(rules)
         if level not in LEVELS:
             level = "medium"
         if visibility not in ("private", "open") or vs_bot:
@@ -302,6 +310,9 @@ class RoomManager:
             room.game = chess.Game(room.rules)
         else:
             room.game = checkers.Game()
+            secs = checkers.TIME_CONTROLS.get(str(room.rules.get("time")))
+            if secs:
+                room.game.start_clock(secs)
         room.status = "playing"
         if self._bot_to_move(room):
             asyncio.create_task(self._safe(self._bot_turn(room)))
@@ -961,6 +972,8 @@ class RoomManager:
             if room.status == "playing" and room.turn_deadline and now >= room.turn_deadline:
                 room.turn_deadline = None
                 asyncio.create_task(self._safe(self._turn_timeout(room)))
+            if room.game_type == "shashka" and room.status == "playing" and getattr(room.game, "clock", None):
+                self._shashka_watch(room, now)
             if room.tournament:
                 continue  # turnir uchrashuvlarini turnir o'zi boshqaradi
             if room.status == "finished":
@@ -981,6 +994,60 @@ class RoomManager:
                 room.away_since = now
             elif now - room.away_since >= (BOT_AWAY if room.vs_bot else FRIEND_AWAY):
                 await self.close_room(room, "away")
+
+    def _shashka_watch(self, room: Room, now: float):
+        """Shashka soati tugadimi, o'yinchi o'yindan chiqib 1 daqiqada qaytmadimi."""
+        g = room.game
+        if g.clock_running() and g.remaining(g.turn) <= 0:
+            asyncio.create_task(self._safe(self._shashka_end(room, None)))
+            return
+        gone = []
+        for p in room.players:
+            if p.is_bot:
+                continue
+            if room.sockets.get(p.user_id):
+                room.left_at.pop(p.user_id, None)
+            else:
+                room.left_at.setdefault(p.user_id, now)
+                if now - room.left_at[p.user_id] >= LEAVE_LIMIT:
+                    gone.append(p)
+        if gone:  # ikkalasi ham chiqqan bo'lsa, birinchi chiqqan yutqazadi
+            loser = min(gone, key=lambda p: room.left_at[p.user_id])
+            asyncio.create_task(self._safe(self._shashka_end(room, loser)))
+
+    async def _shashka_end(self, room: Room, leaver: Player | None):
+        async with room.lock:
+            if room.status != "playing":
+                return
+            g = room.game
+            if leaver is None:
+                if not g.check_timeout():
+                    return
+                await self._after_move(room, timeout=True)
+            else:
+                if room.sockets.get(leaver.user_id):
+                    return  # oxirgi soniyada qaytdi
+                g.resign(leaver.color)
+                await self._after_move(room, resigned=leaver.color)
+                if room.result is not None:
+                    room.result["left"] = True
+                log.info("Shashka %s: o'yinchi %s chiqib ketdi", room.code, leaver.user_id)
+            self.mark(room)
+        await self.broadcast(room)
+
+    async def shashka_settings(self, code: str, user_id: int, rules: dict) -> None:
+        """Xona egasi keyingi o'yin uchun vaqt, doska va toshlarni o'zgartiradi (o'yin tugagach)."""
+        room = self.get(code)
+        async with room.lock:
+            if room.game_type != "shashka" or room.owner_id != user_id:
+                raise RoomError("Sozlamalarni faqat xona egasi o'zgartiradi")
+            if room.status == "playing":
+                raise RoomError("O'yin paytida sozlamalarni o'zgartirib bo'lmaydi")
+            if room.next_code or room.rematch:
+                raise RoomError("Revansh so'ralgan: sozlamalar o'zgarmaydi")
+            room.rules = checkers.clean_rules({**room.rules, **(rules or {})})
+            self.mark(room)
+        await self.broadcast(room)
 
     def here(self, user_id: int):
         """Foydalanuvchi ilovada (API so'rovi yoki har 30 soniyalik signal)."""
