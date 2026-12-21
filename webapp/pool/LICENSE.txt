@@ -1,0 +1,2 @@
+felt.jpg, rail.jpg: OpenAI gpt-image-2 yordamida DAVRA uchun yaratilgan (2026-12), qayta ishlangan.
+Qolganlari: oldingi manbalar.

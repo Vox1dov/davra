@@ -3246,7 +3246,7 @@
     [["felt", "felt.jpg"], ["rail", "rail.jpg"], ["cue", "cue.png"], ["capS", "cap_side.png"], ["capC", "cap_corner.png"]].forEach(([k, f]) => {
       const im = new Image();
       im.onload = () => { PL_TEX[k] = im; S.plTableKey = null; if (S.pl) S.pl.dirty = true; plLoop(); };
-      im.src = `/static/pool/${f}?v=3`;
+      im.src = `/static/pool/${f}?v=4`;
     });
   }
 
@@ -3342,9 +3342,9 @@
     x.fillStyle = cloth; x.fillRect(cx0, cy0, cw, ch);
     if (PL_TEX.felt) { // mato: choksiz mayda bo'lak takrorlanadi, ustidan yoritish gradienti yarim shaffof
       const pat = x.createPattern(PL_TEX.felt, "repeat");
-      if (pat.setTransform && window.DOMMatrix) pat.setTransform(new DOMMatrix().scale(0.42));
+      if (pat.setTransform && window.DOMMatrix) pat.setTransform(new DOMMatrix().scale(0.25));
       x.fillStyle = pat; x.fillRect(cx0, cy0, cw, ch);
-      x.save(); x.globalAlpha = 0.55; x.fillStyle = cloth; x.fillRect(cx0, cy0, cw, ch); x.restore();
+      x.save(); x.globalAlpha = 0.32; x.fillStyle = cloth; x.fillRect(cx0, cy0, cw, ch); x.restore(); // yoritish: o'rtasi yorug', chetlari biroz to'q
     }
     // to'qima: mayda qiya naqsh + tolalar
     const wv = document.createElement("canvas"); wv.width = wv.height = 4;
