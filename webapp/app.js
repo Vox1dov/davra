@@ -1325,7 +1325,8 @@
             <span class="c-pick">${v === "random" ? `<img src="/static/pieces/wK.svg" class="half-l"><img src="/static/pieces/bK.svg" class="half-r">` : `<img src="/static/pieces/${v}K.svg">`}</span>${T(v === "random" ? "c_random" : "c_" + v)}</button>`).join("")}</div></div>
         <div class="field"><div class="label">${T("c_time")}</div>
           <div class="seg" data-sel="time">${TCS.map((v) => `<button data-v="${v}" class="${rl.time === v ? "on" : ""}">${v === "none" ? "∞ " : "⏱ "}${T("tc_" + v)}</button>`).join("")}</div>
-          <div class="hint">${T("c_time_hint")}</div></div>` : ""}
+          <div class="hint">${T("c_time_hint")}</div></div>
+        <div class="field"><div class="label">${T("s_board")}</div>${boardPicks()}</div>` : ""}
       ${c.game === "shashka" ? `
         <div class="field"><div class="label">${T("sh_time")}</div>
           <div class="seg sh-times" data-sel="time">${SH_TIMES.map((v) => `<button data-v="${v}" class="${String(rl.time) === v ? "on" : ""}">${T("sh_min", { n: v })}</button>`).join("")}</div>
@@ -1341,6 +1342,7 @@
       ${rulesBlock}
       <div style="height:22px"></div>
       <button class="btn" id="create-btn">${T("create")}</button>`;
+    if (c.game === "chess") bindPicks(view);
     $("#pl-style-c") && ($("#pl-style-c").onclick = () => openPlStyle(null, () => renderCreate()));
     $("#sh-style-c") && ($("#sh-style-c").onclick = () => openShStyle(() => renderCreate()));
     if (c.game === "shashka") setTimeout(shPreload, 600);
@@ -4844,7 +4846,7 @@
       if (targets.has(idx)) cls.push(p !== "." || (board[sel] || "").toLowerCase() === "p" && col !== sel % 8 ? "cap" : "dot");
       const coordR = i % 8 === 0 ? `<i class="co r">${8 - row}</i>` : "";
       const coordF = i >= 56 ? `<i class="co f">${CFILES[col]}</i>` : "";
-      cells += `<div class="${cls.join(" ")}" data-i="${idx}">${coordR}${coordF}${p !== "." ? `<img class="pz" src="${pieceImg(p)}" alt="" draggable="false">` : ""}</div>`;
+      cells += `<div class="${cls.join(" ")}" data-i="${idx}" style="--tx:${((idx + 1) * 7) % 100}%;--ty:${((idx + 1) * 13) % 100}%">${coordR}${coordF}${p !== "." ? `<img class="pz" src="${pieceImg(p)}" alt="" draggable="false">` : ""}</div>`;
     }
 
     // holat qatori
