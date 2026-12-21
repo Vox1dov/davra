@@ -312,11 +312,39 @@ def test_lone_king_and_repeat_draw():
     assert g.winner == "draw" and g.reason == "lone"
     # bir xil holat 5 marta takrorlansa
     g = Game(); g.board = empty(); g.board[7][0] = "W"; g.board[0][1] = "B"; g.turn = "w"
+    g.board[7][6] = "W"; g.board[0][5] = "B"  # 2 vs 2 damka (1 vs 1 darhol durang bo'lardi)
     path = [[(7, 0), (6, 1)], [(0, 1), (1, 2)], [(6, 1), (7, 0)], [(1, 2), (0, 1)]]
     n = 0
     while g.winner is None:
         g.play(g.find_move(path[n % 4])); n += 1
     assert g.reason == "repeat" and n == 17  # 1-yurishdagi holat 5-marta 17-yurishda
+
+
+def test_kings_one_each_and_two_vs_one_draw():
+    from app.checkers import LONE2_PLIES, lone_limit, kings_one_each
+    # 1 damka vs 1 damka: urish bo'lmasa darhol durang
+    g = Game(); g.board = empty(); g.board[7][0] = "W"; g.board[6][3] = "w"; g.board[0][7] = "B"; g.turn = "b"
+    assert not kings_one_each(g.board)
+    g.board[5][2] = "B"; g.board[0][7] = "."  # qora damka oq toshni uradi -> 1 vs 1
+    m = g.find_move([(5, 2), (7, 4)])
+    assert m and m.captured
+    g.play(m)
+    assert kings_one_each(g.board) and g.winner == "draw" and g.reason == "kings1"
+    # 1 vs 1, lekin navbatdagi tomon ura oladi - o'yin davom etadi
+    g = Game(); g.board = empty(); g.board[7][0] = "W"; g.board[2][7] = "B"; g.board[4][3] = "w"; g.turn = "w"
+    g.play(g.find_move([(4, 3), (3, 4)]))  # oq tosh yuradi, qora damka uni ura oladi
+    assert g.winner is None
+    # 2 damka vs 1 damka: 5 yurish (10 yarim yurish) urishsiz - durang
+    g = Game(); g.board = empty(); g.board[7][0] = "W"; g.board[7][6] = "W"; g.board[0][1] = "B"; g.turn = "w"
+    assert lone_limit(g.board) == LONE2_PLIES == 10
+    assert g.to_json()["draw_left"] == 10
+    path = [[(7, 0), (6, 1)], [(0, 1), (1, 0)], [(6, 1), (7, 0)], [(1, 0), (0, 1)]]
+    n = 0
+    while g.winner is None:
+        g.play(g.find_move(path[n % 4])); n += 1
+    assert g.reason == "lone" and n == 10
+    g2 = Game(); g2.board = empty(); g2.board[7][0] = "W"; g2.board[7][6] = "w"; g2.board[0][1] = "B"
+    assert lone_limit(g2.board) == 0  # damka + oddiy tosh - bu qoida emas
 
 
 def test_shashka_clock_and_rules():

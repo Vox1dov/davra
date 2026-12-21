@@ -42,6 +42,7 @@ def clean_rules(rules: dict | None) -> dict:
     if rules.get("pcs") in PIECES:
         out["pcs"] = rules["pcs"]
     return out
+LONE2_PLIES = 10  # 2 damka 1 yolg'iz damkaga qarshi: 5 yurishda (10 yarim yurish) urish bo'lmasa - durang
 REPEAT_LIMIT = 5  # bir xil holat 5 marta takrorlansa - durang
 DRAW_OFFERS = 3  # do'st bilan o'yinda har bir o'yinchiga durang takliflari soni
 DRAW_MIN_PLY = 10  # durangni har bir o'yinchi 5 yurish qilgandan keyin taklif qilish mumkin
@@ -213,6 +214,27 @@ def lone_king_case(board) -> bool:
     return False
 
 
+def lone_limit(board) -> int:
+    """Yolg'iz damka holati uchun durang chegarasi (yarim yurishlarda); 0 - bunday holat yo'q.
+    3+ damka vs 1 damka - 30, 2 damka vs 1 damka - 10."""
+    for c in ("w", "b"):
+        mine = [p for row in board for p in row if color_of(p) == c]
+        theirs = [p for row in board for p in row if color_of(p) == other(c)]
+        if len(mine) == 1 and mine[0].isupper():
+            kings = sum(1 for p in theirs if p.isupper())
+            if kings >= 3:
+                return DRAW_PLIES
+            if kings == 2 and len(theirs) == 2:
+                return LONE2_PLIES
+    return 0
+
+
+def kings_one_each(board) -> bool:
+    """Ikkala tomonda ham faqat bittadan damka qolgan."""
+    pcs = [p for row in board for p in row if p != "."]
+    return len(pcs) == 2 and all(p.isupper() for p in pcs) and color_of(pcs[0]) != color_of(pcs[1])
+
+
 class Game:
     """Bitta shashka partiyasi holati."""
 
@@ -299,22 +321,38 @@ class Game:
             self.quiet_king_plies += 1
         self.turn = other(self.turn)
         self.draw_offer = None  # javobsiz taklif yurish bilan bekor bo'ladi
-        self.lone_plies = (self.lone_plies or 0) + 1 if lone_king_case(self.board) else 0
+        lim = lone_limit(self.board)
+        self.lone_plies = 0 if not lim or move.captured else (self.lone_plies or 0) + 1
         key = "".join("".join(r) for r in self.board) + self.turn
         if move.captured or not was_king:
             self.reps = {key: 1}  # urish yoki oddiy tosh yurishidan keyin eski holatlar qaytmaydi
         else:
             self.reps = {**(self.reps or {}), key: (self.reps or {}).get(key, 0) + 1}
-        if not legal_moves(self.board, self.turn):
+        nxt = legal_moves(self.board, self.turn)
+        if not nxt:
             self.winner = other(self.turn)
+        elif kings_one_each(self.board) and not any(m.captured for m in nxt):
+            self.winner, self.reason = "draw", "kings1"
         elif self.quiet_king_plies >= DRAW_PLIES:
             self.winner, self.reason = "draw", "quiet"
-        elif self.lone_plies >= DRAW_PLIES:
+        elif lim and self.lone_plies >= lim:
             self.winner, self.reason = "draw", "lone"
         elif self.reps[key] >= REPEAT_LIMIT:
             self.winner, self.reason = "draw", "repeat"
         if self.clock is not None:
             self.turn_started = now if self.winner is None and self.move_count >= 2 else None
+
+    def draw_left(self) -> int | None:
+        """Avtomatik durangga qolgan yarim yurishlar (hisob ko'rinadigan bo'lsa), aks holda None."""
+        if self.winner is not None:
+            return None
+        lim = lone_limit(self.board)
+        opts = []
+        if self.quiet_king_plies >= 6:
+            opts.append(DRAW_PLIES - self.quiet_king_plies)
+        if lim and (lim == LONE2_PLIES or (self.lone_plies or 0) >= 6):
+            opts.append(lim - (self.lone_plies or 0))
+        return max(1, min(opts)) if opts else None
 
     def abandon(self):
         """Ikkala o'yinchi ham o'yindan chiqib ketdi — durang."""
@@ -376,6 +414,7 @@ class Game:
             "draw_note": self.draw_note,
             "offers": self.offers or {},
             "quiet": max(self.quiet_king_plies, self.lone_plies or 0),
+            "draw_left": self.draw_left(),
             "draw_plies": DRAW_PLIES,
             "draw_min_ply": DRAW_MIN_PLY,
             "clock": None if self.clock is None else {
