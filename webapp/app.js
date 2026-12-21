@@ -484,7 +484,7 @@
   // har fayl holati: "loading" | "ok" | "fail". Yuklangan fayl qayta so'ralmaydi; 3 urinishdan keyin ham
   // yuklanmagani 30 soniyadan so'ng (keyingi ovoz chaqirilganda) yana sinab ko'riladi.
   const samples = {}, sampleSt = {};
-  const SND_VER = { ssel: 2 }; // almashtirilgan ovozlar keshdan yangilanishi uchun
+  const SND_VER = { ssel: 2, smove1: 2, smove2: 2, smove3: 2 }; // almashtirilgan ovozlar keshdan yangilanishi uchun
   function fetchSample(a, n, attempt = 1) {
     sampleSt[n] = { s: "loading" };
     fetch(`/static/sounds/${n}.wav?v=${SND_VER[n] || 1}`).then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.arrayBuffer(); })
@@ -504,7 +504,7 @@
     }
   }
   // shashka namunalari balandligi o'lchab tenglashtirilgan (eng baland 100 ms RMS bo'yicha)
-  const SH_GAIN = { smove1: 0.69, smove2: 0.84, smove3: 0.84, scap1: 0.83, scap2: 1, scap3: 1, scapx: 0.79, sstart: 0.68, ssel: 1, bell: 0.72, win: 0.77, lose: 0.82 };
+  const SH_GAIN = { smove1: 1, smove2: 1, smove3: 1, scap1: 0.83, scap2: 1, scap3: 1, scapx: 0.79, sstart: 0.68, ssel: 1, bell: 0.72, win: 0.77, lose: 0.82 };
   let voices = 0; const lastAt = {};
   let synthOut = null; // shashka zaxira ovozlari uchun vaqtincha chiqish (shSynth), aks holda master
   function play(a, name, t, gain = 1, rate = 1, bus = null) {

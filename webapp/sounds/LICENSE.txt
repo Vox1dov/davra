@@ -11,7 +11,7 @@ win.wav: Pixabay — "Reward chime", muallif "Universfield". Pixabay Content Lic
 Boshidagi jimlik kesilgan, balandligi tenglashtirilgan.
 
 Shashka ovozlari (freesound_community, Pixabay orqali), Pixabay Content License:
-smove1-3.wav — "Chess pieces"; scap1-3.wav — "Domino pieces 1"; scapx.wav — "Chess pieces hitting wooden board";
+smove1-3.wav — "Chess pieces" (60890, 23 soniyalik yozuvdan eng toza 3 ta zarba); scap1-3.wav — "Domino pieces 1"; scapx.wav — "Chess pieces hitting wooden board";
 sstart.wav — "Board start"; ssel.wav — "Chisper UI click wooden" (Pixabay, 634791). Qirqilgan, so'nish qo'shilgan, balandligi tenglashtirilgan.
 
 lose.wav: Pixabay — "Violin lose 4", muallif "floraphonic". Pixabay Content License (tijoratda bepul).
