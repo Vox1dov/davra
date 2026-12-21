@@ -382,3 +382,41 @@ def test_leave_playing_room_from_list():
                 await m.leave(r.code, 1)
                 assert r.status == "finished" and r not in m.user_rooms(1)
         asyncio.run(run())
+
+
+def test_pool_table_and_cue_styles():
+    """Stolni xona egasi tanlaydi (o'yindan keyin ham), kiy har zarbada o'yinchidan keladi."""
+    import asyncio
+    import os
+    import tempfile
+    import pytest
+    from app import pool as G
+    assert G.clean_rules({"table": "bordo", "call8": False}) == {"call8": False, "table": "bordo"}
+    assert G.clean_rules({"table": "rainbow"}) == {"call8": True}
+    assert G.clean_cue("carbon") == "carbon" and G.clean_cue("x") is None
+    g = G.Game(rules={"table": "blue"}, seed=1)
+    assert g.rules["table"] == "blue"
+    seat = g.turn
+    g.action(seat, "shot", {"ax": 1, "ay": 0, "power": 0.9, "cue": [0.5, 0.56], "cs": "silver"})
+    assert g.last["cs"] == "silver"
+    with tempfile.TemporaryDirectory() as d:
+        from app import config, db
+        from app import rooms as R
+        config.DB_PATH = os.path.join(d, "t.db")
+
+        async def run():
+            await db.init()
+            for uid in (1, 2):
+                await db.upsert_user(uid, f"U{uid}", "", "", "")
+            m = R.RoomManager()
+            room = await m.create({"id": 1, "first_name": "U1"}, "pool", rules={"table": "uz"})
+            await m.join(room.code, {"id": 2, "first_name": "U2"})
+            assert room.rules["table"] == "uz" and room.game.rules["table"] == "uz"
+            with pytest.raises(R.RoomError):
+                await m.shashka_settings(room.code, 1, {"table": "grey"})  # o'yin paytida mumkin emas
+            room.status = "finished"
+            with pytest.raises(R.RoomError):
+                await m.shashka_settings(room.code, 2, {"table": "grey"})  # faqat egasi
+            await m.shashka_settings(room.code, 1, {"table": "grey"})
+            assert room.rules == {"call8": True, "table": "grey"}
+        asyncio.run(run())

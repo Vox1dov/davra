@@ -42,7 +42,7 @@
       cancel: "Bekor qilish", play_bot: "🤖 Bot bilan o'ynash", opp_found: "RAQIB TOPILDI", starting: "O'yin boshlanmoqda",
       with_you: "Siz", vs_friends: "Do'st bilan yoki bot bilan",
       s_effects: "Ovoz effektlari", s_music: "Fon musiqasi", s_music_d: "Menyuda yengil musiqa, o'yin paytida o'chadi", s_vibe: "Vibratsiya",
-      s_board: "Taxta rangi", s_pcs: "Shashka toshlari", sh_style: "Doska va toshlar", bot_closed: "O'yin faolsizlik sababli yopildi", sh_turn: "Navbat", sh_st_you: "Siz urgan", sh_st_opp: "Raqib urgan", sh_st_moves: "Yurishlar", s_gmusic: "O'yin musiqasi", s_gmusic_d: "Shashka o'yini paytidagi sokin musiqa", rm_btn: "Revansh", rm_new: "Yangi o'yin", rm_wait: "Raqib javobini kutyapmiz…", rm_got: "Raqib revansh so'ramoqda", rm_declined: "Raqib revanshdan voz kechdi", rm_start: "Revansh boshlandi! Ranglar almashdi", sh_victory: "G'ALABA", sh_quiet: "durangga {n} yurish", sh_draw_agree: "Kelishuv bo'yicha durang", sh_draw_quiet: "Ko'p yurishdan beri urish bo'lmadi — durang", sh_draw_lone: "3 damka yolg'iz damkani 15 yurishda yuta olmadi — durang", sh_draw_repeat: "Bir xil holat 5 marta takrorlandi — durang", sh_time: "Vaqt", sh_time_hint: "Har bir o'yinchiga shuncha daqiqa beriladi. Vaqti tugagan yutqazadi. O'yin paytida o'yindan chiqib, 1 daqiqada qaytmagan o'yinchi ham yutqazadi.", sh_min: "{n} daq", sh_leave_q: "O'yindan chiqasizmi? 1 daqiqa ichida qaytmasangiz, mag'lub hisoblanasiz.", sh_opp_left: "Raqib chiqib ketdi: {s} soniya", sh_left_you: "Siz o'yindan chiqib ketdingiz", sh_left_opp: "Raqib o'yindan chiqib ketdi", sh_to_you: "Vaqtingiz tugadi", sh_to_opp: "Raqibning vaqti tugadi", sh_settings: "Sozlamalar", rejoin: "Qaytish mumkin", with_friend: "Do'st bilan", sh_abandon: "Ikkala o'yinchi ham o'yindan chiqib ketdi — durang", sh_settings_d: "Keyingi o'yin uchun vaqt, doska va toshlar", save: "Saqlash", sh_owner_style: "Doska va toshlarni xona egasi tanlaydi", change: "O'zgartirish", pc_std: "Oddiy", pc_p1: "Klassik", pc_uz: "O'zbekona", pc_p2: "Marmar", pc_p3: "Oltin", s_lang: "Til", wins: "G'alaba", draws: "Durang", losses: "Mag'lubiyat", history: "O'yinlar tarixi",
+      s_board: "Taxta rangi", s_pcs: "Shashka toshlari", sh_style: "Doska va toshlar", pl_style: "Stol va kiy", pl_table: "Stol", pl_cue: "Kiy", pl_table_owner: "Stolni xona egasi tanlaydi", pl_table_locked: "Stol o'yin tugagach almashtiriladi", t_green: "Yashil", t_blue: "Ko'k", t_bordo: "Bordo", t_black: "Qora-oltin", t_grey: "Kulrang", t_uz: "O'zbekona", cue_classic: "Klassik", cue_blackgold: "Qora-oltin", cue_silver: "Oq-kumush", cue_maple: "Zarang", cue_carbon: "Karbon", cue_uz: "O'zbekona", bot_closed: "O'yin faolsizlik sababli yopildi", sh_turn: "Navbat", sh_st_you: "Siz urgan", sh_st_opp: "Raqib urgan", sh_st_moves: "Yurishlar", s_gmusic: "O'yin musiqasi", s_gmusic_d: "Shashka o'yini paytidagi sokin musiqa", rm_btn: "Revansh", rm_new: "Yangi o'yin", rm_wait: "Raqib javobini kutyapmiz…", rm_got: "Raqib revansh so'ramoqda", rm_declined: "Raqib revanshdan voz kechdi", rm_start: "Revansh boshlandi! Ranglar almashdi", sh_victory: "G'ALABA", sh_quiet: "durangga {n} yurish", sh_draw_agree: "Kelishuv bo'yicha durang", sh_draw_quiet: "Ko'p yurishdan beri urish bo'lmadi — durang", sh_draw_lone: "3 damka yolg'iz damkani 15 yurishda yuta olmadi — durang", sh_draw_repeat: "Bir xil holat 5 marta takrorlandi — durang", sh_time: "Vaqt", sh_time_hint: "Har bir o'yinchiga shuncha daqiqa beriladi. Vaqti tugagan yutqazadi. O'yin paytida o'yindan chiqib, 1 daqiqada qaytmagan o'yinchi ham yutqazadi.", sh_min: "{n} daq", sh_leave_q: "O'yindan chiqasizmi? 1 daqiqa ichida qaytmasangiz, mag'lub hisoblanasiz.", sh_opp_left: "Raqib chiqib ketdi: {s} soniya", sh_left_you: "Siz o'yindan chiqib ketdingiz", sh_left_opp: "Raqib o'yindan chiqib ketdi", sh_to_you: "Vaqtingiz tugadi", sh_to_opp: "Raqibning vaqti tugadi", sh_settings: "Sozlamalar", rejoin: "Qaytish mumkin", with_friend: "Do'st bilan", sh_abandon: "Ikkala o'yinchi ham o'yindan chiqib ketdi — durang", sh_settings_d: "Keyingi o'yin uchun vaqt, doska va toshlar", save: "Saqlash", sh_owner_style: "Doska va toshlarni xona egasi tanlaydi", change: "O'zgartirish", pc_std: "Oddiy", pc_p1: "Klassik", pc_uz: "O'zbekona", pc_p2: "Marmar", pc_p3: "Oltin", s_lang: "Til", wins: "G'alaba", draws: "Durang", losses: "Mag'lubiyat", history: "O'yinlar tarixi",
       net_lost: "Internet uzildi. Qayta ulanmoqda…", net_retry: "Qayta ulanish", net_back: "Aloqa tiklandi", net_offline: "Internet yo'q. Ulanishni tekshiring",
       load_err: "Ulanib bo'lmadi. Internetni tekshirib, ilovani qayta oching.",
       tagline: "Online telegram o'yinlari", hero_sub: "Do'stlar bilan qiziqarli o'yinlar. Pul yo'q, faqat o'yin va kulgi.",
@@ -202,7 +202,7 @@
       cancel: "Отмена", play_bot: "🤖 Играть с ботом", opp_found: "СОПЕРНИК НАЙДЕН", starting: "Игра начинается",
       with_you: "Вы", vs_friends: "С другом или с ботом",
       s_effects: "Звуковые эффекты", s_music: "Фоновая музыка", s_music_d: "Лёгкая музыка в меню, в игре выключается", s_vibe: "Вибрация",
-      s_board: "Цвет доски", s_pcs: "Шашки", sh_style: "Доска и шашки", bot_closed: "Игра закрыта из-за неактивности", sh_turn: "Ход", sh_st_you: "Вы взяли", sh_st_opp: "Взял соперник", sh_st_moves: "Ходы", s_gmusic: "Музыка в игре", s_gmusic_d: "Спокойная музыка во время партии в шашки", sh_victory: "ПОБЕДА", rm_btn: "Реванш", rm_new: "Новая игра", rm_wait: "Ждём ответа соперника…", rm_got: "Соперник просит реванш", rm_declined: "Соперник отказался от реванша", rm_start: "Реванш начался! Цвета поменялись", sh_quiet: "до ничьей {n} ходов", sh_draw_agree: "Ничья по соглашению", sh_draw_quiet: "Долго не было взятий — ничья", sh_draw_lone: "Три дамки не поймали одну за 15 ходов — ничья", sh_draw_repeat: "Позиция повторилась 5 раз — ничья", sh_time: "Время", sh_time_hint: "Каждому игроку даётся столько минут. У кого время кончилось — проиграл. Кто вышел из партии и не вернулся за 1 минуту — тоже проиграл.", sh_min: "{n} мин", sh_leave_q: "Выйти из партии? Если не вернётесь за 1 минуту, вам засчитают поражение.", sh_opp_left: "Соперник вышел: {s} сек", sh_left_you: "Вы вышли из партии", sh_left_opp: "Соперник вышел из партии", sh_to_you: "Ваше время вышло", sh_to_opp: "У соперника кончилось время", sh_settings: "Настройки", rejoin: "Можно вернуться", with_friend: "С другом", sh_abandon: "Оба игрока вышли из партии — ничья", sh_settings_d: "Время, доска и шашки для следующей партии", save: "Сохранить", sh_owner_style: "Доску и шашки выбирает владелец комнаты", change: "Изменить", pc_std: "Обычные", pc_p1: "Классика", pc_uz: "Узбекские", pc_p2: "Мрамор", pc_p3: "Золото", s_lang: "Язык", wins: "Победы", draws: "Ничьи", losses: "Поражения", history: "История игр",
+      s_board: "Цвет доски", s_pcs: "Шашки", sh_style: "Доска и шашки", pl_style: "Стол и кий", pl_table: "Стол", pl_cue: "Кий", pl_table_owner: "Стол выбирает владелец комнаты", pl_table_locked: "Стол меняется после партии", t_green: "Зелёный", t_blue: "Синий", t_bordo: "Бордо", t_black: "Чёрно-золотой", t_grey: "Серый", t_uz: "Узбекский", cue_classic: "Классика", cue_blackgold: "Чёрно-золотой", cue_silver: "Бело-серебряный", cue_maple: "Клён", cue_carbon: "Карбон", cue_uz: "Узбекский", bot_closed: "Игра закрыта из-за неактивности", sh_turn: "Ход", sh_st_you: "Вы взяли", sh_st_opp: "Взял соперник", sh_st_moves: "Ходы", s_gmusic: "Музыка в игре", s_gmusic_d: "Спокойная музыка во время партии в шашки", sh_victory: "ПОБЕДА", rm_btn: "Реванш", rm_new: "Новая игра", rm_wait: "Ждём ответа соперника…", rm_got: "Соперник просит реванш", rm_declined: "Соперник отказался от реванша", rm_start: "Реванш начался! Цвета поменялись", sh_quiet: "до ничьей {n} ходов", sh_draw_agree: "Ничья по соглашению", sh_draw_quiet: "Долго не было взятий — ничья", sh_draw_lone: "Три дамки не поймали одну за 15 ходов — ничья", sh_draw_repeat: "Позиция повторилась 5 раз — ничья", sh_time: "Время", sh_time_hint: "Каждому игроку даётся столько минут. У кого время кончилось — проиграл. Кто вышел из партии и не вернулся за 1 минуту — тоже проиграл.", sh_min: "{n} мин", sh_leave_q: "Выйти из партии? Если не вернётесь за 1 минуту, вам засчитают поражение.", sh_opp_left: "Соперник вышел: {s} сек", sh_left_you: "Вы вышли из партии", sh_left_opp: "Соперник вышел из партии", sh_to_you: "Ваше время вышло", sh_to_opp: "У соперника кончилось время", sh_settings: "Настройки", rejoin: "Можно вернуться", with_friend: "С другом", sh_abandon: "Оба игрока вышли из партии — ничья", sh_settings_d: "Время, доска и шашки для следующей партии", save: "Сохранить", sh_owner_style: "Доску и шашки выбирает владелец комнаты", change: "Изменить", pc_std: "Обычные", pc_p1: "Классика", pc_uz: "Узбекские", pc_p2: "Мрамор", pc_p3: "Золото", s_lang: "Язык", wins: "Победы", draws: "Ничьи", losses: "Поражения", history: "История игр",
       net_lost: "Нет связи. Переподключаемся…", net_retry: "Повторить", net_back: "Связь восстановлена", net_offline: "Нет интернета. Проверьте подключение",
       load_err: "Не удалось подключиться. Проверьте интернет и откройте приложение заново.",
       tagline: "Онлайн-игры в Telegram", hero_sub: "Интересные игры с друзьями. Без денег, только игра и веселье.",
@@ -367,6 +367,8 @@
     quick: { game: localStorage.getItem("quickGame") || "durak" },
     boardStyle: localStorage.getItem("board") || "marble",
     pcStyle: localStorage.getItem("pcs") || "p3",
+    plTablePref: localStorage.getItem("plTable") || "green",
+    plCue: localStorage.getItem("plCue") || "classic",
     gMusic: localStorage.getItem("gmus") !== "0",
     sound: localStorage.getItem("sound") !== "0",
     tab: "home",
@@ -1326,9 +1328,14 @@
           <button class="shs-pick" id="sh-style-c"><i class="bmini bm-${S.boardStyle}"><b class="l"></b><b class="d"></b><b class="d"></b><b class="l"></b></i>
             ${pcMini(S.pcStyle)}
             <span class="grow">${T("b_" + S.boardStyle)} · ${T("pc_" + S.pcStyle)}</span><span class="shs-ch">${T("change")}</span></button></div>` : ""}
+      ${c.game === "pool" ? `
+        <div class="field"><div class="label">${T("pl_style")}</div>
+          <button class="shs-pick" id="pl-style-c">${plTableMini(S.plTablePref)}${plCueMini(S.plCue)}
+            <span class="grow">${T("t_" + S.plTablePref)} · ${T("cue_" + S.plCue)}</span><span class="shs-ch">${T("change")}</span></button></div>` : ""}
       ${rulesBlock}
       <div style="height:22px"></div>
       <button class="btn" id="create-btn">${T("create")}</button>`;
+    $("#pl-style-c") && ($("#pl-style-c").onclick = () => openPlStyle(null, () => renderCreate()));
     $("#sh-style-c") && ($("#sh-style-c").onclick = () => openShStyle(() => renderCreate()));
     if (c.game === "shashka") setTimeout(shPreload, 600);
     $("#back").onclick = goBack;
@@ -1353,6 +1360,7 @@
         const body = { game: c.game, vs_bot: c.vs_bot, level: c.level, visibility: c.visibility, fmt: c.vs_bot ? "1v1" : c.fmt };
         if (isCard || c.game === "chess") body.rules = rl;
         if (c.game === "shashka") body.rules = { time: String(rl.time || "10"), board: S.boardStyle, pcs: S.pcStyle };
+        if (c.game === "pool") body.rules = { ...rl, table: S.plTablePref };
         await Ads.show("before_game");
         const room = await api("/rooms", { method: "POST", body });
         openRoom(room);
@@ -1761,6 +1769,45 @@
     const close = () => { el.remove(); onClose && onClose(); };
     el.querySelector("#shs-done").onclick = close;
     el.onclick = (e) => { if (e.target === el) close(); };
+    haptic();
+  }
+
+  // ---- bilyard: stol (xona egasi) va kiy (har kim o'zi) ----
+  const plTableMini = (t) => { const tb = PL_TBL[t] || PL_TBL.green; return `<i class="tmini" style="background-image:url(/static/pool/${tb.rail}.jpg?v=4)"><b style="background-color:${tb.c[1]};background-image:url(/static/pool/${tb.felt}.jpg?v=4)"></b></i>`; };
+  const plCueMini = (c) => `<i class="cmini"><img src="/static/pool/${plCueFile(c)}?v=4" alt=""></i>`;
+  // r — xona (o'yin ichida) yoki null (yaratish ekrani: shaxsiy tanlov)
+  function openPlStyle(r, onClose) {
+    const old = document.getElementById("sh-style-sheet"); if (old) old.remove();
+    const canTable = !r || (r.is_owner && r.status !== "playing" && !r.next_code);
+    const d = { table: r ? plTid(r) : S.plTablePref, cue: S.plCue };
+    const note = r && !canTable ? `<div class="hint">${T(r.is_owner ? "pl_table_locked" : "pl_table_owner")}</div>` : "";
+    const el = document.createElement("div");
+    el.className = "overlay shstyle"; el.id = "sh-style-sheet";
+    const draw = () => {
+      el.innerHTML = `<div class="card"><h2>${T("pl_style")}</h2>
+        <div class="shs-t">${T("pl_table")}</div>${note}
+        <div class="bpicks c3 ${canTable ? "" : "locked"}">${PL_TABLES.map((t) => `<button data-t="${t}" class="bpick ${d.table === t ? "on" : ""}" ${canTable ? "" : "disabled"}>${plTableMini(t)}<span>${T("t_" + t)}</span></button>`).join("")}</div>
+        <div class="shs-t">${T("pl_cue")}</div>
+        <div class="bpicks c3 cues">${PL_CUES.map((c) => `<button data-c="${c}" class="bpick ${d.cue === c ? "on" : ""}">${plCueMini(c)}<span>${T("cue_" + c)}</span></button>`).join("")}</div>
+        <button class="btn" id="pls-save" style="margin-top:18px">${T(r ? "save" : "ready")}</button></div>`;
+    };
+    draw();
+    document.body.appendChild(el);
+    const close = () => { el.remove(); onClose && onClose(); };
+    el.onclick = (e) => {
+      if (e.target === el) { close(); return; }
+      const b = e.target.closest("button"); if (!b || b.disabled) return;
+      if (b.dataset.t) d.table = b.dataset.t;
+      else if (b.dataset.c) d.cue = b.dataset.c;
+      else if (b.id === "pls-save") {
+        S.plCue = d.cue; localStorage.setItem("plCue", d.cue);
+        if (canTable) { S.plTablePref = d.table; localStorage.setItem("plTable", d.table); }
+        if (r && canTable && d.table !== plTid(r) && S.ws) S.ws.send(JSON.stringify({ type: "settings", rules: { table: d.table } }));
+        if (r && S.pl) { S.pl.dirty = true; plLoop(); }
+        haptic("light"); close(); return;
+      } else return;
+      haptic(); draw();
+    };
     haptic();
   }
 
@@ -3240,13 +3287,38 @@
   }
 
   // ---- stol teksturalari (mato va yog'och rasmlari). Yuklanmaguncha stol kod bilan chiziladi ----
-  const PL_TEX = { felt: null, rail: null, cue: null, capS: null, capC: null, req: false };
+  const PL_TEX = { capS: null, capC: null, req: false };
+  // stol ko'rinishlari: mato, bort yog'ochi va yoritish ranglari [markaz, o'rta, chet, to'q]
+  const PL_TABLES = ["green", "blue", "bordo", "black", "grey", "uz"];
+  const PL_TBL = {
+    green: { felt: "felt", rail: "rail", c: ["#2a9566", "#1f7d53", "#17643f", "#0f4a2e"] },
+    blue: { felt: "felt_blue", rail: "rail_black", c: ["#2f78cc", "#2063b0", "#184f8e", "#0f3563"] },
+    bordo: { felt: "felt_bordo", rail: "rail_mahog", c: ["#9a2f3c", "#80222f", "#661a25", "#45111a"] },
+    black: { felt: "felt_black", rail: "rail_ebony", c: ["#3a3c42", "#2c2e33", "#222327", "#141518"] },
+    grey: { felt: "felt_grey", rail: "rail_oak", c: ["#868c94", "#71777f", "#5d6269", "#3f4348"] },
+    uz: { felt: "felt_uz", rail: "rail", c: ["#1d8c88", "#14736f", "#0f5c59", "#093f3d"] },
+  };
+  const PL_CUES = ["classic", "blackgold", "silver", "maple", "carbon", "uz"];
+  const plCueFile = (c) => (c && c !== "classic" && PL_CUES.includes(c) ? `cue_${c}.png` : "cue.png");
+  const plTid = (r) => (r && r.rules && PL_TBL[r.rules.table] ? r.rules.table : "green");
+  // rasmlar kerak bo'lganda yuklanadi (har stol/kiy uchun alohida)
+  const PL_IMG = {};
+  function plImg(f) {
+    let e = PL_IMG[f];
+    if (!e) {
+      e = PL_IMG[f] = { im: null };
+      const im = new Image();
+      im.onload = () => { e.im = im; S.plTableKey = null; if (S.pl) S.pl.dirty = true; plLoop(); };
+      im.src = `/static/pool/${f}?v=4`;
+    }
+    return e.im;
+  }
   // cho'ntak qopqoqlari: rasmdagi teshik markazi (px) va radiusi 64 px; "tashqi" yo'nalish (rasmda)
   const PL_CAP = { capS: { hx: 188.2, hy: 88.8, out: [0, -1] }, capC: { hx: 96.5, hy: 90.4, out: [-1, -1] } };
   function plTexLoad() {
     if (PL_TEX.req) return;
     PL_TEX.req = true;
-    [["felt", "felt.jpg"], ["rail", "rail.jpg"], ["cue", "cue.png"], ["capS", "cap_side.png"], ["capC", "cap_corner.png"]].forEach(([k, f]) => {
+    [["capS", "cap_side.png"], ["capC", "cap_corner.png"]].forEach(([k, f]) => {
       const im = new Image();
       im.onload = () => { PL_TEX[k] = im; S.plTableKey = null; if (S.pl) S.pl.dirty = true; plLoop(); };
       im.src = `/static/pool/${f}?v=4`;
@@ -3254,7 +3326,8 @@
   }
 
   // ---- stol (bir marta chiziladi va keshlanadi) ----
-  function plDrawTable(g, W, H) {
+  function plDrawTable(g, W, H, tid) {
+    const TB = PL_TBL[tid] || PL_TBL.green, FELT = plImg(TB.felt + ".jpg"), RAIL = plImg(TB.rail + ".jpg"), TC = TB.c;
     plTexLoad();
     const cnv = document.createElement("canvas");
     cnv.width = W * g.dpr; cnv.height = H * g.dpr;
@@ -3290,8 +3363,8 @@
       base.addColorStop(0, "#5a2a10"); base.addColorStop(0.35, "#7a3c17"); base.addColorStop(1, "#4a210c");
       x.fillStyle = base; x.fillRect(0, 0, W, H);
       // yog'och: rasm bo'lagi bort bo'ylab (bo'lmasa kod bilan tolalar)
-      if (PL_TEX.rail) {
-        const ri = rails.indexOf(rl), im = PL_TEX.rail;
+      if (RAIL) {
+        const ri = rails.indexOf(rl), im = RAIL;
         x.save(); x.translate(ax, ay); x.transform(ux, uy, nx, ny, 0, 0);
         if (ri % 2) { x.translate(len, 0); x.scale(-1, 1); } // qo'shni bortlar bir xil ko'rinmasin
         x.drawImage(im, -4, 0, len + 8, wpx);
@@ -3310,7 +3383,7 @@
       }
       // bo'rtma: tashqi chet yorug', o'rta yaltiroq lak, ichki chet soyali
       const bev = x.createLinearGradient(ax, ay, ax + nx * wpx, ay + ny * wpx);
-      const lt = PL_TEX.rail ? 0.4 : 1; // rasmning o'z yorug'ligi bor
+      const lt = RAIL ? 0.4 : 1; // rasmning o'z yorug'ligi bor
       bev.addColorStop(0, `rgba(0,0,0,${0.35 * lt})`); bev.addColorStop(0.08, `rgba(255,210,150,${0.22 * lt})`);
       bev.addColorStop(0.3, `rgba(255,220,170,${0.10 * lt})`); bev.addColorStop(0.55, "rgba(255,255,255,0)");
       bev.addColorStop(0.85, "rgba(0,0,0,.18)"); bev.addColorStop(1, "rgba(0,0,0,.45)");
@@ -3341,10 +3414,10 @@
     const [c0x, c0y] = P(-IN, -IN), [c1x, c1y] = P(t.L + IN, t.W + IN);
     const cx0 = Math.min(c0x, c1x), cy0 = Math.min(c0y, c1y), cw = Math.abs(c1x - c0x), ch = Math.abs(c1y - c0y);
     const cloth = x.createRadialGradient(W / 2, H * 0.47, 10, W / 2, H / 2, Math.max(cw, ch) * 0.62);
-    cloth.addColorStop(0, "#2a9566"); cloth.addColorStop(0.45, "#1f7d53"); cloth.addColorStop(0.8, "#17643f"); cloth.addColorStop(1, "#0f4a2e");
+    cloth.addColorStop(0, TC[0]); cloth.addColorStop(0.45, TC[1]); cloth.addColorStop(0.8, TC[2]); cloth.addColorStop(1, TC[3]);
     x.fillStyle = cloth; x.fillRect(cx0, cy0, cw, ch);
-    if (PL_TEX.felt) { // mato: choksiz mayda bo'lak takrorlanadi, ustidan yoritish gradienti yarim shaffof
-      const pat = x.createPattern(PL_TEX.felt, "repeat");
+    if (FELT) { // mato: choksiz mayda bo'lak takrorlanadi, ustidan yoritish gradienti yarim shaffof
+      const pat = x.createPattern(FELT, "repeat");
       if (pat.setTransform && window.DOMMatrix) pat.setTransform(new DOMMatrix().scale(0.25));
       x.fillStyle = pat; x.fillRect(cx0, cy0, cw, ch);
       x.save(); x.globalAlpha = 0.32; x.fillStyle = cloth; x.fillRect(cx0, cy0, cw, ch); x.restore(); // yoritish: o'rtasi yorug', chetlari biroz to'q
@@ -3354,9 +3427,9 @@
     const wx2 = wv.getContext("2d");
     wx2.fillStyle = "rgba(0,0,0,.6)"; [[0, 0], [1, 1], [2, 2], [3, 3]].forEach(([a, b]) => wx2.fillRect(a, b, 1, 1));
     wx2.fillStyle = "rgba(255,255,255,.4)"; [[2, 0], [3, 1], [0, 2], [1, 3]].forEach(([a, b]) => wx2.fillRect(a, b, 1, 1));
-    if (!PL_TEX.felt) { x.save(); x.globalAlpha = 0.045; x.fillStyle = x.createPattern(wv, "repeat"); x.fillRect(cx0, cy0, cw, ch); x.restore(); }
+    if (!FELT) { x.save(); x.globalAlpha = 0.045; x.fillStyle = x.createPattern(wv, "repeat"); x.fillRect(cx0, cy0, cw, ch); x.restore(); }
     x.globalAlpha = 0.05;
-    if (!PL_TEX.felt) for (let k = 0; k < 3000; k++) { x.fillStyle = rnd() < 0.6 ? "#000" : "#b5f0cf"; x.fillRect(cx0 + rnd() * cw, cy0 + rnd() * ch, 1, 1); }
+    if (!FELT) for (let k = 0; k < 3000; k++) { x.fillStyle = rnd() < 0.6 ? "#000" : "#b5f0cf"; x.fillRect(cx0 + rnd() * cw, cy0 + rnd() * ch, 1, 1); }
     x.globalAlpha = 1;
     // DAVRA belgisi (xira)
     x.save(); x.translate(W / 2, H / 2); if (!g.land) x.rotate(-Math.PI / 2);
@@ -3394,10 +3467,10 @@
       // yostiqning o'zi
       x.beginPath(); q.forEach(([px, py], i) => (i ? x.lineTo(px, py) : x.moveTo(px, py))); x.closePath();
       const gc = x.createLinearGradient(n0[0] - ix * cpx, n0[1] - iy * cpx, n0[0], n0[1]);
-      gc.addColorStop(0, "#0c3f28"); gc.addColorStop(0.55, "#1a744b"); gc.addColorStop(0.9, "#239060"); gc.addColorStop(1, "#14603e");
+      gc.addColorStop(0, TC[3]); gc.addColorStop(0.55, TC[1]); gc.addColorStop(0.9, TC[0]); gc.addColorStop(1, TC[2]);
       x.fillStyle = gc; x.fill();
       // burun ustidagi yorug' chiziq
-      x.strokeStyle = "rgba(190,255,220,.22)"; x.lineWidth = 1;
+      x.strokeStyle = "rgba(255,255,255,.18)"; x.lineWidth = 1;
       x.beginPath(); x.moveTo(q[0][0] - ix * 1.2, q[0][1] - iy * 1.2); x.lineTo(q[1][0] - ix * 1.2, q[1][1] - iy * 1.2); x.stroke();
     });
 
@@ -3652,7 +3725,7 @@
     if (last.seat !== r.seat && last.aim && played < 60 && last.start && last.start["0"]) {
       const lead = 300;
       P.anim.t0 += lead;
-      P.oppStrike = { t: performance.now(), lead, ax: last.aim[0], ay: last.aim[1], power: Math.max(0.15, last.power || 0.5), cue: last.start["0"] };
+      P.oppStrike = { t: performance.now(), lead, ax: last.aim[0], ay: last.aim[1], power: Math.max(0.15, last.power || 0.5), cue: last.start["0"], cs: last.cs };
     } else P.oppStrike = null;
     // allaqachon o'tib ketgan hodisalar tovushsiz o'tkaziladi
     while (P.anim.ev < last.events.length && last.events[P.anim.ev][0] < played) P.anim.ev++;
@@ -3730,8 +3803,8 @@
     const W = cv.width / g.dpr, H = cv.height / g.dpr;
     const x = cv.getContext("2d");
     x.setTransform(g.dpr, 0, 0, g.dpr, 0, 0);
-    const key = `${cv.width}x${cv.height}`;
-    if (!S.plTableImg || S.plTableKey !== key) { S.plTableImg = plDrawTable(g, W, H); S.plTableKey = key; }
+    const tid = plTid(r), key = `${cv.width}x${cv.height}:${tid}`;
+    if (!S.plTableImg || S.plTableKey !== key) { S.plTableImg = plDrawTable(g, W, H, tid); S.plTableKey = key; }
     x.clearRect(0, 0, W, H);
     x.drawImage(S.plTableImg, 0, 0, W, H);
     const R = st.table.R, rs = R * g.s;
@@ -3795,10 +3868,10 @@
           x.lineWidth = 2; x.beginPath(); x.arc(px, py, rs * 2.2, 0, 7); x.stroke();
         }
         plGuide(x, g, st, P, cue, true);
-        plCue(x, g, cue, P.ax, P.ay, P.power, rs, P.thrust ? now - P.thrust : null);
+        plCue(x, g, cue, P.ax, P.ay, P.power, rs, P.thrust ? now - P.thrust : null, S.plCue);
       } else if (P.opp && now - P.opp.t < 4000) {
         plGuide(x, g, st, { ax: P.opp.ax, ay: P.opp.ay }, cue, false);
-        plCue(x, g, cue, P.opp.ax, P.opp.ay, P.opp.power || 0, rs, null);
+        plCue(x, g, cue, P.opp.ax, P.opp.ay, P.opp.power || 0, rs, null, P.opp.cs);
       }
     }
     // raqib zarbasi: kiy tortilgan holatda turadi, so'ng oldinga uriladi
@@ -3807,7 +3880,7 @@
       const e = now - OS.t;
       if (e < OS.lead + 60) {
         const th = Math.max(0, e - (OS.lead - 130)) * (90 / 130);
-        plCue(x, g, { x: OS.cue[0], y: OS.cue[1] }, OS.ax, OS.ay, OS.power, rs, th > 0 ? th : null);
+        plCue(x, g, { x: OS.cue[0], y: OS.cue[1] }, OS.ax, OS.ay, OS.power, rs, th > 0 ? th : null, OS.cs);
       } else P.oppStrike = null;
     }
     if (P.thrust && now - P.thrust > 260) P.thrust = null;
@@ -3870,7 +3943,7 @@
     }
   }
 
-  function plCue(x, g, cue, ax, ay, power, rs, thrustT) {
+  function plCue(x, g, cue, ax, ay, power, rs, thrustT, cs) {
     const [cx, cy] = g.w2s(cue.x, cue.y);
     let [dx, dy] = g.v2s(ax, ay);
     const l = Math.hypot(dx, dy) || 1; dx /= l; dy /= l;
@@ -3883,8 +3956,9 @@
     const w0 = Math.max(3, rs * 0.5), w1 = Math.max(6.5, rs * 1.05);
     x.save();
     x.shadowColor = "rgba(0,0,0,.45)"; x.shadowBlur = 6; x.shadowOffsetX = 3; x.shadowOffsetY = 4;
-    if (PL_TEX.cue) { // kiy rasmi: uchi (rasmda o'ngda) nishon tomonga
-      const im = PL_TEX.cue, w = Math.max(7, len * im.height / im.width * 1.15);
+    const cim = plImg(plCueFile(cs)) || plImg("cue.png");
+    if (cim) { // kiy rasmi: uchi (rasmda o'ngda) nishon tomonga
+      const im = cim, w = Math.max(7, len * im.height / im.width * 1.15);
       x.translate(x0, y0); x.rotate(Math.atan2(dy, dx));
       x.drawImage(im, -len, -w / 2, len, w);
       x.restore();
@@ -3961,7 +4035,7 @@
     const r = S.room;
     if (!r || r.game !== "pool" || msg.seat === r.seat) return;
     const P = plS(r);
-    P.opp = { ax: msg.ax, ay: msg.ay, power: msg.power, cue: msg.cue, t: performance.now() };
+    P.opp = { ax: msg.ax, ay: msg.ay, power: msg.power, cue: msg.cue, cs: msg.cs, t: performance.now() };
     P.dirty = true; plLoop();
   }
 
@@ -3970,7 +4044,7 @@
     const now = Date.now();
     if (!S.ws || (!force && now - P.lastAimSent < 110)) { clearTimeout(S.plAimT); S.plAimT = setTimeout(() => plSendAim(true), 120); return; }
     P.lastAimSent = now;
-    try { S.ws.send(JSON.stringify({ type: "aim", ax: +P.ax.toFixed(4), ay: +P.ay.toFixed(4), power: +P.power.toFixed(3), cue: P.cue })); } catch (e) {}
+    try { S.ws.send(JSON.stringify({ type: "aim", ax: +P.ax.toFixed(4), ay: +P.ay.toFixed(4), power: +P.power.toFixed(3), cue: P.cue, cs: S.plCue })); } catch (e) {}
   }
 
   function plShoot() {
@@ -3978,7 +4052,7 @@
     if (!plMine(r) || P.anim || P.waiting || !S.ws) return;
     if (P.power < 0.03) { P.power = 0; P.dirty = true; plLoop(); plCtlState(r); return; }
     if (st.ball_in_hand && P.cue && !plPlaceOk(st, st.balls, P.cue[0], P.cue[1])) { toast(T("pl_bad_place")); return; }
-    const shot = { ax: P.ax, ay: P.ay, power: P.power, spin: P.spin, no: st.shot_no };
+    const shot = { ax: P.ax, ay: P.ay, power: P.power, spin: P.spin, no: st.shot_no, cs: S.plCue };
     if (st.ball_in_hand && P.cue) shot.cue = P.cue;
     if (P.pocket != null) shot.pocket = P.pocket;
     S.ws.send(JSON.stringify({ type: "pool", shot }));
@@ -4013,7 +4087,7 @@
     const head = `<div class="room-top"><button class="icon-btn" id="back">‹</button>
       <div class="grow" style="min-width:0"><div class="title">${T("g_pool")}</div><div class="small muted ell">${sub}</div></div>
       ${playing ? `<button class="icon-btn" id="react-btn" aria-label="emoji">😊</button>` : ""}
-      ${!r.vs_bot ? `<button class="icon-btn" id="share">📨</button>` : ""}${soundBtn()}
+      ${!r.vs_bot ? `<button class="icon-btn" id="share">📨</button>` : ""}<button class="icon-btn shs-btn" id="pl-style" aria-label="style">${SET_ICO.board}</button>${soundBtn()}
       ${playing ? `<button class="icon-btn" id="exit" aria-label="exit">${ICON_EXIT}</button>` : ""}</div>`;
     const card = (seat) => {
       const p = seatPlayer(r, seat) || {};
@@ -4075,6 +4149,7 @@
 
     $("#back").onclick = goBack;
     $("#share") && ($("#share").onclick = shareRoom);
+    $("#pl-style") && ($("#pl-style").onclick = () => openPlStyle(r));
     const ex = $("#exit");
     if (ex) ex.onclick = () => {
       const doIt = (ok) => ok && S.ws && S.ws.send(JSON.stringify({ type: "resign" }));
@@ -4103,7 +4178,7 @@
     if (again) again.onclick = async () => {
       await Ads.show("before_game");
       if (r.vs_bot) {
-        try { const room = await api("/rooms", { method: "POST", body: { game: "pool", vs_bot: true, level: r.level, rules: st.rules } }); openRoom(room); }
+        try { const room = await api("/rooms", { method: "POST", body: { game: "pool", vs_bot: true, level: r.level, rules: { ...st.rules, ...(r.rules || {}) } } }); openRoom(room); }
         catch (e) { toast(e.message); }
       } else { closeRoom(); S.create.game = "pool"; S.create.vs_bot = false; S.create.fmt = "1v1"; S.tab = "create"; render(); }
     };

@@ -19,9 +19,20 @@ GROUPS = {"solid": SOLIDS, "stripe": STRIPES}
 ANIM_SLACK = 1.0   # klient animatsiyasi tugashidan oldin kelgan zarba rad etiladi (soniya)
 
 
+TABLES = ("green", "blue", "bordo", "black", "grey", "uz")   # stol ko'rinishi (xona egasi tanlaydi)
+CUES = ("classic", "blackgold", "silver", "maple", "carbon", "uz")  # kiy ko'rinishi (har o'yinchi o'zi)
+
+
 def clean_rules(rules: dict | None) -> dict:
     rules = rules or {}
-    return {"call8": rules.get("call8", True) is not False}
+    out = {"call8": rules.get("call8", True) is not False}
+    if rules.get("table") in TABLES:
+        out["table"] = rules["table"]
+    return out
+
+
+def clean_cue(v) -> str | None:
+    return v if v in CUES else None
 
 
 def group_of(ball: int) -> str | None:
@@ -126,6 +137,9 @@ class Game:
         sim = P.simulate(balls, (ax, ay), power, spin)
         self._resolve(seat, balls, sim, pocket, power)
         self.last["aim"] = [round(ax, 4), round(ay, 4)]  # raqib ekranida kiy zarbasini ko'rsatish uchun
+        cs = clean_cue(params.get("cs"))
+        if cs:
+            self.last["cs"] = cs  # zarba bergan o'yinchining kiyi (faqat ko'rinish)
 
     def _timeout(self):
         seat = self.turn
