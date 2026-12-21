@@ -1196,7 +1196,7 @@
       ${c.game === "shashka" ? `
         <div class="field"><div class="label">${T("sh_style")}</div>
           <button class="shs-pick" id="sh-style-c"><i class="bmini bm-${S.boardStyle}"><b class="l"></b><b class="d"></b><b class="d"></b><b class="l"></b></i>
-            <i class="pmini pcs-${S.pcStyle}"><span class="piece w"></span><span class="piece b"></span></i>
+            ${pcMini(S.pcStyle)}
             <span class="grow">${T("b_" + S.boardStyle)} · ${T("pc_" + S.pcStyle)}</span><span class="shs-ch">${T("change")}</span></button></div>` : ""}
       ${rulesBlock}
       <div style="height:22px"></div>
@@ -1565,8 +1565,14 @@
   function boardPicks() {
     return `<div class="bpicks" id="set-board">${BOARDS.map((b) => `<button data-v="${b}" class="bpick ${S.boardStyle === b ? "on" : ""}"><i class="bmini bm-${b}"><b class="l"></b><b class="d"></b><b class="d"></b><b class="l"></b></i><span>${T("b_" + b)}</span></button>`).join("")}</div>`;
   }
+  // tosh namunasi: rasm to'plamlarida <img> (darhol yuklanadi, bo'sh qolmaydi)
+  const pcUrl = (x, k) => `/static/checkers/${x}_${k}.webp?v=${x === "p2" ? 2 : 1}`;
+  function pcMini(x) {
+    if (x === "std") return `<i class="pmini pcs-std"><span class="piece w"></span><span class="piece b"></span></i>`;
+    return `<i class="pmini img"><img class="w" src="${pcUrl(x, "w")}" alt=""><img class="b" src="${pcUrl(x, "b")}" alt=""></i>`;
+  }
   function pcsPicks() {
-    return `<div class="bpicks" id="set-pcs">${PCS.map((x) => `<button data-v="${x}" class="bpick ${S.pcStyle === x ? "on" : ""}"><i class="pmini pcs-${x}"><span class="piece w"></span><span class="piece b"></span></i><span>${T("pc_" + x)}</span></button>`).join("")}</div>`;
+    return `<div class="bpicks" id="set-pcs">${PCS.map((x) => `<button data-v="${x}" class="bpick ${S.pcStyle === x ? "on" : ""}">${pcMini(x)}<span>${T("pc_" + x)}</span></button>`).join("")}</div>`;
   }
   function bindPicks(root, after) {
     const mark = () => {
@@ -1577,12 +1583,12 @@
     root.querySelectorAll("#set-pcs button").forEach((b) => (b.onclick = () => { S.pcStyle = b.dataset.v; localStorage.setItem("pcs", S.pcStyle); applyTheme(); mark(); haptic(); after && after(); }));
   }
   // namunalar bo'sh ko'rinmasin: doska/tosh rasmlarini oldindan yuklab qo'yamiz
-  let shPre = false;
+  let shPre = false; const shPreImgs = []; // havolani saqlaymiz (iOS yuklashni bekor qilmasin)
   function shPreload() {
     if (shPre) return; shPre = true;
     const L = ["board/wood_l.jpg", "board/wood_d.jpg", "board/marble_l.jpg", "board/marble_d.jpg", "board/rish_l.jpg", "board/rish_d.jpg"];
     PCS.filter((x) => x !== "std").forEach((x) => ["w", "b", "kw", "kb"].forEach((k) => L.push(`checkers/${x}_${k}.webp`)));
-    L.forEach((u) => { const im = new Image(); im.src = "/static/" + u + (u.includes("p2_") ? "?v=2" : "?v=1"); });
+    L.forEach((u) => { const im = new Image(); im.src = "/static/" + u + (u.includes("p2_") ? "?v=2" : "?v=1"); shPreImgs.push(im); });
   }
   function openShStyle(onClose) {
     const old = document.getElementById("sh-style-sheet"); if (old) old.remove();
