@@ -1811,7 +1811,9 @@
         if (r && S.pl) { S.pl.dirty = true; plLoop(); }
         haptic("light"); close(); return;
       } else return;
-      haptic(); draw();
+      // butun oynani qayta chizmaymiz (ochilish animatsiyasi qayta o'ynab, oyna tebranardi) - faqat belgini almashtiramiz
+      el.querySelectorAll(b.dataset.t ? "[data-t]" : "[data-c]").forEach((x) => x.classList.toggle("on", x === b));
+      haptic();
     };
     haptic();
   }
