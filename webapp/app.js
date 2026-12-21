@@ -477,14 +477,14 @@
   }
   // yozib olingan tovushlar (Kenney, CC0)
   // shashka namunalari ro'yxatda birinchi: brauzer ularni birinchi navbatda yuklaydi
-  const SAMPLE_NAMES = ["smove1", "scap1", "scap2", "scap3", "scapx", "sstart", "ssel", "bell", "win", "lose",
+  const SAMPLE_NAMES = ["smove1", "scap1", "sstart", "ssel", "bell", "win", "lose",
     "move1", "move2", "move3", "capture", "notify", "card", "slide", "take",
     "cplace1", "cplace2", "cplace3", "cslide1", "cslide2", "cshove", "cfan", "shuffle",
     "pball1", "pball2", "pball3", "pcue1", "pcue2", "prail1", "prail2", "ppocket1", "ppocket2"];
   // har fayl holati: "loading" | "ok" | "fail". Yuklangan fayl qayta so'ralmaydi; 3 urinishdan keyin ham
   // yuklanmagani 30 soniyadan so'ng (keyingi ovoz chaqirilganda) yana sinab ko'riladi.
   const samples = {}, sampleSt = {};
-  const SND_VER = { ssel: 2, smove1: 3 }; // almashtirilgan ovozlar keshdan yangilanishi uchun
+  const SND_VER = { ssel: 2, smove1: 3, scap1: 2 }; // almashtirilgan ovozlar keshdan yangilanishi uchun
   function fetchSample(a, n, attempt = 1) {
     sampleSt[n] = { s: "loading" };
     fetch(`/static/sounds/${n}.wav?v=${SND_VER[n] || 1}`).then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.arrayBuffer(); })
@@ -504,7 +504,7 @@
     }
   }
   // shashka namunalari balandligi o'lchab tenglashtirilgan (eng baland 100 ms RMS bo'yicha)
-  const SH_GAIN = { smove1: 1, scap1: 0.83, scap2: 1, scap3: 1, scapx: 0.79, sstart: 0.68, ssel: 1, bell: 0.72, win: 0.77, lose: 0.82 };
+  const SH_GAIN = { smove1: 1, scap1: 1, sstart: 0.68, ssel: 1, bell: 0.72, win: 0.77, lose: 0.82 };
   let voices = 0; const lastAt = {};
   let synthOut = null; // shashka zaxira ovozlari uchun vaqtincha chiqish (shSynth), aks holda master
   function play(a, name, t, gain = 1, rate = 1, bus = null) {
@@ -617,20 +617,18 @@
   // Hammasi alohida shina (shBus) va limiter orqali; namuna yuklanmagan bo'lsa sintez tovush.
   const REDUCED = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
   const SH_FALLBACK = { select: "tap", move: "move", opp: "move", cap: "capture", capx: "capture", king: "check", win: "win", lose: "lose", draw: "draw" };
-  let shN = 0;
   function shSfx(kind) {
     if (!S.sound || document.hidden) return; // yashirin sahifada to'planib qolib keyin birdan chalinmasin
     try {
       const a = actx(), t = a.currentTime + 0.005;
       const P = (n, g, r = 1, dt = 0) => play(a, n, t + dt, g, r, shBus);
-      const pick = (base) => base + (1 + (shN++ % 3));
       let ok = true;
       switch (kind) {
         case "select": ok = P("ssel", 0.5); break;                 // mayin "tiq"
         case "move": ok = P("smove1", 0.9); break;                 // o'z yurishi: doim bitta bir xil ovoz
         case "opp": ok = P("smove1", 0.7); break;                  // raqib yurishi: xuddi shu ovoz, biroz pastroq balandlikda
-        case "cap": ok = P(pick("scap"), 0.9); break;              // bitta urish
-        case "capx": ok = P("scapx", 0.85); break;                 // ketma-ket urishning yakuni
+        case "cap": ok = P("scap1", 0.9); break;                   // urish: doim bitta ovoz
+        case "capx": ok = P("scap1", 0.9); break;                  // ketma-ket urishda ham xuddi shu ovoz
         case "king": ok = P("bell", 0.5); P("bell", 0.16, 1.5, 0.09); break; // damka: qo'ng'iroq + yuqori jarang
         case "start": ok = P("sstart", 0.8); break;               // yuklanmagan bo'lsa: uchta yumshoq "tosh terish" zarbasi
         case "win": ok = P("win", 0.85); break; // vizual bezak g'alaba ekranining o'zida
