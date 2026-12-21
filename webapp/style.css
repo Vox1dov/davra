@@ -909,15 +909,78 @@ html:has(.pool) body::after { content: ""; position: fixed; inset: 0; z-index: -
 .sh-delta { display: inline-block; margin-top: 10px; padding: 4px 12px; border-radius: 99px; font-weight: 800; font-size: 14px; font-variant-numeric: tabular-nums; }
 .sh-delta.up { color: #7be3ad; background: rgba(60,207,142,.10); border: 1px solid rgba(60,207,142,.25); }
 .sh-delta.down { color: #ff9f93; background: rgba(255,90,70,.08); border: 1px solid rgba(255,90,70,.22); }
-.sh-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; }
-.sh-stats div { padding: 10px 4px; border-radius: 14px; background: rgba(255,255,255,.035); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 2px; }
-.sh-stats b { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
-.sh-stats span { font-size: 11.5px; color: var(--muted); }
 @keyframes shMedal { 0% { transform: scale(.4); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
 
 /* "kamroq harakat" sozlamasi: bezak animatsiyalari o'chadi */
 @media (prefers-reduced-motion: reduce) {
-  .sh-pill.me i, :root[class*="pcs-"] .board .piece.can, .sh-medal, .overlay, .overlay .card, .overlay .emoji { animation: none !important; }
+  .sh-pill.me i, :root[class*="pcs-"] .board .piece.can, .sh-medal, .overlay, .overlay .card, .overlay .emoji,
+  .vic *, .vic-bg, .vic-banner::after { animation: none !important; }
   .shroom .sh-pbar { transition: none; }
 }
 .btn .bi, .rm-ask .bi { width: 18px; height: 18px; vertical-align: -3px; margin-right: 8px; }
+
+/* ---------- natija statistikasi: yashil (siz urgan) · qizil (raqib urgan) · ko'k (yurishlar) ---------- */
+.vic-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; }
+.vic-stats .vs { position: relative; padding: 10px 4px 9px; border-radius: 16px; display: flex; flex-direction: column; align-items: center; gap: 1px;
+  border: 1px solid; box-shadow: 0 1px 0 rgba(255,255,255,.08) inset, 0 6px 16px rgba(0,0,0,.35); overflow: hidden; }
+.vic-stats .vs b { font-size: 24px; font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; color: #fff; }
+.vic-stats .vs span { font-size: 11.5px; font-weight: 600; color: rgba(255,255,255,.72); white-space: nowrap; }
+.vic-stats .vs.green { background: linear-gradient(180deg, rgba(46,204,113,.30), rgba(14,58,36,.72)); border-color: rgba(76,217,140,.5); }
+.vic-stats .vs.red { background: linear-gradient(180deg, rgba(235,87,70,.30), rgba(70,18,14,.72)); border-color: rgba(240,110,95,.5); }
+.vic-stats .vs.blue { background: linear-gradient(180deg, rgba(74,144,255,.30), rgba(14,32,72,.72)); border-color: rgba(110,165,255,.5); }
+.vs-ico { width: 38px; height: 38px; display: grid; place-items: center; margin-bottom: 3px; }
+.vs-ico .vs-pc { width: 36px; height: 36px; filter: drop-shadow(0 4px 3px rgba(0,0,0,.55)); }
+.vs-ico span.vs-pc { width: 32px; height: 32px; position: relative; }
+.vs-ico .vs-sw { width: 30px; height: 30px; color: #cfe0ff; filter: drop-shadow(0 2px 2px rgba(0,0,0,.5)); }
+
+/* ---------- G'ALABA ekrani ---------- */
+.overlay.vic { padding: 0; background: #07080a; backdrop-filter: none; -webkit-backdrop-filter: none; align-items: stretch; overflow: hidden; }
+.vic-bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+/* perspektivadagi shashka taxtasi "pol" + oltin nur + vinyetka */
+.vic-bg::before { content: ""; position: absolute; left: -60%; right: -60%; bottom: -10%; height: 70%;
+  background: repeating-conic-gradient(#1b1d22 0 25%, #0c0d10 0 50%) 0 0 / 64px 64px;
+  transform: perspective(420px) rotateX(58deg); transform-origin: 50% 100%; opacity: .9;
+  -webkit-mask-image: linear-gradient(to top, #000 15%, transparent 85%); mask-image: linear-gradient(to top, #000 15%, transparent 85%); }
+.vic-bg::after { content: ""; position: absolute; inset: 0;
+  background: radial-gradient(60% 38% at 50% 22%, rgba(240,200,110,.30), transparent 70%), radial-gradient(120% 80% at 50% 50%, transparent 55%, rgba(0,0,0,.75));
+  animation: vicGlow 4s ease-in-out infinite alternate; }
+.vic-in { position: relative; width: 100%; max-width: 420px; margin: 0 auto; padding: calc(18px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom));
+  display: flex; flex-direction: column; align-items: center; text-align: center; overflow-y: auto; height: 100%; }
+.vic-in > :first-child { margin-top: auto; } .vic-in > :last-child { margin-bottom: auto; } /* o'rtada, sig'masa tepadan aylanadi */
+.vic-brand { font-size: 13px; font-weight: 800; letter-spacing: 5px; color: #e9c46a; opacity: .9; animation: vicFade .5s ease both; }
+.vic-brand span { color: #fff; opacity: .85; }
+.vic-crest { width: min(62vw, 230px); height: auto; margin-top: 6px; filter: drop-shadow(0 6px 18px rgba(214,168,78,.35)); }
+.vic-crown { transform-origin: 110px 70px; animation: vicCrown .7s cubic-bezier(.2,.9,.3,1.25) both .15s; }
+.vic-leaves { transform-origin: 110px 120px; animation: vicLeaves .7s cubic-bezier(.2,.8,.3,1) both .05s; }
+/* metall oltin lenta */
+.vic-banner { position: relative; margin-top: -6px; padding: 9px 38px 10px; animation: vicBanner .55s cubic-bezier(.2,.9,.3,1.1) both .35s; }
+.vic-banner span { position: relative; z-index: 2; font-size: 30px; font-weight: 900; letter-spacing: 4px; color: #3a2508;
+  text-shadow: 0 1px 0 rgba(255,245,210,.7); }
+.vic-banner::before { content: ""; position: absolute; inset: 0; border-radius: 6px;
+  background: linear-gradient(180deg, #fff4c8 0%, #f2cd6e 38%, #c18b33 52%, #e6b955 70%, #fbe3a0 100%);
+  box-shadow: 0 8px 24px rgba(0,0,0,.5), 0 0 0 1px rgba(122,84,24,.9), inset 0 1px 0 rgba(255,255,255,.7);
+  clip-path: polygon(0 0, 100% 0, 94% 50%, 100% 100%, 0 100%, 6% 50%); }
+.vic-banner::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.65) 50%, transparent 65%) -150% 0 / 60% 100% no-repeat;
+  clip-path: polygon(0 0, 100% 0, 94% 50%, 100% 100%, 0 100%, 6% 50%); animation: vicShine 2.6s ease-in-out 1s infinite; }
+.vic-title { margin-top: 12px; font-size: 22px; font-weight: 800; letter-spacing: -.3px; animation: vicUp .45s ease both .5s; }
+.vic-sub { color: var(--muted); margin-top: 2px; animation: vicUp .45s ease both .55s; }
+.vic .sh-delta { animation: vicUp .45s ease both .6s; }
+.vic .vic-stats { width: 100%; }
+.vic .vic-stats .vs { animation: vicUp .45s cubic-bezier(.2,.8,.3,1) both; }
+.vic .vic-stats .vs:nth-child(1) { animation-delay: .65s; } .vic .vic-stats .vs:nth-child(2) { animation-delay: .73s; } .vic .vic-stats .vs:nth-child(3) { animation-delay: .81s; }
+.vic-btns { width: 100%; margin-top: 18px; animation: vicUp .45s ease both .9s; }
+.sh-res .vic-btns { margin-top: 18px; }
+@keyframes vicFade { from { opacity: 0; } }
+@keyframes vicUp { from { opacity: 0; transform: translateY(14px); } }
+@keyframes vicCrown { from { opacity: 0; transform: translateY(-26px) scale(.6); } }
+@keyframes vicLeaves { from { opacity: 0; transform: scale(.7); } }
+@keyframes vicBanner { from { opacity: 0; transform: scaleX(.4); } }
+@keyframes vicShine { 0% { background-position: -150% 0; } 60%, 100% { background-position: 250% 0; } }
+@keyframes vicGlow { from { opacity: .85; } to { opacity: 1; } }
+@media (max-height: 700px) {
+  .vic-crest { width: min(50vw, 180px); }
+  .vic-banner span { font-size: 26px; }
+  .vic-stats .vs b { font-size: 21px; }
+  .vic-btns .btn { padding-top: 12px; padding-bottom: 12px; }
+}

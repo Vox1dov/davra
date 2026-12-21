@@ -186,3 +186,24 @@ def test_rematch_flow():
             await m.rematch(room.code, 1, "offer")  # takror bosish zararsiz
             assert room.next_code == new.code
         asyncio.run(run())
+
+
+def test_winner_not_decided_by_capture_count():
+    """G'olib urilgan toshlar soniga qarab emas, qoidalar bo'yicha aniqlanadi."""
+    g = Game()
+    E = "........"
+    # qora 8 tosh, oq 5 tosh; oq tinch yurgach qoraning yurishi qolmaydi
+    rows = [E, E, E, "w.......", E, "b.b.b.b.", ".b.b.b.b", "w.w.w.w."]
+    g.board = [list(r) for r in rows]
+    m = g.find_move([(3, 0), (2, 1)])
+    assert m is not None
+    g.play(m)
+    st = g.to_json()
+    assert g.winner == "w"
+    assert st["captured"]["w"] == 4 and st["captured"]["b"] == 7  # g'olib kamroq urgan
+    assert st["ply"] == 1
+    # taslim bo'lish: ko'p urgan tomon ham taslim bo'lsa yutqazadi
+    g2 = Game()
+    g2.board = [list(r) for r in [E, ".b......", E, E, E, E, "......w.", "w......."]]
+    g2.resign("w")
+    assert g2.winner == "b" and g2.to_json()["captured"]["w"] == 11 and g2.to_json()["captured"]["b"] == 10
