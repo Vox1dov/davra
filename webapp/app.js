@@ -42,7 +42,7 @@
       cancel: "Bekor qilish", play_bot: "🤖 Bot bilan o'ynash", opp_found: "RAQIB TOPILDI", starting: "O'yin boshlanmoqda",
       with_you: "Siz", vs_friends: "Do'st bilan yoki bot bilan",
       s_effects: "Ovoz effektlari", s_music: "Fon musiqasi", s_music_d: "Menyuda yengil musiqa, o'yin paytida o'chadi", s_vibe: "Vibratsiya",
-      s_board: "Taxta rangi", s_pcs: "Shashka toshlari", sh_style: "Doska va toshlar", rm_btn: "Revanch", rm_new: "Yangi o'yin", rm_wait: "Raqib javobini kutyapmiz…", rm_got: "Raqib revanch so'ramoqda", rm_declined: "Raqib revanchdan voz kechdi", rm_start: "Revanch boshlandi! Ranglar almashdi", sh_quiet: "durangga {n} yurish", sh_draw_agree: "Kelishuv bo'yicha durang", sh_draw_quiet: "Ko'p yurishdan beri urish bo'lmadi — durang", change: "O'zgartirish", pc_std: "Oddiy", pc_p1: "Klassik", pc_uz: "O'zbekona", pc_p2: "Marmar", pc_p3: "Oltin", s_lang: "Til", wins: "G'alaba", draws: "Durang", losses: "Mag'lubiyat", history: "O'yinlar tarixi",
+      s_board: "Taxta rangi", s_pcs: "Shashka toshlari", sh_style: "Doska va toshlar", s_gmusic: "O'yin musiqasi", s_gmusic_d: "Shashka o'yini paytidagi sokin musiqa", rm_btn: "Revanch", rm_new: "Yangi o'yin", rm_wait: "Raqib javobini kutyapmiz…", rm_got: "Raqib revanch so'ramoqda", rm_declined: "Raqib revanchdan voz kechdi", rm_start: "Revanch boshlandi! Ranglar almashdi", sh_quiet: "durangga {n} yurish", sh_draw_agree: "Kelishuv bo'yicha durang", sh_draw_quiet: "Ko'p yurishdan beri urish bo'lmadi — durang", change: "O'zgartirish", pc_std: "Oddiy", pc_p1: "Klassik", pc_uz: "O'zbekona", pc_p2: "Marmar", pc_p3: "Oltin", s_lang: "Til", wins: "G'alaba", draws: "Durang", losses: "Mag'lubiyat", history: "O'yinlar tarixi",
       net_lost: "Internet uzildi. Qayta ulanmoqda…", net_retry: "Qayta ulanish", net_back: "Aloqa tiklandi", net_offline: "Internet yo'q. Ulanishni tekshiring",
       load_err: "Ulanib bo'lmadi. Internetni tekshirib, ilovani qayta oching.",
       tagline: "Online telegram o'yinlari", hero_sub: "Do'stlar bilan qiziqarli o'yinlar. Pul yo'q, faqat o'yin va kulgi.",
@@ -202,7 +202,7 @@
       cancel: "Отмена", play_bot: "🤖 Играть с ботом", opp_found: "СОПЕРНИК НАЙДЕН", starting: "Игра начинается",
       with_you: "Вы", vs_friends: "С другом или с ботом",
       s_effects: "Звуковые эффекты", s_music: "Фоновая музыка", s_music_d: "Лёгкая музыка в меню, в игре выключается", s_vibe: "Вибрация",
-      s_board: "Цвет доски", s_pcs: "Шашки", sh_style: "Доска и шашки", rm_btn: "Реванш", rm_new: "Новая игра", rm_wait: "Ждём ответа соперника…", rm_got: "Соперник просит реванш", rm_declined: "Соперник отказался от реванша", rm_start: "Реванш начался! Цвета поменялись", sh_quiet: "до ничьей {n} ходов", sh_draw_agree: "Ничья по соглашению", sh_draw_quiet: "Долго не было взятий — ничья", change: "Изменить", pc_std: "Обычные", pc_p1: "Классика", pc_uz: "Узбекские", pc_p2: "Мрамор", pc_p3: "Золото", s_lang: "Язык", wins: "Победы", draws: "Ничьи", losses: "Поражения", history: "История игр",
+      s_board: "Цвет доски", s_pcs: "Шашки", sh_style: "Доска и шашки", s_gmusic: "Музыка в игре", s_gmusic_d: "Спокойная музыка во время партии в шашки", rm_btn: "Реванш", rm_new: "Новая игра", rm_wait: "Ждём ответа соперника…", rm_got: "Соперник просит реванш", rm_declined: "Соперник отказался от реванша", rm_start: "Реванш начался! Цвета поменялись", sh_quiet: "до ничьей {n} ходов", sh_draw_agree: "Ничья по соглашению", sh_draw_quiet: "Долго не было взятий — ничья", change: "Изменить", pc_std: "Обычные", pc_p1: "Классика", pc_uz: "Узбекские", pc_p2: "Мрамор", pc_p3: "Золото", s_lang: "Язык", wins: "Победы", draws: "Ничьи", losses: "Поражения", history: "История игр",
       net_lost: "Нет связи. Переподключаемся…", net_retry: "Повторить", net_back: "Связь восстановлена", net_offline: "Нет интернета. Проверьте подключение",
       load_err: "Не удалось подключиться. Проверьте интернет и откройте приложение заново.",
       tagline: "Онлайн-игры в Telegram", hero_sub: "Интересные игры с друзьями. Без денег, только игра и веселье.",
@@ -362,6 +362,8 @@
     vibe: localStorage.getItem("vibe") !== "0",
     music: localStorage.getItem("music") === "1",
     vol: Math.max(0, Math.min(1, parseFloat(localStorage.getItem("vol") || "0.8"))),
+    mvol: Math.max(0, Math.min(1, parseFloat(localStorage.getItem("mvol") || "0.7"))), // musiqa ovozi (effektlardan alohida)
+    appActive: true, // Telegram mini ilova yig'ilganda false
     quick: { game: localStorage.getItem("quickGame") || "durak" },
     boardStyle: localStorage.getItem("board") || "marble",
     pcStyle: localStorage.getItem("pcs") || "p3",
@@ -421,52 +423,109 @@
     toast._t = setTimeout(() => (el.hidden = true), 2200);
   }
 
-  function haptic(kind = "light") {
-    if (!S.vibe) return;
-    try { tg && tg.HapticFeedback && tg.HapticFeedback.impactOccurred(kind); } catch (e) {}
-  }
+  // ishlab chiqish rejimida (?dev=) ovoz/tebranish xatolari konsolga yoziladi
+  const DEV = /[?&]dev=/.test(location.search);
+  const dwarn = (...a) => { if (DEV) console.warn("[davra]", ...a); };
+
+  // tebranish: Telegram HapticFeedback (6.1+). iOS'da navigator.vibrate ishlamaydi — ishlatilmaydi.
+  const Hap = (() => {
+    function hf() {
+      if (!S.vibe || !tg || !tg.HapticFeedback) return null;
+      try { if (tg.isVersionAtLeast && !tg.isVersionAtLeast("6.1")) return null; } catch (e) {}
+      return tg.HapticFeedback;
+    }
+    const call = (fn) => { const h = hf(); if (h) { try { fn(h); } catch (e) { dwarn("haptic", e); } } };
+    return {
+      sel: () => call((h) => h.selectionChanged()),
+      impact: (k = "light") => call((h) => h.impactOccurred(k)), // light | medium | heavy | rigid | soft
+      note: (k) => call((h) => h.notificationOccurred(k)), // success | error | warning
+    };
+  })();
+  function haptic(kind = "light") { Hap.impact(kind); }
 
   // ---------------- tovushlar (WebAudio bilan sintez) ----------------
-  let audioCtx = null, master = null, noiseBuf = null;
+  // Shinalar: master (boshqa o'yinlar effektlari) · shBus (shashka effektlari, yumshoq limiter) · musicBus (musiqa, alohida ovoz)
+  let audioCtx = null, master = null, noiseBuf = null, shBus = null, musicBus = null;
   function actx() {
     if (!audioCtx) {
       audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       master = audioCtx.createGain(); master.gain.value = S.vol;
       const comp = audioCtx.createDynamicsCompressor();
       master.connect(comp); comp.connect(audioCtx.destination);
+      // limiter faqat cho'qqilarni ushlaydi (oddiy kompressor kabi hamma ovozni "siqmaydi")
+      shBus = audioCtx.createGain(); shBus.gain.value = S.vol;
+      const lim = audioCtx.createDynamicsCompressor();
+      lim.threshold.value = -6; lim.knee.value = 4; lim.ratio.value = 20; lim.attack.value = 0.002; lim.release.value = 0.12;
+      shBus.connect(lim); lim.connect(audioCtx.destination);
+      musicBus = audioCtx.createGain(); musicBus.gain.value = S.mvol; musicBus.connect(audioCtx.destination);
+      audioCtx.onstatechange = () => { dwarn("audio state", audioCtx.state); if (audioCtx.state === "running") { try { Music.update(); } catch (e) {} } };
     }
-    if (audioCtx.state !== "running") { try { audioCtx.resume(); } catch (e) {} } // iOS: "suspended" yoki "interrupted"
+    if (audioCtx.state !== "running") resumeAudio(); // iOS: "suspended" yoki "interrupted"
     loadSamples(audioCtx);
     return audioCtx;
   }
+  function resumeAudio() {
+    try { const p = audioCtx.resume(); if (p && p.catch) p.catch((e) => dwarn("resume", e)); } catch (e) { dwarn("resume", e); }
+  }
+  // ovoz balandligini silliq o'zgartirish (chirsillamasin)
+  function rampGain(node, v) {
+    if (!node || !audioCtx) return;
+    try { node.gain.cancelScheduledValues(audioCtx.currentTime); node.gain.setTargetAtTime(v, audioCtx.currentTime, 0.06); } catch (e) { node.gain.value = v; }
+  }
   // yozib olingan tovushlar (Kenney, CC0)
-  const SAMPLE_NAMES = ["move1", "move2", "move3", "capture", "bell", "notify", "card", "slide", "take",
+  // shashka namunalari ro'yxatda birinchi: brauzer ularni birinchi navbatda yuklaydi
+  const SAMPLE_NAMES = ["smove1", "smove2", "smove3", "scap1", "scap2", "scap3", "scapx", "sstart", "ssel", "bell", "win", "lose",
+    "move1", "move2", "move3", "capture", "notify", "card", "slide", "take",
     "cplace1", "cplace2", "cplace3", "cslide1", "cslide2", "cshove", "cfan", "shuffle",
-    "pball1", "pball2", "pball3", "pcue1", "pcue2", "prail1", "prail2", "ppocket1", "ppocket2", "win",
-    "smove1", "smove2", "smove3", "scap1", "scap2", "scap3", "scapx", "sstart", "ssel", "lose"];
-  const samples = {};
+    "pball1", "pball2", "pball3", "pcue1", "pcue2", "prail1", "prail2", "ppocket1", "ppocket2"];
+  const samples = {}, sampleTry = {};
   let samplesLoading = false;
+  function fetchSample(a, n) {
+    sampleTry[n] = (sampleTry[n] || 0) + 1;
+    fetch(`/static/sounds/${n}.wav?v=1`).then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.arrayBuffer(); })
+      .then((buf) => new Promise((res, rej) => { const p = a.decodeAudioData(buf, res, rej); if (p && p.then) p.then(res, rej); }))
+      .then((b) => { samples[n] = b; })
+      .catch((e) => { dwarn("sample", n, e); if (sampleTry[n] < 3) setTimeout(() => fetchSample(a, n), 1500 * sampleTry[n]); });
+  }
   function loadSamples(a) {
     if (samplesLoading) return;
     samplesLoading = true;
-    SAMPLE_NAMES.forEach((n) => {
-      fetch(`/static/sounds/${n}.wav?v=1`).then((r) => r.arrayBuffer()).then((buf) => new Promise((res, rej) => {
-        const p = a.decodeAudioData(buf, res, rej);
-        if (p && p.then) p.then(res, rej);
-      })).then((b) => { samples[n] = b; }).catch(() => {});
-    });
+    SAMPLE_NAMES.forEach((n) => fetchSample(a, n));
   }
-  function play(a, name, t, gain = 1, rate = 1) {
+  // shashka namunalari balandligi o'lchab tenglashtirilgan (eng baland 100 ms RMS bo'yicha)
+  const SH_GAIN = { smove1: 0.69, smove2: 0.84, smove3: 0.84, scap1: 0.83, scap2: 1, scap3: 1, scapx: 0.79, sstart: 0.68, ssel: 1, bell: 0.72, win: 0.77, lose: 0.82 };
+  let voices = 0; const lastAt = {};
+  function play(a, name, t, gain = 1, rate = 1, bus = null) {
     const b = samples[name];
     if (!b) return false;
+    if (bus) { // shashka: bir xil tovush 35 ms ichida takrorlanmaydi, bir vaqtda ko'pi bilan 8 ta ovoz
+      if (lastAt[name] != null && Math.abs(t - lastAt[name]) < 0.035) return true;
+      if (voices >= 8) return true;
+      lastAt[name] = t;
+      gain *= SH_GAIN[name] || 1;
+    }
     const src = a.createBufferSource(), g = a.createGain();
     src.buffer = b; g.gain.value = gain; src.playbackRate.value = rate;
-    src.connect(g); g.connect(master); src.start(t);
+    src.connect(g); g.connect(bus || master); src.start(t);
+    voices++;
+    src.onended = () => { voices--; try { src.disconnect(); g.disconnect(); } catch (e) {} };
     return true;
   }
   let moveN = 0;
-  // iPhone'da ovoz faqat birinchi teginishdan keyin ochiladi
-  ["touchstart", "pointerdown"].forEach((ev) => window.addEventListener(ev, () => { if (S.sound) { try { actx(); } catch (e) {} } }, { once: true, passive: true }));
+  // iPhone (Telegram WebView): ovoz faqat foydalanuvchi teginganda ochiladi. Har teginishda tekshiriladi
+  // (ilova fonga o'tib qaytganda iOS kontekstni "interrupted" qilib qo'yadi), birinchi marta jim bufer chalinadi.
+  let audioUnlocked = false;
+  function unlockAudio() {
+    if (!S.sound && !S.gMusic) return;
+    try {
+      const a = actx();
+      if (!audioUnlocked) {
+        const src = a.createBufferSource(); src.buffer = a.createBuffer(1, 1, 22050);
+        src.connect(a.destination); src.start(0); audioUnlocked = true;
+      }
+    } catch (e) { dwarn("unlock", e); }
+  }
+  ["touchend", "pointerdown", "keydown"].forEach((ev) => window.addEventListener(ev, unlockAudio, { passive: true, capture: true }));
   function noise(a) {
     if (!noiseBuf) {
       noiseBuf = a.createBuffer(1, Math.floor(a.sampleRate * 0.4), a.sampleRate);
@@ -505,17 +564,7 @@
       const mv = () => "move" + (1 + (moveN++ % 3));
       if (kind === "move" && play(a, mv(), t)) return;
       if (kind === "capture" && play(a, "capture", t)) return;
-      // shashka (Pixabay: chess pieces / domino pieces / board start / place something)
-      if (kind === "smove" && play(a, "smove" + (1 + (moveN++ % 3)), t)) return;
-      if (kind === "scap" && play(a, "scap" + (1 + (moveN++ % 3)), t)) return;
-      if (kind === "scapx" && play(a, "scapx", t)) return;
-      if (kind === "sstart") { play(a, "sstart", t); return; } // namuna hali yuklanmagan bo'lsa jim
-      if (kind === "ssel" && play(a, "ssel", t)) return;
-      if (kind === "sking" && play(a, "bell", t, 0.8)) return; // damka: faqat qo'ng'iroq (yurish ovozi allaqachon chalingan)
-      if (kind === "sking") kind = "check";
-      if (kind === "smove") kind = "move";
-      if (kind === "scap" || kind === "scapx") kind = "capture";
-      if (kind === "ssel") kind = "tap";
+      // shashka tovushlari alohida: shSfx() (pastda)
       if (kind === "check" && samples.bell && play(a, mv(), t)) { play(a, "bell", t + 0.04, 0.45); return; }
       if (kind === "card" && play(a, moveN++ % 2 ? "card" : "slide", t)) return;
       if (kind === "take" && play(a, "take", t)) return;
@@ -547,10 +596,42 @@
         case "draw": [440, 554.37, 440].forEach((f, i) => bell(a, t + i * 0.14, f, 0.4, 0.11)); break;
         default: knock(a, t);
       }
-    } catch (e) {}
+    } catch (e) { dwarn("sfx", kind, e); }
   }
 
   function sfxAt(kind, ms) { setTimeout(() => sfx(kind), ms); }
+
+  // ---------------- shashka tovush profillari ----------------
+  // Hammasi alohida shina (shBus) va limiter orqali; namuna yuklanmagan bo'lsa sintez tovush.
+  const REDUCED = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
+  const SH_FALLBACK = { select: "tap", move: "move", opp: "move", cap: "capture", capx: "capture", king: "check", win: "win", lose: "lose", draw: "draw" };
+  let shN = 0;
+  function shSfx(kind) {
+    if (!S.sound || document.hidden) return; // yashirin sahifada to'planib qolib keyin birdan chalinmasin
+    try {
+      const a = actx(), t = a.currentTime + 0.005;
+      const P = (n, g, r = 1, dt = 0) => play(a, n, t + dt, g, r, shBus);
+      const pick = (base) => base + (1 + (shN++ % 3));
+      let ok = true;
+      switch (kind) {
+        case "select": ok = P("ssel", 0.5); break;                 // mayin "tiq"
+        case "move": ok = P(pick("smove"), 0.9); break;            // o'z yurishi
+        case "opp": ok = P(pick("smove"), 0.7, 0.93); break;       // raqib yurishi: pastroq va yumshoqroq
+        case "cap": ok = P(pick("scap"), 0.9); break;              // bitta urish
+        case "capx": ok = P("scapx", 0.85); break;                 // ketma-ket urishning yakuni
+        case "king": ok = P("bell", 0.5); P("bell", 0.16, 1.5, 0.09); break; // damka: qo'ng'iroq + yuqori jarang
+        case "start": P("sstart", 0.8); return;                    // yuklanmagan bo'lsa jim
+        case "win": if (!REDUCED.matches) confetti(); ok = P("win", 0.85); break;
+        case "lose": ok = P("lose", 0.8); break;
+        case "draw": ok = P("bell", 0.38, 0.75); P("bell", 0.3, 0.89, 0.24); break; // ikki yumshoq past qo'ng'iroq
+      }
+      if (!ok) sfx(SH_FALLBACK[kind]);
+    } catch (e) { dwarn("shSfx", kind, e); }
+  }
+  // shashka xonasidagi kechiktirilgan tovush/tebranishlar: xonadan chiqilganda bekor qilinadi
+  let shTimers = [];
+  function shLater(fn, ms) { const id = setTimeout(() => { shTimers = shTimers.filter((x) => x !== id); fn(); }, Math.max(0, ms)); shTimers.push(id); }
+  function shClearTimers() { shTimers.forEach(clearTimeout); shTimers = []; }
 
   // xona sarlavhasidagi ovoz tugmasi
   const ICON_SND_ON = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>`;
@@ -653,13 +734,13 @@
     function wantKey() {
       const k = S.room && S.room.game;
       const t = AMB_TRACKS[k];
-      return t && S.sound && !document.hidden && t.on() ? k : null;
+      return t && S.appActive && !document.hidden && t.on() ? k : null; // effektlar (🔊) tugmasiga bog'liq emas
     }
     function start(k) {
       if (src && cur === k) return;
       if (src) stop();
       const a = actx();
-      if (a.state === "suspended") return;
+      if (a.state !== "running") return; // teginishdan keyin onstatechange qayta chaqiradi
       const t = AMB_TRACKS[k];
       if (!bufs[k]) {
         if (!loading[k]) {
@@ -671,7 +752,7 @@
         return;
       }
       const buf = bufs[k];
-      g = a.createGain(); g.gain.value = 0.0001; g.connect(master);
+      g = a.createGain(); g.gain.value = 0.0001; g.connect(musicBus);
       src = a.createBufferSource(); src.buffer = buf; src.loop = true;
       src.loopStart = 0.03; src.loopEnd = buf.duration - 0.03; // mp3 chetidagi bo'shliqni chetlab o'tish
       src.connect(g); src.start(); cur = k;
@@ -680,7 +761,10 @@
     function stop() {
       if (!src) return;
       const s0 = src, g0 = g; src = null; g = null; cur = null;
-      try { g0.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.25); setTimeout(() => { try { s0.stop(); } catch (e) {} }, 1200); } catch (e) {}
+      try {
+        g0.gain.cancelScheduledValues(audioCtx.currentTime); g0.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.35);
+        setTimeout(() => { try { s0.stop(); s0.disconnect(); g0.disconnect(); } catch (e) {} }, 1800);
+      } catch (e) { dwarn("amb stop", e); }
     }
     function update() { try { const k = wantKey(); k ? start(k) : stop(); } catch (e) {} }
     return { update };
@@ -721,19 +805,21 @@
     setTimeout(() => box.remove(), 4200);
   }
 
-  // iPhone ovozni faqat foydalanuvchi bosganda yoqadi: doskaga bosish ham ovozni uyg'otadi
-  document.addEventListener("pointerdown", () => {
-    try { if (audioCtx && audioCtx.state !== "running") audioCtx.resume().then(() => Music.update()); } catch (er) {}
-  }, { passive: true, capture: true });
+  // ilovaga qaytganda ovozni tiklash; Telegram mini ilova yig'ilganda/ochilganda musiqa to'xtaydi/davom etadi
   document.addEventListener("visibilitychange", () => {
-    if (!document.hidden && audioCtx && audioCtx.state !== "running") { try { audioCtx.resume(); } catch (er) {} }
+    if (!document.hidden && audioCtx && audioCtx.state !== "running") resumeAudio();
   });
+  try {
+    if (tg && tg.onEvent) {
+      tg.onEvent("deactivated", () => { S.appActive = false; Music.update(); });
+      tg.onEvent("activated", () => { S.appActive = true; if (audioCtx && audioCtx.state !== "running") resumeAudio(); Music.update(); });
+    }
+  } catch (e) { dwarn("tg events", e); }
 
   // har bir tugma bosilganda yengil "tik" (o'yin ichidagi kartalar/katakchalar bundan mustasno)
   document.addEventListener("pointerdown", (e) => {
     const b = e.target.closest && e.target.closest(".btn, .game, .seg button, .qsel button, .resume, .li[data-act], #tabbar button, .link");
     if (!b || b.disabled) return;
-    try { const a = actx(); if (a.state === "suspended") a.resume().then(() => Music.update()); } catch (er) {}
     sfx("click");
   }, { passive: true });
 
@@ -1413,6 +1499,8 @@
       <div class="list">
         <div class="li" style="flex-wrap:wrap"><span class="ico">${SET_ICO.snd}</span><span class="t grow">${T("s_effects")}</span>${sw("set-sound", S.sound)}
           <input type="range" class="vol" id="set-vol" min="0" max="100" value="${Math.round(S.vol * 100)}" ${S.sound ? "" : "disabled"}></div>
+        <div class="li" style="flex-wrap:wrap"><span class="ico">${SET_ICO.music}</span><div class="grow"><div class="t">${T("s_gmusic")}</div><div class="tiny muted">${T("s_gmusic_d")}</div></div>${sw("set-gmus", S.gMusic)}
+          <input type="range" class="vol" id="set-mvol" min="0" max="100" value="${Math.round(S.mvol * 100)}" ${S.gMusic ? "" : "disabled"}></div>
         <div class="li"><span class="ico">${SET_ICO.vibe}</span><span class="t grow">${T("s_vibe")}</span>${sw("set-vibe", S.vibe)}</div>
         <div class="li"><span class="ico">${SET_ICO.bell}</span><span class="t grow">${T("notify")}</span>${sw("set-notify", !!u.notify)}</div>
         <div class="li" style="flex-wrap:wrap"><span class="ico">${SET_ICO.lang}</span><span class="t grow">${T("s_lang")}</span>
@@ -1431,7 +1519,9 @@
     }));
     bindPicks(view, drawAccount);
     $("#set-sound").onclick = () => { S.sound = !S.sound; localStorage.setItem("sound", S.sound ? "1" : "0"); drawAccount(); Music.update(); if (S.sound) sfx("notify"); };
-    $("#set-vol").oninput = (e) => { S.vol = e.target.value / 100; localStorage.setItem("vol", S.vol); if (master) master.gain.value = S.vol; };
+    $("#set-vol").oninput = (e) => { S.vol = e.target.value / 100; localStorage.setItem("vol", S.vol); rampGain(master, S.vol); rampGain(shBus, S.vol); };
+    $("#set-gmus").onclick = () => { S.gMusic = !S.gMusic; localStorage.setItem("gmus", S.gMusic ? "1" : "0"); drawAccount(); Music.update(); };
+    $("#set-mvol").oninput = (e) => { S.mvol = e.target.value / 100; localStorage.setItem("mvol", S.mvol); rampGain(musicBus, S.mvol); };
     $("#set-vol").onchange = () => sfx("cplace");
     $("#set-vibe").onclick = () => { S.vibe = !S.vibe; localStorage.setItem("vibe", S.vibe ? "1" : "0"); drawAccount(); haptic("medium"); };
     $("#set-notify").onclick = async (e) => {
@@ -1463,6 +1553,7 @@
   }
 
   function closeRoom() {
+    shClearTimers(); if (shRun) { try { shRun.finish(); } catch (e) {} shRun = null; }
     if (S.ws) { S.wsCode = null; try { S.ws.close(); } catch (e) {} }
     S.ws = null; S.room = null; S.selected = [];
     clearTimeout(S.reconnectTimer); S.wsFails = 0; netbar(false);
@@ -1543,38 +1634,43 @@
     const prev = S.room;
     const prevMoves = prev && prev.state ? prev.state.last_move : null;
     S.room = room;
-    // o'yin boshlanishi: doskaga toshlar terilgan ovoz
-    if (room.status === "playing" && room.state && !room.state.last_move && S.shStart !== room.code) { S.shStart = room.code; sfxAt("sstart", 150); }
+    // o'yin boshlanishi: doskaga toshlar terilgan ovoz (xona uchun bir marta)
+    if (room.status === "playing" && room.state && !room.state.last_move && S.shStart !== room.code) { S.shStart = room.code; shLater(() => shSfx("start"), 150); }
     const st0 = room.state, pst0 = prev && prev.code === room.code ? prev.state : null;
     if (st0 && pst0 && st0.draw_note && JSON.stringify(pst0.draw_note) !== JSON.stringify(st0.draw_note) && st0.draw_note.declined_by !== room.you) toast(T("c_draw_declined"));
-    if (st0 && pst0 && st0.draw_offer && st0.draw_offer !== room.you && pst0.draw_offer !== st0.draw_offer) { sfx("notify"); haptic("medium"); }
+    if (st0 && pst0 && st0.draw_offer && st0.draw_offer !== room.you && pst0.draw_offer !== st0.draw_offer) { sfx("notify"); Hap.note("warning"); }
     // revanch: raqib so'radi — ovoz; ikkalasi rozi — yangi xonaga o'tamiz
     if (prev && prev.code === room.code) {
       const meP = room.players.find((p) => p.color === room.you);
       const newAsk = (room.rematch || []).filter((u) => !(prev.rematch || []).includes(u) && (!meP || u !== meP.user_id));
-      if (newAsk.length) { sfx("notify"); haptic("medium"); }
+      if (newAsk.length) { sfx("notify"); Hap.note("warning"); }
     }
     if (room.next_code && S.rmGo !== room.next_code) {
       S.rmGo = room.next_code;
       api("/rooms/" + room.next_code + "/join", { method: "POST" }).then((nr) => { if (S.room && S.room.code === room.code) { closeRoom(); toast(T("rm_start")); openRoom(nr); } }).catch((e) => toast(e.message));
     }
     const lm = room.state && room.state.last_move;
-    if (lm && JSON.stringify(lm) !== JSON.stringify(prevMoves)) {
-      S.selected = [];
-      // yurish animatsiyasi: tosh yo'l bo'ylab siljiydi, urilganlar so'nadi (tovush har qadamda)
-      // tebranish ovoz bilan bir vaqtda (shAnimate ichida), animatsiyasiz holatda darhol
-      if (prev && prev.code === room.code && prev.state && prev.state.board) S.shAnim = { path: lm.path, captured: lm.captured, prev: prev.state.board };
-      else { sfx(lm.captured.length ? "scap" : "smove"); haptic(lm.captured.length ? "medium" : "light"); }
+    // Yangi yurishni aniqlash: server yurish raqami (ply) bo'yicha. Takroriy xabar yoki qayta ulanish
+    // eski yurishni qayta ovozlamaydi; xonaga endi kirilganda yoki bir necha yurish o'tkazib yuborilganda jim yangilanadi.
+    const ply = room.state ? room.state.ply : null;
+    const seen = S.shPly && S.shPly.code === room.code ? S.shPly.n : null;
+    S.shPly = { code: room.code, n: ply };
+    const lmChanged = lm && JSON.stringify(lm) !== JSON.stringify(prevMoves);
+    const isNew = ply != null ? seen != null && ply === seen + 1 : lmChanged && !!pst0; // eski server: ply yo'q
+    if (lmChanged || (ply != null && seen != null && ply !== seen)) S.selected = [];
+    if (lm && isNew && pst0 && pst0.board) {
+      // yurish animatsiyasi; tovush va tebranish animatsiyadagi har bir qo'nish bilan bir vaqtda (shAnimate)
+      const [fr, fc] = lm.path[0];
+      const mover = (pst0.board[fr][fc] || ".").toLowerCase();
+      S.shAnim = { path: lm.path, captured: lm.captured, prev: pst0.board, own: mover === room.you };
     }
-    if (prev && prev.status !== "finished" && room.status === "finished") {
+    if (prev && prev.code === room.code && prev.status !== "finished" && room.status === "finished") {
       const won = room.state && room.state.winner === room.you;
-      // oxirgi yurish ko'rinib bo'lgach natija va ovoz
-      const steps = S.shAnim ? S.shAnim.path.length - 1 : 0;
-      const wait = steps ? steps * 230 + 650 : 0;
-      S.shResAt = Date.now() + wait;
       const drawn = room.state && room.state.winner === "draw";
-      sfxAt(drawn ? "draw" : won ? "win" : "lose", wait);
-      setTimeout(() => { if (S.vibe) try { tg && tg.HapticFeedback && tg.HapticFeedback.notificationOccurred(won ? "success" : drawn ? "warning" : "error"); } catch (e) {} }, wait);
+      // natija ovozi va oynasi oxirgi yurish animatsiyasi tugagach
+      const wait = S.shAnim ? shAnimDur(S.shAnim) + 450 : 0;
+      S.shResAt = Date.now() + wait;
+      shLater(() => { shSfx(drawn ? "draw" : won ? "win" : "lose"); Hap.note(won ? "success" : drawn ? "warning" : "error"); }, wait);
     }
     render();
   }
@@ -1633,49 +1729,65 @@
   }
 
   // shashka yurish animatsiyasi (Web Animations): tosh har bir katakdan o'tadi
+  // animatsiya vaqtlari: sakrash (urish) biroz sekinroq, "kamroq harakat" sozlamasida qisqa
+  const shStep = (jump) => (REDUCED.matches ? 120 : jump ? 240 : 220);
+  const shAnimDur = (a) => shStep(a.captured.length > 0) * (a.path.length - 1);
+  let shRun = null; // hozir ketayotgan yurish animatsiyasi
+
   function shAnimate(a, board) {
     const bd = $("#board"); if (!bd) return;
+    if (shRun) { try { shRun.finish(); } catch (e) {} shRun = null; } // oldingisi darhol yakunlanadi (ustma-ust tushmasin)
     const cell = (p) => bd.querySelector(`.sq[data-r="${p[0]}"][data-c="${p[1]}"]`);
     const end = a.path[a.path.length - 1], from = a.path[0];
-    const endSq = cell(end), pc = endSq && endSq.querySelector(".piece");
+    const endSq = cell(end), pc = endSq && endSq.querySelector(".piece:not(.ghost)");
     if (!pc) return;
-    const jump = a.captured.length > 0, STEP = jump ? 230 : 210;
+    const RM = REDUCED.matches;
+    const jump = a.captured.length > 0, STEP = shStep(jump);
     const er = endSq.getBoundingClientRect();
     const off = (p) => { const r = cell(p).getBoundingClientRect(); return [r.left - er.left, r.top - er.top]; };
     const wasKing = a.prev[from[0]][from[1]] === a.prev[from[0]][from[1]].toUpperCase();
     const nowKing = board[end[0]][end[1]] === board[end[0]][end[1]].toUpperCase();
-    // urilgan toshlarni vaqtincha qoldiramiz, keyin so'ndiramiz
+    const n = a.path.length - 1;
+    // urilgan toshlar: tosh ustidan o'tgan paytda so'nadi
     const ghosts = a.captured.map((c, i) => {
       const ch = a.prev[c[0]][c[1]], sq = cell(c);
       if (!sq || ch === ".") return null;
       const g = document.createElement("span");
       g.className = `piece ghost ${ch.toLowerCase()} ${ch === ch.toUpperCase() ? "king" : ""}`;
       sq.appendChild(g);
-      g.animate([{ opacity: 1, transform: "scale(1)" }, { opacity: 0, transform: "scale(.55)" }],
-        { duration: 220, delay: STEP * (i + 0.55), easing: "ease-in", fill: "forwards" }).onfinish = () => g.remove();
+      g.animate(RM ? [{ opacity: 1 }, { opacity: 0 }] : [{ opacity: 1, transform: "scale(1)" }, { opacity: 0.9, transform: "scale(1.06)", offset: 0.25 }, { opacity: 0, transform: "scale(.5)" }],
+        { duration: RM ? 120 : 260, delay: STEP * (i + 0.5), easing: "cubic-bezier(.4,0,.8,.4)", fill: "forwards" }).onfinish = () => g.remove();
       return g;
     });
     if (wasKing !== nowKing) pc.classList.remove("king");
     endSq.style.overflow = "visible"; endSq.style.zIndex = 5;
-    const n = a.path.length - 1, frames = [];
+    pc.classList.add("moving"); // ko'tarilgan soya
+    // har bir bo'lak: tezlanib-sekinlashib siljish; sakrashda o'rtada ko'tariladi
+    const EASE = "cubic-bezier(.33,0,.2,1)", frames = [];
     a.path.forEach((p, i) => {
       const [x, y] = off(p);
-      if (i > 0 && jump) { const [px, py] = off(a.path[i - 1]); frames.push({ transform: `translate(${(x + px) / 2}px, ${(y + py) / 2}px) scale(1.14)`, offset: (i - 0.5) / n }); }
-      frames.push({ transform: `translate(${x}px, ${y}px) scale(1)`, offset: i / n });
+      if (i > 0 && jump && !RM) { const [px, py] = off(a.path[i - 1]); frames.push({ transform: `translate(${(x + px) / 2}px, ${(y + py) / 2}px) scale(1.16)`, offset: (i - 0.5) / n, easing: "cubic-bezier(.4,0,.9,.6)" }); }
+      frames.push({ transform: `translate(${x}px, ${y}px) scale(1)`, offset: i / n, easing: jump && !RM ? "cubic-bezier(.1,.4,.3,1)" : EASE });
     });
-    const anim = pc.animate(frames, { duration: STEP * n, easing: "ease-in-out" });
-    // har sakrashda tosh urilish ovozi; ketma-ket urishda oxirgisi kuchliroq
+    const anim = pc.animate(frames, { duration: STEP * n });
+    shRun = anim;
+    // tovush va tebranish har bir qo'nish paytida (animatsiya bilan bir vaqtda)
     for (let i = 1; i <= n; i++) {
-      const k = !jump ? "smove" : n > 1 && i === n ? "scapx" : "scap";
-      setTimeout(() => { sfx(k); haptic(!jump ? "light" : k === "scapx" ? "heavy" : "medium"); }, STEP * i - 20);
+      const last = i === n;
+      const k = !jump ? (a.own ? "move" : "opp") : n > 1 && last ? "capx" : "cap";
+      shLater(() => { shSfx(k); Hap.impact(!jump ? "light" : n > 1 && last ? "heavy" : "medium"); }, STEP * i - 15);
     }
     anim.onfinish = anim.oncancel = () => {
+      if (shRun === anim) shRun = null;
+      pc.classList.remove("moving");
       endSq.style.overflow = ""; endSq.style.zIndex = "";
       ghosts.forEach((g) => g && g.remove());
+      // yumshoq qo'nish: tosh taxtaga "o'tiradi"
+      if (!RM && pc.isConnected) pc.animate([{ transform: "scale(1)" }, { transform: "scale(.95)", offset: 0.45 }, { transform: "scale(1)" }], { duration: 160, easing: "ease-out" });
       if (nowKing && !wasKing) {
         pc.classList.add("king");
-        pc.animate([{ transform: "scale(1)" }, { transform: "scale(1.25)" }, { transform: "scale(1)" }], { duration: 380, easing: "ease-out" });
-        sfx("sking"); haptic("medium");
+        if (!RM) pc.animate([{ transform: "scale(1)", filter: "brightness(1)" }, { transform: "scale(1.22)", filter: "brightness(1.35)", offset: 0.4 }, { transform: "scale(1)", filter: "brightness(1)" }], { duration: 460, easing: "ease-out" });
+        shSfx("king"); Hap.impact("heavy");
       }
     };
   }
@@ -1704,20 +1816,24 @@
           S.selected = complete.path; // javob kelguncha ko'rsatib turamiz
         } else {
           S.selected = newSel;
-          haptic();
+          Hap.sel();
         }
         renderRoom(); return;
       }
     }
-    if (moves.some((m) => sqKey(m.path[0]) === sqKey(tapped))) { S.selected = [tapped]; haptic(); sfx("ssel"); }
+    if (moves.some((m) => sqKey(m.path[0]) === sqKey(tapped))) {
+      const same = sel.length && sqKey(sel[0]) === sqKey(tapped);
+      S.selected = [tapped];
+      if (!same) { Hap.sel(); shSfx("select"); } // bir toshni qayta bosish ovoz bermaydi
+    }
     else {
       S.selected = [];
       // o'z toshi, lekin yura olmaydi: tosh silkinadi (urish majburiy bo'lsa uradiganlari yaltiraydi)
       const pc = S.room.state.board[r][c];
       if (pc !== "." && pc.toLowerCase() === S.room.you) {
         const el = document.querySelector(`#board .sq[data-r="${r}"][data-c="${c}"] .piece`);
-        if (el) el.animate([{ transform: "translateX(0)" }, { transform: "translateX(-4px)" }, { transform: "translateX(4px)" }, { transform: "translateX(-2px)" }, { transform: "translateX(0)" }], { duration: 260 });
-        haptic("light");
+        if (el && !REDUCED.matches) el.animate([{ transform: "translateX(0)" }, { transform: "translateX(-4px)" }, { transform: "translateX(4px)" }, { transform: "translateX(-2px)" }, { transform: "translateX(0)" }], { duration: 260 });
+        Hap.impact("rigid");
       }
     }
     renderRoom();

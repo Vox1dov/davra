@@ -265,6 +265,7 @@ class Game:
             "turn": self.turn,
             "winner": self.winner,
             "last_move": self.last_move.to_json() if self.last_move else None,
+            "ply": self.move_count,  # mijoz bir yurishni ikki marta ovozlamasin (qayta ulanish, takror xabar)
             "moves": [m.to_json() for m in self.moves()],
             "captured": {"w": self.captured_by("w"), "b": self.captured_by("b")},
             "draw_offer": self.draw_offer,
