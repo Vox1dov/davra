@@ -1773,8 +1773,9 @@
   }
 
   // ---- bilyard: stol (xona egasi) va kiy (har kim o'zi) ----
-  const plTableMini = (t) => { const tb = PL_TBL[t] || PL_TBL.green; return `<i class="tmini" style="background-image:url(/static/pool/${tb.rail}.jpg?v=4)"><b style="background-color:${tb.c[1]};background-image:url(/static/pool/${tb.felt}.jpg?v=4)"></b></i>`; };
-  const plCueMini = (c) => `<i class="cmini"><img src="/static/pool/${plCueFile(c)}?v=4" alt=""></i>`;
+  // tanlash oynasi uchun kichik namuna rasmlar (tez yuklanadi)
+  const plTableMini = (t) => { const tb = PL_TBL[t] ? t : "green"; return `<i class="tmini" style="background-color:${PL_TBL[tb].c[1]};background-image:url(/static/pool/thumbs/t_${tb}.png?v=1)"></i>`; };
+  const plCueMini = (c) => `<i class="cmini"><img src="/static/pool/thumbs/c_${PL_CUES.includes(c) ? c : "classic"}.png?v=1" alt=""></i>`;
   // r — xona (o'yin ichida) yoki null (yaratish ekrani: shaxsiy tanlov)
   function openPlStyle(r, onClose) {
     const old = document.getElementById("sh-style-sheet"); if (old) old.remove();
