@@ -1,3 +1,9 @@
 Shaxmat shakllari: "cburnett" to'plami (Colin M.L. Burnett).
 Litsenziya: CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0/
 Manba: https://github.com/lichess-org/lila/tree/master/public/piece/cburnett
+
+Qo'shimcha shaxmat to'plamlari (lichess-org/lila ro'yxatidan, tijoriy foydalanishga ruxsat beruvchi litsenziyalar):
+- fantasy/, celtic/, spatial/: Maurizio Monge, MIT License. Copyright (c) Maurizio Monge. https://github.com/maurimo/chess-art
+- chessnut/: Alexis Luengas, Apache License 2.0. https://github.com/LexLuengas/chessnut-pieces
+- rhosgfx/: RhosGFX, CC0 1.0 (jamoat mulki). https://rhosgfx.itch.io/
+

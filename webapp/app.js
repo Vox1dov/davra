@@ -70,7 +70,7 @@
       games_wins: "{p} ta o'yin, {w} ta yutuq · {r}%", recent: "So'nggi o'yinlar", no_games: "Hali o'yin o'ynamadingiz",
       win: "Yutdi", loss: "Yutqazdi", draw: "Durang", you: "Siz", moves: "{n} yurish", since: "{d} dan beri o'ynaydi",
       settings: "Sozlamalar", language: "Til", theme: "Mavzu", light: "Yorug'", dark: "Qorong'i", board: "Taxta rangi",
-      b_green: "Yashil", b_wood: "Yog'och", b_blue: "Ko'k", b_marble: "Marmar", b_rishton: "Rishton", sound: "Ovoz effektlari", on: "Yoqilgan", off: "O'chirilgan",
+      b_green: "Yashil", b_wood: "Yog'och", b_blue: "Ko'k", b_marble: "Marmar", b_rishton: "Rishton", b_ruby: "Yoqut", c_pieces: "Shaxmat donalari", cp_cburnett: "Klassik", cp_fantasy: "Fantaziya", cp_celtic: "Kelt", cp_spatial: "Fazoviy", cp_chessnut: "Yumshoq", cp_rhosgfx: "Mis", sound: "Ovoz effektlari", on: "Yoqilgan", off: "O'chirilgan",
       notify: "Navbatim kelganda bot xabar bersin", write_admin: "✉️ Adminga yozish (muammo yoki taklif)",
       wait_opponent: "Raqib kutilmoqda", share_code: "Do'stingizga kodni yuboring yoki havolani ulashing:",
       invite: "📨 Do'stni taklif qilish", copy: "Nusxalash", copied: "Nusxalandi",
@@ -231,7 +231,7 @@
       games_wins: "{p} игр, {w} побед · {r}%", recent: "Последние игры", no_games: "Вы ещё не играли",
       win: "Победа", loss: "Поражение", draw: "Ничья", you: "Вы", moves: "{n} ходов", since: "играет с {d}",
       settings: "Настройки", language: "Язык", theme: "Тема", light: "Светлая", dark: "Тёмная", board: "Цвет доски",
-      b_green: "Зелёная", b_wood: "Дерево", b_blue: "Синяя", b_marble: "Мрамор", b_rishton: "Риштан", sound: "Звуки", on: "Вкл", off: "Выкл",
+      b_green: "Зелёная", b_wood: "Дерево", b_blue: "Синяя", b_marble: "Мрамор", b_rishton: "Риштан", b_ruby: "Рубин", c_pieces: "Шахматные фигуры", cp_cburnett: "Классика", cp_fantasy: "Фэнтези", cp_celtic: "Кельтские", cp_spatial: "Объёмные", cp_chessnut: "Мягкие", cp_rhosgfx: "Медные", sound: "Звуки", on: "Вкл", off: "Выкл",
       notify: "Сообщать, когда мой ход", write_admin: "✉️ Написать админу (проблема или идея)",
       wait_opponent: "Ждём соперника", share_code: "Отправьте другу код или поделитесь ссылкой:",
       invite: "📨 Пригласить друга", copy: "Копировать", copied: "Скопировано",
@@ -369,6 +369,7 @@
     quick: { game: localStorage.getItem("quickGame") || "durak" },
     boardStyle: localStorage.getItem("board") || "marble",
     pcStyle: localStorage.getItem("pcs") || "p3",
+    cPcs: (["cburnett", "fantasy", "celtic", "spatial", "chessnut", "rhosgfx"].includes(localStorage.getItem("cpcs")) ? localStorage.getItem("cpcs") : "cburnett"),
     plTablePref: localStorage.getItem("plTable") || "green",
     plCue: localStorage.getItem("plCue") || "classic",
     gMusic: localStorage.getItem("gmus") !== "0",
@@ -857,6 +858,7 @@
     root.classList.toggle("board-marble", ef.b === "marble");
     root.classList.toggle("board-rishton", ef.b === "rishton");
     root.classList.toggle("board-green", ef.b === "green");
+    root.classList.toggle("board-ruby", ef.b === "ruby");
     PCS.forEach((x) => root.classList.toggle("pcs-" + x, ef.p === x));
     if (tg && tg.setHeaderColor) {
       try { tg.setHeaderColor("#0a0b0d"); tg.setBackgroundColor("#0a0b0d"); tg.setBottomBarColor && tg.setBottomBarColor("#0a0b0d"); } catch (e) {}
@@ -1322,10 +1324,12 @@
       ${c.game === "chess" ? `
         <div class="field"><div class="label">${T("c_color")}</div>
           <div class="seg c-colors" data-sel="color">${["w", "random", "b"].map((v) => `<button data-v="${v}" class="${rl.color === v ? "on" : ""}">
-            <span class="c-pick">${v === "random" ? `<img src="/static/pieces/wK.svg" class="half-l"><img src="/static/pieces/bK.svg" class="half-r">` : `<img src="/static/pieces/${v}K.svg">`}</span>${T(v === "random" ? "c_random" : "c_" + v)}</button>`).join("")}</div></div>
+            <span class="c-pick">${v === "random" ? `<img src="${chPc("w", "K")}" class="half-l"><img src="${chPc("b", "K")}" class="half-r">` : `<img src="${chPc(v, "K")}">`}</span>${T(v === "random" ? "c_random" : "c_" + v)}</button>`).join("")}</div></div>
         <div class="field"><div class="label">${T("c_time")}</div>
           <div class="seg" data-sel="time">${TCS.map((v) => `<button data-v="${v}" class="${rl.time === v ? "on" : ""}">${v === "none" ? "∞ " : "⏱ "}${T("tc_" + v)}</button>`).join("")}</div>
-          <div class="hint">${T("c_time_hint")}</div></div>` : ""}
+          <div class="hint">${T("c_time_hint")}</div></div>
+        <div class="field"><div class="label">${T("s_board")}</div>${boardPicks()}</div>
+        <div class="field"><div class="label">${T("c_pieces")}</div>${chPcsPicks()}</div>` : ""}
       ${c.game === "shashka" ? `
         <div class="field"><div class="label">${T("sh_time")}</div>
           <div class="seg sh-times" data-sel="time">${SH_TIMES.map((v) => `<button data-v="${v}" class="${String(rl.time) === v ? "on" : ""}">${T("sh_min", { n: v })}</button>`).join("")}</div>
@@ -1341,6 +1345,7 @@
       ${rulesBlock}
       <div style="height:22px"></div>
       <button class="btn" id="create-btn">${T("create")}</button>`;
+    if (c.game === "chess") { bindPicks(view); bindChessPcs(view); }
     $("#pl-style-c") && ($("#pl-style-c").onclick = () => openPlStyle(null, () => renderCreate()));
     $("#sh-style-c") && ($("#sh-style-c").onclick = () => openShStyle(() => renderCreate()));
     if (c.game === "shashka") setTimeout(shPreload, 600);
@@ -1735,7 +1740,7 @@
   }
 
   // doska va tosh tanlash (Sozlamalarda va shashka xonasidagi 🎨 oynasida bir xil)
-  const BOARDS = ["marble", "wood", "rishton", "green", "blue"];
+  const BOARDS = ["marble", "wood", "rishton", "green", "blue", "ruby"];
   function boardPicks() {
     return `<div class="bpicks" id="set-board">${BOARDS.map((b) => `<button data-v="${b}" class="bpick ${S.boardStyle === b ? "on" : ""}"><i class="bmini bm-${b}"><b class="l"></b><b class="d"></b><b class="d"></b><b class="l"></b></i><span>${T("b_" + b)}</span></button>`).join("")}</div>`;
   }
@@ -4646,7 +4651,20 @@
   const csq = (i) => CFILES[i % 8] + (8 - Math.floor(i / 8));
   const cidx = (n) => (8 - +n[1]) * 8 + CFILES.indexOf(n[0]);
   const isWhite = (p) => p !== "." && p === p.toUpperCase();
-  const pieceImg = (p) => `/static/pieces/${isWhite(p) ? "w" : "b"}${p.toUpperCase()}.svg`;
+  const CH_PCS = ["cburnett", "fantasy", "celtic", "spatial", "chessnut", "rhosgfx"];
+  const chPcSrc = (set, col, t) => `/static/pieces/${set === "cburnett" ? "" : set + "/"}${col}${t}.svg`;
+  const chPc = (col, t) => chPcSrc(S.cPcs, col, t);
+  const pieceImg = (p) => chPc(isWhite(p) ? "w" : "b", p.toUpperCase());
+  function chPcsPicks() {
+    return `<div class="bpicks" id="set-cpcs">${CH_PCS.map((x) => `<button data-v="${x}" class="bpick ${S.cPcs === x ? "on" : ""}"><i class="cpmini"><span><img src="${chPcSrc(x, "w", "N")}" alt=""></span><span><img src="${chPcSrc(x, "b", "N")}" alt=""></span></i><span>${T("cp_" + x)}</span></button>`).join("")}</div>`;
+  }
+  function bindChessPcs(root) {
+    root.querySelectorAll("#set-cpcs button").forEach((b) => (b.onclick = () => {
+      S.cPcs = b.dataset.v; localStorage.setItem("cpcs", S.cPcs);
+      root.querySelectorAll("#set-cpcs button").forEach((x) => x.classList.toggle("on", x.dataset.v === S.cPcs));
+      haptic();
+    }));
+  }
   const PVAL = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
 
   function chessApply(board, uci) {
@@ -4690,8 +4708,8 @@
 
   function sanHtml(san, color) {
     const m = san.match(/^([KQRBN])(.*)$/);
-    let out = m ? `<img class="fig" src="/static/pieces/${color}${m[1]}.svg" alt="${m[1]}">${esc(m[2])}` : esc(san);
-    out = out.replace(/=([QRBN])/, (_, q) => `=<img class="fig" src="/static/pieces/${color}${q}.svg" alt="${q}">`);
+    let out = m ? `<img class="fig" src="${chPc(color, m[1])}" alt="${m[1]}">${esc(m[2])}` : esc(san);
+    out = out.replace(/=([QRBN])/, (_, q) => `=<img class="fig" src="${chPc(color, q)}" alt="${q}">`);
     return out;
   }
 
@@ -4770,7 +4788,7 @@
 
   function chessWaiting(r, head) {
     view.innerHTML = head + `<div class="card waiting-box">
-      <div class="c-wait-kings"><img src="/static/pieces/wK.svg"><img src="/static/pieces/bK.svg"></div>
+      <div class="c-wait-kings"><img src="${chPc("w", "K")}"><img src="${chPc("b", "K")}"></div>
       <h2 style="margin:6px 0">${T("wait_opponent")}</h2>
       <div class="muted">${T("share_code")}</div>
       <div class="big-code">${r.code}</div>
@@ -4831,6 +4849,7 @@
     if (live && !S.cPending) { if (st.check) checkSq = cidx(st.check); }
     else if (ply > 0 && /[+#]/.test(st.sans[ply - 1] || "")) checkSq = board.indexOf(ply % 2 === 0 ? "K" : "k");
 
+    const mateSq = r.status === "finished" && st.reason === "mate" && live && (st.winner === "w" || st.winner === "b") ? board.indexOf(st.winner === "w" ? "k" : "K") : -1;
     let cells = "";
     for (let i = 0; i < 64; i++) {
       const idx = flip ? 63 - i : i;
@@ -4838,13 +4857,14 @@
       const light = (row + col) % 2 === 0;
       const p = board[idx];
       const cls = ["sq", light ? "l" : "d"];
+      if (idx === mateSq) cls.push("mate");
       if (lastSq.has(idx)) cls.push("last");
       if (idx === sel) cls.push("sel");
       if (idx === checkSq) cls.push("check");
       if (targets.has(idx)) cls.push(p !== "." || (board[sel] || "").toLowerCase() === "p" && col !== sel % 8 ? "cap" : "dot");
       const coordR = i % 8 === 0 ? `<i class="co r">${8 - row}</i>` : "";
       const coordF = i >= 56 ? `<i class="co f">${CFILES[col]}</i>` : "";
-      cells += `<div class="${cls.join(" ")}" data-i="${idx}">${coordR}${coordF}${p !== "." ? `<img class="pz" src="${pieceImg(p)}" alt="" draggable="false">` : ""}</div>`;
+      cells += `<div class="${cls.join(" ")}" data-i="${idx}" style="--tx:${((idx + 1) * 7) % 100}%;--ty:${((idx + 1) * 13) % 100}%">${coordR}${coordF}${p !== "." ? `<img class="pz" src="${pieceImg(p)}" alt="" draggable="false">` : ""}</div>`;
     }
 
     // holat qatori
@@ -4874,7 +4894,7 @@
     if (S.promo) {
       const col = you;
       promo = `<div class="overlay" id="promo-ov"><div class="card"><h2 style="margin:0 0 14px">${T("c_promo")}</h2><div class="c-promo">
-        ${["q", "r", "b", "n"].map((q) => `<button data-q="${q}"><img src="/static/pieces/${col}${q.toUpperCase()}.svg"><span>${T(q === "b" ? "c_b2" : "c_" + q)}</span></button>`).join("")}
+        ${["q", "r", "b", "n"].map((q) => `<button data-q="${q}"><img src="${chPc(col, q.toUpperCase())}"><span>${T(q === "b" ? "c_b2" : "c_" + q)}</span></button>`).join("")}
         </div><button class="btn secondary" id="promo-x" style="margin-top:14px">${T("back")}</button></div></div>`;
     }
 
@@ -4909,20 +4929,12 @@
     const ml = $("#cmoves"), on = ml && ml.querySelector(".mv.on");
     if (on) ml.scrollLeft = on.offsetLeft - ml.clientWidth / 2 + on.clientWidth / 2;
 
-    // yurish animatsiyasi
+    // yurish animatsiyasi va effektlar
     if (S.cAnim && live) {
       const a = S.cAnim; S.cAnim = null;
-      const from = view.querySelector(`.sq[data-i="${cidx(a.slice(0, 2))}"]`), to = view.querySelector(`.sq[data-i="${cidx(a.slice(2, 4))}"]`);
-      const img = to && to.querySelector(".pz");
-      if (from && img) {
-        const fr = from.getBoundingClientRect(), tr = to.getBoundingClientRect();
-        img.style.transition = "none";
-        img.style.transform = `translate(${fr.left - tr.left}px, ${fr.top - tr.top}px)`;
-        img.getBoundingClientRect();
-        img.style.transition = "transform .22s ease";
-        img.style.transform = "";
-      }
+      try { chessMoveFx(a, S.cPending ? st.boards[total] : ply > 0 ? st.boards[ply - 1] : null); } catch (e) { dwarn("chessFx", e); }
     }
+    if (mateSq >= 0 && S.cMateFx !== r.code) { S.cMateFx = r.code; try { chessMateFx(mateSq); } catch (e) { dwarn("mateFx", e); } }
 
     // soat
     clearInterval(S.clockTimer); S.clockTimer = null;
@@ -4967,6 +4979,82 @@
     const home = $("#to-home"); if (home) home.onclick = () => setTab("home");
 
     bindChessBoard(board, moves, you);
+  }
+
+  // ---- shaxmat effektlari ----
+  const CH_SQ = (i) => view.querySelector(`.sq[data-i="${i}"]`);
+  // uchqunlar: katak markazidan sochiladi (Web Animations, DOM keyin o'zi tozalanadi)
+  function chessBurst(sq, { n = 10, delay = 0, color = "#ffd56b", power = 1 } = {}) {
+    if (!sq || REDUCED.matches) return;
+    const w = sq.getBoundingClientRect().width || 40;
+    const box = document.createElement("i"); box.className = "fx-burst";
+    const ring = document.createElement("b"); ring.className = "fx-ring"; box.appendChild(ring);
+    ring.animate([{ transform: "scale(.3)", opacity: 0.9 }, { transform: `scale(${1.5 + power * 0.5})`, opacity: 0 }], { duration: 420, delay, easing: "ease-out", fill: "backwards" });
+    for (let k = 0; k < n; k++) {
+      const d = document.createElement("b"); d.className = "fx-p";
+      const ang = (k / n) * Math.PI * 2 + Math.random() * 0.6, dist = w * (0.45 + Math.random() * 0.5) * power;
+      const sz = 3 + Math.random() * 3.5;
+      d.style.cssText = `width:${sz}px;height:${sz}px;background:${k % 3 === 0 ? "#fff" : color}`;
+      d.animate([{ transform: "translate(0,0) scale(1)", opacity: 1 }, { transform: `translate(${Math.cos(ang) * dist}px, ${Math.sin(ang) * dist}px) scale(.2)`, opacity: 0 }],
+        { duration: 380 + Math.random() * 220, delay: delay + Math.random() * 40, easing: "cubic-bezier(.1,.7,.3,1)", fill: "backwards" });
+      box.appendChild(d);
+    }
+    sq.appendChild(box);
+    setTimeout(() => box.remove(), delay + 900);
+  }
+  function chessMoveFx(uci, prev) {
+    const f = cidx(uci.slice(0, 2)), t = cidx(uci.slice(2, 4));
+    const from = CH_SQ(f), to = CH_SQ(t), img = to && to.querySelector(".pz");
+    if (!from || !to || !img) return;
+    const fr = from.getBoundingClientRect(), tr = to.getBoundingClientRect();
+    const dx = fr.left - tr.left, dy = fr.top - tr.top, dist = Math.hypot(dx, dy) / (tr.width || 40);
+    const rm = REDUCED.matches;
+    const dur = rm ? 120 : Math.round(150 + Math.min(dist, 7) * 26);
+    const slide = (el, ddx, ddy, lift) => {
+      el.style.zIndex = 6;
+      const an = el.animate(rm ? [{ transform: `translate(${ddx}px,${ddy}px)` }, { transform: "none" }] : [
+        { transform: `translate(${ddx}px,${ddy}px) scale(1)` },
+        { transform: `translate(${ddx * 0.5}px,${ddy * 0.5}px) scale(${lift})`, offset: 0.5 },
+        { transform: "none" }], { duration: dur, easing: "cubic-bezier(.3,.7,.3,1)" });
+      const done = () => { el.style.zIndex = ""; };
+      an.onfinish = done; an.oncancel = done;
+    };
+    slide(img, dx, dy, 1.14);
+    const mover = prev ? prev[f] : ".";
+    // rokirovka: ruh ham yuradi
+    if (mover.toLowerCase() === "k" && Math.abs(t - f) === 2) {
+      const rf = t > f ? f + 3 : f - 4, rt = t > f ? f + 1 : f - 1;
+      const rs = CH_SQ(rf), rto = CH_SQ(rt), rimg = rto && rto.querySelector(".pz");
+      if (rs && rimg) { const a = rs.getBoundingClientRect(), b = rto.getBoundingClientRect(); slide(rimg, a.left - b.left, a.top - b.top, 1.06); }
+    }
+    // urib olish
+    if (!prev) return;
+    let capIdx = -1;
+    if (prev[t] !== ".") capIdx = t;
+    else if (mover.toLowerCase() === "p" && f % 8 !== t % 8) capIdx = isWhite(mover) ? t + 8 : t - 8;
+    if (capIdx < 0) return;
+    const capP = prev[capIdx], csqEl = CH_SQ(capIdx);
+    if (!csqEl || capP === ".") return;
+    if (!rm) {
+      const g = document.createElement("img"); g.className = "pz cap-ghost"; g.src = pieceImg(capP); g.alt = ""; g.draggable = false;
+      csqEl.appendChild(g);
+      const spin = (Math.random() < 0.5 ? -1 : 1) * (10 + Math.random() * 10);
+      const an = g.animate([{ opacity: 1, transform: "scale(1)", filter: "blur(0)" }, { opacity: 1, transform: "scale(1)", filter: "blur(0)", offset: 0.5 },
+        { opacity: 0, transform: `scale(1.45) rotate(${spin}deg)`, filter: "blur(2px)" }], { duration: dur + 300, easing: "ease-out" });
+      an.onfinish = () => g.remove(); an.oncancel = () => g.remove();
+    }
+    const big = "qr".includes(capP.toLowerCase());
+    chessBurst(csqEl, { n: big ? 14 : 9, delay: rm ? 0 : Math.round(dur * 0.62), power: big ? 1.25 : 1 });
+    const bd = $("#cboard");
+    if (bd && !rm && big) bd.animate([{ transform: "translate(0,0)" }, { transform: "translate(-2px,1px)", offset: 0.3 }, { transform: "translate(2px,-1px)", offset: 0.6 }, { transform: "translate(0,0)" }], { duration: 160, delay: Math.round(dur * 0.62) });
+  }
+  function chessMateFx(sqIdx) {
+    const sq = CH_SQ(sqIdx), king = sq && sq.querySelector(".pz");
+    if (!sq || !king || REDUCED.matches) return;
+    king.animate([{ transform: "none" }, { transform: "rotate(82deg) translate(10%, 8%)" }], { duration: 560, delay: 500, easing: "cubic-bezier(.5,0,.9,.5)", fill: "backwards" });
+    chessBurst(sq, { n: 18, delay: 880, color: "#ff6b5a", power: 1.6 });
+    const bd = $("#cboard");
+    if (bd) bd.animate([{ transform: "translate(0,0)" }, { transform: "translate(-3px,2px)", offset: 0.25 }, { transform: "translate(3px,-2px)", offset: 0.5 }, { transform: "translate(-2px,1px)", offset: 0.75 }, { transform: "translate(0,0)" }], { duration: 260, delay: 880 });
   }
 
   // bosish va sudrab yurish

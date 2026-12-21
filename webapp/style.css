@@ -263,45 +263,53 @@ input[type=range].vol::-webkit-slider-thumb { -webkit-appearance: none; width: 2
 .sq.l { background: var(--sq-light); }
 .sq.d { background: var(--sq-dark); }
 /* yog'och doska (shashka): kataklar tekstura, ramka to'q yog'och */
-:root.board-wood .board { border: 0; padding: 3.2%; border-radius: 12px; gap: 0;
+:root.board-wood .board, :root.board-wood .cboard { border: 0; padding: 3.2%; border-radius: 12px; gap: 0;
   background: linear-gradient(rgba(20,8,0,.42), rgba(20,8,0,.42)), url("/static/board/wood_d.jpg?v=1") center / 220% no-repeat #3a2112;
   box-shadow: inset 0 1px 0 rgba(255,220,170,.35), inset 0 -2px 3px rgba(0,0,0,.55), 0 10px 28px rgba(0,0,0,.6); }
-:root.board-wood .board .sq { box-shadow: none; }
-:root.board-wood .board .sq.l { background: url("/static/board/wood_l.jpg?v=1") var(--tx) var(--ty) / 400% no-repeat #e2bd85; }
-:root.board-wood .board .sq.d { background: url("/static/board/wood_d.jpg?v=1") var(--tx) var(--ty) / 400% no-repeat #5a2d14; }
-:root.board-wood .board .sq.d.last { box-shadow: inset 0 0 0 100px rgba(255, 196, 90, .26); }
-:root.board-wood .board .sq.l.last { box-shadow: inset 0 0 0 100px rgba(255, 180, 60, .3); }
-:root.board-wood .board::before { content: none; }
+:root.board-wood .board .sq, :root.board-wood .cboard .sq { box-shadow: none; }
+:root.board-wood .board .sq.l, :root.board-wood .cboard .sq.l { background: url("/static/board/wood_l.jpg?v=1") var(--tx) var(--ty) / 400% no-repeat #e2bd85; }
+:root.board-wood .board .sq.d, :root.board-wood .cboard .sq.d { background: url("/static/board/wood_d.jpg?v=1") var(--tx) var(--ty) / 400% no-repeat #5a2d14; }
+:root.board-wood .board .sq.d.last, :root.board-wood .cboard .sq.d.last { box-shadow: inset 0 0 0 100px rgba(255, 196, 90, .26); }
+:root.board-wood .board .sq.l.last, :root.board-wood .cboard .sq.l.last { box-shadow: inset 0 0 0 100px rgba(255, 180, 60, .3); }
+:root.board-wood .board::before, :root.board-wood .cboard::before { content: none; }
 /* yashil doska: krem va zumrad teri, to'q yashil teri ramka + oltin chiziq */
-:root.board-green .board { border: 0; padding: 3.2%; border-radius: 12px;
+:root.board-green .board, :root.board-green .cboard { border: 0; padding: 3.2%; border-radius: 12px;
   background: linear-gradient(rgba(0,12,4,.45), rgba(0,12,4,.45)), url("/static/board/green_d.jpg?v=1") center / 220% no-repeat #072a10;
   box-shadow: inset 0 0 0 2px rgba(214,168,78,.55), inset 0 1px 0 rgba(255,255,255,.18), 0 10px 28px rgba(0,0,0,.6); }
-:root.board-green .board .sq.l { background: url("/static/board/green_l.jpg?v=1") var(--tx) var(--ty) / 400% no-repeat #f0efd4; }
-:root.board-green .board .sq.d { background: url("/static/board/green_d.jpg?v=1") var(--tx) var(--ty) / 400% no-repeat #0a3c17; }
-:root.board-green .board .sq.last { box-shadow: inset 0 0 0 100px rgba(255, 205, 90, .3); }
+:root.board-green .board .sq.l, :root.board-green .cboard .sq.l { background: url("/static/board/green_l.jpg?v=1") var(--tx) var(--ty) / 400% no-repeat #f0efd4; }
+:root.board-green .board .sq.d, :root.board-green .cboard .sq.d { background: url("/static/board/green_d.jpg?v=1") var(--tx) var(--ty) / 400% no-repeat #0a3c17; }
+:root.board-green .board .sq.last, :root.board-green .cboard .sq.last { box-shadow: inset 0 0 0 100px rgba(255, 205, 90, .3); }
 /* ko'k doska: och va to'q ko'k lak yog'och, to'q ko'k ramka + oltin chiziq */
-:root.board-blue .board { border: 0; padding: 3.2%; border-radius: 12px;
+:root.board-blue .board, :root.board-blue .cboard { border: 0; padding: 3.2%; border-radius: 12px;
   background: linear-gradient(rgba(0,6,30,.45), rgba(0,6,30,.45)), url("/static/board/blue_d.jpg?v=1") center / 220% no-repeat #071a4a;
   box-shadow: inset 0 0 0 2px rgba(214,168,78,.55), inset 0 1px 0 rgba(255,255,255,.18), 0 10px 28px rgba(0,0,0,.6); }
-:root.board-blue .board .sq.l { background: url("/static/board/blue_l.jpg?v=1") var(--tx) var(--ty) / 400% no-repeat #c7e3f3; }
-:root.board-blue .board .sq.d { background: url("/static/board/blue_d.jpg?v=1") var(--tx) var(--ty) / 400% no-repeat #0c2a6e; }
-:root.board-blue .board .sq.last { box-shadow: inset 0 0 0 100px rgba(255, 205, 90, .3); }
+:root.board-blue .board .sq.l, :root.board-blue .cboard .sq.l { background: url("/static/board/blue_l.jpg?v=1") var(--tx) var(--ty) / 400% no-repeat #c7e3f3; }
+:root.board-blue .board .sq.d, :root.board-blue .cboard .sq.d { background: url("/static/board/blue_d.jpg?v=1") var(--tx) var(--ty) / 400% no-repeat #0c2a6e; }
+:root.board-blue .board .sq.last, :root.board-blue .cboard .sq.last { box-shadow: inset 0 0 0 100px rgba(255, 205, 90, .3); }
+/* yoqut doska: och atirgul va to'q qizil lak yog'och, to'q qizil ramka + oltin chiziq */
+:root.board-ruby .board, :root.board-ruby .cboard { border: 0; padding: 3.2%; border-radius: 12px;
+  background: linear-gradient(rgba(30,0,4,.45), rgba(30,0,4,.45)), url("/static/board/ruby_d.jpg?v=1") center / 220% no-repeat #3d0509;
+  box-shadow: inset 0 0 0 2px rgba(214,168,78,.55), inset 0 1px 0 rgba(255,255,255,.18), 0 10px 28px rgba(0,0,0,.6); }
+:root.board-ruby .board .sq.l, :root.board-ruby .cboard .sq.l { background: url("/static/board/ruby_l.jpg?v=1") var(--tx) var(--ty) / 400% no-repeat #f3d4d4; }
+:root.board-ruby .board .sq.d, :root.board-ruby .cboard .sq.d { background: url("/static/board/ruby_d.jpg?v=1") var(--tx) var(--ty) / 400% no-repeat #5a0710; }
+:root.board-ruby .board .sq.last { box-shadow: inset 0 0 0 100px rgba(255, 205, 90, .3); }
+:root.board-ruby .cboard { --c-light: #f3d4d4; --c-dark: #5a0710; }
 /* marmar doska: oq va qora marmar, qora marmar ramka + oltin chiziq */
 :root.board-marble { --sq-light: #e9e9e9; --sq-dark: #1c1a17; }
-:root.board-marble .board { border: 0; padding: 3.2%; border-radius: 12px;
+:root.board-marble .board, :root.board-marble .cboard { border: 0; padding: 3.2%; border-radius: 12px;
   background: linear-gradient(rgba(0,0,0,.25), rgba(0,0,0,.25)), url("/static/board/marble_d.jpg?v=1") center / 180% no-repeat #111;
   box-shadow: inset 0 0 0 2px rgba(214,168,78,.55), inset 0 1px 0 rgba(255,255,255,.2), 0 10px 28px rgba(0,0,0,.6); }
-:root.board-marble .board .sq.l { background: url("/static/board/marble_l.jpg?v=1") var(--tx) var(--ty) / 400% no-repeat #e9e9e9; }
-:root.board-marble .board .sq.d { background: linear-gradient(rgba(255,255,255,.07), rgba(255,255,255,.07)), url("/static/board/marble_d.jpg?v=1") var(--tx) var(--ty) / 400% no-repeat #1c1a17; }
+:root.board-marble .board .sq.l, :root.board-marble .cboard .sq.l { background: url("/static/board/marble_l.jpg?v=1") var(--tx) var(--ty) / 400% no-repeat #e9e9e9; }
+:root.board-marble .board .sq.d, :root.board-marble .cboard .sq.d { background: linear-gradient(rgba(255,255,255,.07), rgba(255,255,255,.07)), url("/static/board/marble_d.jpg?v=1") var(--tx) var(--ty) / 400% no-repeat #1c1a17; }
 :root.board-rishton { --sq-light: #efe6d2; --sq-dark: #1d2f8a; }
-:root.board-rishton .board { border: 0; padding: 3.2%; border-radius: 12px;
+:root.board-rishton .board, :root.board-rishton .cboard { border: 0; padding: 3.2%; border-radius: 12px;
   background: linear-gradient(rgba(5,10,40,.55), rgba(5,10,40,.55)), url("/static/board/rish_d.jpg?v=1") center / 60% #0d1a55;
   box-shadow: inset 0 0 0 2px rgba(214,168,78,.6), inset 0 1px 0 rgba(255,255,255,.2), 0 10px 28px rgba(0,0,0,.6); }
-:root.board-rishton .board .sq.l { background: url("/static/board/rish_l.jpg?v=1") center / cover #efe6d2; }
-:root.board-rishton .board .sq.d { background: url("/static/board/rish_d.jpg?v=1") center / cover #1d2f8a; }
-:root.board-rishton .board .sq.last { box-shadow: inset 0 0 0 100px rgba(240, 200, 100, .3); }
+:root.board-rishton .board .sq.l, :root.board-rishton .cboard .sq.l { background: url("/static/board/rish_l.jpg?v=1") center / cover #efe6d2; }
+:root.board-rishton .board .sq.d, :root.board-rishton .cboard .sq.d { background: url("/static/board/rish_d.jpg?v=1") center / cover #1d2f8a; }
+:root.board-rishton .board .sq.last, :root.board-rishton .cboard .sq.last { box-shadow: inset 0 0 0 100px rgba(240, 200, 100, .3); }
 /* sozlamalar: doska tanlash (kichik namunalar) */
-.bpicks { width: 100%; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 10px; }
+.bpicks { width: 100%; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
 .bpick { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 6px 2px 7px; border-radius: 12px; border: 1px solid var(--line2); background: transparent; color: var(--muted); font: inherit; font-size: 11px; font-weight: 700; }
 .bpick.on { border-color: var(--accent); color: var(--text); background: rgba(214,168,78,.1); }
 .bmini { display: grid; grid-template-columns: 1fr 1fr; width: 40px; height: 40px; border-radius: 6px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,.4); }
@@ -310,8 +318,9 @@ input[type=range].vol::-webkit-slider-thumb { -webkit-appearance: none; width: 2
 .bm-blue .l { background: url("/static/board/blue_l.jpg?v=1") 30% 30% / 300%; } .bm-blue .d { background: url("/static/board/blue_d.jpg?v=1") 50% 50% / 300%; }
 .bm-wood .l { background: url("/static/board/wood_l.jpg?v=1") 30% 30% / 300%; } .bm-wood .d { background: url("/static/board/wood_d.jpg?v=1") 60% 40% / 300%; }
 .bm-marble .l { background: url("/static/board/marble_l.jpg?v=1") 30% 30% / 300%; } .bm-marble .d { background: url("/static/board/marble_d.jpg?v=1") 50% 50% / 300%; }
+.bm-ruby .l { background: url("/static/board/ruby_l.jpg?v=1") 30% 30% / 300%; } .bm-ruby .d { background: url("/static/board/ruby_d.jpg?v=1") 50% 50% / 300%; }
 .bm-rishton .l { background: url("/static/board/rish_l.jpg?v=1") center / cover; } .bm-rishton .d { background: url("/static/board/rish_d.jpg?v=1") center / cover; }
-:root.board-marble .board .sq.last { box-shadow: inset 0 0 0 100px rgba(214, 168, 78, .3); }
+:root.board-marble .board .sq.last, :root.board-marble .cboard .sq.last { box-shadow: inset 0 0 0 100px rgba(214, 168, 78, .3); }
 .sq.last { box-shadow: inset 0 0 0 100px rgba(240, 205, 125, .38); }
 .sq.target::after { content: ""; width: 30%; height: 30%; border-radius: 50%; background: rgba(255, 236, 160, .9);
   box-shadow: 0 0 0 3px rgba(0,0,0,.15); }
@@ -493,6 +502,35 @@ input[type=range].vol::-webkit-slider-thumb { -webkit-appearance: none; width: 2
 .cboard .co.f { right: 3px; bottom: 2px; }
 .cboard .sq.l .co { color: var(--c-dark); }
 .cboard .sq.d .co { color: var(--c-light); }
+/* shaxmat: taxta uslublari shashka bilan bir xil; belgilar teksturali kataklarda ham ko'rinadi */
+:root.board-green .cboard { --c-light: #f0efd4; --c-dark: #0a3c17; }
+:root.board-marble .cboard { --c-light: #e9e9e9; --c-dark: #1c1a17; }
+:root.board-rishton .cboard { --c-light: #efe6d2; --c-dark: #1d2f8a; }
+:root.board-wood .cboard { --c-light: #e2bd85; --c-dark: #5a2d14; }
+:root.board-blue .cboard { --c-light: #c7e3f3; --c-dark: #0c2a6e; }
+.cboard .sq.last, .cboard .sq.sel { box-shadow: none !important; }
+.cboard .sq.last::before, .cboard .sq.sel::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: rgba(255, 208, 70, .46); box-shadow: inset 0 0 0 2px rgba(255, 224, 120, .7); }
+.cboard .sq.sel::before { background: rgba(255, 220, 90, .62); box-shadow: inset 0 0 0 3px #ffe08a; }
+.cboard .sq.check::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 59, 48, .95) 0%, rgba(231, 0, 0, .55) 42%, rgba(169, 0, 0, 0) 76%); }
+:root[class*="board-"] .cboard .sq.dot::after { background: rgba(255, 255, 255, .42); box-shadow: 0 0 0 1.5px rgba(0, 0, 0, .28); }
+:root[class*="board-"] .cboard .sq.cap::after { background: radial-gradient(transparent 0%, transparent 72%, rgba(255, 255, 255, .5) 73%, rgba(255, 255, 255, .5) 86%, rgba(0, 0, 0, .25) 87%); }
+.cboard .pz { filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .4)); }
+.cboard .sq.check::before { animation: chkPulse 1.2s ease-in-out infinite; }
+.cboard .sq.check .pz { animation: kShake .42s ease-out; }
+@keyframes chkPulse { 50% { opacity: .55; transform: scale(.92); } }
+@keyframes kShake { 20% { transform: translateX(-4%) rotate(-4deg); } 45% { transform: translateX(4%) rotate(4deg); } 70% { transform: translateX(-2%); } }
+.cboard .sq.mate .pz { transform: rotate(82deg) translate(10%, 8%); }
+.cboard .sq.mate::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 59, 48, .95) 0%, rgba(231, 0, 0, .6) 45%, rgba(169, 0, 0, 0) 78%); }
+.cboard .pz.cap-ghost { z-index: 5; }
+.cboard .fx-burst { position: absolute; left: 50%; top: 50%; width: 0; height: 0; z-index: 8; pointer-events: none; }
+.cboard .fx-ring { position: absolute; left: -26px; top: -26px; width: 52px; height: 52px; border-radius: 50%; border: 3px solid rgba(255, 224, 140, .95); box-shadow: 0 0 10px rgba(255, 200, 80, .7); }
+.cboard .fx-p { position: absolute; left: 0; top: 0; border-radius: 50%; box-shadow: 0 0 6px rgba(255, 200, 80, .8); }
+@media (prefers-reduced-motion: reduce) { .cboard .sq.check::before, .cboard .sq.check .pz { animation: none; } }
+.cboard .co { text-shadow: 0 0 3px rgba(0, 0, 0, .35); }
+
 
 .c-nav { display: flex; align-items: center; gap: 6px; margin: 4px 0 10px; }
 .c-nav .icon-btn { width: 34px; height: 34px; font-size: 13px; flex: none; }
@@ -890,6 +928,7 @@ html:has(.pool) body::after { content: ""; position: fixed; inset: 0; z-index: -
 .bmini b { background-color: #2a2d33; }
 .bm-marble .l { background-color: #e9e9e9; } .bm-marble .d { background-color: #1c1a17; }
 .bm-wood .l { background-color: #e2bd85; } .bm-wood .d { background-color: #5a2d14; }
+.bm-ruby .l { background-color: #f3d4d4; } .bm-ruby .d { background-color: #5a0710; }
 .bm-rishton .l { background-color: #efe6d2; } .bm-rishton .d { background-color: #1d2f8a; }
 /* yaratish ekrani: doska va toshlar tanlash qatori */
 .shs-pick { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px; border-radius: 14px; border: 1px solid var(--line2); background: var(--card); color: var(--text); font: inherit; font-weight: 700; text-align: left; }
@@ -1050,3 +1089,10 @@ html:has(.pool) body::after { content: ""; position: fixed; inset: 0; z-index: -
 .bpicks.cues .cmini { width: 92%; height: 32px; }
 /* kiy juda ingichka: tanlash oynasida faqat dastasi (chap qismi) yo'g'onroq ko'rsatiladi */
 .bpicks.cues .cmini img { height: 12px; max-height: none; width: auto; max-width: 100%; object-fit: cover; object-position: left center; }
+
+/* shaxmat donalari tanlash: oq dona to'q katakda, qora dona och katakda */
+.cpmini { display: flex; width: 100%; max-width: 46px; height: 30px; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,.4); }
+.cpmini > span { flex: 1; display: flex; align-items: center; justify-content: center; }
+.cpmini > span:first-child { background: #6b4226; } .cpmini > span:last-child { background: #e8cf9f; }
+.cpmini img { width: 24px; height: 24px; }
+#set-board .bpick, #set-cpcs .bpick { font-size: 10px; letter-spacing: -.1px; }
