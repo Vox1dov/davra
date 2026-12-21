@@ -2431,8 +2431,12 @@
     // stol
     let tableHtml;
     if (st.table.length) {
-      tableHtml = st.table.map((pl) => `<div class="play ${pl.beat ? "" : "down"}"><div class="play-who small">${esc(seatName(r, pl.seat))}${pl.beat ? "" : " · " + T("act_down").toLowerCase()}</div>
-        <div class="play-cards">${pl.cards.map((c) => cardHtml(c, "sm")).join("")}</div></div>`).join("");
+      // yopiq tashlangan ("past") kartalar stol chetidagi alohida uyumga tushadi; raqibga orqa tomoni ko'rinadi
+      const fresh = S.buraMc !== st.move_count; S.buraMc = st.move_count;
+      const upPl = st.table.filter((pl) => pl.beat), downPl = st.table.filter((pl) => !pl.beat);
+      tableHtml = upPl.map((pl) => `<div class="play"><div class="play-who small">${esc(seatName(r, pl.seat))}</div>
+        <div class="play-cards big">${pl.cards.map((c) => cardHtml(c, "")).join("")}</div></div>`).join("");
+      if (downPl.length) tableHtml += `<div class="down-pile ${fresh ? "slide" : ""}" style="--dx:${downPl[0].seat === me ? "-70px" : "70px"}">${downPl.map((pl) => `<div class="dp-grp"><div class="play-who small">${esc(seatName(r, pl.seat))} · ${T("act_down").toLowerCase()}</div><div class="dp-cards">${pl.cards.map((c, i) => cardHtml(c, "dp", `style="--rot:${(i - (pl.cards.length - 1) / 2) * 9}deg"`)).join("")}</div></div>`).join("")}</div>`;
     } else if (st.last_trick) {
       const lt = st.last_trick;
       tableHtml = `<div class="muted small" style="text-align:center;width:100%">${T("last_trick", { name: esc(seatName(r, lt.winner)), p: lt.points })}
