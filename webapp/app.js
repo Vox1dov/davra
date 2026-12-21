@@ -42,7 +42,7 @@
       cancel: "Bekor qilish", play_bot: "🤖 Bot bilan o'ynash", opp_found: "RAQIB TOPILDI", starting: "O'yin boshlanmoqda",
       with_you: "Siz", vs_friends: "Do'st bilan yoki bot bilan",
       s_effects: "Ovoz effektlari", s_music: "Fon musiqasi", s_music_d: "Menyuda yengil musiqa, o'yin paytida o'chadi", s_vibe: "Vibratsiya",
-      s_board: "Taxta rangi", s_pcs: "Shashka toshlari", sh_style: "Doska va toshlar", s_gmusic: "O'yin musiqasi", s_gmusic_d: "Shashka o'yini paytidagi sokin musiqa", rm_btn: "Revanch", rm_new: "Yangi o'yin", rm_wait: "Raqib javobini kutyapmiz…", rm_got: "Raqib revanch so'ramoqda", rm_declined: "Raqib revanchdan voz kechdi", rm_start: "Revanch boshlandi! Ranglar almashdi", sh_quiet: "durangga {n} yurish", sh_draw_agree: "Kelishuv bo'yicha durang", sh_draw_quiet: "Ko'p yurishdan beri urish bo'lmadi — durang", change: "O'zgartirish", pc_std: "Oddiy", pc_p1: "Klassik", pc_uz: "O'zbekona", pc_p2: "Marmar", pc_p3: "Oltin", s_lang: "Til", wins: "G'alaba", draws: "Durang", losses: "Mag'lubiyat", history: "O'yinlar tarixi",
+      s_board: "Taxta rangi", s_pcs: "Shashka toshlari", sh_style: "Doska va toshlar", sh_turn: "Navbat", sh_st_you: "Siz urgan", sh_st_opp: "Raqib urgan", sh_st_moves: "Yurishlar", s_gmusic: "O'yin musiqasi", s_gmusic_d: "Shashka o'yini paytidagi sokin musiqa", rm_btn: "Revanch", rm_new: "Yangi o'yin", rm_wait: "Raqib javobini kutyapmiz…", rm_got: "Raqib revanch so'ramoqda", rm_declined: "Raqib revanchdan voz kechdi", rm_start: "Revanch boshlandi! Ranglar almashdi", sh_quiet: "durangga {n} yurish", sh_draw_agree: "Kelishuv bo'yicha durang", sh_draw_quiet: "Ko'p yurishdan beri urish bo'lmadi — durang", change: "O'zgartirish", pc_std: "Oddiy", pc_p1: "Klassik", pc_uz: "O'zbekona", pc_p2: "Marmar", pc_p3: "Oltin", s_lang: "Til", wins: "G'alaba", draws: "Durang", losses: "Mag'lubiyat", history: "O'yinlar tarixi",
       net_lost: "Internet uzildi. Qayta ulanmoqda…", net_retry: "Qayta ulanish", net_back: "Aloqa tiklandi", net_offline: "Internet yo'q. Ulanishni tekshiring",
       load_err: "Ulanib bo'lmadi. Internetni tekshirib, ilovani qayta oching.",
       tagline: "Online telegram o'yinlari", hero_sub: "Do'stlar bilan qiziqarli o'yinlar. Pul yo'q, faqat o'yin va kulgi.",
@@ -202,7 +202,7 @@
       cancel: "Отмена", play_bot: "🤖 Играть с ботом", opp_found: "СОПЕРНИК НАЙДЕН", starting: "Игра начинается",
       with_you: "Вы", vs_friends: "С другом или с ботом",
       s_effects: "Звуковые эффекты", s_music: "Фоновая музыка", s_music_d: "Лёгкая музыка в меню, в игре выключается", s_vibe: "Вибрация",
-      s_board: "Цвет доски", s_pcs: "Шашки", sh_style: "Доска и шашки", s_gmusic: "Музыка в игре", s_gmusic_d: "Спокойная музыка во время партии в шашки", rm_btn: "Реванш", rm_new: "Новая игра", rm_wait: "Ждём ответа соперника…", rm_got: "Соперник просит реванш", rm_declined: "Соперник отказался от реванша", rm_start: "Реванш начался! Цвета поменялись", sh_quiet: "до ничьей {n} ходов", sh_draw_agree: "Ничья по соглашению", sh_draw_quiet: "Долго не было взятий — ничья", change: "Изменить", pc_std: "Обычные", pc_p1: "Классика", pc_uz: "Узбекские", pc_p2: "Мрамор", pc_p3: "Золото", s_lang: "Язык", wins: "Победы", draws: "Ничьи", losses: "Поражения", history: "История игр",
+      s_board: "Цвет доски", s_pcs: "Шашки", sh_style: "Доска и шашки", sh_turn: "Ход", sh_st_you: "Вы взяли", sh_st_opp: "Взял соперник", sh_st_moves: "Ходы", s_gmusic: "Музыка в игре", s_gmusic_d: "Спокойная музыка во время партии в шашки", rm_btn: "Реванш", rm_new: "Новая игра", rm_wait: "Ждём ответа соперника…", rm_got: "Соперник просит реванш", rm_declined: "Соперник отказался от реванша", rm_start: "Реванш начался! Цвета поменялись", sh_quiet: "до ничьей {n} ходов", sh_draw_agree: "Ничья по соглашению", sh_draw_quiet: "Долго не было взятий — ничья", change: "Изменить", pc_std: "Обычные", pc_p1: "Классика", pc_uz: "Узбекские", pc_p2: "Мрамор", pc_p3: "Золото", s_lang: "Язык", wins: "Победы", draws: "Ничьи", losses: "Поражения", history: "История игр",
       net_lost: "Нет связи. Переподключаемся…", net_retry: "Повторить", net_back: "Связь восстановлена", net_offline: "Нет интернета. Проверьте подключение",
       load_err: "Не удалось подключиться. Проверьте интернет и откройте приложение заново.",
       tagline: "Онлайн-игры в Telegram", hero_sub: "Интересные игры с друзьями. Без денег, только игра и веселье.",
@@ -621,7 +621,9 @@
         case "capx": ok = P("scapx", 0.85); break;                 // ketma-ket urishning yakuni
         case "king": ok = P("bell", 0.5); P("bell", 0.16, 1.5, 0.09); break; // damka: qo'ng'iroq + yuqori jarang
         case "start": P("sstart", 0.8); return;                    // yuklanmagan bo'lsa jim
-        case "win": if (!REDUCED.matches) confetti(); ok = P("win", 0.85); break;
+        case "win":
+          if (!REDUCED.matches) { confetti(); const cf = document.querySelectorAll(".confetti"); if (cf.length) cf[cf.length - 1].style.zIndex = 19; } // natija kartasi ortida
+          ok = P("win", 0.85); break;
         case "lose": ok = P("lose", 0.8); break;
         case "draw": ok = P("bell", 0.38, 0.75); P("bell", 0.3, 0.89, 0.24); break; // ikki yumshoq past qo'ng'iroq
       }
@@ -1857,20 +1859,22 @@
       if (!p) return `<div class="player-bar"><span class="avatar" style="background:var(--line)">?</span><span class="grow muted">${T("wait_opponent")}…</span></div>`;
       const turn = st && r.status === "playing" && st.turn === p.color;
       const isMe = p.color === r.you;
-      return `<div class="player-bar ${turn ? "turn" : ""}">${avatarHtml(p.name, p.photo_url, "", p.is_bot)}
-        <div class="grow"><div class="pname">${isMe ? T("you") : esc(p.name)}${!p.is_bot && !isMe && online.has(p.user_id) ? '<span class="dot-online"></span>' : ""}</div>
+      const left = st ? st.board.reduce((n, row) => n + [...row].filter((ch) => ch.toLowerCase() === p.color).length, 0) : 12;
+      return `<div class="player-bar sh-pbar ${turn ? "turn" : r.status === "playing" ? "idle" : ""}">${avatarHtml(p.name, p.photo_url, "", p.is_bot)}
+        <div class="grow"><div class="pname">${isMe ? T("you") : esc(p.name)}${!p.is_bot && !isMe && online.has(p.user_id) ? '<span class="dot-online"></span>' : ""}${turn ? `<span class="sh-turn">${T("sh_turn")}</span>` : ""}</div>
           <div class="small muted">${st ? shCaps(st.captured[p.color], p.color === "w" ? "b" : "w") : ""}</div></div>
-        <span class="chip pc ${color}"></span></div>`;
+        <span class="sh-left"><span class="chip pc ${color}"></span><b>${left}</b></span></div>`;
     };
 
     let status = "";
     if (r.status === "playing" && st) {
       const mine = st.turn === r.you;
       const mustCapture = mine && st.moves.some((m) => m.captured.length);
-      status = mine ? T("turn_you") + (mustCapture ? " · " + T("must_capture") : "") : T("turn_opp");
+      status = `<span class="sh-pill ${mine ? "me" : "opp"}"><i></i>${mine ? T("turn_you") : T("turn_opp")}</span>` +
+        (mustCapture ? `<span class="sh-pill must">${T("must_capture")}</span>` : "");
       // faqat damkalar yurayotgan bo'lsa: avtomatik durangga qancha yurish qolgani
       const left = (st.draw_plies || 30) - (st.quiet || 0);
-      if (st.quiet >= 6 && left > 0) status += ` <span class="sh-quiet">· ${T("sh_quiet", { n: left })}</span>`;
+      if (st.quiet >= 6 && left > 0) status += `<span class="sh-pill quiet">${T("sh_quiet", { n: left })}</span>`;
     }
 
     const head = `<div class="room-top"><button class="icon-btn" id="back">‹</button>
@@ -1957,8 +1961,8 @@
       });
     } else {
       const cellsHtml = cells.map((c) => `<div class="${c.cls}" style="${c.style}" data-r="${c.rr}" data-c="${c.cc}">${c.piece ? `<span class="${c.piece}"></span>` : ""}</div>`).join("");
-      view.innerHTML = `<div id="sh-head">${parts.head}</div><div id="sh-opp">${parts.opp}</div><div class="status-line" id="sh-st">${parts.st}</div>
-        <div class="board" id="board">${cellsHtml}</div><div id="sh-me">${parts.me}</div><div id="sh-act">${parts.act}</div><div id="sh-res">${parts.res}</div>`;
+      view.innerHTML = `<div class="shroom"><div id="sh-head">${parts.head}</div><div id="sh-opp">${parts.opp}</div><div class="status-line sh-status" id="sh-st">${parts.st}</div>
+        <div class="board" id="board">${cellsHtml}</div><div id="sh-me">${parts.me}</div><div id="sh-act">${parts.act}</div><div id="sh-res">${parts.res}</div></div>`;
     }
     S._shKey = key; S._shFlip = flip; S._shParts = parts; S._shCells = cells;
 
@@ -1999,34 +2003,48 @@
     };
   }
 
+  const ICO_RM = `<svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5"/><path d="M20 4v4.5h-4.5"/><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15.5"/><path d="M4 20v-4.5h4.5"/></svg>`;
   function rematchHtml(r) {
-    if (r.vs_bot) return `<button class="btn" id="again">🔁 ${T("rm_btn")}</button>`;
+    if (r.vs_bot) return `<button class="btn" id="again">${ICO_RM}${T("rm_btn")}</button>`;
     const meP = r.players.find((p) => p.color === r.you), opp = r.players.find((p) => p.color !== r.you);
     if (!meP || !opp || r.tournament) return "";
     const asked = r.rematch || [];
     if (r.rematch_declined && r.rematch_declined !== meP.user_id) return `<div class="hint">${T("rm_declined")}</div>`;
-    if (asked.includes(opp.user_id)) return `<div class="rm-ask"><b>🔁 ${T("rm_got")}</b>
+    if (asked.includes(opp.user_id)) return `<div class="rm-ask"><b>${ICO_RM}${T("rm_got")}</b>
       <div class="row"><button class="btn" id="rm-yes">${T("c_accept")}</button><button class="btn secondary" id="rm-no">${T("c_decline")}</button></div></div>`;
     if (asked.includes(meP.user_id)) return `<button class="btn" disabled>⏳ ${T("rm_wait")}</button>`;
-    return `<button class="btn" id="rm-offer">🔁 ${T("rm_btn")}</button>`;
+    return `<button class="btn" id="rm-offer">${ICO_RM}${T("rm_btn")}</button>`;
   }
 
+  // natija oynasi (shashka): medal, natija, reyting, partiya ko'rsatkichlari, revanch
+  const SH_ICO = {
+    win: `<svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 8l4.5 3.5L12 4l4.5 7.5L21 8l-2 10H5z"/><rect fill="currentColor" x="5" y="19" width="14" height="2" rx="1"/></svg>`,
+    lose: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5" fill="currentColor" fill-opacity=".18"/></svg>`,
+    draw: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 4v16" /><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" fill-opacity=".35" stroke="none"/></svg>`,
+  };
   function resultOverlay(r) {
-    const res = r.result || {};
+    const res = r.result || {}, st = r.state || {};
     const w = res.winner;
-    let emoji = "🤝", title = T("draw_res");
-    if (w && w !== "draw") { const won = w === r.you; emoji = won ? "🏆" : "😔"; title = won ? T("you_won") : T("you_lost"); }
+    const kind = !w || w === "draw" ? "draw" : w === r.you ? "win" : "lose";
+    const title = kind === "draw" ? T("draw_res") : kind === "win" ? T("you_won") : T("you_lost");
     let sub = "";
     if (res.resigned) sub = res.resigned === r.you ? ((r.result || {}).timeout ? T("t_timeout_you") : T("you_resigned")) : ((r.result || {}).timeout ? T("t_timeout_opp") : T("opp_resigned"));
     else if (w === "draw") sub = T(res.reason === "agreement" ? "sh_draw_agree" : "sh_draw_quiet");
     const mine = (res.players || []).find((p) => p.user_id && S.me && p.user_id === S.me.id) || (res.players || []).find((p) => !p.is_bot && r.players.find((x) => x.user_id === p.user_id && x.color === r.you));
-    const delta = mine && !r.vs_bot && mine.rating_delta ? T("rating_delta", { d: (mine.rating_delta > 0 ? "+" : "") + mine.rating_delta }) : "";
-    return `<div class="overlay"><div class="card"><div class="emoji">${emoji}</div><h2>${title}</h2>
-      <div class="muted">${sub}</div>${delta ? `<div style="font-weight:800;margin-top:6px">${delta}</div>` : ""}
+    const d = mine && !r.vs_bot ? mine.rating_delta : 0;
+    const delta = d ? `<div class="sh-delta ${d > 0 ? "up" : "down"}">${T("rating_delta", { d: (d > 0 ? "+" : "") + d })}</div>` : "";
+    const oppC = r.you === "w" ? "b" : "w";
+    const cap = st.captured || {};
+    const stats = `<div class="sh-stats"><div><b>${cap[r.you] || 0}</b><span>${T("sh_st_you")}</span></div>
+      <div><b>${cap[oppC] || 0}</b><span>${T("sh_st_opp")}</span></div>
+      <div><b>${Math.ceil((st.ply || 0) / 2)}</b><span>${T("sh_st_moves")}</span></div></div>`;
+    return `<div class="overlay sh-res ${kind}"><div class="card"><div class="sh-medal">${SH_ICO[kind]}</div><h2>${title}</h2>
+      <div class="muted">${sub}</div>${delta}${stats}
       <div class="stack" style="margin-top:18px">${rematchHtml(r)}
       <button class="btn secondary" id="new-game">${T("rm_new")}</button>
       <button class="btn secondary" id="to-home">${T("home")}</button></div></div></div>`;
   }
+
 
   // ---------------- Bura (karta) ----------------
   const SUIT = { S: "♠\uFE0E", H: "♥\uFE0E", D: "♦\uFE0E", C: "♣\uFE0E" };

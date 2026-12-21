@@ -865,3 +865,59 @@ html:has(.pool) body::after { content: ""; position: fixed; inset: 0; z-index: -
 .rm-ask { border: 2px solid var(--accent); border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
 .rm-ask .row { gap: 8px; }
 .rm-ask .btn { flex: 1; }
+
+/* ================= SHASHKA: premium xona (faqat .shroom ichida) ================= */
+.shroom .room-top { margin-bottom: 8px; }
+/* o'yinchi panellari: navbatdagi o'yinchi aniq, ikkinchisi sokinroq */
+.shroom .sh-pbar { position: relative; margin: 8px 0; padding: 10px 14px 10px 12px; border-radius: 18px;
+  background: linear-gradient(180deg, #181b20, #121418); border: 1px solid var(--line); box-shadow: 0 1px 0 rgba(255,255,255,.03) inset;
+  transition: opacity .25s ease, border-color .25s ease, box-shadow .25s ease; }
+.shroom .sh-pbar.idle { opacity: .74; }
+.shroom .sh-pbar.turn { border-color: rgba(240,205,125,.55); box-shadow: 0 0 0 1px rgba(240,205,125,.18), 0 6px 20px rgba(214,168,78,.10); }
+.shroom .sh-pbar.turn::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 3px; border-radius: 0 3px 3px 0;
+  background: linear-gradient(180deg, #f6dc9a, #c9973f); }
+.shroom .sh-pbar .pname { display: flex; align-items: center; gap: 6px; font-weight: 700; letter-spacing: -.1px; }
+.sh-turn { font-size: 10px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; color: #1a1408;
+  background: linear-gradient(180deg, #f6dc9a, #d6a84e); padding: 2px 7px; border-radius: 99px; }
+.sh-left { display: inline-flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
+.sh-left b { font-size: 15px; font-weight: 800; min-width: 16px; text-align: right; }
+/* navbat ko'rsatkichi (holat qatori) */
+.shroom .sh-status { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; min-height: 28px; }
+.sh-pill { display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 99px; font-size: 13.5px; font-weight: 700;
+  border: 1px solid var(--line2); background: rgba(255,255,255,.03); color: var(--muted); }
+.sh-pill i { width: 7px; height: 7px; border-radius: 50%; background: var(--dim); }
+.sh-pill.me { color: var(--accent); border-color: rgba(240,205,125,.4); background: rgba(240,205,125,.07); }
+.sh-pill.me i { background: var(--accent); box-shadow: 0 0 0 0 rgba(240,205,125,.6); animation: shPulse 1.8s ease-out infinite; }
+.sh-pill.must { color: #ffb4a8; border-color: rgba(255,120,100,.35); background: rgba(255,90,70,.08); }
+.sh-pill.quiet { color: var(--accent); border-style: dashed; }
+@keyframes shPulse { 0% { box-shadow: 0 0 0 0 rgba(240,205,125,.55); } 70% { box-shadow: 0 0 0 7px rgba(240,205,125,0); } 100% { box-shadow: 0 0 0 0 rgba(240,205,125,0); } }
+/* yurayotgan tosh: ko'tarilgan soya */
+.board .piece.moving { filter: drop-shadow(0 9px 6px rgba(0,0,0,.55)) !important; }
+/* tugmalar */
+.shroom .sh-actions .btn { border-radius: 14px; }
+/* natija oynasi */
+.sh-res .card { padding: 28px 20px 22px; border: 1px solid rgba(255,255,255,.10);
+  background: radial-gradient(120% 60% at 50% 0%, rgba(240,205,125,.10), transparent 60%), linear-gradient(180deg, #1a1d22, #121418); }
+.sh-res.lose .card { background: radial-gradient(120% 60% at 50% 0%, rgba(255,255,255,.05), transparent 60%), linear-gradient(180deg, #1a1d22, #121418); }
+.sh-medal { width: 84px; height: 84px; margin: 0 auto; border-radius: 50%; display: grid; place-items: center;
+  background: radial-gradient(circle at 35% 30%, #2a2e35, #15171b); border: 1.5px solid rgba(255,255,255,.12); color: var(--muted);
+  animation: shMedal .6s cubic-bezier(.2,.9,.3,1.2) both .05s; }
+.sh-medal svg { width: 40px; height: 40px; }
+.sh-res.win .sh-medal { color: #f3d58c; border-color: rgba(240,205,125,.6); box-shadow: 0 0 0 6px rgba(240,205,125,.07), 0 10px 30px rgba(214,168,78,.25); }
+.sh-res.draw .sh-medal { color: #d9dde3; border-color: rgba(220,225,232,.35); }
+.sh-res h2 { margin: 14px 0 4px; font-size: 26px; letter-spacing: -.5px; }
+.sh-delta { display: inline-block; margin-top: 10px; padding: 4px 12px; border-radius: 99px; font-weight: 800; font-size: 14px; font-variant-numeric: tabular-nums; }
+.sh-delta.up { color: #7be3ad; background: rgba(60,207,142,.10); border: 1px solid rgba(60,207,142,.25); }
+.sh-delta.down { color: #ff9f93; background: rgba(255,90,70,.08); border: 1px solid rgba(255,90,70,.22); }
+.sh-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; }
+.sh-stats div { padding: 10px 4px; border-radius: 14px; background: rgba(255,255,255,.035); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 2px; }
+.sh-stats b { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.sh-stats span { font-size: 11.5px; color: var(--muted); }
+@keyframes shMedal { 0% { transform: scale(.4); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+
+/* "kamroq harakat" sozlamasi: bezak animatsiyalari o'chadi */
+@media (prefers-reduced-motion: reduce) {
+  .sh-pill.me i, :root[class*="pcs-"] .board .piece.can, .sh-medal, .overlay, .overlay .card, .overlay .emoji { animation: none !important; }
+  .shroom .sh-pbar { transition: none; }
+}
+.btn .bi, .rm-ask .bi { width: 18px; height: 18px; vertical-align: -3px; margin-right: 8px; }
