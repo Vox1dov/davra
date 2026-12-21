@@ -102,7 +102,7 @@
       pl_bad_place: "Oq sharni bu yerga qo'yib bo'lmaydi", pl_open: "Ochiq stol", pl_shot: "{n}-zarba",
       pl_h_break: "Break: oq sharni chiziq ortida suring, nishon oling va kuchni torting", pl_h_bih: "Erkin shar: oq sharni istalgan joyga suring",
       pl_h_eight: "8-shar: cho'ntakni tanlang (cho'ntakni bosing)", pl_h_aim: "Stolni bosing yoki suring — nishon; pastda kuchni o'ngga torting", pl_h_wait: "{name} zarba bermoqda…",
-      pl_fine: "◀ aniq nishon ▶", pl_pull: "Kuch: o'ngga torting →", pl_spin_hint: "Oq sharning qayeriga urish: yuqori — oldinga, past — orqaga",
+      pl_fine: "Aniq nishon", pl_spin_lbl: "Aylanish", pl_pull: "Kuch: o'ngga torting →", pl_spin_hint: "Oq sharning qayeriga urish: yuqori — oldinga, past — orqaga",
       pl_exit_q: "O'yindan chiqasizmi? Sizga mag'lubiyat yoziladi.",
       pl_r_eight_you: "8-sharni to'g'ri tushirdingiz", pl_r_eight_opp: "Raqib 8-sharni tushirdi",
       pl_r_eight_early_you: "8-shar vaqtidan oldin tushdi", pl_r_eight_early_opp: "Raqib 8-sharni vaqtidan oldin tushirdi",
@@ -262,7 +262,7 @@
       pl_bad_place: "Сюда нельзя поставить биток", pl_open: "Стол открыт", pl_shot: "Удар {n}",
       pl_h_break: "Разбой: двигайте биток за линией, цельтесь и тяните силу", pl_h_bih: "Шар с руки: передвиньте биток куда угодно",
       pl_h_eight: "Шар 8: выберите лузу (нажмите на лузу)", pl_h_aim: "Нажмите или ведите по столу — прицел; внизу тяните силу вправо", pl_h_wait: "{name} бьёт…",
-      pl_fine: "◀ точный прицел ▶", pl_pull: "Сила: тяните вправо →", pl_spin_hint: "Куда бить по битку: верх — накат, низ — оттяжка",
+      pl_fine: "Точный прицел", pl_spin_lbl: "Вращение", pl_pull: "Сила: тяните вправо →", pl_spin_hint: "Куда бить по битку: верх — накат, низ — оттяжка",
       pl_exit_q: "Выйти из игры? Вам засчитается поражение.",
       pl_r_eight_you: "Вы правильно забили шар 8", pl_r_eight_opp: "Соперник забил шар 8",
       pl_r_eight_early_you: "Шар 8 забит раньше времени", pl_r_eight_early_opp: "Соперник забил шар 8 раньше времени",
@@ -3456,7 +3456,7 @@
     if (PB_NUM[n]) return PB_NUM[n];
     const c = document.createElement("canvas"); c.width = c.height = 48;
     const g = c.getContext("2d");
-    g.fillStyle = "#000"; g.font = `800 ${n > 9 ? 27 : 32}px Inter, system-ui, sans-serif`;
+    g.fillStyle = "#000"; g.font = `900 ${n > 9 ? 28 : 34}px Inter, system-ui, sans-serif`;
     g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(String(n), 24, 26);
     const d = g.getImageData(0, 0, 48, 48).data, a = new Uint8Array(48 * 48);
     for (let i = 0; i < a.length; i++) a[i] = d[i * 4 + 3];
@@ -3500,20 +3500,20 @@
         // lokal koordinata: Q = m^T * N
         const qx = m[0] * u + m[3] * v + m[6] * nz, qy = m[1] * u + m[4] * v + m[7] * nz, qz = m[2] * u + m[5] * v + m[8] * nz;
         let col = stripe ? (Math.abs(qy) < 0.56 ? base : white) : base;
-        if (tex && Math.abs(qz) > 0.87) { // raqam doirasi (ikki tomonda)
+        if (tex && Math.abs(qz) > 0.83) { // raqam doirasi (ikki tomonda), kattaroq — raqam o'qiladi
           col = white;
-          const tx = ((qz > 0 ? qx : -qx) / 0.5 + 1) * 24, ty = (qy / 0.5 + 1) * 24;
+          const tx = ((qz > 0 ? qx : -qx) / 0.56 + 1) * 24, ty = (qy / 0.56 + 1) * 24;
           const ti = (ty | 0) * 48 + (tx | 0);
           if (tx >= 0 && ty >= 0 && tx < 48 && ty < 48 && tex[ti] > 0) {
-            const a = tex[ti] / 255; col = [white[0] * (1 - a) + 14 * a, white[1] * (1 - a) + 14 * a, white[2] * (1 - a) + 14 * a];
+            const a = tex[ti] / 255; col = [white[0] * (1 - a) + 8 * a, white[1] * (1 - a) + 8 * a, white[2] * (1 - a) + 8 * a];
           }
         }
         const diff = Math.max(0, u * lx + v * ly + nz * lz);
         const nh = Math.max(0, u * hx + v * hy + nz * hz);
         const spec = Math.pow(nh, 80) * 0.95 + Math.pow(nh, 12) * 0.12;
-        const ao = 0.62 + 0.38 * nz;          // chetlar qorong'iroq
+        const ao = 0.72 + 0.28 * nz;          // chetlar biroz qorong'iroq (juda xira bo'lmasin)
         const rim = Math.pow(1 - nz, 3) * 0.10; // mato aksi chetda
-        const sh = (0.30 + 0.78 * diff) * ao;
+        const sh = (0.42 + 0.74 * diff) * ao;
         d[k] = Math.min(255, col[0] * sh + 255 * spec + 40 * rim);
         d[k + 1] = Math.min(255, col[1] * sh + 255 * spec + 120 * rim);
         d[k + 2] = Math.min(255, col[2] * sh + 255 * spec + 70 * rim);
@@ -3527,7 +3527,7 @@
   function plBall3d(x, P, n, px, py, r, dpr, W, H, moved) {
     P.rot = P.rot || {}; P.spr = P.spr || {};
     const m = P.rot[n] || (P.rot[n] = pbRotInit(n));
-    const S = Math.max(12, Math.min(72, Math.round(2 * r * dpr)));
+    const S = Math.max(24, Math.min(144, Math.round(4 * r * dpr))); // 2x o'lchamda chiziladi va kichraytiriladi: tiniq chetlar va raqamlar
     // yorug'lik stol ustidagi chiroqdan: shar qaerda bo'lsa, yaltirash chiroq tomonga qaraydi
     let lx = (W / 2 - px) / W * 0.9, ly = (H * 0.45 - py) / H * 0.9 - 0.25, lz = 1;
     const ll = Math.hypot(lx, ly, lz); lx /= ll; ly /= ll; lz /= ll;
@@ -3537,6 +3537,7 @@
     // soya: chiroqdan teskari tomonga
     const shs = pbShadow(64);
     x.drawImage(shs, px - lx * r * 0.45 - r * 1.15, py - ly * r * 0.45 - r * 1.0 + r * 0.25, r * 2.3, r * 2.3);
+    x.imageSmoothingEnabled = true; x.imageSmoothingQuality = "high";
     x.drawImage(sp, px - r, py - r, 2 * r, 2 * r);
   }
 
@@ -4033,9 +4034,9 @@
       } else hint = T("pl_h_wait", { name: esc(seatName(r, st.turn)) });
     }
     const ctl = `<div class="plctl ${mine && !P.anim && !P.waiting ? "" : "off"}" id="pl-ctl">
-      <button class="plspin" id="pl-spin" aria-label="spin"><i style="top:${50 - P.spin * 32}%"></i></button>
-      <div class="plfine" id="pl-fine"><span>${T("pl_fine")}</span></div>
-      <div class="plpow" id="pl-pow"><div class="plpow-fill" id="pl-pow-fill" style="width:${P.power * 100}%"></div><span id="pl-pow-txt">${P.power > 0 ? Math.round(P.power * 100) + "%" : T("pl_pull")}</span></div></div>`;
+      <button class="plspin" id="pl-spin" aria-label="spin"><b><i style="top:${50 - P.spin * 32}%"></i></b><span>${T("pl_spin_lbl")}</span></button>
+      <div class="plfine" id="pl-fine"><em>◀</em><span>🎯 ${T("pl_fine")}</span><em>▶</em></div>
+      <div class="plpow" id="pl-pow"><div class="plpow-fill" id="pl-pow-fill" style="width:${P.power * 100}%"></div><span><b>💥</b> <span id="pl-pow-txt">${P.power > 0 ? Math.round(P.power * 100) + "%" : T("pl_pull")}</span></span></div></div>`;
     const tray = S.dmTray && playing ? `<div class="rxtray">${REACT_SET.map((e) => `<button data-rx="${e}">${e}</button>`).join("")}</div>` : "";
     const spinPop = S.plSpinOpen ? `<div class="plspin-pop" id="pl-spin-pop"><div class="plspin-ball" id="pl-spin-ball"><i style="top:${50 - P.spin * 38}%"></i></div><div class="small muted" style="margin-top:10px;text-align:center">${T("pl_spin_hint")}</div></div>` : "";
     const showRes = r.status === "finished" && !S.dmHideResult && (!S.plResultAt || Date.now() >= S.plResultAt);
