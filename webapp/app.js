@@ -484,7 +484,7 @@
   const SAMPLE_NAMES = ["smove2", "scap2", "sking", "swin", "slose", "smove1", "scap1", "sstart", "ssel", "bell", "win", "lose",
     "move1", "move2", "move3", "capture", "notify", "card", "slide", "take",
     "cplace1", "cplace2", "cplace3", "cslide1", "cslide2", "cshove", "cfan", "shuffle",
-    "pball1", "pball2", "pball3", "pcue1", "pcue2", "prail1", "prail2", "ppocket1", "ppocket2"];
+    "pball4", "pcue3", "prail3", "ppocket3", "pball1", "pball2", "pball3", "pcue1", "pcue2", "prail1", "prail2", "ppocket1", "ppocket2"];
   // har fayl holati: "loading" | "ok" | "fail". Yuklangan fayl qayta so'ralmaydi; 3 urinishdan keyin ham
   // yuklanmagani 30 soniyadan so'ng (keyingi ovoz chaqirilganda) yana sinab ko'riladi.
   const samples = {}, sampleSt = {};
@@ -3736,10 +3736,10 @@
       // yozib olingan tovushlar (Pixabay): kuchga qarab balandlik, har safar sal boshqa ohang
       const rate = 0.95 + Math.random() * 0.1;
       const pick = (base, n) => base + (1 + Math.floor(Math.random() * n));
-      if (kind === "ball" && play(a, pick("pball", 3), t, 0.15 + v * 0.85, rate)) return;
-      if (kind === "cue" && play(a, pick("pcue", 2), t, 0.3 + v * 0.7, rate)) return;
-      if (kind === "rail" && play(a, pick("prail", 2), t, 0.12 + v * 0.6, rate)) return;
-      if (kind === "pocket" && play(a, pick("ppocket", 2), t, 0.9, rate)) return;
+      if (kind === "ball" && play(a, "pball4", t, 0.15 + v * 0.85, rate)) return;
+      if (kind === "cue" && play(a, "pcue3", t, (0.3 + v * 0.7) * 1.2, rate)) return;
+      if (kind === "rail" && play(a, "prail3", t, 0.12 + v * 0.6, rate)) return;
+      if (kind === "pocket" && play(a, "ppocket3", t, 1.15, rate)) return;
       // fayllar hali yuklanmagan bo'lsa: kod bilan sintez
       if (kind === "ball") {
         // fil suyagi "chiq": qisqa yuqori chastota
