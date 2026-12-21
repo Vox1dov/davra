@@ -435,7 +435,7 @@
       const comp = audioCtx.createDynamicsCompressor();
       master.connect(comp); comp.connect(audioCtx.destination);
     }
-    if (audioCtx.state === "suspended") audioCtx.resume();
+    if (audioCtx.state !== "running") { try { audioCtx.resume(); } catch (e) {} } // iOS: "suspended" yoki "interrupted"
     loadSamples(audioCtx);
     return audioCtx;
   }
@@ -720,6 +720,14 @@
     document.body.appendChild(box);
     setTimeout(() => box.remove(), 4200);
   }
+
+  // iPhone ovozni faqat foydalanuvchi bosganda yoqadi: doskaga bosish ham ovozni uyg'otadi
+  document.addEventListener("pointerdown", () => {
+    try { if (audioCtx && audioCtx.state !== "running") audioCtx.resume().then(() => Music.update()); } catch (er) {}
+  }, { passive: true, capture: true });
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && audioCtx && audioCtx.state !== "running") { try { audioCtx.resume(); } catch (er) {} }
+  });
 
   // har bir tugma bosilganda yengil "tik" (o'yin ichidagi kartalar/katakchalar bundan mustasno)
   document.addEventListener("pointerdown", (e) => {
@@ -1554,9 +1562,9 @@
     if (lm && JSON.stringify(lm) !== JSON.stringify(prevMoves)) {
       S.selected = [];
       // yurish animatsiyasi: tosh yo'l bo'ylab siljiydi, urilganlar so'nadi (tovush har qadamda)
+      // tebranish ovoz bilan bir vaqtda (shAnimate ichida), animatsiyasiz holatda darhol
       if (prev && prev.code === room.code && prev.state && prev.state.board) S.shAnim = { path: lm.path, captured: lm.captured, prev: prev.state.board };
-      else { sfx(lm.captured.length ? "scap" : "smove"); }
-      haptic(lm.captured.length ? "medium" : "light");
+      else { sfx(lm.captured.length ? "scap" : "smove"); haptic(lm.captured.length ? "medium" : "light"); }
     }
     if (prev && prev.status !== "finished" && room.status === "finished") {
       const won = room.state && room.state.winner === room.you;
@@ -1566,7 +1574,7 @@
       S.shResAt = Date.now() + wait;
       const drawn = room.state && room.state.winner === "draw";
       sfxAt(drawn ? "draw" : won ? "win" : "lose", wait);
-      try { tg && tg.HapticFeedback && tg.HapticFeedback.notificationOccurred(won ? "success" : drawn ? "warning" : "error"); } catch (e) {}
+      setTimeout(() => { if (S.vibe) try { tg && tg.HapticFeedback && tg.HapticFeedback.notificationOccurred(won ? "success" : drawn ? "warning" : "error"); } catch (e) {} }, wait);
     }
     render();
   }
@@ -1657,7 +1665,10 @@
     });
     const anim = pc.animate(frames, { duration: STEP * n, easing: "ease-in-out" });
     // har sakrashda tosh urilish ovozi; ketma-ket urishda oxirgisi kuchliroq
-    for (let i = 1; i <= n; i++) sfxAt(!jump ? "smove" : n > 1 && i === n ? "scapx" : "scap", STEP * i - 20);
+    for (let i = 1; i <= n; i++) {
+      const k = !jump ? "smove" : n > 1 && i === n ? "scapx" : "scap";
+      setTimeout(() => { sfx(k); haptic(!jump ? "light" : k === "scapx" ? "heavy" : "medium"); }, STEP * i - 20);
+    }
     anim.onfinish = anim.oncancel = () => {
       endSq.style.overflow = ""; endSq.style.zIndex = "";
       ghosts.forEach((g) => g && g.remove());
@@ -1693,8 +1704,9 @@
           S.selected = complete.path; // javob kelguncha ko'rsatib turamiz
         } else {
           S.selected = newSel;
+          haptic();
         }
-        haptic(); renderRoom(); return;
+        renderRoom(); return;
       }
     }
     if (moves.some((m) => sqKey(m.path[0]) === sqKey(tapped))) { S.selected = [tapped]; haptic(); sfx("ssel"); }
