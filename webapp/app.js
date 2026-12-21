@@ -1610,7 +1610,7 @@
   // urilgan toshlar: kichik toshlar qatori
   function shCaps(n, color) {
     if (!n) return T("captured", { n: 0 });
-    return `<span class="shcaps">${'<i class="' + color + '"></i>'.repeat(Math.min(n, 12))}<b>${n}</b></span>`;
+    return `<span class="shcaps">${`<i class="${color}"></i>`.repeat(Math.min(n, 12))}<b>${n}</b></span>`;
   }
 
   // shashka yurish animatsiyasi (Web Animations): tosh har bir katakdan o'tadi
