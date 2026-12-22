@@ -1266,3 +1266,42 @@ body:has(.overlay) .fxclone { visibility: hidden !important; }
 .overlay.still, .overlay.still .card, .overlay.still .emoji { animation: none !important; }
 /* bot rasmi matn ichida */
 .boti { width: 1.5em; height: 1.5em; border-radius: 50%; vertical-align: middle; object-fit: cover; margin-right: 4px; }
+
+/* ---------- Bura: ixcham ekran — tugmalar pastga tushib ketmasin ---------- */
+#view:has(.felt.bura) .room-top { margin-bottom: 4px; }
+#view:has(.felt.bura) .room-top .grow { padding: 2px 10px; }
+#view:has(.felt.bura) .room-top .title { font-size: 16px; }
+#view:has(.felt.bura) .room-top .icon-btn { width: 38px; height: 38px; }
+#view:has(.felt.bura) .score-board { margin: 4px 0 6px; }
+#view:has(.felt.bura) .sb { padding: 4px 10px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; row-gap: 2px; }
+#view:has(.felt.bura) .sb .sb-num { font-size: 18px; }
+#view:has(.felt.bura) .sb .bar { flex-basis: 100%; margin-top: 2px; height: 5px; }
+#view:has(.felt.bura) .opp { display: flex; align-items: center; justify-content: center; gap: 4px 8px; padding: 5px 8px; flex-wrap: wrap; }
+#view:has(.felt.bura) .opp .avatar { width: 32px; height: 32px; font-size: 16px; margin: 0; }
+#view:has(.felt.bura) .opp-name { margin-top: 0; font-size: 14px; max-width: 100%; }
+#view:has(.felt.bura) .opp-cards { margin: 0; }
+#view:has(.felt.bura) .felt.bura { margin: 6px 0; padding: 8px 6px; min-height: 170px; }
+.felt.bura .deck-box { width: 104px; }
+.felt.bura .deck { margin-left: auto; margin-right: auto; }
+.felt.bura .deck-box .small { white-space: nowrap; font-size: 11.5px; padding: 2px 6px; margin-top: 3px; }
+#view:has(.felt.bura) .status-line { margin: 4px 0; padding: 7px 10px; font-size: 15px; min-height: 0; }
+#view:has(.felt.bura) .hand.fan { padding-top: 34px; padding-bottom: 16px; }
+#view:has(.felt.bura) .actions { position: sticky; bottom: calc(8px + max(env(safe-area-inset-bottom), var(--sb, 0px))); z-index: 20; margin-top: 4px; min-height: 52px; }
+#view:has(.felt.bura) .actions .btn { height: 52px; padding: 0 8px; }
+#view:has(.felt.bura) .actions .btn[disabled] { opacity: 1; filter: saturate(.45) brightness(.9); color: rgba(51,40,26,.55); }
+#view:has(.felt.bura) #resign { margin-top: 8px !important; padding: 0 8px; height: 40px; min-height: 0; font-size: 14px; }
+#view:has(.felt.bura) { padding-bottom: calc(16px + var(--sb, 0px)); }
+.felt.bura .deck-box { transform: none; transform-style: flat; }
+/* pastdagi navbat taymeri tugmalarni yopmasin */
+html:has(#turn-timer:not([hidden])) #view:has(.felt.bura) { padding-bottom: calc(66px + var(--sb, 0px)); }
+html:has(#turn-timer:not([hidden])) #view:has(.felt.bura) .actions { bottom: calc(62px + var(--sb, 0px)); }
+#view:has(.felt.bura) .room-top .grow { min-width: 0; }
+#view:has(.felt.bura) .room-top .title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#view:has(.felt.bura) .sb > :first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* 3 va undan ko'p kishilik: raqib panellari yanada ixcham */
+#view:has(.felt.bura):has(.opp:nth-child(2)) .opp { padding: 4px 3px; gap: 2px 6px; }
+#view:has(.felt.bura):has(.opp:nth-child(2)) .opp .avatar { width: 24px; height: 24px; font-size: 12px; }
+#view:has(.felt.bura):has(.opp:nth-child(2)) .opp-name { font-size: 12.5px; }
+#view:has(.felt.bura):has(.opp:nth-child(2)) .opp .small { font-size: 10px; letter-spacing: -.25px; white-space: nowrap; }
+#view:has(.felt.bura):has(.opp:nth-child(2)) .felt.bura { min-height: 140px; margin: 2px 0; }
+#view:has(.felt.bura):has(.opp:nth-child(2)) .status-line { font-size: 13px; padding: 6px 8px; }

@@ -2597,7 +2597,7 @@
     }
 
     view.innerHTML = head + score + opp +
-      `<div class="felt">${deck}<div class="table-area">${tableHtml}</div></div>` +
+      `<div class="felt bura">${deck}<div class="table-area">${tableHtml}</div></div>` +
       `<div class="status-line">${status}</div>` +
       `<div class="row small muted" style="justify-content:space-between;margin:2px 4px 6px"><span>${T("my_pts", { n: st.my_points ?? 0 })}</span><span>${T("round_n", { n: st.round })}</span></div>` +
       hand + `<div class="actions">${actions}</div>` +
