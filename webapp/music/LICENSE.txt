@@ -4,3 +4,4 @@ m2.mp3 — "Jazz effect", muallif "h-beats"
 Fayllar qisqartirilgan (oxiridagi so'nish), balandligi tenglashtirilgan.
 amb.mp3 — "Pool hall ambiance" (freesound_community, Pixabay orqali), Pixabay Content License. Choksiz aylanish uchun tutashtirilgan.
 shashka.mp3 — "The Sad Piano" (freesound_community, Pixabay orqali), Pixabay Content License. Boshidagi jimlik qirqilgan, oxiri so'nadi, mono.
+newyear.mp3 — "Jingle Bells" (James Pierpont, 1857, mualliflik muddati tugagan, jamoat mulki). Cholg'u ijrosi shu loyiha uchun yasalgan; tovushlar: FluidR3 GM soundfont (Frank Wen, MIT litsenziyasi).

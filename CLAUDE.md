@@ -31,7 +31,7 @@ Loyiha tuzilishi va auditor (ChatGPT) qoidalari: `AGENTS.md`. Bu fayl — asosiy
 - Pulga o'ynash, tikish, qimor mexanikasi — yo'q.
 - Reklama (`webapp/ads.js`) o'chiq qoladi.
 - Domino o'yin mantiqiga so'rovsiz tegilmaydi (istisno: foydalanuvchi ruxsati bilan 3 kishilik o'yin qo'shildi).
-- Asosiy menyu musiqasi olib tashlangan — qaytarilmaydi. Shashka o'yin musiqasi va ♪ tugmasi hozircha o'chirilgan, lekin saqlangan: `app.js` da `GAME_MUSIC = true` qilinsa, hammasi qaytadi. `webapp/music/shashka.mp3` o'chirilmasin.
+- Asosiy menyu musiqasi olib tashlangan — qaytarilmaydi (istisno: yangi yil kuyi, faqat bayram kunlari). Shashka o'yin musiqasi va ♪ tugmasi hozircha o'chirilgan, lekin saqlangan: `app.js` da `GAME_MUSIC = true` qilinsa, hammasi qaytadi. `webapp/music/shashka.mp3` o'chirilmasin.
 - Ishlayotgan narsani buzma, keraksiz qayta yozma. Yangi server xizmati qo'shishdan oldin tushuntir.
 - Rasm va ovozlarni o'zing sifatsiz yasama: foydalanuvchidan so'ra (rasm — ChatGPT, ovoz — Pixabay).
 - Xonani tark etish/yopish qoidalarini (BOT_AWAY, FRIEND_AWAY, LEAVE_LIMIT, REJOIN_KEEP) foydalanuvchi so'rovisiz o'zgartirma.
@@ -98,3 +98,4 @@ Loyiha tuzilishi va auditor (ChatGPT) qoidalari: `AGENTS.md`. Bu fayl — asosiy
 
 - Foydalanuvchi qarori: qorli va oltin bayram aralash, hamma joyda (o'yinda ham), 22-dekabrdan 10-yanvargacha (Toshkent vaqti). `app.js` dagi `NY`, rasmlari `webapp/newyear/`.
 - Bezak mazmun orqasida (`z-index: -1`): karta, tosh va yozuvlarni to'smasin. Sinash: `?dev=...&ny=2027-01-05` yoki `&ny=off`.
+- Menyuda yangi yil kuyi (`music/newyear.mp3`, foydalanuvchi tanlovni Claude'ga topshirgan): faqat bayram kunlari, xonaga kirilsa to'xtaydi, bosh sahifadagi ♪ bilan o'chadi (`nymus`).

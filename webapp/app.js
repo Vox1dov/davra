@@ -400,6 +400,7 @@
     plTablePref: localStorage.getItem("plTable") || "green",
     plCue: localStorage.getItem("plCue") || "classic",
     gMusic: localStorage.getItem("gmus") !== "0",
+    nyMusic: localStorage.getItem("nymus") !== "0", // yangi yil kuyi (menyuda, bosh sahifadagi ♪)
     sound: localStorage.getItem("sound") !== "0",
     tab: "home",
     me: null, record: null, botUsername: "",
@@ -681,7 +682,7 @@
   document.addEventListener("visibilitychange", () => { if (document.hidden) markAudioDirty(); });
   window.addEventListener("pagehide", markAudioDirty);
   function unlockAudio() {
-    if (!S.sound && !S.gMusic) return;
+    if (!S.sound && !S.gMusic && !S.nyMusic) return;
     try {
       if (audioDirty && audioCtx) { audioDirty = false; rebuildAudio(); }
       const a = actx();
@@ -908,12 +909,14 @@
   const GAME_MUSIC = false;
   const AMB_TRACKS = {
     shashka: { url: "/static/music/shashka.mp3?v=1", gain: 0.1, on: () => GAME_MUSIC && S.gMusic && S.room.status === "playing" }, // faqat o'yin ketayotganda
+    // yangi yil kuyi: faqat bayram kunlari va faqat menyuda (xonaga kirilsa to'xtaydi). Kuy aniq `loop` soniyada takrorlanadi.
+    newyear: { url: "/static/music/newyear.mp3?v=1", gain: 0.3, loop: [0.3, 0.3 + 128 * 60 / 108], on: () => S.nyMusic && !S.room && !!NY.info() },
   };
   const Amb = (() => {
     const bufs = {}, loading = {};
     let src = null, g = null, cur = null;
     function wantKey() {
-      const k = S.room && S.room.game;
+      const k = S.room ? S.room.game : "newyear";
       const t = AMB_TRACKS[k];
       return t && S.appActive && !document.hidden && t.on() ? k : null; // effektlar (🔊) tugmasiga bog'liq emas
     }
@@ -936,6 +939,7 @@
       g = a.createGain(); g.gain.value = 0.0001; g.connect(musicBus);
       src = a.createBufferSource(); src.buffer = buf; src.loop = true;
       src.loopStart = 0.03; src.loopEnd = buf.duration - 0.03; // mp3 chetidagi bo'shliqni chetlab o'tish
+      if (t.loop) [src.loopStart, src.loopEnd] = t.loop;
       src.connect(g); src.start(); cur = k;
       g.gain.setTargetAtTime(t.gain, a.currentTime, 0.8);
     }
@@ -960,6 +964,20 @@
     if (!GAME_MUSIC) return "";
     return `<button class="icon-btn snd ${S.gMusic ? "" : "off"}" data-gmus aria-label="music">${S.gMusic ? ICON_MUS_ON : ICON_MUS_OFF}</button>`;
   }
+  function nyMusBtn() {
+    if (!NY.info()) return "";
+    return `<button class="icon-btn snd ny-mus ${S.nyMusic ? "" : "off"}" data-nymus aria-label="music">${S.nyMusic ? ICON_MUS_ON : ICON_MUS_OFF}</button>`;
+  }
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest && e.target.closest("[data-nymus]");
+    if (!b) return;
+    S.nyMusic = !S.nyMusic;
+    localStorage.setItem("nymus", S.nyMusic ? "1" : "0");
+    b.classList.toggle("off", !S.nyMusic); b.innerHTML = S.nyMusic ? ICON_MUS_ON : ICON_MUS_OFF;
+    toast(T(S.nyMusic ? "gmus_on" : "gmus_off"));
+    haptic("light");
+    Amb.update();
+  });
   document.addEventListener("click", (e) => {
     const b = e.target.closest && e.target.closest("[data-gmus]");
     if (!b) return;
@@ -1179,7 +1197,7 @@
       return `<div class="ny-ban"><img src="/static/newyear/ball.svg?v=1" alt=""><div class="grow"><b>${T(d.left ? "ny_soon" : "ny_now", { y: d.year })}</b><span>${T("ny_wish")}</span></div>
         ${d.left ? `<div class="ny-n"><b class="num">${d.left}</b><span>${T("ny_left", { n: d.left }).replace(/^\d+ /, "")}</span></div>` : ""}</div>`;
     }
-    return { apply, banner };
+    return { apply, banner, info };
   })();
   const MARK = `<svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="mkg" gradientUnits="userSpaceOnUse" x1="30" y1="14" x2="108" y2="106"><stop offset="0" stop-color="#f6dc98"/><stop offset=".5" stop-color="#d6a84e"/><stop offset="1" stop-color="#9c7027"/></linearGradient></defs><path fill="#f3f4f6" d="M18 14h31L19 106h-1z"/><path fill="url(#mkg)" fill-rule="evenodd" d="M60 14a46 46 0 0 1 0 92H30z M65 40L52 80H62A20 20 0 0 0 65 40z"/></svg>`;
   // bosh sahifadagi rasm tanlangan o'yinga qarab almashadi
@@ -1209,6 +1227,7 @@
     view.innerHTML = `
       <div class="home-top">
         <span class="brandmark grow">${MARK}<span>DAVRA</span></span>
+        ${nyMusBtn()}
         <span class="chip gold">${ICON.star}<span class="num">${u.rating ?? "—"}</span></span>
         <button class="me-btn" id="home-me" aria-label="profile">${avatarHtml(name, u.photo_url, "gold")}</button>
       </div>
