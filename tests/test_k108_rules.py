@@ -211,11 +211,63 @@ def test_draw_unplayable_card_passes_turn():
     assert g.turn == 1 and "TH" in g.hands[0]
 
 
-def test_draw_forbidden_with_playable_card():
+def test_draw_allowed_with_playable_card_player_choice():
+    # 108 uchun qaror: mos karta bo'lsa ham karta olish o'yinchi ixtiyorida
     g = make()
     setup(g, "9S", [["9H", "7D"], ["8D"]])
+    g.deck = ["6C"]
+    g.action(0, "draw")
+    assert "6C" in g.hands[0] and g.drawn == "6C" and g.turn == 0
+    # olingach: mos karta (9H) tashlanadi yoki navbat o'tkaziladi
+    assert g.playable(0) == ["9H"]
+    g.action(0, "play", "9H")
+    assert g.turn == 1
+
+
+def test_voluntary_draw_then_pass_keeps_all_cards():
+    g = make()
+    setup(g, "9S", [["9H", "7D"], ["8D"]])
+    g.deck = ["6C"]
+    g.action(0, "draw")
+    g.action(0, "pass")
+    assert sorted(g.hands[0]) == sorted(["9H", "7D", "6C"]) and g.turn == 1 and g.drawn is None
+
+
+def test_voluntary_draw_then_play_drawn_card_if_it_matches():
+    g = make()
+    setup(g, "9S", [["9H", "7D"], ["8D"]])
+    g.deck = ["6S"]
+    g.action(0, "draw")
+    assert set(g.playable(0)) == {"9H", "6S"}
+    g.action(0, "play", "6S")
+    assert g.top == "6S"
+
+
+def test_draw_not_allowed_twice_in_one_turn():
+    g = make()
+    setup(g, "9S", [["9H", "7D"], ["8D"]])
+    g.deck = ["6C", "TC"]
+    g.action(0, "draw")
     with pytest.raises(ValueError):
         g.action(0, "draw")
+
+
+def test_draw_still_forbidden_when_eight_must_be_covered():
+    g = make("3p", eight="next")
+    setup(g, "9S", [["8S", "7D"], ["8H", "6C"], ["6D"]])
+    g.action(0, "play", "8S")
+    assert g.cover == 1 and g.playable(1) == ["8H"]
+    with pytest.raises(ValueError):
+        g.action(1, "draw")
+
+
+def test_can_draw_flag_in_json_with_playable_card():
+    g = make()
+    setup(g, "9S", [["9H", "7D"], ["8D"]])
+    assert g.to_json(0)["can_draw"] is True
+    g.deck = ["6C"]
+    g.action(0, "draw")
+    assert g.to_json(0)["can_draw"] is False
 
 
 def test_empty_deck_reshuffles_pile_keeping_top():

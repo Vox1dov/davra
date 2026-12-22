@@ -1163,3 +1163,13 @@ html:has(.felt) body::after, html:has(.dfelt) body::after { content: ""; positio
 #view:has(.dfelt) .dchip { background: rgba(244,236,218,.9); }
 #view:has(.dfelt) .dme { background: rgba(244,236,218,.9); border-radius: 12px; padding: 6px 12px; box-shadow: var(--shadow); color: #3d2f1a; }
 #view:has(.felt) .table-area > .muted { background: rgba(244,236,218,.9); border-radius: 10px; padding: 6px 14px; width: auto !important; color: #3d2f1a; margin: 0 auto; }
+/* ---------- 108: o'yinchi o'zi tanlaydi (tashlash / ko'tarish) ---------- */
+.hand.k.fan { padding-top: 46px; }
+.hand.k .pc.sel, .hand.k.fan .pc.sel { transform: translateY(-40px) rotate(0deg) scale(1.1); z-index: 6; box-shadow: 0 0 0 3px #12b76a, 0 18px 26px rgba(0,0,0,.45); }
+.kact { display: flex; gap: 10px; width: 100%; }
+.kbtn { flex: 1; border: 0; border-radius: 16px; padding: 17px 8px; font-size: 19px; font-weight: 800; letter-spacing: .2px; color: #fff; font-family: inherit; cursor: pointer; transition: transform .12s, opacity .12s; box-shadow: 0 6px 16px rgba(0,0,0,.28); }
+.kbtn:active { transform: scale(.97); }
+.kbtn.play { background: #12b76a; }
+.kbtn.play.off { opacity: .55; box-shadow: none; }
+.kbtn.lift { background: #f79009; color: #2a1700; }
+.kbtn.pass { background: transparent; color: var(--text); border: 2px solid var(--line2); box-shadow: none; }

@@ -197,8 +197,7 @@ class Game:
         hand = self.hands[seat]
         if self.pending:
             return [c for c in hand if self.can_return(c)]
-        if self.drawn:
-            return [self.drawn] if self.drawn in hand and self.matches(self.drawn) else []
+        # karta olingach ham (ixtiyoriy yoki majburiy) qo'ldagi har qanday mos karta tashlanishi mumkin
         return [c for c in hand if self.matches(c)]
 
     def phase(self) -> str:
@@ -241,7 +240,8 @@ class Game:
                 raise ValueError("Avval jarimani oling yoki qaytaring")
             if self.drawn:
                 raise ValueError("Karta olindi: tashlang yoki o'tkazing")
-            if self.playable(seat):
+            # mos karta bo'lsa ham karta olish mumkin (o'yinchi ixtiyori); 8 ni yopish majburiy bo'lsa - yo'q
+            if self.cover is not None and self.playable(seat):
                 raise ValueError("Mos karta bor, uni tashlang")
             self.move_count += 1
             if self.cover is not None and self.rules["eight_until"] and rank(self.top) == "8":
@@ -255,7 +255,7 @@ class Game:
                 got = self._draw(seat, 1)
                 self.drawn = got[0] if got else None
             self.last_event = {"type": "draw", "seat": seat}
-            if not self.drawn or not self.matches(self.drawn):
+            if not self.playable(seat):
                 self._pass(seat)
         elif kind == "pass":
             if not self.drawn:
@@ -478,7 +478,7 @@ class Game:
         if me_turn:
             data["playable"] = self.playable(seat)
             data["drawn"] = self.drawn
-            data["can_draw"] = not self.pending and not self.drawn and not data["playable"]
+            data["can_draw"] = not self.pending and not self.drawn and (self.cover is None or not data["playable"])
         return data
 
 
