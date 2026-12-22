@@ -1249,3 +1249,5 @@ html:has(.felt) .overlay, html:has(.dfelt) .overlay { background: rgba(60,40,14,
 #view:has(.felt.k108) .actions { min-height: 52px; }
 /* oyna ochiq paytida uchayotgan karta nusxalari oyna ustida ko'rinmaydi */
 body:has(.overlay) .fxclone { visibility: hidden !important; }
+/* oyna qayta chizilganda animatsiya takrorlanmaydi */
+.overlay.still, .overlay.still .card, .overlay.still .emoji { animation: none !important; }
