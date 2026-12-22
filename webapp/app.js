@@ -963,7 +963,8 @@
       else if (lr.status === "playing" && lr.leave_limit) return flexAsk("fx_leave2_q", go);
       else if (lr.autosub && !lr.sub) toast(T("fx_leave_note"));
     }
-    if (S.room) { closeRoom(); S.tab = S.tab === "create" ? "home" : S.tab; render(); refreshBadge(); return; }
+    // bir qadam orqaga: tanlov ekranidan ochilgan o'yin o'sha ekranga, ro'yxatdan ochilgani ro'yxatga qaytadi
+    if (S.room) { if (S.tab === "create") S.create.game = S.room.game; closeRoom(); render(); refreshBadge(); return; }
     if (S.tab === "search") { cancelSearch(); return; }
     if (S.tab === "create" || S.tab === "cards") { setTab("home"); }
   }
