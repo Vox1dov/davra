@@ -35,7 +35,8 @@
       tab_rooms: "Xonalar", tab_home: "Bosh sahifa", tab_rating: "Reyting", tab_account: "Profil",
       hello: "Xush kelibsiz", quick_lbl: "Tezkor o'yin", quick_title: "Raqib topib beramiz", play: "O'ynash",
       quick_wait: "O'rtacha kutish: {s} soniya", quick_online: "Hozir onlayn: {n}", quick_first: "Birinchi bo'lib navbatga turing",
-      continue: "Davom ettirish", gr_board: "Stol o'yinlari", gr_cards: "Karta o'yinlari", bura_short: "Bura", g_now: "{n} kishi o'ynayapti", dl_title: "Kunlik bonus", dl_streak: "{n} kunlik seriya", dl_sub: "Har kuni kiring: seriya o'sgani sari bonus kattalashadi", dl_back: "Bugungi bonus olindi. Ertaga qaytib keling!", dl_day: "{n}-kun", dl_claim: "Bonusni olish +{n} 🪙", dl_quests: "Bugungi vazifalar", q_play: "{n} ta o'yin o'ynang", q_win: "1 marta g'alaba qozoning", q_human: "Odam bilan 1 ta o'yin o'ynang", q_game: "{g} o'ynang", dl_note: "Tangalar tez orada do'konda bezaklarga almashtiriladi. Seriya uzilsa ham tangalar saqlanadi.", rules_std: "Qoidalar: standart", rules_std_d: "Ko'pchilik o'ynaydigan qoidalar. O'zgartirish shart emas.", rules_changed: "Qoidalar: {n} ta o'zgartirilgan", rules_changed_d: "Siz tanlagan qoidalar bilan o'ynaladi.", rules_setup: "Sozlash", rules_hide: "Yopish", rules_reset: "Standart qoidalarga qaytarish", ws_other: "Bu o'yin boshqa oynada ochildi", st_your_turn: "SIZNING NAVBATINGIZ", st_opp_turn: "RAQIB NAVBATI", st_waiting: "RAQIB KUTILMOQDA",
+      continue: "Davom ettirish", ny_soon: "{y}-yil ostonada!", ny_now: "{y}-yil muborak!", ny_wish: "Davra ahliga omad va shodlik", ny_left: "{n} kun qoldi",
+      gr_board: "Stol o'yinlari", gr_cards: "Karta o'yinlari", bura_short: "Bura", g_now: "{n} kishi o'ynayapti", dl_title: "Kunlik bonus", dl_streak: "{n} kunlik seriya", dl_sub: "Har kuni kiring: seriya o'sgani sari bonus kattalashadi", dl_back: "Bugungi bonus olindi. Ertaga qaytib keling!", dl_day: "{n}-kun", dl_claim: "Bonusni olish +{n} 🪙", dl_quests: "Bugungi vazifalar", q_play: "{n} ta o'yin o'ynang", q_win: "1 marta g'alaba qozoning", q_human: "Odam bilan 1 ta o'yin o'ynang", q_game: "{g} o'ynang", dl_note: "Tangalar tez orada do'konda bezaklarga almashtiriladi. Seriya uzilsa ham tangalar saqlanadi.", rules_std: "Qoidalar: standart", rules_std_d: "Ko'pchilik o'ynaydigan qoidalar. O'zgartirish shart emas.", rules_changed: "Qoidalar: {n} ta o'zgartirilgan", rules_changed_d: "Siz tanlagan qoidalar bilan o'ynaladi.", rules_setup: "Sozlash", rules_hide: "Yopish", rules_reset: "Standart qoidalarga qaytarish", ws_other: "Bu o'yin boshqa oynada ochildi", st_your_turn: "SIZNING NAVBATINGIZ", st_opp_turn: "RAQIB NAVBATI", st_waiting: "RAQIB KUTILMOQDA",
       gs_durak: "2–4 kishi", gs_chess: "2 kishi", gs_shashka: "2 kishi", gs_bura: "2–4 kishi", gs_k108: "2–4 kishi",
       q_chess: "Shaxmat · 10 daq", searching: "Raqib qidirilmoqda…", search_note: "Raqib topilishi bilan o'yin o'zi boshlanadi",
       search_long: "Hozir bu o'yinda navbat bo'sh. Bot bilan o'ynab turishingiz mumkin — qidiruv to'xtaydi.",
@@ -204,7 +205,8 @@
       tab_rooms: "Комнаты", tab_home: "Главная", tab_rating: "Рейтинг", tab_account: "Профиль",
       hello: "Добро пожаловать", quick_lbl: "Быстрая игра", quick_title: "Найдём соперника", play: "Играть",
       quick_wait: "Среднее ожидание: {s} сек", quick_online: "Сейчас онлайн: {n}", quick_first: "Встаньте в очередь первым",
-      continue: "Продолжить", gr_board: "Настольные игры", gr_cards: "Карточные игры", bura_short: "Бура", g_now: "Играют: {n}", dl_title: "Ежедневный бонус", dl_streak: "Серия {n} дн.", dl_sub: "Заходите каждый день: чем длиннее серия, тем больше бонус", dl_back: "Бонус получен. Возвращайтесь завтра!", dl_day: "{n} день", dl_claim: "Забрать бонус +{n} 🪙", dl_quests: "Задания на сегодня", q_play: "Сыграйте {n} игры", q_win: "Победите 1 раз", q_human: "Сыграйте 1 игру с человеком", q_game: "Сыграйте в {g}", dl_note: "Скоро монеты можно будет обменять на украшения в магазине. Монеты сохраняются, даже если серия прервётся.", rules_std: "Правила: стандартные", rules_std_d: "Самые популярные правила. Менять не обязательно.", rules_changed: "Правила: изменено {n}", rules_changed_d: "Игра пойдёт по выбранным вами правилам.", rules_setup: "Настроить", rules_hide: "Скрыть", rules_reset: "Вернуть стандартные правила", ws_other: "Эта игра открыта в другом окне", st_your_turn: "ВАШ ХОД", st_opp_turn: "ХОД СОПЕРНИКА", st_waiting: "ЖДЁМ СОПЕРНИКА",
+      continue: "Продолжить", ny_soon: "Скоро {y} год!", ny_now: "С Новым {y} годом!", ny_wish: "Удачи и радости всем в DAVRA", ny_left: "{n} дней",
+      gr_board: "Настольные игры", gr_cards: "Карточные игры", bura_short: "Бура", g_now: "Играют: {n}", dl_title: "Ежедневный бонус", dl_streak: "Серия {n} дн.", dl_sub: "Заходите каждый день: чем длиннее серия, тем больше бонус", dl_back: "Бонус получен. Возвращайтесь завтра!", dl_day: "{n} день", dl_claim: "Забрать бонус +{n} 🪙", dl_quests: "Задания на сегодня", q_play: "Сыграйте {n} игры", q_win: "Победите 1 раз", q_human: "Сыграйте 1 игру с человеком", q_game: "Сыграйте в {g}", dl_note: "Скоро монеты можно будет обменять на украшения в магазине. Монеты сохраняются, даже если серия прервётся.", rules_std: "Правила: стандартные", rules_std_d: "Самые популярные правила. Менять не обязательно.", rules_changed: "Правила: изменено {n}", rules_changed_d: "Игра пойдёт по выбранным вами правилам.", rules_setup: "Настроить", rules_hide: "Скрыть", rules_reset: "Вернуть стандартные правила", ws_other: "Эта игра открыта в другом окне", st_your_turn: "ВАШ ХОД", st_opp_turn: "ХОД СОПЕРНИКА", st_waiting: "ЖДЁМ СОПЕРНИКА",
       gs_durak: "2–4 игрока", gs_chess: "2 игрока", gs_shashka: "2 игрока", gs_bura: "2–4 игрока", gs_k108: "2–4 игрока",
       q_chess: "Шахматы · 10 мин", searching: "Ищем соперника…", search_note: "Игра начнётся, как только найдётся соперник",
       search_long: "Сейчас в этой игре никого нет. Можно сыграть с ботом — поиск остановится.",
@@ -423,7 +425,7 @@
 
   // ruscha son bilan so'z moslashuvi: 1 очко, 2 очка, 5 очков
   const RU_FORMS = [["карта", "карты", "карт"], ["очко", "очка", "очков"], ["ход", "хода", "ходов"], ["удар", "удара", "ударов"],
-    ["игра", "игры", "игр"], ["победа", "победы", "побед"], ["козырь", "козыря", "козырей"]];
+    ["игра", "игры", "игр"], ["победа", "победы", "побед"], ["козырь", "козыря", "козырей"], ["день", "дня", "дней"]];
   function ruNum(s) {
     return s.replace(/(\d+) ([а-яё]+)/g, (m, n, w) => {
       const f = RU_FORMS.find((x) => x[1] === w || x[2] === w);
@@ -1051,6 +1053,9 @@
       if (S.room || S.tab === "create" || S.tab === "cards" || S.tab === "search") { tg.BackButton.show(); } else { tg.BackButton.hide(); }
     }
     $("#app").classList.toggle("in-room", !!S.room);
+    document.documentElement.classList.toggle("ny-room", !!S.room);
+    document.documentElement.classList.toggle("ny-tab", !S.room && ["home", "rooms", "rating", "account"].includes(S.tab));
+    NY.apply();
     const viewKey = S.room ? "room:" + S.room.code : S.tab;
     if (viewKey !== S._viewKey) {
       // o'yinga kirish/chiqishda ekran xiralashib paydo bo'lmaydi: orqadagi qora fon bir lahza ko'rinib qolardi
@@ -1129,6 +1134,53 @@
 
   function userName(u) { return u ? [u.first_name, u.last_name].filter(Boolean).join(" ") : ""; }
 
+  // ---------------- Yangi yil bezagi: har yili 22-dekabrdan 10-yanvargacha (Toshkent vaqti), keyin o'zi yo'qoladi ----------------
+  const NY = (() => {
+    const cols = ["#ffd27a", "#e8574a", "#ffe9b8", "#58c08a", "#ffd27a"];
+    function info() {
+      const dev = DEV && new URLSearchParams(location.search).get("ny"); // sinov: ?ny=2027-01-05 yoki ?ny=off
+      const d = dev ? new Date(dev + "T00:00:00Z") : new Date(Date.now() + 5 * 3600e3);
+      const m = d.getUTCMonth(), day = d.getUTCDate(), y = d.getUTCFullYear();
+      if (m === 11 && day >= 22) return { year: y + 1, left: 32 - day };
+      if (m === 0 && day <= 10) return { year: y, left: 0 };
+      return null;
+    }
+    const flakes = (n) => Array.from({ length: n }, (_, i) => {
+      const r = Math.random, s = (2 + r() * 3.5).toFixed(1), t = (9 + r() * 9).toFixed(1);
+      return `<i class="${i % 3 ? "" : "g"}" style="left:${(r() * 100).toFixed(1)}%;width:${s}px;height:${s}px;opacity:${(.3 + r() * .55).toFixed(2)};animation-duration:${t}s;animation-delay:-${(r() * 18).toFixed(1)}s;--dx:${Math.round(r() * 60 - 30)}px"></i>`;
+    }).join("");
+    function garland() {
+      let wire = "M-5 4", out = "";
+      for (let k = 0; k < 4; k++) {
+        const x0 = k * 100 - 5;
+        wire += `Q${x0 + 50} 30 ${x0 + 100} 4`;
+        [.14, .32, .5, .68, .86].forEach((t, j) => {
+          const x = x0 + t * 100, y = (1 - t) * (1 - t) * 4 + 2 * t * (1 - t) * 30 + t * t * 4 + 4, c = cols[(k * 5 + j) % 5];
+          out += `<g class="b${(k + j) % 3}"><circle cx="${x}" cy="${y}" r="8" fill="${c}" opacity=".22"/><ellipse cx="${x}" cy="${y}" rx="2.6" ry="3.6" fill="${c}"/></g>`;
+        });
+      }
+      return `<svg class="ny-garl" viewBox="0 0 393 30" preserveAspectRatio="none"><path d="${wire}" fill="none" stroke="#6b5a38" stroke-width="1.1"/>${out}</svg>`;
+    }
+    function apply() {
+      const on = info(), root = document.documentElement;
+      root.classList.toggle("ny", !!on);
+      let el = $("#ny");
+      if (!on) { if (el) el.remove(); return; }
+      if (el) return;
+      el = document.createElement("div"); el.id = "ny"; el.setAttribute("aria-hidden", "true");
+      el.innerHTML = garland() + `<div class="ny-snow">${flakes(26)}</div><div class="ny-drift"></div>`;
+      document.body.prepend(el);
+      const sp = $("#splash"); // ochilish ekrani: chiroqlar va qor
+      if (sp && !sp.querySelector(".ny-snow")) sp.insertAdjacentHTML("afterbegin", garland() + `<div class="ny-snow">${flakes(22)}</div>`);
+    }
+    function banner() {
+      const d = info();
+      if (!d) return "";
+      return `<div class="ny-ban"><img src="/static/newyear/ball.svg?v=1" alt=""><div class="grow"><b>${T(d.left ? "ny_soon" : "ny_now", { y: d.year })}</b><span>${T("ny_wish")}</span></div>
+        ${d.left ? `<div class="ny-n"><b class="num">${d.left}</b><span>${T("ny_left", { n: d.left }).replace(/^\d+ /, "")}</span></div>` : ""}</div>`;
+    }
+    return { apply, banner };
+  })();
   const MARK = `<svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="mkg" gradientUnits="userSpaceOnUse" x1="30" y1="14" x2="108" y2="106"><stop offset="0" stop-color="#f6dc98"/><stop offset=".5" stop-color="#d6a84e"/><stop offset="1" stop-color="#9c7027"/></linearGradient></defs><path fill="#f3f4f6" d="M18 14h31L19 106h-1z"/><path fill="url(#mkg)" fill-rule="evenodd" d="M60 14a46 46 0 0 1 0 92H30z M65 40L52 80H62A20 20 0 0 0 65 40z"/></svg>`;
   // bosh sahifadagi rasm tanlangan o'yinga qarab almashadi
   const CARDS_ART = (a, b, suit, red) => `<g opacity=".92"><rect x="58" y="22" width="54" height="76" rx="7" fill="#e9e5dc" transform="rotate(14 85 60)"/><rect x="34" y="30" width="54" height="76" rx="7" fill="#fff" transform="rotate(-6 61 68)"/><g transform="rotate(-6 61 68)"><text x="43" y="55" font-family="Georgia,serif" font-size="19" font-weight="700" fill="${red ? "#c8323a" : "#16181c"}">${a}</text><path transform="translate(60 66) scale(1.25)" fill="${red ? "#c8323a" : "#16181c"}" d="${suit}"/></g></g>`;
@@ -1168,6 +1220,7 @@
         <div class="qsel">${QUICK.map((x) => `<button data-q="${x.game}" class="${x.game === q ? "on" : ""}">${x.game === "chess" ? T("q_chess") : T("g_" + x.game)}</button>`).join("")}</div>
         <button class="btn" id="quick-play">${ICON.play}${T("play")}</button>
       </div>`: ""}
+      ${NY.banner()}
       <div id="daily">${dailyHtml()}</div>
       <div id="resume"></div>
       ${HOME_GROUPS.map(([title, list], gi) => `<div class="sec"><h3>${T(title)}</h3>${!gi && CODE_JOIN_ON ? `<button class="link" id="code-toggle">${T("join_by_code")}</button>` : ""}</div>
@@ -5959,6 +6012,7 @@
 
   async function boot() {
     applyTheme();
+    NY.apply();
     try { tg && tg.expand && tg.expand(); } catch (e) {}
     if (!initData()) {
       view.innerHTML = `<div class="card empty" style="margin-top:40px">📱 ${T("open_in_tg")}</div>`;

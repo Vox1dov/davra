@@ -1433,3 +1433,42 @@ html:has(#turn-timer:not([hidden])) #view:has(.felt.bura) .actions { bottom: cal
 #view:has(.dfelt) .dfelt .ddeck, #view:has(.dfelt) .dfelt .ddeck > :not(.ddeck-stack) { color: var(--tkk, #2a2118); }
 .bpicks.looks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 370px) { .looks { gap: 6px; } .looks .pc { --w: 35px; } .looks .dkmini { height: 54px; } .looks .dt { --s: 27px; } }
+
+/* ---------- Yangi yil bezagi (app.js: NY). Hammasi mazmun ORQASIDA turadi, bosishga xalaqit bermaydi ---------- */
+#ny { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+html.ny body { background: transparent; }
+html.ny { background: var(--bg); }
+html.ny:not(.ny-room) #ny { background: radial-gradient(110% 50% at 50% 0, #241a0c, rgba(36,26,12,0) 75%); }
+html.ny:has(.felt) body::after, html.ny:has(.dfelt) body::after, html.ny:has(.pool) body::after { z-index: -2; }
+.ny-garl { position: absolute; left: 0; top: max(env(safe-area-inset-top), var(--st, 0px)); width: 100%; height: 15px; }
+.ny-tab .ny-garl, #splash .ny-garl { height: 30px; }
+.ny-garl g { animation: nyBulb 2.4s ease-in-out infinite; }
+.ny-garl .b1 { animation-delay: -.8s; } .ny-garl .b2 { animation-delay: -1.6s; }
+@keyframes nyBulb { 50% { opacity: .38; } }
+.ny-snow { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.ny-snow i { position: absolute; top: -8px; border-radius: 50%; background: #fff; animation: nyFall linear infinite; will-change: transform; }
+.ny-snow i.g { background: #f4d693; }
+@keyframes nyFall { to { transform: translate3d(var(--dx), calc(100vh + 16px), 0); } }
+.ny-drift { display: none; position: absolute; left: 0; right: 0; bottom: 0; height: 34px; background: url("/static/newyear/drift.svg?v=1") center bottom / 100% 100% no-repeat; }
+/* o'yin ichida: kamroq qor, faqat ikki chetda; pastda qor uyumi */
+.ny-room .ny-drift { display: block; }
+.ny-room .ny-snow i:nth-child(n+13) { display: none; }
+.ny-room #ny .ny-snow { -webkit-mask-image: linear-gradient(90deg, #000 0 9%, transparent 16% 84%, #000 91%); mask-image: linear-gradient(90deg, #000 0 9%, transparent 16% 84%, #000 91%); }
+/* bosh sahifa */
+.ny.ny-tab #view { padding-top: calc(31px + var(--st, 0px)); }
+.ny .home-top .brandmark { position: relative; }
+.ny .home-top .brandmark::after { content: ""; position: absolute; left: 3px; top: -11px; width: 25px; height: 20px; transform: rotate(12deg); background: url("/static/newyear/hat.svg?v=1") center / contain no-repeat; }
+.ny-ban { display: flex; align-items: center; gap: 12px; margin: 6px 0 0; padding: 6px 14px; border-radius: 16px; background: linear-gradient(120deg, #33240f, #17120a); border: 1px solid rgba(214,168,78,.5); }
+.ny-ban img { width: 30px; height: 34px; flex: none; }
+.ny-ban .grow { min-width: 0; } .ny-ban .grow b { display: block; color: #f3e3b8; font-size: 15.5px; font-weight: 800; } .ny-ban .grow span { font-size: 12px; color: rgba(255,255,255,.72); }
+.ny-n { flex: none; text-align: center; } .ny-n b { display: block; font-size: 21px; line-height: 1; font-weight: 800; color: #f3e3b8; } .ny-n span { font-size: 10.5px; color: rgba(255,255,255,.65); }
+.ny .games .game { overflow: visible; border-color: rgba(214,168,78,.22); }
+.ny .games .game::before { content: ""; position: absolute; left: -1px; right: -1px; top: -5px; height: 19px; background: url("/static/newyear/cap1.svg?v=1") center / 100% 100% no-repeat; pointer-events: none; }
+.ny .games .game:nth-child(even)::before { background-image: url("/static/newyear/cap2.svg?v=1"); }
+.ny .games.gr_cards .game::before { background-image: url("/static/newyear/cap3.svg?v=1"); }
+.ny .games.gr_cards .game:nth-child(2)::before { transform: scaleX(-1); }
+.ny .games .game .pl { top: 18px; }
+.ny #splash .logo { position: relative; }
+.ny #splash > div:not(.ny-snow) { position: relative; }
+.ny #splash > div:not(.ny-snow)::before { content: ""; position: absolute; left: 50%; top: -34px; margin-left: -46px; width: 84px; height: 68px; transform: rotate(10deg); background: url("/static/newyear/hat.svg?v=1") center / contain no-repeat; z-index: 1; animation: fadeUp .45s ease .55s both; }
+@media (prefers-reduced-motion: reduce) { .ny-snow i, .ny-garl g { animation-play-state: paused; } }

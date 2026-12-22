@@ -93,3 +93,8 @@ Loyiha tuzilishi va auditor (ChatGPT) qoidalari: `AGENTS.md`. Bu fayl — asosiy
 
 - Tanlangan til serverda (`users.lang`) - bot va ilova uchun bitta. Telefondagi nusxa faqat tez ochilish uchun; farq qilsa, server ustun (`syncLang`).
 - Serverda yangi xato matni qo'shilsa, `app.js` dagi `ERR_RU` ga ruschasi ham yoziladi (`tests/test_i18n.py` tekshiradi).
+
+## Yangi yil bezagi
+
+- Foydalanuvchi qarori: qorli va oltin bayram aralash, hamma joyda (o'yinda ham), 22-dekabrdan 10-yanvargacha (Toshkent vaqti). `app.js` dagi `NY`, rasmlari `webapp/newyear/`.
+- Bezak mazmun orqasida (`z-index: -1`): karta, tosh va yozuvlarni to'smasin. Sinash: `?dev=...&ny=2027-01-05` yoki `&ny=off`.
