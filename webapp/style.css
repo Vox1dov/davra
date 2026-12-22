@@ -384,9 +384,8 @@ input[type=range].vol::-webkit-slider-thumb { -webkit-appearance: none; width: 2
 .pc b { position: absolute; top: 6%; left: 11%; font-size: calc(var(--w) * .32); line-height: 1; font-weight: 700; letter-spacing: -.02em; }
 .pc i { position: absolute; top: 31%; left: 11%; font-size: calc(var(--w) * .21); font-style: normal; line-height: 1; opacity: .85; }
 .pc em { position: absolute; left: 0; right: 0; bottom: 9%; text-align: center; font-size: calc(var(--w) * .5); font-style: normal; line-height: 1; }
-.pc.back { background: linear-gradient(135deg, #4a6a8c, #35506e); box-shadow: 0 2px 7px rgba(0,0,0,.3); }
-.pc.back::before { content: ""; position: absolute; inset: 9%; border-radius: calc(var(--w) * .1); border: 1.5px solid rgba(255,255,255,.35);
-  background: repeating-linear-gradient(45deg, rgba(255,255,255,.1) 0 3px, transparent 3px 7px); }
+.pc.back { background: url("/static/cards/back.jpg?v=1") center / 100% 100% no-repeat #14214a; box-shadow: 0 2px 7px rgba(0,0,0,.35); }
+.pc.back::before { content: none; }
 .pc.xs { --w: 24px; } .pc.xs i { display: none; } .pc.xs b { font-size: 11px; } .pc.xs em { font-size: 11px; right: 2px; bottom: 1px; }
 .pc.sm { --w: 42px; }
 .pc.sel { transform: translateY(-18px) scale(1.04); box-shadow: 0 0 0 2px #e9b04c, 0 10px 18px rgba(0,0,0,.35); }
@@ -1134,12 +1133,9 @@ html:has(.felt), html:has(.dfelt) { --table-bg: #d9c8a4; }
 html:has(.felt) body, html:has(.dfelt) body { background: transparent; }
 html:has(.felt) body::after, html:has(.dfelt) body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background:
-    radial-gradient(ellipse at 50% 46%, rgba(255,246,214,.55) 0%, rgba(255,246,214,0) 58%),
-    radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 55%, rgba(70,45,15,.38) 100%),
-    repeating-linear-gradient(90deg, rgba(95,62,22,.34) 0 2px, rgba(255,250,230,.35) 2px 3px, transparent 3px 118px),
-    repeating-linear-gradient(90deg, rgba(130,90,40,.10) 0 1px, transparent 1px 6px),
-    repeating-linear-gradient(0deg, rgba(130,90,40,.06) 0 1px, transparent 1px 10px),
-    linear-gradient(180deg, #e8d5aa, #d6bd8a 55%, #c5a972); }
+    radial-gradient(ellipse at 50% 46%, rgba(255,246,214,.22) 0%, rgba(255,246,214,0) 60%),
+    radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 58%, rgba(50,30,8,.34) 100%),
+    url("/static/board/table_wood.jpg?v=1") center / cover no-repeat #cdb287; }
 #view:has(.felt), #view:has(.dfelt) { --text: #33281a; --muted: #7b6a50; --dim: #8d7d63; --card: #f4ecda; --card2: #ece1c9; --card3: #e2d5b8;
   --line: rgba(90,66,30,.2); --line2: rgba(90,66,30,.32); --shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 4px 10px rgba(80,55,20,.22); color: var(--text); }
 #view:has(.felt) .felt, #view:has(.dfelt) .dfelt { background: none; border: 0; box-shadow: none; }
@@ -1158,3 +1154,12 @@ html:has(.felt) body::after, html:has(.dfelt) body::after { content: ""; positio
 #view:has(.dfelt) .dchip .red-t, #view:has(.felt) .red-t { color: #b23a3e; }
 #view:has(.dfelt) .btn[disabled], #view:has(.felt) .btn[disabled] { opacity: .55; }
 #view:has(.felt) .hand.k .pc.dim { opacity: 1; filter: brightness(.82) saturate(.7); }
+/* yog'och ustidagi yozuvlar o'qilishi uchun qog'oz belgilar */
+#view:has(.felt) .room-top .grow, #view:has(.dfelt) .room-top .grow { background: rgba(244,236,218,.9); border-radius: 12px; padding: 4px 12px; align-self: center; box-shadow: var(--shadow); }
+#view:has(.felt) .felt .muted, #view:has(.dfelt) .dfelt .muted, #view:has(.dfelt) .dstat { color: #3d2f1a; }
+#view:has(.felt) .deck-box .small, #view:has(.felt) .k-info > .small, #view:has(.felt) .k-info .dir { background: rgba(244,236,218,.88); border-radius: 8px; padding: 2px 8px; display: inline-block; }
+#view:has(.felt) .row.small.muted > span, #view:has(.dfelt) .dmy > span { background: rgba(244,236,218,.88); border-radius: 8px; padding: 3px 10px; color: #3d2f1a; }
+#view:has(.felt) #resign, #view:has(.dfelt) #resign { background: rgba(244,236,218,.92); }
+#view:has(.dfelt) .dchip { background: rgba(244,236,218,.9); }
+#view:has(.dfelt) .dme { background: rgba(244,236,218,.9); border-radius: 12px; padding: 6px 12px; box-shadow: var(--shadow); color: #3d2f1a; }
+#view:has(.felt) .table-area > .muted { background: rgba(244,236,218,.9); border-radius: 10px; padding: 6px 14px; width: auto !important; color: #3d2f1a; margin: 0 auto; }
