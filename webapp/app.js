@@ -151,7 +151,7 @@
       act_lead: "Yurish", act_beat: "Urish", act_down: "Pastlash", act_special: "Navbatsiz yurish", act_skip: "O'tkazish", b_need: "{n} ta karta tanlang", b_cant: "Bu kartalar ura olmaydi", st_offer4: "Sizda {n} ta kozer! Navbatsiz yurasizmi?", st_offer4me: "Sizda {n} ta kozer! Birdan yurasizmi?", act_all: "{n} ta kozer yurish",
       st_lead: "Sizning navbatingiz", st_respond: "{n} ta karta tanlang: urasiz yoki pastlaysiz",
       st_offer: "Sizda maxsus qo'l bor! Navbatsiz yurasizmi?", st_wait: "{name} o'ylayapti…",
-      round_res: "{n}-raund natijasi", last_trick: "Oxirgi qo'l: {name} oldi", last_trick_me: "Oxirgi qo'l: siz oldingiz", choose_n: "{n} ta karta tanlang",
+      round_res: "{n}-raund natijasi", choose_n: "{n} ta karta tanlang",
       your_team_won: "Jamoangiz yutdi!", your_team_lost: "Jamoangiz yutqazdi", table_empty: "Stol bo'sh",
       soon_toast: "Bu o'yin tez kunda qo'shiladi", leave: "Xonadan chiqish", round_n: "{n}-raund",
       g_k108: "108", g_k108_d: "Kartalardan birinchi bo'lib quting va ochkoni 108 dan oshirmang. 6, 7, 8, Dama va Tuzning o'z kuchi bor.",
@@ -312,7 +312,7 @@
       act_lead: "Ходить", act_beat: "Бить", act_down: "Сбросить", act_special: "Ход вне очереди", act_skip: "Отказаться",
       st_lead: "Ваш ход", st_respond: "Выберите {n} карт: бейте или сбрасывайте",
       st_offer: "У вас особая рука! Ходить вне очереди?", b_need: "Выберите карт: {n}", b_cant: "Эти карты не бьют", st_offer4: "У вас {n} козыря! Пойдёте вне очереди?", st_offer4me: "У вас {n} козыря! Пойдёте всеми сразу?", act_all: "Все {n} козыря", st_wait: "{name} думает…",
-      round_res: "Итоги {n}-го раунда", last_trick: "Последняя взятка: {name}", last_trick_me: "Последняя взятка: ваша", choose_n: "Выберите {n} карт",
+      round_res: "Итоги {n}-го раунда", choose_n: "Выберите {n} карт",
       your_team_won: "Ваша команда победила!", your_team_lost: "Ваша команда проиграла", table_empty: "Стол пуст",
       soon_toast: "Эта игра скоро появится", leave: "Выйти из комнаты", round_n: "Раунд {n}",
       g_k108: "108", g_k108_d: "Избавьтесь от карт первым и не набирайте больше 108 очков. У 6, 7, 8, дамы и туза своя сила.",
@@ -1641,7 +1641,7 @@
   window.addEventListener("error", (e) => showErr("JS: " + e.message + " (" + String(e.filename || "").split("/").pop() + ":" + e.lineno + ")"));
   window.addEventListener("unhandledrejection", (e) => showErr("JS: " + (e.reason && e.reason.message || e.reason)));
   function openRoom(room) {
-    S.room = room; S.selected = []; S.roundModal = null;
+    S.room = room; S.selected = []; S.roundModal = null; S.buraQ = null; S.buraSyn = null;
     try { if (room.game === "chess") chPreload(S.cPcs); connectWs(room.code); render(); }
     catch (e) { showErr("openRoom: " + (e && e.message) + " | " + String((e && e.stack) || "").split("\n").slice(0, 2).join(" ; ")); throw e; }
   }
@@ -1649,7 +1649,7 @@
   function closeRoom() {
     shClearTimers(); if (shRun) { try { shRun.finish(); } catch (e) {} shRun = null; }
     if (S.ws) { S.wsCode = null; try { S.ws.close(); } catch (e) {} }
-    S.ws = null; S.room = null; S.selected = [];
+    S.ws = null; S.room = null; S.selected = []; S.buraQ = null; S.buraSyn = null;
     clearTimeout(S.reconnectTimer); S.wsFails = 0; netbar(false);
     clearInterval(S.clockTimer); S.clockTimer = null;
     S.cSel = null; S.cView = null; S.cPending = null; S.promo = null; S.cHideResult = false;
@@ -2315,7 +2315,158 @@
     return seats.length > 1 ? `${T("team", { n: side + 1 })}: ${esc(names)}` : esc(names);
   }
 
+  // Bura: qo'l tugaganda avval oxirgi karta stolga tushadi, so'ng hamma karta olgan o'yinchiga uchadi,
+  // shundan keyingina yangi holat chiziladi. Shu paytda kelgan yangilanishlar navbatda turadi.
   function onBuraUpdate(room) {
+    if (S.buraQ) { S.buraQ.push(room); return; }
+    if (!buraStage(room)) buraApply(room);
+  }
+
+  function buraStage(room) {
+    const prev = S.room, ps = prev && prev.state, st = room.state;
+    if (!ps || !st || !ps.trick || !st.trick || prev.code !== room.code || prev.status !== "playing") return false;
+    if (st.trick.no !== ps.trick.no + 1 || !st.trick.plays.length || document.hidden) return false;
+    const plays = st.trick.plays, last = plays[plays.length - 1], q = [room];
+    buraFrom();
+    S.buraQ = q; S.selected = [];
+    S.room = { ...prev, turn_deadline: null, your_turn: false };
+    S.buraSyn = { ...S.room, state: { ...ps, table: plays, turn: -1, special: null,
+      hand: last.seat === prev.seat ? ps.hand.filter((c) => !last.cards.includes(c)) : ps.hand,
+      hand_counts: ps.hand_counts.map((n, i) => (i === last.seat ? n - last.cards.length : n)) } };
+    const live = () => S.buraQ === q;
+    const done = () => {
+      if (!live()) return;
+      S.buraQ = null; S.buraSyn = null;
+      buraApply(q.shift());
+      buraBump(st.trick.winner);
+      while (q.length) { onBuraUpdate(q.shift()); if (S.buraQ) { S.buraQ.push(...q); break; } }
+    };
+    try {
+      render();
+      const land = 640 + (last.cards.length - 1) * 130;
+      setTimeout(() => { if (live()) buraWinner(st.trick.winner); }, land);
+      setTimeout(() => { if (!live()) return; let ms = 0; try { ms = buraSweep(st.trick.winner); } catch (e) {} setTimeout(done, ms); }, land + 620);
+    } catch (e) { done(); }
+    return true;
+  }
+
+  const buraStill = () => !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  // o'z kartamiz aynan qo'lda turgan joyidan uchsin
+  function buraFrom() {
+    const m = {};
+    view.querySelectorAll(".hand [data-card]").forEach((e) => { const b = e.getBoundingClientRect(); m[e.dataset.card] = { x: b.left + b.width / 2, y: b.top + b.height / 2 }; });
+    S.buraPos = m;
+  }
+  function buraSeatEl(seat) {
+    return S.room && seat === S.room.seat ? view.querySelector(".hand") : view.querySelector(`.opp[data-seat="${seat}"]`);
+  }
+  // qo'lni olgan o'yinchi: uning kartalari va paneli tilla rangda yorishadi
+  function buraWinner(seat) {
+    view.querySelectorAll(".bt-row .bt").forEach((c) => c.classList.add(+c.dataset.seat === seat ? "won" : "lost"));
+    const el = buraSeatEl(seat);
+    if (el) el.classList.add("takes");
+  }
+  function buraBump(seat) {
+    const el = buraSeatEl(seat);
+    if (!el || !el.animate || buraStill()) return;
+    if (S.room && seat !== S.room.seat) el.animate([{ scale: "1" }, { scale: "1.05", offset: .35 }, { scale: "1" }], { duration: 380, easing: "ease-out" });
+    haptic(S.room && seat === S.room.seat ? "medium" : "light");
+  }
+  // kartalar yig'iladi, yopiladi va olgan o'yinchiga uchadi; davomiyligini (ms) qaytaradi
+  function buraSweep(seat) {
+    const cs = [...view.querySelectorAll(".felt.bura .bt")], to = buraSeatEl(seat);
+    if (!cs.length || !to || !cs[0].animate || buraStill()) return 0;
+    const row = fxCenter(view.querySelector(".bt-row"), fxCenter(cs[0])), tp = fxCenter(to);
+    const mine = seat === S.room.seat, D = 860, step = Math.min(38, 200 / cs.length);
+    cs.forEach((c, i) => {
+      const b = fxCenter(c), gx = row.x - b.x + (i - cs.length / 2) * 2, gy = row.y - b.y - i * 1.5;
+      const ex = tp.x - b.x, ey = tp.y - b.y, side = i % 2 ? 1 : -1, end = (mine ? 40 : 26) / c.offsetWidth;
+      c.style.zIndex = 30 + i;
+      c.animate([
+        { transform: "translate(0,0) rotateY(0deg) scale(1)", offset: 0, easing: "cubic-bezier(.4,0,.6,1)" },
+        { transform: `translate(${gx * .6}px, ${gy * .6 - 10}px) rotateY(90deg) scale(1.06)`, offset: .2, easing: "cubic-bezier(.3,0,.4,1)" },
+        { transform: `translate(${gx}px, ${gy}px) rotate(${side * 3}deg) rotateY(0deg) scale(1)`, offset: .42, easing: "cubic-bezier(.5,0,.3,1)" },
+        { transform: `translate(${(gx + ex) / 2 + 26 * side}px, ${(gy + ey) / 2 - 12}px) rotate(${side * 14}deg) scale(${(1 + end) / 2 + .08})`, offset: .74, opacity: 1, easing: "cubic-bezier(.4,0,.8,.6)" },
+        { transform: `translate(${ex}px, ${ey}px) rotate(${side * 4}deg) scale(${end})`, opacity: .15 },
+      ], { duration: D, delay: i * step, fill: "both" });
+      setTimeout(() => c.classList.add("back"), i * step + D * .2);
+    });
+    sfxAt("ctake", 330);
+    return D + (cs.length - 1) * step;
+  }
+  // zarba: halqa, uchqunlar va stol silkinishi
+  function buraImpact(card) {
+    if (!card.isConnected) return;
+    const p = fxCenter(card), box = document.createElement("i");
+    box.className = "bt-hit"; box.style.left = p.x + "px"; box.style.top = p.y + "px";
+    box.innerHTML = "<b></b>";
+    for (let i = 0; i < 10; i++) {
+      const s = document.createElement("s"), a = (i / 10) * Math.PI * 2 + Math.random() * .4, d = 46 + Math.random() * 34;
+      box.appendChild(s);
+      s.animate([{ transform: "translate(0,0) scale(1)", opacity: 1 }, { transform: `translate(${Math.cos(a) * d}px, ${Math.sin(a) * d}px) scale(.2)`, opacity: 0 }], { duration: 420 + Math.random() * 160, easing: "cubic-bezier(.1,.7,.3,1)", fill: "both" });
+    }
+    document.body.appendChild(box); setTimeout(() => box.remove(), 640);
+    const t = view.querySelector(".felt.bura .table-area");
+    if (t) t.animate([{ translate: "0 0" }, { translate: "-3px 5px" }, { translate: "3px -2px" }, { translate: "-1px 1px" }, { translate: "0 0" }], { duration: 240 });
+    sfx("capture"); haptic("heavy");
+  }
+  // kind: lead — oddiy tashlash, beat — zarb bilan ustiga urish, down — yopiq pastlash
+  function buraThrow(el, from, kind, o) {
+    const b = fxCenter(el), dx = from.x - b.x, dy = from.y - b.y, delay = o.delay || 0;
+    const beat = kind === "beat", D = beat ? 640 : 520, flip = o.flip;
+    const f = (deg) => (flip ? ` rotateY(${deg}deg)` : "");
+    if (flip) { el.classList.add("back"); setTimeout(() => el.classList.remove("back"), delay + D * .4); }
+    el.animate(beat ? [
+      { transform: `translate(${dx}px, ${dy}px) rotate(-18deg) scale(.6)${f(0)}`, opacity: 0, offset: 0, easing: "cubic-bezier(.3,.6,.4,1)" },
+      { opacity: 1, offset: .1 },
+      { transform: `translate(${dx * .42}px, ${dy * .42 - 18}px) rotate(-6deg) scale(1.25)${f(90)}`, offset: .4, easing: "cubic-bezier(.2,.6,.4,1)" },
+      { transform: `translate(${dx * .05}px, ${dy * .05 - 34}px) rotate(7deg) scale(1.55)${f(0)}`, offset: .7, easing: "cubic-bezier(.7,0,1,.6)" },
+      { transform: `translate(0,0) rotate(0deg) scale(.93)${f(0)}`, offset: .86, easing: "ease-out" },
+      { transform: "none", opacity: 1 },
+    ] : [
+      { transform: `translate(${dx}px, ${dy}px) rotate(-14deg) scale(.6)${f(0)}`, opacity: 0, offset: 0, easing: "cubic-bezier(.3,.6,.4,1)" },
+      { opacity: 1, offset: .12 },
+      { transform: `translate(${dx * .38}px, ${dy * .38 - 12}px) rotate(-5deg) scale(1.12)${f(90)}`, offset: .4, easing: "cubic-bezier(.2,.7,.3,1)" },
+      { transform: `translate(0,-3px) rotate(2deg) scale(1.05)${f(0)}`, offset: .82 },
+      { transform: "none", opacity: 1 },
+    ], { duration: D, delay, fill: "backwards" });
+    if (beat) setTimeout(() => buraImpact(el), delay + D * .85);
+    else sfxAt(kind === "down" ? "card" : "cplace", delay + D * .7);
+  }
+
+  // har bir himoya kartasi o'zi urgan kartaning ustiga qo'yiladi
+  function buraPair(att, def, trump) {
+    const used = def.map(() => false), out = [];
+    const go = (i) => {
+      if (i === att.length) return true;
+      for (let j = 0; j < def.length; j++) {
+        if (used[j] || !beatsCard(att[i], def[j], trump)) continue;
+        used[j] = true; out[i] = def[j];
+        if (go(i + 1)) return true;
+        used[j] = false;
+      }
+      return false;
+    };
+    return go(0) ? out : def;
+  }
+  function buraTable(r, st) {
+    if (!st.table.length) return "";
+    const up = [], down = [];
+    st.table.forEach((pl, pi) => (pl.beat ? up : down).push({ ...pl, pi }));
+    const attr = (pl, i, kind, css, c) => `data-k="${pl.pi}:${i}" data-c="${c}" data-seat="${pl.seat}" data-kind="${kind}" style="${css}"`;
+    const layers = up, slots = up[0].cards.map((c) => [c]);
+    layers.slice(1).forEach((pl) => buraPair(slots.map((s) => s[s.length - 1]), pl.cards, st.trump).forEach((c, i) => slots[i].push(c)));
+    const n = slots.length, w = n <= 2 ? 62 : n === 3 ? 52 : n === 4 ? 40 : 32;
+    const L = Math.max(2, layers.length), dy = Math.min(w * .36, 50 / (L - 1)), dx = Math.min(8, 20 / (L - 1));
+    const row = `<div class="bt-row" style="--w:${w}px">${slots.map((s, si) => `<div class="bt-slot" style="width:${w + dx * (L - 1)}px;height:${w * 1.42 + dy * (L - 1)}px">${s.map((c, i) =>
+      cardHtml(c, "bt", attr(layers[i], si, i ? "beat" : "lead", `left:${dx * i}px;top:${dy * i}px;rotate:${i ? (i % 2 ? 5 : -3) : -2}deg;z-index:${i + 1}`, c))).join("")}</div>`).join("")}
+      ${st.teams.length > 2 ? (() => { const p = seatPlayer(r, layers[layers.length - 1].seat) || {}; return avatarHtml(p.name, p.photo_url, "bt-av", p.is_bot); })() : ""}</div>`;
+    const dn = down.length ? `<div class="bt-down">${down.map((pl) => `<div class="bt-dg">${pl.cards.map((c, i) => cardHtml(c, "bt", attr(pl, i, "down", `rotate:${(i - (pl.cards.length - 1) / 2) * 8}deg`, c))).join("")}</div>`).join("")}</div>` : "";
+    return row + dn;
+  }
+
+  function buraApply(room) {
+    buraFrom();
     const prev = S.room;
     const ps = prev && prev.state;
     const st = room.state;
@@ -2324,7 +2475,8 @@
       const hand = new Set(st.hand);
       S.selected = (S.selected || []).filter((c) => typeof c === "string" && hand.has(c));
       if (ps && (ps.move_count !== st.move_count)) {
-        sfx("card"); haptic("light");
+        if (buraStill()) sfx("card");
+        haptic("light");
       }
       if (ps && st.round > ps.round && st.last_round) S.roundModal = st.last_round;
       if (st.turn !== room.seat || st.phase !== (ps && ps.phase)) {
@@ -2458,14 +2610,23 @@
       if (fresh.length >= 2 && S.sound) for (let i = 0; i < Math.min(fresh.length, 6); i++) sfxAt("cdeal", i * 90);
       F.hand = names;
       if (game === "bura") {
-        const sigs = new Set();
-        view.querySelectorAll(".play[data-seat]").forEach((pl) => {
-          const seat = +pl.dataset.seat, cs = [...pl.querySelectorAll(".pc")];
-          const sig = seat + ":" + cs.map((c) => c.textContent).join(",");
-          sigs.add(sig);
-          if (F.table && !F.table.has(sig)) cs.forEach((c, i) => (seat === r.seat ? fxFly(c, seatP(seat), { delay: i * 110, rot: 10 }) : fxFlip(c, seatP(seat), { delay: i * 120 })));
+        const key = `${st.trick ? st.trick.no : 0}`, same = F.table && F.table.key === key;
+        const now = {}, cs = [...view.querySelectorAll(".felt.bura .bt")];
+        cs.forEach((c) => { now[c.dataset.k] = fxCenter(c); });
+        const nth = {};
+        cs.forEach((c) => {
+          const k = c.dataset.k, was = same && F.table.pos[k];
+          if (was) { // joyi siljigan kartalar silliq suriladi
+            const dx = was.x - now[k].x, dy = was.y - now[k].y;
+            if (Math.abs(dx) + Math.abs(dy) > 2) c.animate([{ translate: `${dx}px ${dy}px` }, { translate: "0 0" }], { duration: 260, easing: "ease-out" });
+            return;
+          }
+          if (!F.table) return;
+          const seat = +c.dataset.seat, kind = c.dataset.kind, i = (nth[seat + kind] = (nth[seat + kind] ?? -1) + 1);
+          const card = c.dataset.c, own = seat === r.seat;
+          buraThrow(c, (own && S.buraPos && S.buraPos[card]) || seatP(seat), kind, { delay: i * 130, flip: !own && !c.classList.contains("back") });
         });
-        F.table = sigs;
+        F.table = { key, pos: now };
       } else if (game === "k108") {
         const top = st.top, pc = view.querySelector(".pile .pc");
         if (F.pile != null && F.pile !== top && pc) {
@@ -2479,7 +2640,7 @@
   }
 
   function renderBura() {
-    const r = S.room;
+    const r = S.buraSyn && S.room && S.buraSyn.code === S.room.code ? S.buraSyn : S.room;
     const st = r.state;
     const online = new Set(r.online || []);
     const head = `<div class="room-top"><button class="icon-btn" id="back">‹</button>
@@ -2543,22 +2704,8 @@
         <div class="small muted">${T("took_n", { n: st.taken_counts[seat] })}${teamMode ? ` · ${T("team", { n: st.teams[seat] + 1 })}` : ""}</div></div>`;
     }).join("")}</div>`;
 
-    // stol
-    let tableHtml;
-    if (st.table.length) {
-      // yopiq tashlangan ("past") kartalar stol chetidagi alohida uyumga tushadi; raqibga orqa tomoni ko'rinadi
-      const fresh = S.buraMc !== st.move_count; S.buraMc = st.move_count;
-      const upPl = st.table.filter((pl) => pl.beat), downPl = st.table.filter((pl) => !pl.beat);
-      tableHtml = upPl.map((pl) => `<div class="play" data-seat="${pl.seat}"><div class="play-who small">${esc(seatName(r, pl.seat))}</div>
-        <div class="play-cards big">${pl.cards.map((c) => cardHtml(c, "")).join("")}</div></div>`).join("");
-      if (downPl.length) tableHtml += `<div class="down-pile ${fresh ? "slide" : ""}" style="--dx:${downPl[0].seat === me ? "-70px" : "70px"}">${downPl.map((pl) => `<div class="dp-grp"><div class="play-who small">${esc(seatName(r, pl.seat))} · ${T("act_down").toLowerCase()}</div><div class="dp-cards">${pl.cards.map((c, i) => cardHtml(c, "dp", `style="--rot:${(i - (pl.cards.length - 1) / 2) * 9}deg"`)).join("")}</div></div>`).join("")}</div>`;
-    } else if (st.last_trick) {
-      const lt = st.last_trick;
-      tableHtml = `<div class="muted small" style="text-align:center;width:100%">${lt.winner === me ? T("last_trick_me") : T("last_trick", { name: esc(seatName(r, lt.winner)) })}
-        <div class="play-cards dim" style="justify-content:center;margin-top:6px">${lt.plays.map((pl) => pl.cards.map((c) => cardHtml(c, "xs")).join("")).join('<span class="sep"></span>')}</div></div>`;
-    } else {
-      tableHtml = `<div class="muted small" style="text-align:center;width:100%">${T("table_empty")}</div>`;
-    }
+    // stol: urgan karta urilganning ustida turadi; kim olgani animatsiyada ko'rinadi, yozuv yo'q
+    const tableHtml = buraTable(r, st);
     const deck = `<div class="deck-box">
       ${st.deck_left ? `<div class="deck">${cardHtml(st.trump_card, "sm trump-card")}${cardHtml("XX", "sm deck-back")}</div>` : ""}
       <div class="small muted">${T("deck_s", { n: st.deck_left })}</div></div>`;
@@ -2578,7 +2725,7 @@
         status = askMe ? T("st_offer4me", { n: spN }) : st.phase === "offer" ? (allTr ? T("st_offer4", { n: spN }) : T("st_offer")) : st.phase === "lead" ? T("st_lead") : T("st_respond", { n: st.need });
         if (st.phase === "respond" && st.rules.must_beat && st.can_beat) status += " · " + T("must_capture").replace("!", "");
       } else {
-        status = T("st_wait", { name: esc(seatName(r, st.turn)) });
+        status = st.turn < 0 ? "&nbsp;" : T("st_wait", { name: esc(seatName(r, st.turn)) });
       }
     }
 
@@ -2610,7 +2757,7 @@
 
     view.innerHTML = head + score + opp +
       `<div class="felt bura">${deck}<div class="table-area">${tableHtml}</div>${trumpBox}</div>` +
-      `<div class="status-line">${status}</div>` +
+      `<div class="status-line ${st.turn < 0 && r.status === "playing" ? "quiet" : ""}">${status}</div>` +
       `<div class="row small muted" style="justify-content:flex-end;margin:2px 4px 6px"><span>${T("round_n", { n: st.round })}</span></div>` +
       hand + `<div class="actions">${actions}</div>` +
       (r.status === "playing" ? `<button class="btn danger" id="resign" style="margin-top:12px">${T("resign")}</button>` : "") +

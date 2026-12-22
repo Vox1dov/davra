@@ -173,6 +173,8 @@ class Game:
         self.history: list[dict] = []        # raundlar natijasi
         self.move_count = 0
         self.last_trick: dict | None = None
+        self.trick_no = 0                    # tugagan qo'llar soni (animatsiya uchun, raundlar bo'ylab o'sadi)
+        self.done_trick: dict | None = None  # oxirgi tugagan qo'l: raund almashsa ham saqlanadi
         self.last_round: dict | None = None
         self.leader = self.rng.randrange(self.n)
         self._start_round()
@@ -342,6 +344,8 @@ class Game:
             "plays": self.table,
             "points": sum(points(c) for c in cards),
         }
+        self.trick_no = getattr(self, "trick_no", 0) + 1
+        self.done_trick = {"winner": winner, "plays": self.table}
         self.table = []
         self.leader = winner
         self.turn = winner
@@ -456,6 +460,12 @@ class Game:
             "losers": self.losers,
             "move_count": self.move_count,
             "winner": self.winner,
+        }
+        done = getattr(self, "done_trick", None)
+        data["trick"] = {
+            "no": getattr(self, "trick_no", 0),
+            "winner": done["winner"] if done else None,
+            "plays": [p.to_json(seat, False) for p in done["plays"]] if done else [],
         }
         if self.last_trick:
             lt = self.last_trick

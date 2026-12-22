@@ -212,3 +212,21 @@ def test_standard_only_trumps_out_of_turn():
     other = next(s for s in "SHDC" if s != g2.trump)
     g2.hands[0] = [r + other for r in "6789"]
     assert len(g2.special_cards(0)) == 4
+
+
+def test_done_trick_survives_new_round_and_hides_down_cards():
+    """Animatsiya uchun oxirgi qo'l raund almashganda ham yuboriladi; yopiq kartalar raqibga ko'rinmaydi."""
+    g = make()
+    a = g.leader
+    b = 1 - a
+    g.deck = []
+    g.special_seat = None
+    g.hands[a], g.hands[b] = ["9S"], ["6S"]
+    rnd = g.round_no
+    g.action(a, "lead", ["9S"])
+    assert g.to_json(a)["trick"]["no"] == 0
+    g.action(b, "down", ["6S"])
+    assert g.round_no == rnd + 1 and g.last_trick is None
+    ta, tb = g.to_json(a)["trick"], g.to_json(b)["trick"]
+    assert ta["no"] == 1 and ta["winner"] == a
+    assert ta["plays"][1]["cards"] == ["XX"] and tb["plays"][1]["cards"] == ["6S"]

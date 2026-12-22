@@ -1314,3 +1314,27 @@ html:has(#turn-timer:not([hidden])) #view:has(.felt.bura) .actions { bottom: cal
 /* tanlovsiz holat: shaffof emas (stol taxtasi chiziqlari ko'rinmasin) */
 #view:has(.felt.bura) .kbtn.play.off { opacity: 1; background: #2b9258; color: #e8f3ea; box-shadow: none; }
 #view:has(.felt.bura) .kbtn.lift.off { background: #f0901a; box-shadow: none; }
+
+/* ---------- Bura: stol animatsiyasi ---------- */
+.felt.bura { overflow: visible; perspective: none; z-index: 3; }
+.felt.bura .table-area { transform: none; transform-style: flat; min-height: 118px; perspective: 900px; }
+.bt-row { position: relative; display: flex; gap: 4px; justify-content: center; }
+.bt-slot { position: relative; flex: none; }
+.bt-slot .pc.bt { position: absolute; }
+.pc.bt { transition: filter .25s; }
+.pc.bt.back > * { visibility: hidden; }
+.bt-down { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; opacity: .95; }
+.bt-dg { display: flex; padding-left: 16px; }
+.bt-dg .pc.bt { --w: 34px; margin-left: -16px; }
+.pc.bt.lost { filter: brightness(.72) saturate(.7); }
+.felt .pc.bt.won { box-shadow: 0 0 0 2.5px #f0b93f, 0 0 20px 5px rgba(255, 200, 80, .75), 0 8px 14px rgba(60,40,10,.4); }
+.bt-row .avatar.bt-av { position: absolute; right: -6px; bottom: -6px; width: 24px; height: 24px; font-size: 11px; z-index: 12; box-shadow: 0 0 0 2px #f4ecda, 0 2px 6px rgba(0,0,0,.4); }
+#view:has(.felt) .opp.takes { border-color: #f0b93f; box-shadow: 0 0 0 3px rgba(240,185,63,.6), 0 0 26px 6px rgba(255,200,80,.6); }
+.hand.takes .pc { box-shadow: 0 0 0 2px #f0b93f, 0 0 18px 3px rgba(255,200,80,.6); }
+.hand.takes { opacity: 1; }
+.bt-hit { position: fixed; width: 0; height: 0; z-index: 70; pointer-events: none; }
+.bt-hit b { position: absolute; left: -44px; top: -44px; width: 88px; height: 88px; border-radius: 50%; border: 4px solid rgba(255,226,150,.95); box-shadow: 0 0 18px rgba(255,190,60,.8); animation: btRing .42s cubic-bezier(.1,.7,.3,1) both; }
+.bt-hit s { position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; border-radius: 50%; background: #ffe09a; box-shadow: 0 0 8px #ffb52e; }
+@keyframes btRing { from { transform: scale(.35); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .bt-hit { display: none; } }
+.status-line.quiet { visibility: hidden; }
