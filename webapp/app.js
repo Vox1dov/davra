@@ -381,7 +381,7 @@
     rulesBy: {
       bura: { five_cards: false, must_beat: false, can_decline: true, only_trumps: false, moskva: false, moskva_all: false,
         konca: false, limit: 12, low: 30, over: "most", next: "taker" },
-      k108: { hand: 4, six: "2", seven: "2", eight: "self", king_spades: false, exact_win: false, last_seven: false,
+      k108: { hand: 4, six: "1", seven: "2", eight: "self", king_spades: false, exact_win: false, last_seven: false,
         six_return: true, till_one: false, only_high: false, eight_until: false, ten_reverse: false, nine_zero: false,
         zero_107: false, eliminate: false },
       chess: { time: "10+0", color: "random" },
