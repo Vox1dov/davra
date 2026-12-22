@@ -149,9 +149,9 @@
       players_n: "O'yinchilar: {n}/{c}", team: "Jamoa {n}", trump: "Kozer", deck: "Karta dastasi: {n}", deck_s: "Dasta: {n}",
       pen: "Jarima", pts: "Ochko", my_pts: "Olgan ochkoyingiz: {n}", cards_n: "{n} karta", took_n: "olgan: {n}",
       act_lead: "Yurish", act_beat: "Urish", act_down: "Pastlash", act_special: "Navbatsiz yurish", act_skip: "O'tkazish", b_need: "{n} ta karta tanlang", b_cant: "Bu kartalar ura olmaydi", st_offer4: "Sizda {n} ta kozer! Navbatsiz yurasizmi?", st_offer4me: "Sizda {n} ta kozer! Birdan yurasizmi?", act_all: "{n} ta kozer yurish",
-      st_lead: "Sizning navbatingiz: bir xil mastli kartalarni tanlang", st_respond: "{n} ta karta tanlang: urasiz yoki pastlaysiz",
+      st_lead: "Sizning navbatingiz", st_respond: "{n} ta karta tanlang: urasiz yoki pastlaysiz",
       st_offer: "Sizda maxsus qo'l bor! Navbatsiz yurasizmi?", st_wait: "{name} o'ylayapti…",
-      round_res: "{n}-raund natijasi", last_trick: "Oxirgi qo'l: {name} oldi ({p} ochko)", choose_n: "{n} ta karta tanlang",
+      round_res: "{n}-raund natijasi", last_trick: "Oxirgi qo'l: {name} oldi", last_trick_me: "Oxirgi qo'l: siz oldingiz", choose_n: "{n} ta karta tanlang",
       your_team_won: "Jamoangiz yutdi!", your_team_lost: "Jamoangiz yutqazdi", table_empty: "Stol bo'sh",
       soon_toast: "Bu o'yin tez kunda qo'shiladi", leave: "Xonadan chiqish", round_n: "{n}-raund",
       g_k108: "108", g_k108_d: "Kartalardan birinchi bo'lib quting va ochkoni 108 dan oshirmang. 6, 7, 8, Dama va Tuzning o'z kuchi bor.",
@@ -310,9 +310,9 @@
       players_n: "Игроки: {n}/{c}", team: "Команда {n}", trump: "Козырь", deck: "В колоде: {n}", deck_s: "Колода: {n}",
       pen: "Штраф", pts: "Очки", my_pts: "Ваши очки: {n}", cards_n: "{n} карт", took_n: "взял: {n}",
       act_lead: "Ходить", act_beat: "Бить", act_down: "Сбросить", act_special: "Ход вне очереди", act_skip: "Отказаться",
-      st_lead: "Ваш ход: выберите карты одной масти", st_respond: "Выберите {n} карт: бейте или сбрасывайте",
+      st_lead: "Ваш ход", st_respond: "Выберите {n} карт: бейте или сбрасывайте",
       st_offer: "У вас особая рука! Ходить вне очереди?", b_need: "Выберите карт: {n}", b_cant: "Эти карты не бьют", st_offer4: "У вас {n} козыря! Пойдёте вне очереди?", st_offer4me: "У вас {n} козыря! Пойдёте всеми сразу?", act_all: "Все {n} козыря", st_wait: "{name} думает…",
-      round_res: "Итоги {n}-го раунда", last_trick: "Последняя взятка: {name} ({p} очков)", choose_n: "Выберите {n} карт",
+      round_res: "Итоги {n}-го раунда", last_trick: "Последняя взятка: {name}", last_trick_me: "Последняя взятка: ваша", choose_n: "Выберите {n} карт",
       your_team_won: "Ваша команда победила!", your_team_lost: "Ваша команда проиграла", table_empty: "Стол пуст",
       soon_toast: "Эта игра скоро появится", leave: "Выйти из комнаты", round_n: "Раунд {n}",
       g_k108: "108", g_k108_d: "Избавьтесь от карт первым и не набирайте больше 108 очков. У 6, 7, 8, дамы и туза своя сила.",
@@ -2554,7 +2554,7 @@
       if (downPl.length) tableHtml += `<div class="down-pile ${fresh ? "slide" : ""}" style="--dx:${downPl[0].seat === me ? "-70px" : "70px"}">${downPl.map((pl) => `<div class="dp-grp"><div class="play-who small">${esc(seatName(r, pl.seat))} · ${T("act_down").toLowerCase()}</div><div class="dp-cards">${pl.cards.map((c, i) => cardHtml(c, "dp", `style="--rot:${(i - (pl.cards.length - 1) / 2) * 9}deg"`)).join("")}</div></div>`).join("")}</div>`;
     } else if (st.last_trick) {
       const lt = st.last_trick;
-      tableHtml = `<div class="muted small" style="text-align:center;width:100%">${T("last_trick", { name: esc(seatName(r, lt.winner)), p: lt.points })}
+      tableHtml = `<div class="muted small" style="text-align:center;width:100%">${lt.winner === me ? T("last_trick_me") : T("last_trick", { name: esc(seatName(r, lt.winner)) })}
         <div class="play-cards dim" style="justify-content:center;margin-top:6px">${lt.plays.map((pl) => pl.cards.map((c) => cardHtml(c, "xs")).join("")).join('<span class="sep"></span>')}</div></div>`;
     } else {
       tableHtml = `<div class="muted small" style="text-align:center;width:100%">${T("table_empty")}</div>`;
@@ -2611,7 +2611,7 @@
     view.innerHTML = head + score + opp +
       `<div class="felt bura">${deck}<div class="table-area">${tableHtml}</div>${trumpBox}</div>` +
       `<div class="status-line">${status}</div>` +
-      `<div class="row small muted" style="justify-content:space-between;margin:2px 4px 6px"><span>${T("my_pts", { n: st.my_points ?? 0 })}</span><span>${T("round_n", { n: st.round })}</span></div>` +
+      `<div class="row small muted" style="justify-content:flex-end;margin:2px 4px 6px"><span>${T("round_n", { n: st.round })}</span></div>` +
       hand + `<div class="actions">${actions}</div>` +
       (r.status === "playing" ? `<button class="btn danger" id="resign" style="margin-top:12px">${T("resign")}</button>` : "") +
       (S.roundModal && r.status === "playing" ? roundModal(r, S.roundModal) : "") +

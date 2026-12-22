@@ -1311,5 +1311,6 @@ html:has(#turn-timer:not([hidden])) #view:has(.felt.bura) .actions { bottom: cal
 /* Bura tugmalari 108 dagidek */
 #view:has(.felt.bura) .kact { gap: 8px; }
 #view:has(.felt.bura) .kbtn { height: 52px; padding: 0 8px; font-size: 16px; font-weight: 700; border-radius: 12px; box-shadow: 0 3px 8px rgba(0,0,0,.25); }
-#view:has(.felt.bura) .kbtn.off { box-shadow: none; }
-#view:has(.felt.bura) .kbtn.lift.off { opacity: .88; }
+/* tanlovsiz holat: shaffof emas (stol taxtasi chiziqlari ko'rinmasin) */
+#view:has(.felt.bura) .kbtn.play.off { opacity: 1; background: #2b9258; color: #e8f3ea; box-shadow: none; }
+#view:has(.felt.bura) .kbtn.lift.off { background: #f0901a; box-shadow: none; }
