@@ -891,7 +891,7 @@
   }
 
   function avatarHtml(name, photo, cls = "", isBot = false) {
-    if (isBot) return `<span class="avatar bot ${cls}">🤖</span>`;
+    if (isBot) return `<span class="avatar bot ${cls}"><img src="/static/brand/bot.jpg?v=1" alt="🤖"></span>`;
     if (photo) return `<span class="avatar ${cls}"><img src="${esc(photo)}" alt=""></span>`;
     const initials = String(name || "?").split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
     return `<span class="avatar ${cls}">${esc(initials || "?")}</span>`;
