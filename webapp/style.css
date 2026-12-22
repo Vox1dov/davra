@@ -1338,3 +1338,5 @@ html:has(#turn-timer:not([hidden])) #view:has(.felt.bura) .actions { bottom: cal
 @keyframes btRing { from { transform: scale(.35); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .bt-hit { display: none; } }
 .status-line.quiet { visibility: hidden; }
+/* karta kamayganda (1 yoki 0 ta) tugmalar joyidan siljimasin */
+#view:has(.felt.bura) .hand.k { box-sizing: border-box; padding-top: 46px; padding-bottom: 14px; min-height: 160px; }
