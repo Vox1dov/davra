@@ -4756,6 +4756,9 @@
     return v;
   }
 
+  // oyna qayta chizilganda animatsiya qaytadan ishlamasin (qimirlab ketmasin)
+  function kModalStill(key) { const seen = S._kModal === key; S._kModal = key; return seen ? " still" : ""; }
+
   function k108RoundModal(r, lr) {
     const n = lr.scores.length;
     const evs = lr.events || {};
@@ -4768,7 +4771,8 @@
         <span class="muted">+${lr.added[seat]}</span><b style="min-width:44px;text-align:right">${lr.scores[seat]}</b></div>
         ${hand.length ? `<div class="play-cards" style="margin-top:4px">${hand.map((c) => cardHtml(c, "xs")).join("")}</div>` : ""}</div>`;
     }).join("");
-    return `<div class="overlay"><div class="card"><div class="emoji">🃏</div><h2>${T("round_res", { n: lr.round })}</h2>
+    const still = kModalStill("r" + r.code + lr.round);
+    return `<div class="overlay${still}"><div class="card"><div class="emoji">🃏</div><h2>${T("round_res", { n: lr.round })}</h2>
       <div style="margin-top:10px">${rows}</div>
       <button class="btn" id="round-ok" style="margin-top:16px">OK</button></div></div>`;
   }
@@ -4783,7 +4787,8 @@
     const delta = mine && !r.vs_bot && mine.rating_delta ? T("rating_delta", { d: (mine.rating_delta > 0 ? "+" : "") + mine.rating_delta }) : "";
     const table = st.scores.map((sc, seat) => `<div class="res-row ${seat === r.seat ? "mine" : ""} ${(res.winners || []).includes(seat) ? "win" : ""}"><span class="grow" style="text-align:left">${(res.winners || []).includes(seat) ? "🏆 " : ""}${esc(seatName(r, seat))}</span>
       <b>${sc}</b></div>`).join("");
-    return `<div class="overlay"><div class="card res ${won ? "won" : "lost"}"><div class="emoji">${won ? "🏆" : "😔"}</div><h2>${won ? T("you_won") : T("you_lost")}</h2>
+    const still = kModalStill("f" + r.code);
+    return `<div class="overlay${still}"><div class="card res ${won ? "won" : "lost"}"><div class="emoji">${won ? "🏆" : "😔"}</div><h2>${won ? T("you_won") : T("you_lost")}</h2>
       <div class="muted">${sub}</div>${delta ? `<div style="font-weight:800;margin-top:6px">${delta}</div>` : ""}
       <div class="res-div"><i>✦</i></div>
       <div class="res-table">${table}</div>
