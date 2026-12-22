@@ -909,12 +909,12 @@
   // shashkada sokin pianino (xona tepasidagi ♪ tugmasi bilan o'chadi, boshida yoqiq)
   // Foydalanuvchi qarori: hozircha o'chiq. Qayta yoqish uchun GAME_MUSIC = true (musiqa, xonadagi ♪ va Profil sozlamasi birga qaytadi).
   const GAME_MUSIC = false;
-  // yangi yil kuyi: birinchi kuy foydalanuvchiga yoqmadi. Yangi mp3 kelsa: music/newyear.mp3 ga qo'yib, true qilinadi.
-  const NY_MUSIC = false;
+  // yangi yil kuyi: foydalanuvchi tanlagan "Kino uslubi" (pianino, violonchel); false qilinsa, kuy va ♪ yo'qoladi
+  const NY_MUSIC = true;
   const AMB_TRACKS = {
     shashka: { url: "/static/music/shashka.mp3?v=1", gain: 0.1, on: () => GAME_MUSIC && S.gMusic && S.room.status === "playing" }, // faqat o'yin ketayotganda
     // yangi yil kuyi: faqat bayram kunlari va faqat menyuda (xonaga kirilsa to'xtaydi).
-    newyear: { url: "/static/music/newyear.mp3?v=1", gain: 0.3, on: () => NY_MUSIC && S.nyMusic && !S.room && !!NY.info() },
+    newyear: { url: "/static/music/newyear.mp3?v=1", gain: 0.2, loop: [0.2, 48.2], on: () => NY_MUSIC && S.nyMusic && !S.room && !!NY.info() },
   };
   const Amb = (() => {
     const bufs = {}, loading = {};
@@ -943,6 +943,7 @@
       g = a.createGain(); g.gain.value = 0.0001; g.connect(musicBus);
       src = a.createBufferSource(); src.buffer = buf; src.loop = true;
       src.loopStart = 0.03; src.loopEnd = buf.duration - 0.03; // mp3 chetidagi bo'shliqni chetlab o'tish
+      if (t.loop) { [src.loopStart, src.loopEnd] = t.loop; } // aniq takt bo'yicha tayyorlangan halqa
       src.connect(g); src.start(); cur = k;
       g.gain.setTargetAtTime(t.gain, a.currentTime, 0.8);
     }
