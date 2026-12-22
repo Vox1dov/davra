@@ -47,3 +47,9 @@ Loyiha tuzilishi va auditor (ChatGPT) qoidalari: `AGENTS.md`. Bu fayl — asosiy
   durangda reyting o'zgarmaydi. Avtomatik durang: damkalar 15 tadan urishsiz, 3 damka vs 1 damka 15 yurish,
   holat 5 marta takrorlansa.
 - G'olibni hech qachon urilgan toshlar soni bilan aniqlama — faqat server natijasi.
+
+## Bura: foydalanuvchi tanlagan standart qoidalar
+
+- Urish majburiy emas (pastlasa bo'ladi). Navbatsiz faqat 4 ta kozer yuradi; Moskva va 4 konca o'chiq.
+- Ikki tomonli o'yinda jarima: 30 dan kam +4, 30-59 ball +2, karta olmagan +6. Chegara 12.
+- Keyingi raundni oxirgi olgan o'yinchi boshlaydi.

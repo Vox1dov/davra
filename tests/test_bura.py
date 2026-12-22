@@ -74,7 +74,7 @@ def test_down_keeps_leader_and_must_beat():
 
 
 def test_special_offer_and_decline():
-    g = make(can_decline=True)
+    g = make(can_decline=True, only_trumps=False)
     g.table = []
     other = 1 - g.leader
     g.hands[other] = ["6S", "7S", "8S", "9S"]
@@ -198,3 +198,17 @@ def test_k108_room_flow():
             assert room.result["winners"] == [2]
 
         asyncio.run(run())
+
+
+def test_standard_only_trumps_out_of_turn():
+    """Standart: navbatsiz faqat 4 ta kozer; boshqa mastdagi 4 ta karta yurmaydi."""
+    g = bura.Game("1v1", bura.clean_rules({}))
+    other = next(s for s in "SHDC" if s != g.trump)
+    g.hands[0] = [r + other for r in "6789"]
+    assert g.special_cards(0) is None
+    g.hands[0] = [r + g.trump for r in "6789"]
+    assert len(g.special_cards(0)) == 4
+    g2 = bura.Game("1v1", bura.clean_rules({"only_trumps": False}))
+    other = next(s for s in "SHDC" if s != g2.trump)
+    g2.hands[0] = [r + other for r in "6789"]
+    assert len(g2.special_cards(0)) == 4

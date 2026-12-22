@@ -16,7 +16,8 @@ Asosiy qoidalar:
   * Kimdir yutqazish chegarasiga (12) yetsa, o'yin tugaydi.
 
 Navbatsiz yurish (sozlamalarga qarab):
-  * "Pishgan qo'l": qo'lda 4 ta (5 kartali variantda 5 ta) bir xil mastli karta.
+  * "Pishgan qo'l": qo'lda 4 ta (5 kartali variantda 5 ta) kozer;
+    only_trumps o'chirilsa, istalgan bir xil mastli karta.
   * "Moskva": 3 ta tuz, biri kozer tuzi.
   * "4 konca": 4 karta, hammasi tuz yoki o'n.
 """
@@ -43,7 +44,7 @@ DEFAULT_RULES = {
     "five_cards": False,        # qo'lda 5 ta karta
     "must_beat": False,         # urish mumkin bo'lsa, pastlab bo'lmaydi
     "can_decline": True,        # pishgan qo'ldan voz kechish mumkin
-    "only_trumps": False,       # navbatsiz faqat 4 ta kozer bilan
+    "only_trumps": True,        # navbatsiz faqat 4 ta kozer bilan (standart)
     "moskva": False,            # Moskva navbatsiz yuradi
     "moskva_all": False,        # Moskvada qo'ldagi hamma karta tashlanadi (aks holda 3 ta tuz)
     "konca": False,             # 4 konca navbatsiz yuradi
