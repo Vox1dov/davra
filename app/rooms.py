@@ -317,6 +317,10 @@ class RoomManager:
             rules = mod.clean_rules(rules)
         elif game_type == "chess":
             rules = chess.clean_rules(rules)
+            if vs_bot:
+                rules["time"] = "none"  # bot bilan vaqtsiz
+            elif rules["time"] not in chess.TIMES:
+                rules["time"] = chess.DEFAULT_RULES["time"]
         else:
             rules = checkers.clean_rules(rules)
         if level not in LEVELS:

@@ -185,8 +185,7 @@
       k_st_cover: "Ochiq kartani yoping", k_out: "chiqdi", k_zero: "0 ga tushdi!", k_exact_ev: "Aynan 108!",
       k_suit_now: "Kerakli tur", k_pen_info: "Jarima: {n} ta karta", k_pts: "{n} ochko",
       c_color: "Siz qaysi rangda o'ynaysiz", c_w: "Oq", c_b: "Qora", c_random: "Tasodifiy",
-      c_time: "Vaqt nazorati", tc_none: "Vaqtsiz", "tc_1+0": "1 daq", "tc_3+2": "3 + 2", "tc_5+0": "5 daq", "tc_10+0": "10 daq", "tc_15+10": "15 + 10",
-      c_time_hint: "Har bir o'yinchiga shuncha daqiqa beriladi. \"3 + 2\" bo'lsa, 3 daqiqa va har yurishdan keyin +2 soniya qo'shiladi. Vaqti tugagan yutqazadi.",
+      tc_none: "Vaqtsiz", "tc_1+0": "1 daq", "tc_3+2": "3 + 2", "tc_5+0": "5 daq", "tc_10+0": "10 daq", "tc_15+10": "15 + 10", "tc_30+0": "30 daq", c_style: "Taxta va donalar",
       c_you_check: "Shoh! Shohingizni himoya qiling", c_opp_think: "{name} o'ylayapti…", c_clock_hint: "Soat ikkala tomon birinchi yurishidan keyin ishga tushadi",
       c_draw: "½ Durang", c_draw_q: "Raqibga durang taklif qilasizmi?", c_draw_sent: "Durang taklifi yuborildi. Raqib javobini kuting.",
       c_draw_got: "Raqib durang taklif qilmoqda", c_accept: "Qabul qilish", c_decline: "Rad etish", c_draw_declined: "Durang taklifi rad etildi",
@@ -355,8 +354,7 @@
       k_suit_now: "Текущая масть", k_pen_info: "Штраф: {n} карт", k_pts: "{n} очков",
       g_chess_d: "Классические шахматы: часы, бот трёх уровней, предложение ничьей и история ходов.",
       c_color: "Каким цветом играете", c_w: "Белые", c_b: "Чёрные", c_random: "Случайно",
-      c_time: "Контроль времени", tc_none: "Без часов", "tc_1+0": "1 мин", "tc_3+2": "3 + 2", "tc_5+0": "5 мин", "tc_10+0": "10 мин", "tc_15+10": "15 + 10",
-      c_time_hint: "Каждому игроку даётся столько минут. «3 + 2» — 3 минуты и +2 секунды после каждого хода. У кого время кончилось — проиграл.",
+      tc_none: "Без часов", "tc_1+0": "1 мин", "tc_3+2": "3 + 2", "tc_5+0": "5 мин", "tc_10+0": "10 мин", "tc_15+10": "15 + 10", "tc_30+0": "30 мин", c_style: "Доска и фигуры",
       c_you_check: "Шах! Защитите короля", c_opp_think: "{name} думает…", c_clock_hint: "Часы пойдут после первого хода обеих сторон",
       c_draw: "½ Ничья", c_draw_q: "Предложить сопернику ничью?", c_draw_sent: "Предложение ничьей отправлено. Ждём ответа.",
       c_draw_got: "Соперник предлагает ничью", c_accept: "Принять", c_decline: "Отклонить", c_draw_declined: "Предложение ничьей отклонено",
@@ -1288,7 +1286,7 @@
     const isPl = c.game === "pool";
     const isCard = isBura || isK || isD || isDm || isPl;
     const isSh = c.game === "shashka"; // shashka: ixcham ekran, tushuntirish matnlarisiz
-    const compact = isSh || isPl; // bilyard ham shashka kabi ixcham
+    const compact = isSh || isPl || c.game === "chess"; // bilyard va shaxmat ham shashka kabi ixcham
     const isFlex = FLEX.includes(c.game);
     // stol rasmi oldindan yuklanadi: o'yin ochilganda fon rangi sakramasin
     if (isFlex && !isDm && !S.woodImg) { S.woodImg = new Image(); S.woodImg.src = "/static/board/table_wood.jpg?v=1"; S.woodImg.decode && S.woodImg.decode().catch(() => {}); }
@@ -1373,13 +1371,17 @@
       </div>
       ${c.game === "chess" ? `
         <div class="field"><div class="label">${T("c_color")}</div>
-          <div class="seg c-colors" data-sel="color">${["w", "random", "b"].map((v) => `<button data-v="${v}" class="${rl.color === v ? "on" : ""}">
+          <div class="seg c-colors sh-times" data-sel="color">${["w", "random", "b"].map((v) => `<button data-v="${v}" class="${rl.color === v ? "on" : ""}">
             <span class="c-pick">${v === "random" ? `<img src="${chPc("w", "K")}" class="half-l"><img src="${chPc("b", "K")}" class="half-r">` : `<img src="${chPc(v, "K")}">`}</span>${T(v === "random" ? "c_random" : "c_" + v)}</button>`).join("")}</div></div>
-        <div class="field"><div class="label">${T("c_time")}</div>
-          <div class="seg" data-sel="time">${TCS.map((v) => `<button data-v="${v}" class="${rl.time === v ? "on" : ""}">${v === "none" ? "∞ " : "⏱ "}${T("tc_" + v)}</button>`).join("")}</div>
-          <div class="hint">${T("c_time_hint")}</div></div>
-        <div class="field"><div class="label">${T("s_board")}</div>${boardPicks()}</div>
-        <div class="field"><div class="label">${T("c_pieces")}</div>${chPcsPicks()}</div>` : ""}
+        <div class="who-slot">
+        <div class="field fr ${c.vs_bot ? "" : "off"}"><div class="label">${T("sh_time")}</div><div class="hint">${T("sh_notime")}</div></div>
+        <div class="field ${c.vs_bot ? "off" : ""}"><div class="label">${T("sh_time")}</div>
+          <div class="seg sh-times" data-sel="time">${TCS.map((v) => `<button data-v="${v}" class="${rl.time === v ? "on" : ""}">${T("tc_" + v)}</button>`).join("")}</div></div>
+        </div>
+        <div class="field"><div class="label">${T("c_style")}</div>
+          <button class="shs-pick" id="ch-style-c"><i class="bmini bm-${S.boardStyle}"><b class="l"></b><b class="d"></b><b class="d"></b><b class="l"></b></i>
+            ${cpMini(S.cPcs)}
+            <span class="grow">${T("b_" + S.boardStyle)} · ${T("cp_" + S.cPcs)}</span><span class="shs-ch">${T("change")}</span></button></div>` : ""}
       ${c.game === "shashka" ? `
         <div class="who-slot">
         <div class="field fr ${c.vs_bot ? "" : "off"}"><div class="label">${T("sh_time")}</div><div class="hint">${T("sh_notime")}</div></div>
@@ -1398,7 +1400,7 @@
       ${rulesBlock}
       <div style="height:22px"></div>
       <button class="btn" id="create-btn">${T(c.vs_bot ? "fx_begin" : "fx_invite")}</button>`;
-    if (c.game === "chess") { bindPicks(view); bindChessPcs(view); chPreload(S.cPcs); }
+    if (c.game === "chess") { chPreload(S.cPcs); $("#ch-style-c").onclick = () => openChStyle(() => renderCreate()); }
     if (c.game === "pool") {
       $("#pl-style-c").onclick = $("#pl-prev").onclick = () => openPlStyle(null, () => renderCreate());
       plPreview();
@@ -5256,7 +5258,7 @@
   }
 
   // ---------------- Shaxmat ----------------
-  const TCS = ["none", "1+0", "3+2", "5+0", "10+0", "15+10"];
+  const TCS = ["5+0", "10+0", "30+0"]; // do'st bilan; bot bilan vaqtsiz
   const SH_TIMES = ["5", "10", "30"]; // shashka do'st bilan: daqiqa (bot bilan vaqtsiz)
   const CFILES = "abcdefgh";
   const csq = (i) => CFILES[i % 8] + (8 - Math.floor(i / 8));
@@ -5272,8 +5274,26 @@
     for (const c of ["w", "b"]) for (const t of "KQRBNP") { const im = new Image(); im.src = chPcSrc(set, c, t); chPre[set].push(im); }
   }
   const pieceImg = (p) => chPc(isWhite(p) ? "w" : "b", p.toUpperCase());
+  const cpMini = (x) => `<i class="cpmini"><span><img src="${chPcSrc(x, "w", "N")}" alt=""></span><span><img src="${chPcSrc(x, "b", "N")}" alt=""></span></i>`;
+  // yaratish ekrani: taxta va donalarni tanlash oynasi
+  function openChStyle(onClose) {
+    const old = document.getElementById("sh-style-sheet"); if (old) old.remove();
+    shPreload();
+    const el = document.createElement("div");
+    el.className = "overlay shstyle"; el.id = "sh-style-sheet";
+    el.innerHTML = `<div class="card"><h2>${T("c_style")}</h2>
+      <div class="shs-t">${T("s_board")}</div>${boardPicks()}
+      <div class="shs-t">${T("c_pieces")}</div>${chPcsPicks()}
+      <button class="btn" id="shs-done" style="margin-top:18px">${T("ready")}</button></div>`;
+    document.body.appendChild(el);
+    bindPicks(el); bindChessPcs(el);
+    const close = () => { el.remove(); onClose && onClose(); };
+    el.querySelector("#shs-done").onclick = close;
+    el.onclick = (e) => { if (e.target === el) close(); };
+    haptic();
+  }
   function chPcsPicks() {
-    return `<div class="bpicks" id="set-cpcs">${CH_PCS.map((x) => `<button data-v="${x}" class="bpick ${S.cPcs === x ? "on" : ""}"><i class="cpmini"><span><img src="${chPcSrc(x, "w", "N")}" alt=""></span><span><img src="${chPcSrc(x, "b", "N")}" alt=""></span></i><span>${T("cp_" + x)}</span></button>`).join("")}</div>`;
+    return `<div class="bpicks" id="set-cpcs">${CH_PCS.map((x) => `<button data-v="${x}" class="bpick ${S.cPcs === x ? "on" : ""}">${cpMini(x)}<span>${T("cp_" + x)}</span></button>`).join("")}</div>`;
   }
   function bindChessPcs(root) {
     root.querySelectorAll("#set-cpcs button").forEach((b) => (b.onclick = () => {

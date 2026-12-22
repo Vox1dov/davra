@@ -36,6 +36,10 @@ Loyiha tuzilishi va auditor (ChatGPT) qoidalari: `AGENTS.md`. Bu fayl — asosiy
 - Rasm va ovozlarni o'zing sifatsiz yasama: foydalanuvchidan so'ra (rasm — ChatGPT, ovoz — Pixabay).
 - Xonani tark etish/yopish qoidalarini (BOT_AWAY, FRIEND_AWAY, LEAVE_LIMIT, REJOIN_KEEP) foydalanuvchi so'rovisiz o'zgartirma.
 
+## Shaxmat
+
+- Vaqt shashkadagidek: do'st bilan 5 / 10 / 30 daqiqa (standart 10), bot bilan vaqtsiz.
+
 ## Shashka: foydalanuvchi tanlagan qoidalar
 
 - Vaqt: do'st bilan 5 / 10 / 30 daqiqa (har o'yinchiga umumiy soat), standart 10. Bot bilan vaqtsiz.

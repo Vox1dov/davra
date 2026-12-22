@@ -25,7 +25,9 @@ TIME_CONTROLS = {
     "5+0": (300, 0),
     "10+0": (600, 0),
     "15+10": (900, 10),
+    "30+0": (1800, 0),
 }
+TIMES = ("5+0", "10+0", "30+0")  # do'st bilan tanlanadigani; bot bilan vaqtsiz
 DEFAULT_RULES = {"time": "10+0", "color": "random"}
 
 

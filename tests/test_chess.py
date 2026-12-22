@@ -138,7 +138,11 @@ def test_chess_room_flow():
             assert st["sans"][-1] == "Qh4#" and len(st["boards"]) == 5
 
             r2 = await m.create({"id": 1, "first_name": "U1"}, "chess", vs_bot=True, level="easy",
-                                rules={"color": "b", "time": "none"})
+                                rules={"color": "b", "time": "5+0"})
+            assert r2.game.clock is None and r2.rules["time"] == "none"  # bot bilan vaqtsiz
+            for t, want in (("30+0", "30+0"), ("none", "10+0"), ("1+0", "10+0")):
+                rt = await m.create({"id": 1, "first_name": "U1"}, "chess", rules={"time": t})
+                assert rt.rules["time"] == want
             assert r2.status == "playing" and r2.player(1).color == "b"
             for _ in range(50):  # bot oq bilan birinchi yuradi
                 await asyncio.sleep(0.1)
