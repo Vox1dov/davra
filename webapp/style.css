@@ -1206,3 +1206,6 @@ html:has(.felt) body::after, html:has(.dfelt) body::after { content: ""; positio
 #view:has(.felt.k108) .felt.k108 .pile .pc { --w: 80px; }
 #view:has(.felt.k108) .hand.k .pc { --w: 72px; }
 #view:has(.felt.k108) .hand.k { padding-top: 46px; }
+/* 108: karta dastasi va yopiq karta tekis va aniq (qiyshiq 3D yo'q) */
+.felt.k108 .deck-box, .felt.k108 .pile, .felt.k108 .table-area { transform: none; transform-style: flat; }
+.felt.k108 .deck .deck-back { transform: none; filter: none; opacity: 1; image-rendering: auto; }
