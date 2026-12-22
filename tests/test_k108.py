@@ -43,8 +43,34 @@ def test_seven_penalty_and_return():
     assert len(g.hands[2]) == 6 and g.turn == 0
 
 
+def test_six_chain_default_one_then_plus_one_each():
+    g = make()
+    assert g.rules["six"] == "1" and g.rules["six_return"] is True
+    setup(g, "9S", [["6S", "6D", "8D"], ["6H", "6C", "7D"]])
+    g.action(0, "play", "6S")
+    assert g.pending.count == 1 and g.turn == 1
+    g.action(1, "play", "6H")                  # qaytardi: 2 ta, menga qarshi
+    assert g.pending.count == 2 and g.turn == 0
+    g.action(0, "play", "6D")                  # yana qaytardim: 3 ta
+    assert g.pending.count == 3 and g.turn == 1
+    g.action(1, "play", "6C")                  # jami 4 ta 6 ishlatildi: 4 ta jarima
+    assert g.pending.count == 4 and g.turn == 0
+    n = len(g.hands[0])
+    g.action(0, "take")
+    assert len(g.hands[0]) == n + 4 and g.turn == 1
+
+
+def test_six_return_is_optional_take_instead():
+    g = make()
+    setup(g, "9S", [["6S", "8D"], ["6H", "7D"]])
+    g.action(0, "play", "6S")
+    assert g.playable(1) == ["6H"]
+    g.action(1, "take")
+    assert len(g.hands[1]) == 3 and g.turn == 0
+
+
 def test_six_modes():
-    g = make(six="1")
+    g = make(six="1", six_return=False)
     setup(g, "9S", [["6S", "8D"], ["6H", "7D"]])
     g.action(0, "play", "6S")
     assert g.pending.count == 1 and g.playable(1) == []  # 6 ga 6 o'chiq

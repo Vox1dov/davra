@@ -40,7 +40,7 @@ DEFAULT_RULES = {
     "king_spades": False,   # ♠ Qirol: keyingisi 4 ta oladi
     "exact_win": False,     # aynan 108 to'plagan yutadi (aks holda nolga tushadi)
     "last_seven": False,    # oxirgi 7 bilan chiqish raundni tugatadi (7 bilan qaytarib bo'lmaydi)
-    "six_return": False,    # 6 ga 6 bilan qaytarish
+    "six_return": True,     # 6 ga 6 bilan qaytarish (ixtiyoriy)
     "till_one": False,      # bitta o'yinchi qolguncha o'ynash
     "only_high": False,     # faqat 10, V, D, K, T sanaladi
     "eight_until": False,   # 8 ni yopguncha karta olinadi
