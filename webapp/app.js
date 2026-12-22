@@ -4781,11 +4781,12 @@
     if (res.resigned != null && String(res.resigned) === String(r.seat)) sub = ((r.result || {}).timeout ? T("t_timeout_you") : T("you_resigned"));
     const mine = (res.players || []).find((p) => p.user_id && S.me && p.user_id === S.me.id);
     const delta = mine && !r.vs_bot && mine.rating_delta ? T("rating_delta", { d: (mine.rating_delta > 0 ? "+" : "") + mine.rating_delta }) : "";
-    const table = st.scores.map((sc, seat) => `<div class="row small" style="padding:4px 0"><span class="grow" style="text-align:left">${(res.winners || []).includes(seat) ? "🏆 " : ""}${esc(seatName(r, seat))}</span>
+    const table = st.scores.map((sc, seat) => `<div class="res-row ${seat === r.seat ? "mine" : ""} ${(res.winners || []).includes(seat) ? "win" : ""}"><span class="grow" style="text-align:left">${(res.winners || []).includes(seat) ? "🏆 " : ""}${esc(seatName(r, seat))}</span>
       <b>${sc}</b></div>`).join("");
-    return `<div class="overlay"><div class="card"><div class="emoji">${won ? "🏆" : "😔"}</div><h2>${won ? T("you_won") : T("you_lost")}</h2>
+    return `<div class="overlay"><div class="card res ${won ? "won" : "lost"}"><div class="emoji">${won ? "🏆" : "😔"}</div><h2>${won ? T("you_won") : T("you_lost")}</h2>
       <div class="muted">${sub}</div>${delta ? `<div style="font-weight:800;margin-top:6px">${delta}</div>` : ""}
-      <div style="margin-top:12px">${table}</div>
+      <div class="res-div"><i>✦</i></div>
+      <div class="res-table">${table}</div>
       <div class="stack" style="margin-top:18px"><button class="btn" id="again">${T("again")}</button>
       <button class="btn secondary" id="to-home">${T("home")}</button></div></div></div>`;
   }
