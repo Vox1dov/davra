@@ -1220,3 +1220,10 @@ html:has(.felt) body::after, html:has(.dfelt) body::after { content: ""; positio
 .felt.k108 .k-info > .small:first-child { order: 2; }
 .felt.k108 .k-info .pen-badge { order: 3; margin-top: 6px; }
 .felt.k108 .k-info > .small:last-child { order: 4; }
+/* karta stoli: natija oynasi ham qog'oz rangda, yozuvlar o'qiladi */
+#view:has(.felt) .overlay .card, #view:has(.dfelt) .overlay .card { background: linear-gradient(180deg, #f7f0df, #eadfc6); color: #33281a; border: 1px solid rgba(90,66,30,.3); box-shadow: 0 18px 40px rgba(0,0,0,.45); }
+#view:has(.felt) .overlay h2, #view:has(.dfelt) .overlay h2 { color: #33281a; }
+#view:has(.felt) .overlay .muted, #view:has(.dfelt) .overlay .muted { color: #6b5a40; }
+#view:has(.felt) .overlay .btn.secondary, #view:has(.dfelt) .overlay .btn.secondary { background: #fffaf0; color: #33281a; border: 1px solid rgba(90,66,30,.35); }
+/* karta stoli: natija ekrani qop-qora emas, stol ko'rinib turadi */
+html:has(.felt) .overlay, html:has(.dfelt) .overlay { background: rgba(60,40,14,.38); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); }
