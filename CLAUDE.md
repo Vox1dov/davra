@@ -101,6 +101,6 @@ Loyiha tuzilishi va auditor (ChatGPT) qoidalari: `AGENTS.md`. Bu fayl — asosiy
 
 - Foydalanuvchi qarori: qorli va oltin bayram aralash, hamma joyda (o'yinda ham), 22-dekabrdan 10-yanvargacha (Toshkent vaqti). `app.js` dagi `NY`, rasmlari `webapp/newyear/`.
 - Foydalanuvchi qarori: juda qorong'u bo'lmasin. Bayramda fon rangli shu'lali, har o'yin katagining o'z rangi bor (`--g1/--g2/--gi`); karta stollari va bilyardning o'z foni saqlanadi.
-- O'yin ichida har o'yinning o'z qisqa uchquni bor (`NYFx`): shashka/shaxmat urishda, domino toshida, bilyard cho'ntagida, 108/Bura/Durak kartasida. Butun o'yin yutilganda mushak (`NYFx.win`, bayram kunlari; raund yutug'ida yo'q).
+- O'yin ichida har o'yinning o'z qisqa uchquni bor (`NYFx`): shashka/shaxmat urishda, domino toshida, bilyard cho'ntagida, 108/Bura/Durak kartasida. Butun o'yin yutilganda mushak (`NYFx.win`, bayram kunlari; raund yutug'ida yo'q), har o'yinning o'z belgisi bilan (`SIGN`: toj, yulduz, domino toshi, sharlar, 108, qor parchasi, yurak).
 - Bezak mazmun orqasida (`z-index: -1`): karta, tosh va yozuvlarni to'smasin. Sinash: `?dev=...&ny=2027-01-05` yoki `&ny=off`.
 - Yangi yil kuyi hozircha o'chiq (`NY_MUSIC = false`): sintez qilingan "Jingle Bells" foydalanuvchiga yoqmadi, bunaqasini qayta yasama. Yangi mp3 kelsa: `music/newyear.mp3`, faqat bayram kunlari menyuda, bosh sahifadagi ♪ bilan o'chadi.

@@ -1258,7 +1258,31 @@
       }, delay);
     }
     function xy(kind, x, y) { if (ok()) burst(x, y, KIND[kind]); }
-    // g'alaba mushagi: raketalar ko'tarilib, shar / halqa / yulduz / oltin tol shaklida ochiladi (~5 s, bitta canvas)
+    // g'alaba mushagi: raketalar ko'tarilib, shar / halqa / oltin tol va o'yinning o'z belgisi shaklida ochiladi (~5 s, bitta canvas)
+    // har o'yinning o'z belgisi (chiziqlar -1..1 oralig'ida) va ranglari
+    const circ = (x, y, q, n = 14) => Array.from({ length: n + 1 }, (_, i) => [x + Math.cos(i / n * Math.PI * 2) * q, y + Math.sin(i / n * Math.PI * 2) * q]);
+    const SIGN = {
+      shashka: { pal: [0, 5, 1], n: 84, lines: [[[-.9, .6], [-1, -.5], [-.45, .05], [0, -.8], [.45, .05], [1, -.5], [.9, .6], [-.9, .6]]] }, // toj
+      chess: { pal: [3, 4, 0], n: 80, lines: [Array.from({ length: 11 }, (_, i) => { const q = i % 2 ? .42 : 1, a = i / 10 * Math.PI * 2 - Math.PI / 2; return [Math.cos(a) * q, Math.sin(a) * q]; })] }, // yulduz
+      domino: { pal: [2, 0, 3], n: 104, lines: [[[-1, -.52], [1, -.52], [1, .52], [-1, .52], [-1, -.52]], [[0, -.52], [0, .52]], circ(-.5, 0, .1, 6), circ(.28, -.25, .1, 6), circ(.72, .25, .1, 6)] }, // tosh 1|2
+      pool: { pal: [0, 1, 3], n: 110, lines: [[0, -.72], [-.31, -.2], [.31, -.2], [-.62, .32], [0, .32], [.62, .32]].map(([x, y]) => circ(x, y, .27)) }, // terilgan sharlar
+      k108: { pal: [4, 0, 1], n: 96, lines: [[[-.95, -.3], [-.75, -.55], [-.75, .55]], circ(-.1, 0, 1, 18).map(([x, y]) => [-.12 + (x + .1) * .32, y * .55]), circ(.65, -.28, .26), circ(.65, .27, .3)] }, // 108
+      bura: { pal: [6, 3, 2], n: 96, lines: [0, 1, 2, 3, 4, 5].flatMap((i) => { const a = i / 6 * Math.PI * 2 - Math.PI / 2, P = (q, d) => [Math.cos(a + d) * q, Math.sin(a + d) * q]; return [[[0, 0], P(1, 0)], [P(.86, .34), P(.58, 0), P(.86, -.34)]]; }) }, // qor parchasi
+      durak: { pal: [1, 5, 0], n: 84, lines: [Array.from({ length: 41 }, (_, i) => { const t = i / 40 * Math.PI * 2; return [Math.sin(t) ** 3, -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) / 16 - .1]; })] }, // yurak
+    };
+    // chiziqlar bo'ylab n ta teng nuqta
+    function dots(lines, n) {
+      const seg = lines.flatMap((l) => l.slice(1).map((b, i) => [l[i], b, Math.hypot(b[0] - l[i][0], b[1] - l[i][1])]));
+      const all = seg.reduce((a, x) => a + x[2], 0), out = [];
+      let k = 0, at0 = 0;
+      for (let i = 0; i < n; i++) {
+        const d = (i + .5) / n * all;
+        while (k < seg.length - 1 && at0 + seg[k][2] < d) at0 += seg[k++][2];
+        const [a, b, len] = seg[k], u = Math.max(0, Math.min(1, (d - at0) / (len || 1)));
+        out.push([a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u]);
+      }
+      return out;
+    }
     let fw = null;
     function win() {
       if (fw || document.hidden || REDUCED.matches || !NY.info() || !S.room || S.room.status !== "finished") return;
@@ -1266,35 +1290,46 @@
       const dpr = Math.min(2, devicePixelRatio || 1), W = innerWidth, H = innerHeight;
       cv.className = "ny-fw"; cv.width = W * dpr; cv.height = H * dpr; c.scale(dpr, dpr); c.lineCap = "round";
       layer().appendChild(cv);
-      const R = Math.random, PAL = [["#ffd56b", "#fff3cf"], ["#ff5f6d", "#ffd56b"], ["#4fe3a1", "#eafff4"], ["#6fa8ff", "#ffffff"], ["#d08bff", "#ffc4ec"], ["#ff9d4d", "#fff1c9"]];
+      const R = Math.random, PAL = [["#ffd56b", "#fff3cf"], ["#ff5f6d", "#ffd56b"], ["#4fe3a1", "#eafff4"], ["#6fa8ff", "#ffffff"], ["#d08bff", "#ffc4ec"], ["#ff9d4d", "#fff1c9"], ["#a9ecff", "#ffffff"]];
+      const G = SIGN[S.room.game] || SIGN.chess, [p0, p1, p2] = G.pal;
       // [boshlanish (s), x, balandlik, shakl, rang]
-      const plan = [[0, .5, .2, "ball", 0], [.45, .2, .27, "ring", 1], [.75, .8, .24, "star", 3], [1.25, .34, .15, "ball", 2], [1.55, .68, .17, "ring", 4], [2.1, .16, .2, "star", 5], [2.35, .85, .19, "ball", 1], [2.85, .5, .16, "willow", 0], [3, .27, .27, "ball", 4], [3.1, .75, .27, "ball", 3]];
+      const plan = [[0, .5, .4, "sign", p0], [.35, .17, .2, "ball", p1], [.6, .84, .17, "ring", p2], [1.05, .2, .72, "ring", p2], [1.25, .82, .7, "ball", p1], [2.35, .5, .13, "willow", 0], [2.6, .18, .2, "ball", p1], [2.8, .82, .2, "ball", p2], [3.3, .34, .13, "ring", p2], [3.45, .68, .15, "ball", p0]];
+      // avval tungi osmon: belgi aniq ko'rinadi, 2.6 s dan keyin (yoki bosilganda) natija oynasi ochiladi
+      const sky = document.createElement("div"); sky.className = "ny-sky"; layer().insertBefore(sky, cv);
+      const reveal = () => { sky.classList.add("off"); };
+      sky.addEventListener("click", reveal);
       const rockets = [], ps = [], flashes = [];
       const size = Math.min(W, 520) / 393;
       function boom(x, y, shape, pal) {
         const [a, b] = PAL[pal], n = shape === "willow" ? 70 : shape === "ball" ? 58 : 44;
         flashes.push({ x, y, t: 0, col: a });
+        haptic("light");
+        if (shape === "sign") { // o'yin belgisi: tez ochilib, shaklida to'xtaydi va yaltiraydi
+          const v = 138 * size * 4.6;
+          dots(G.lines, G.n).forEach(([dx, dy], i) => ps.push({ x, y, vx: dx * v, vy: dy * v, t: 0, life: 1.75 + R() * .3, w: 4.2, col: i % 4 ? a : b, g: 0, dr: .01, tw: false }));
+          for (let i = 0; i < 26; i++) { const g = R() * 6.28, q = (190 + R() * 80) * size; ps.push({ x, y, vx: Math.cos(g) * q, vy: Math.sin(g) * q, t: 0, life: .7 + R() * .4, w: 1.4, col: b, g: 46, tw: true }); }
+          return;
+        }
         for (let i = 0; i < n; i++) {
           const g = (i / n) * Math.PI * 2;
           let v = 165, an = g + R() * .08;
           if (shape === "ball") v = 60 + 135 * Math.sqrt(R());
           else if (shape === "willow") v = 40 + 150 * Math.sqrt(R());
-          else if (shape === "star") v = 88 + 92 * Math.abs(((i / n * 5) % 1) * 2 - 1);
           else v = i % 3 ? 165 : 78;
           v *= size;
           ps.push({ x, y, vx: Math.cos(an - Math.PI / 2) * v, vy: Math.sin(an - Math.PI / 2) * v, t: 0, life: shape === "willow" ? 1.9 + R() * .5 : 1.05 + R() * .45, w: shape === "willow" ? 1.5 : 2.1, col: i % 4 ? a : b, g: shape === "willow" ? 62 : 46, tw: i % 3 === 0 });
         }
-        haptic("light");
       }
       let t0 = 0, prev = 0, pi = 0;
-      const stop = () => { if (!fw) return; cancelAnimationFrame(fw); fw = null; cv.remove(); };
+      const stop = () => { if (!fw) return; cancelAnimationFrame(fw); fw = null; cv.remove(); sky.remove(); };
       const step = (now) => {
         if (document.hidden || !S.room || S.room.code !== code || S.room.status !== "finished") return stop();
         if (!t0) t0 = prev = now;
         const T = (now - t0) / 1000, dt = Math.min(.04, (now - prev) / 1000); prev = now;
         while (pi < plan.length && plan[pi][0] <= T) { const [, x, y, sh, pal] = plan[pi++]; rockets.push({ x0: W * x + (R() - .5) * 40, x1: W * x, y1: H * y, t: 0, sh, pal }); }
+        if (T > 2.6) reveal();
         // eski izlar asta so'nadi
-        c.globalCompositeOperation = "destination-out"; c.fillStyle = `rgba(0,0,0,${1 - Math.pow(.0009, dt)})`; c.fillRect(0, 0, W, H);
+        c.globalAlpha = 1; c.globalCompositeOperation = "destination-out"; c.fillStyle = `rgba(0,0,0,${1 - Math.pow(.004, dt)})`; c.fillRect(0, 0, W, H);
         c.globalCompositeOperation = "lighter";
         for (let i = rockets.length - 1; i >= 0; i--) {
           const q = rockets[i], a0 = Math.min(1, q.t / .62), e0 = 1 - Math.pow(1 - a0, 2.2);
@@ -1310,14 +1345,20 @@
           gr.addColorStop(0, "#fff"); gr.addColorStop(.3, f.col); gr.addColorStop(1, "rgba(0,0,0,0)");
           c.globalAlpha = (1 - k) * .35; c.fillStyle = gr; c.fillRect(f.x - rad, f.y - rad, rad * 2, rad * 2);
         }
-        const drag = Math.pow(.2, dt);
+        const drag0 = Math.pow(.2, dt), dragS = Math.pow(.01, dt), hold = Math.min(1, (1 - Math.pow(.004, dt)) * 1.9);
         for (let i = ps.length - 1; i >= 0; i--) {
           const q = ps[i]; q.t += dt;
           if (q.t >= q.life) { ps[i] = ps[ps.length - 1]; ps.pop(); continue; }
-          const ox = q.x, oy = q.y, k = 1 - q.t / q.life;
+          const ox = q.x, oy = q.y, k = 1 - q.t / q.life, drag = q.dr ? dragS : drag0;
           q.vx *= drag; q.vy = q.vy * drag + q.g * dt; q.x += q.vx * dt; q.y += q.vy * dt;
           c.globalAlpha = Math.min(1, k * 1.6) * (q.tw && k < .55 ? (R() < .5 ? .15 : 1) : 1);
-          c.strokeStyle = q.col; c.lineWidth = q.w * (.5 + k * .7); c.beginPath(); c.moveTo(ox, oy); c.lineTo(q.x + .1, q.y); c.stroke();
+          c.strokeStyle = q.col; c.lineWidth = q.w * (.5 + k * .7);
+          if (q.dr) { // to'xtab turgan nuqtalar ustma-ust qo'shilib oqarmasin; atrofida shu rangdagi shu'la
+            c.globalAlpha *= Math.hypot(q.vx, q.vy) > 40 ? .5 : hold; c.lineWidth = q.w;
+            c.beginPath(); c.moveTo(ox, oy); c.lineTo(q.x + .1, q.y); c.stroke();
+            c.globalAlpha *= .2; c.lineWidth = q.w * 3.4;
+          }
+          c.beginPath(); c.moveTo(ox, oy); c.lineTo(q.x + .1, q.y); c.stroke();
         }
         if (pi >= plan.length && !rockets.length && !ps.length && !flashes.length) { cv.style.opacity = 0; if (T > 7) return stop(); }
         if (T > 9) return stop();

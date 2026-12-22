@@ -1519,3 +1519,6 @@ html.ny:has(.pool) #ny { background:
 .ny-fw { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .5s; }
 /* natija oynasi ochiq: orqadagi (xiralashgan) qor va chiroqlar to'xtab turadi, telefon mushakka ulguradi */
 html.ny:has(.overlay) #ny *, html.ny:has(.overlay) .ny-lights { animation-play-state: paused !important; }
+.ny-sky { position: absolute; inset: 0; pointer-events: auto; background: radial-gradient(120% 80% at 50% 100%, #1c2a57, #0a0d1f 60%, #05060f); animation: skyIn .3s ease-out; transition: opacity .55s; }
+.ny-sky.off { opacity: 0; pointer-events: none; }
+@keyframes skyIn { from { opacity: 0; } }
