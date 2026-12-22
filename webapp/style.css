@@ -1281,7 +1281,12 @@ body:has(.overlay) .fxclone { visibility: hidden !important; }
 #view:has(.felt.bura) .opp-name { margin-top: 0; font-size: 14px; max-width: 100%; }
 #view:has(.felt.bura) .opp-cards { margin: 0; }
 #view:has(.felt.bura) .felt.bura { margin: 6px 0; padding: 8px 6px; min-height: 170px; }
-.felt.bura .deck-box { width: 104px; }
+.felt.bura { gap: 8px; }
+.felt.bura .deck-box { width: 80px; }
+.felt.bura .k-info { flex: none; width: 66px; min-width: 0; display: flex; flex-direction: column; align-items: center; }
+.felt.bura .k-info .suit-big { height: 66px; margin: 0 0 4px; font-size: 62px; line-height: 66px; color: #1f1a14; }
+.felt.bura .k-info .suit-big.red-t { color: #b23a3e; }
+.felt.bura .k-info > .small { font-weight: 700; }
 .felt.bura .deck { margin-left: auto; margin-right: auto; }
 .felt.bura .deck-box .small { white-space: nowrap; font-size: 11.5px; padding: 2px 6px; margin-top: 3px; }
 #view:has(.felt.bura) .status-line { margin: 4px 0; padding: 7px 10px; font-size: 15px; min-height: 0; }

@@ -146,7 +146,7 @@
       r_low: "Necha balldan kam olsa +4 jarima", r_low_d: "Faqat ikki tomonli o'yinda (1 ga 1 va 2 ga 2). Shu chegaradan 59 ballgacha +2, karta olmagan tomonga +6. 3 tomonli o'yinda: 31 dan kam +2, karta olmagan +6",
       low_n: "{n} dan kam", r_over: "Bir nechta tomon chegaradan oshsa", over_most: "Jarimasi ko'progi yutqazadi", over_all: "Hammasi yutqazadi",
       r_next: "Keyingi raundni kim boshlaydi", nx_taker: "Oxirgi kartalarni olgan", nx_rotate: "Navbat bilan", nx_random: "Tasodifiy",
-      players_n: "O'yinchilar: {n}/{c}", team: "Jamoa {n}", trump: "Kozer", deck: "Karta dastasi: {n}",
+      players_n: "O'yinchilar: {n}/{c}", team: "Jamoa {n}", trump: "Kozer", deck: "Karta dastasi: {n}", deck_s: "Dasta: {n}",
       pen: "Jarima", pts: "Ochko", my_pts: "Olgan ochkoyingiz: {n}", cards_n: "{n} karta", took_n: "olgan: {n}",
       act_lead: "Yurish", act_beat: "Urish", act_down: "Pastlash", act_special: "Navbatsiz yurish", act_skip: "Voz kechish",
       st_lead: "Sizning navbatingiz: bir xil mastli kartalarni tanlang", st_respond: "{n} ta karta tanlang: urasiz yoki pastlaysiz",
@@ -307,7 +307,7 @@
       r_low: "Меньше скольких очков — +4 штрафа", r_low_d: "Только в игре двух сторон (1 на 1 и 2 на 2). От порога до 59 очков +2, не взявшим карт +6. В игре трёх сторон: меньше 31 +2, без взяток +6",
       low_n: "меньше {n}", r_over: "Если порог превысили несколько", over_most: "Проигрывает тот, у кого больше", over_all: "Проигрывают все",
       r_next: "Кто начинает следующий раунд", nx_taker: "Взявший последнюю взятку", nx_rotate: "По очереди", nx_random: "Случайно",
-      players_n: "Игроки: {n}/{c}", team: "Команда {n}", trump: "Козырь", deck: "В колоде: {n}",
+      players_n: "Игроки: {n}/{c}", team: "Команда {n}", trump: "Козырь", deck: "В колоде: {n}", deck_s: "Колода: {n}",
       pen: "Штраф", pts: "Очки", my_pts: "Ваши очки: {n}", cards_n: "{n} карт", took_n: "взял: {n}",
       act_lead: "Ходить", act_beat: "Бить", act_down: "Сбросить", act_special: "Ход вне очереди", act_skip: "Отказаться",
       st_lead: "Ваш ход: выберите карты одной масти", st_respond: "Выберите {n} карт: бейте или сбрасывайте",
@@ -2560,9 +2560,10 @@
       tableHtml = `<div class="muted small" style="text-align:center;width:100%">${T("table_empty")}</div>`;
     }
     const deck = `<div class="deck-box">
-      ${st.deck_left ? `<div class="deck">${cardHtml(st.trump_card, "sm trump-card")}${cardHtml("XX", "sm deck-back")}</div>` : `<div class="trump-only">${SUIT[st.trump]}</div>`}
-      <div class="small muted">${T("trump")}: <b class="${st.trump === "H" || st.trump === "D" ? "red-t" : ""}">${SUIT[st.trump]}</b></div>
-      <div class="small muted">${T("deck", { n: st.deck_left })}</div></div>`;
+      ${st.deck_left ? `<div class="deck">${cardHtml(st.trump_card, "sm trump-card")}${cardHtml("XX", "sm deck-back")}</div>` : ""}
+      <div class="small muted">${T("deck_s", { n: st.deck_left })}</div></div>`;
+    // kozer belgisi: 108 dagidek o'ng tomonda, katta
+    const trumpBox = `<div class="k-info"><div class="suit-big ${st.trump === "H" || st.trump === "D" ? "red-t" : ""}">${SUIT[st.trump]}</div><div class="small muted">${T("trump")}</div></div>`;
 
     // holat
     let status = "";
@@ -2597,7 +2598,7 @@
     }
 
     view.innerHTML = head + score + opp +
-      `<div class="felt bura">${deck}<div class="table-area">${tableHtml}</div></div>` +
+      `<div class="felt bura">${deck}<div class="table-area">${tableHtml}</div>${trumpBox}</div>` +
       `<div class="status-line">${status}</div>` +
       `<div class="row small muted" style="justify-content:space-between;margin:2px 4px 6px"><span>${T("my_pts", { n: st.my_points ?? 0 })}</span><span>${T("round_n", { n: st.round })}</span></div>` +
       hand + `<div class="actions">${actions}</div>` +
