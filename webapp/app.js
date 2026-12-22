@@ -914,7 +914,7 @@
   const AMB_TRACKS = {
     shashka: { url: "/static/music/shashka.mp3?v=1", gain: 0.1, on: () => GAME_MUSIC && S.gMusic && S.room.status === "playing" }, // faqat o'yin ketayotganda
     // yangi yil kuyi: faqat bayram kunlari va faqat menyuda (xonaga kirilsa to'xtaydi).
-    newyear: { url: "/static/music/newyear.mp3?v=1", gain: 0.2, loop: [0.2, 48.2], on: () => NY_MUSIC && S.nyMusic && !S.room && !!NY.info() },
+    newyear: { url: "/static/music/newyear.mp3?v=1", gain: 0.09, fade: 2.6, loop: [0.2, 48.2], on: () => NY_MUSIC && S.nyMusic && !S.room && !!NY.info() },
   };
   const Amb = (() => {
     const bufs = {}, loading = {};
@@ -945,7 +945,7 @@
       src.loopStart = 0.03; src.loopEnd = buf.duration - 0.03; // mp3 chetidagi bo'shliqni chetlab o'tish
       if (t.loop) { [src.loopStart, src.loopEnd] = t.loop; } // aniq takt bo'yicha tayyorlangan halqa
       src.connect(g); src.start(); cur = k;
-      g.gain.setTargetAtTime(t.gain, a.currentTime, 0.8);
+      g.gain.setTargetAtTime(t.gain, a.currentTime, t.fade || 0.8);
     }
     function stop() {
       if (!src) return;
