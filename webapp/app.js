@@ -1783,7 +1783,7 @@
     return `<div class="bpicks c6" id="set-board">${BOARDS.map((b) => `<button data-v="${b}" class="bpick ${S.boardStyle === b ? "on" : ""}"><i class="bmini bm-${b}"><b class="l"></b><b class="d"></b><b class="d"></b><b class="l"></b></i><span>${T("b_" + b)}</span></button>`).join("")}</div>`;
   }
   // tosh namunasi: rasm to'plamlarida <img> (darhol yuklanadi, bo'sh qolmaydi)
-  const PC_VER = { std: 2, p1: 4, p2: 3, wood: 2 }; // rasm yangilanganda versiya oshadi (eski kesh ishlatilmasin)
+  const PC_VER = { p1: 3, p2: 2 }; // rasm yangilanganda versiya oshadi (eski kesh ishlatilmasin)
   const pcUrl = (x, k) => `/static/checkers/${x}_${k}.webp?v=${PC_VER[x] || 1}`;
   function pcMini(x) {
     return `<i class="pmini img"><img class="w" src="${pcUrl(x, "w")}" alt=""><img class="b" src="${pcUrl(x, "b")}" alt=""></i>`;
@@ -1803,7 +1803,7 @@
   let shPre = false; const shPreImgs = []; // havolani saqlaymiz (iOS yuklashni bekor qilmasin)
   function shPreload() {
     if (shPre) return; shPre = true;
-    const L = ["board/green_l.jpg", "board/green_d.jpg", "board/blue_l.jpg", "board/blue_d.jpg", "board/wood_l.jpg", "board/wood_d.jpg", "board/marble_l.jpg", "board/marble_d.jpg", "board/rish_l.jpg", "board/rish_d.jpg"];
+    const L = ["board/green_l.jpg", "board/green_d.jpg", "board/blue_l.jpg", "board/blue_d.jpg", "board/wood_l.jpg", "board/wood_d.jpg", "board/marble_l.jpg", "board/marble_d.jpg", "board/rish_l.jpg", "board/rish_d.jpg", "checkers/stdm_b.webp", "checkers/stdm_kb.webp"];
     PCS.forEach((x) => ["w", "b", "kw", "kb"].forEach((k) => L.push(`checkers/${x}_${k}.webp`)));
     L.forEach((u) => { const m = u.match(/checkers\/(\w+?)_/); const im = new Image(); im.src = "/static/" + u + "?v=" + ((m && PC_VER[m[1]]) || 1); shPreImgs.push(im); });
   }

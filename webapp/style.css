@@ -872,14 +872,14 @@ html:has(.pool) body::after { content: ""; position: fixed; inset: 0; z-index: -
 /* tanlash va majburiy urish: katak ichida yoritish (doira kesilmasin), tosh biroz ko'tariladi */
 :root[class*="pcs-"] .board .piece.can { box-shadow: none; animation: pcan 1.4s ease-in-out infinite; }
 :root[class*="pcs-"] .board .piece.sel { box-shadow: none; transform: scale(1.07) translateY(-2px); filter: drop-shadow(0 7px 5px rgba(0,0,0,.55)); }
-:root.pcs-p1 .board .piece.w, .pmini.pcs-p1 .piece.w { --pc: url("/static/checkers/p1_w.webp?v=4"); }
-:root.pcs-p1 .board .piece.b, .pmini.pcs-p1 .piece.b { --pc: url("/static/checkers/p1_b.webp?v=4"); }
-:root.pcs-p1 .board .piece.w.king { --pc: url("/static/checkers/p1_kw.webp?v=4"); }
-:root.pcs-p1 .board .piece.b.king { --pc: url("/static/checkers/p1_kb.webp?v=4"); }
-:root.pcs-p2 .board .piece.w, .pmini.pcs-p2 .piece.w { --pc: url("/static/checkers/p2_w.webp?v=3"); }
-:root.pcs-p2 .board .piece.b, .pmini.pcs-p2 .piece.b { --pc: url("/static/checkers/p2_b.webp?v=3"); }
-:root.pcs-p2 .board .piece.w.king { --pc: url("/static/checkers/p2_kw.webp?v=3"); }
-:root.pcs-p2 .board .piece.b.king { --pc: url("/static/checkers/p2_kb.webp?v=3"); }
+:root.pcs-p1 .board .piece.w, .pmini.pcs-p1 .piece.w { --pc: url("/static/checkers/p1_w.webp?v=3"); }
+:root.pcs-p1 .board .piece.b, .pmini.pcs-p1 .piece.b { --pc: url("/static/checkers/p1_b.webp?v=3"); }
+:root.pcs-p1 .board .piece.w.king { --pc: url("/static/checkers/p1_kw.webp?v=3"); }
+:root.pcs-p1 .board .piece.b.king { --pc: url("/static/checkers/p1_kb.webp?v=3"); }
+:root.pcs-p2 .board .piece.w, .pmini.pcs-p2 .piece.w { --pc: url("/static/checkers/p2_w.webp?v=2"); }
+:root.pcs-p2 .board .piece.b, .pmini.pcs-p2 .piece.b { --pc: url("/static/checkers/p2_b.webp?v=2"); }
+:root.pcs-p2 .board .piece.w.king { --pc: url("/static/checkers/p2_kw.webp?v=2"); }
+:root.pcs-p2 .board .piece.b.king { --pc: url("/static/checkers/p2_kb.webp?v=2"); }
 :root.pcs-p3 .board .piece.w, .pmini.pcs-p3 .piece.w { --pc: url("/static/checkers/p3_w.webp?v=1"); }
 :root.pcs-p3 .board .piece.b, .pmini.pcs-p3 .piece.b { --pc: url("/static/checkers/p3_b.webp?v=1"); }
 :root.pcs-p3 .board .piece.w.king { --pc: url("/static/checkers/p3_kw.webp?v=1"); }
@@ -888,26 +888,30 @@ html:has(.pool) body::after { content: ""; position: fixed; inset: 0; z-index: -
 .pmini .piece { position: absolute; width: 26px !important; height: 26px !important; }
 .pmini .piece.w { left: 0; top: 0; } .pmini .piece.b { right: 0; bottom: 0; z-index: 2; }
 
-:root.pcs-std .board .piece.w { --pc: url("/static/checkers/std_w.webp?v=2"); }
-:root.pcs-std .board .piece.b { --pc: url("/static/checkers/std_b.webp?v=2"); }
-:root.pcs-std .board .piece.w.king { --pc: url("/static/checkers/std_kw.webp?v=2"); }
-:root.pcs-std .board .piece.b.king { --pc: url("/static/checkers/std_kb.webp?v=2"); }
-:root.pcs-std { --pcw: url("/static/checkers/std_w.webp?v=2"); --pcb: url("/static/checkers/std_b.webp?v=2"); }
+:root.pcs-std .board .piece.w { --pc: url("/static/checkers/std_w.webp?v=1"); }
+:root.pcs-std .board .piece.b { --pc: url("/static/checkers/std_b.webp?v=1"); }
+:root.pcs-std .board .piece.w.king { --pc: url("/static/checkers/std_kw.webp?v=1"); }
+:root.pcs-std .board .piece.b.king { --pc: url("/static/checkers/std_kb.webp?v=1"); }
+:root.pcs-std { --pcw: url("/static/checkers/std_w.webp?v=1"); --pcb: url("/static/checkers/std_b.webp?v=1"); }
 :root.pcs-std .board .piece.b { filter: drop-shadow(0 0 1.2px rgba(255,236,200,.6)) drop-shadow(0 3px 2px rgba(0,0,0,.5)); }
+/* Marmar doskada "Oddiy" qora tosh yo'qolib qolmasin: xuddi shu tosh, kumush hoshiyali */
+:root.board-marble.pcs-std { --pcb: url("/static/checkers/stdm_b.webp?v=1"); }
+:root.board-marble.pcs-std .board .piece.b { --pc: url("/static/checkers/stdm_b.webp?v=1"); }
+:root.board-marble.pcs-std .board .piece.b.king { --pc: url("/static/checkers/stdm_kb.webp?v=1"); }
 :root.pcs-uz .board .piece.w, .pmini.pcs-uz .piece.w { --pc: url("/static/checkers/uz_w.webp?v=1"); }
 :root.pcs-uz .board .piece.b, .pmini.pcs-uz .piece.b { --pc: url("/static/checkers/uz_b.webp?v=1"); }
 :root.pcs-uz .board .piece.w.king { --pc: url("/static/checkers/uz_kw.webp?v=1"); }
 :root.pcs-uz .board .piece.b.king { --pc: url("/static/checkers/uz_kb.webp?v=1"); }
 :root.pcs-uz { --pcw: url("/static/checkers/uz_w.webp?v=1"); --pcb: url("/static/checkers/uz_b.webp?v=1"); }
-:root.pcs-wood .board .piece.w, .pmini.pcs-wood .piece.w { --pc: url("/static/checkers/wood_w.webp?v=2"); }
-:root.pcs-wood .board .piece.b, .pmini.pcs-wood .piece.b { --pc: url("/static/checkers/wood_b.webp?v=2"); }
-:root.pcs-wood .board .piece.w.king { --pc: url("/static/checkers/wood_kw.webp?v=2"); }
-:root.pcs-wood .board .piece.b.king { --pc: url("/static/checkers/wood_kb.webp?v=2"); }
-:root.pcs-wood { --pcw: url("/static/checkers/wood_w.webp?v=2"); --pcb: url("/static/checkers/wood_b.webp?v=2"); }
+:root.pcs-wood .board .piece.w, .pmini.pcs-wood .piece.w { --pc: url("/static/checkers/wood_w.webp?v=1"); }
+:root.pcs-wood .board .piece.b, .pmini.pcs-wood .piece.b { --pc: url("/static/checkers/wood_b.webp?v=1"); }
+:root.pcs-wood .board .piece.w.king { --pc: url("/static/checkers/wood_kw.webp?v=1"); }
+:root.pcs-wood .board .piece.b.king { --pc: url("/static/checkers/wood_kb.webp?v=1"); }
+:root.pcs-wood { --pcw: url("/static/checkers/wood_w.webp?v=1"); --pcb: url("/static/checkers/wood_b.webp?v=1"); }
 :root.pcs-wood .board .piece.b { filter: drop-shadow(0 0 1.2px rgba(255,236,200,.75)) drop-shadow(0 3px 2px rgba(0,0,0,.5)); }
 /* tanlangan to'plam toshlari o'yinchi paneli va urilgan toshlarda ham */
-:root.pcs-p1 { --pcw: url("/static/checkers/p1_w.webp?v=4"); --pcb: url("/static/checkers/p1_b.webp?v=4"); }
-:root.pcs-p2 { --pcw: url("/static/checkers/p2_w.webp?v=3"); --pcb: url("/static/checkers/p2_b.webp?v=3"); }
+:root.pcs-p1 { --pcw: url("/static/checkers/p1_w.webp?v=3"); --pcb: url("/static/checkers/p1_b.webp?v=3"); }
+:root.pcs-p2 { --pcw: url("/static/checkers/p2_w.webp?v=2"); --pcb: url("/static/checkers/p2_b.webp?v=2"); }
 :root.pcs-p3 { --pcw: url("/static/checkers/p3_w.webp?v=1"); --pcb: url("/static/checkers/p3_b.webp?v=1"); }
 :root[class*="pcs-"] .chip.pc.w, :root[class*="pcs-"] .shcaps i.w { background: var(--pcw) center / contain no-repeat; border: 0; }
 :root[class*="pcs-"] .chip.pc.b, :root[class*="pcs-"] .shcaps i.b { background: var(--pcb) center / contain no-repeat; border: 0; }
