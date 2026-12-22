@@ -51,5 +51,7 @@ Loyiha tuzilishi va auditor (ChatGPT) qoidalari: `AGENTS.md`. Bu fayl — asosiy
 ## Bura: foydalanuvchi tanlagan standart qoidalar
 
 - Urish majburiy emas (pastlasa bo'ladi). Navbatsiz faqat 4 ta kozer yuradi; Moskva va 4 konca o'chiq.
+- 4 ta kozer chiqsa: yurish yoki o'tkazish o'yinchi ixtiyorida. O'tkazsa, navbat kimda bo'lsa, o'sha oddiy yuradi.
+- Karta tanlash va tugmalar 108 dagidek (ko'tariladi, yashil/to'q sariq tugma, xato tanlovda ogohlantirish).
 - Ikki tomonli o'yinda jarima: 30 dan kam +4, 30-59 ball +2, karta olmagan +6. Chegara 12.
 - Keyingi raundni oxirgi olgan o'yinchi boshlaydi.

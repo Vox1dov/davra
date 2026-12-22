@@ -148,7 +148,7 @@
       r_next: "Keyingi raundni kim boshlaydi", nx_taker: "Oxirgi kartalarni olgan", nx_rotate: "Navbat bilan", nx_random: "Tasodifiy",
       players_n: "O'yinchilar: {n}/{c}", team: "Jamoa {n}", trump: "Kozer", deck: "Karta dastasi: {n}", deck_s: "Dasta: {n}",
       pen: "Jarima", pts: "Ochko", my_pts: "Olgan ochkoyingiz: {n}", cards_n: "{n} karta", took_n: "olgan: {n}",
-      act_lead: "Yurish", act_beat: "Urish", act_down: "Pastlash", act_special: "Navbatsiz yurish", act_skip: "Voz kechish",
+      act_lead: "Yurish", act_beat: "Urish", act_down: "Pastlash", act_special: "Navbatsiz yurish", act_skip: "O'tkazish", b_need: "{n} ta karta tanlang", b_cant: "Bu kartalar ura olmaydi", st_offer4: "Sizda {n} ta kozer! Navbatsiz yurasizmi?", st_offer4me: "Sizda {n} ta kozer! Birdan yurasizmi?", act_all: "{n} ta kozer yurish",
       st_lead: "Sizning navbatingiz: bir xil mastli kartalarni tanlang", st_respond: "{n} ta karta tanlang: urasiz yoki pastlaysiz",
       st_offer: "Sizda maxsus qo'l bor! Navbatsiz yurasizmi?", st_wait: "{name} o'ylayapti…",
       round_res: "{n}-raund natijasi", last_trick: "Oxirgi qo'l: {name} oldi ({p} ochko)", choose_n: "{n} ta karta tanlang",
@@ -311,7 +311,7 @@
       pen: "Штраф", pts: "Очки", my_pts: "Ваши очки: {n}", cards_n: "{n} карт", took_n: "взял: {n}",
       act_lead: "Ходить", act_beat: "Бить", act_down: "Сбросить", act_special: "Ход вне очереди", act_skip: "Отказаться",
       st_lead: "Ваш ход: выберите карты одной масти", st_respond: "Выберите {n} карт: бейте или сбрасывайте",
-      st_offer: "У вас особая рука! Ходить вне очереди?", st_wait: "{name} думает…",
+      st_offer: "У вас особая рука! Ходить вне очереди?", b_need: "Выберите карт: {n}", b_cant: "Эти карты не бьют", st_offer4: "У вас {n} козыря! Пойдёте вне очереди?", st_offer4me: "У вас {n} козыря! Пойдёте всеми сразу?", act_all: "Все {n} козыря", st_wait: "{name} думает…",
       round_res: "Итоги {n}-го раунда", last_trick: "Последняя взятка: {name} ({p} очков)", choose_n: "Выберите {n} карт",
       your_team_won: "Ваша команда победила!", your_team_lost: "Ваша команда проиграла", table_empty: "Стол пуст",
       soon_toast: "Эта игра скоро появится", leave: "Выйти из комнаты", round_n: "Раунд {n}",
@@ -2565,11 +2565,17 @@
     // kozer belgisi: 108 dagidek o'ng tomonda, katta
     const trumpBox = `<div class="k-info"><div class="suit-big ${st.trump === "H" || st.trump === "D" ? "red-t" : ""}">${SUIT[st.trump]}</div><div class="small muted">${T("trump")}</div></div>`;
 
+    // qo'lda hammasi kozer: navbatsiz yurish yoki o'tkazish (o'z navbatida ham so'raladi, o'tkazsa — oddiy yurish)
+    const spN = (st.special || []).length;
+    const allTr = spN > 0 && st.special.every((c) => c[1] === st.trump);
+    const spKey = `${r.code}:${st.round}:${st.move_count}`;
+    const askMe = myTurn && st.phase === "lead" && allTr && S.buraPass !== spKey && !(S.selected || []).length;
+
     // holat
     let status = "";
     if (r.status === "playing") {
       if (myTurn) {
-        status = st.phase === "offer" ? T("st_offer") : st.phase === "lead" ? T("st_lead") : T("st_respond", { n: st.need });
+        status = askMe ? T("st_offer4me", { n: spN }) : st.phase === "offer" ? (allTr ? T("st_offer4", { n: spN }) : T("st_offer")) : st.phase === "lead" ? T("st_lead") : T("st_respond", { n: st.need });
         if (st.phase === "respond" && st.rules.must_beat && st.can_beat) status += " · " + T("must_capture").replace("!", "");
       } else {
         status = T("st_wait", { name: esc(seatName(r, st.turn)) });
@@ -2579,22 +2585,27 @@
     // qo'l
     const sel = S.selected || [];
     const special = new Set(st.special || []);
-    const hand = `<div class="hand ${myTurn ? "active" : ""}">${st.hand.map((c) =>
-      cardHtml(c, `${sel.includes(c) ? "sel" : ""} ${special.has(c) && myTurn ? "glow" : ""} ${myTurn && st.phase === "lead" && sel.length && !sel.includes(c) && c[1] !== sel[0][1] && !special.has(c) ? "dimc" : ""}`, `data-card="${c}"`)).join("")}</div>`;
+    // tanlash 108 dagidek: karta ko'tariladi, tugmalar doim bosiladi, xato tanlov ogohlantiriladi
+    const hand = `<div class="hand k ${myTurn ? "active" : ""}">${st.hand.map((c) =>
+      cardHtml(c, `${sel.includes(c) ? "sel" : ""} ${special.has(c) && myTurn ? "glow" : ""}`, `data-card="${c}"`)).join("")}</div>`;
 
     let actions = "";
     if (myTurn) {
       const can = buraCanAct(st, sel);
       if (st.phase === "offer") {
-        actions = `<button class="btn" data-act="special">${T("act_special")}</button>
-          ${st.rules.can_decline ? `<button class="btn secondary" data-act="skip">${T("act_skip")}</button>` : ""}`;
+        actions = `<button class="kbtn play" data-act="special">${T("act_special")}</button>
+          ${st.rules.can_decline ? `<button class="kbtn lift" data-act="skip">${T("act_skip")}</button>` : ""}`;
+      } else if (askMe) {
+        actions = `<button class="kbtn play" data-act="lead-all">${T("act_all", { n: spN })}</button>
+          <button class="kbtn lift" data-act="pass-all">${T("act_skip")}</button>`;
       } else if (st.phase === "lead") {
-        actions = `<button class="btn" data-act="lead" ${can.lead ? "" : "disabled"}>${T("act_lead")}${sel.length ? ` (${sel.length})` : ""}</button>
-          ${st.special ? `<button class="btn secondary" data-act="pick-special">✨ ${T("act_special")}</button>` : ""}`;
+        actions = `<button class="kbtn play ${can.lead ? "" : "off"}" data-act="lead">${T("act_lead")}${sel.length ? ` (${sel.length})` : ""}</button>
+          ${st.special && !allTr ? `<button class="kbtn lift" data-act="pick-special">${T("act_special")}</button>` : ""}`;
       } else if (st.phase === "respond") {
-        actions = `<button class="btn" data-act="beat" ${can.beat ? "" : "disabled"}>${T("act_beat")}</button>
-          <button class="btn secondary" data-act="down" ${can.down ? "" : "disabled"}>${T("act_down")}</button>`;
+        actions = `<button class="kbtn play ${can.beat ? "" : "off"}" data-act="beat">${T("act_beat")}</button>
+          <button class="kbtn lift ${can.down ? "" : "off"}" data-act="down">${T("act_down")}</button>`;
       }
+      actions = `<div class="kact">${actions}</div>`;
     }
 
     view.innerHTML = head + score + opp +
@@ -2632,6 +2643,14 @@
       const a = b.dataset.act;
       if (a === "pick-special") { S.selected = [...st.special]; renderBura(); return; }
       if (a === "special" || a === "skip") return sendCard(a, []);
+      if (a === "lead-all") return sendCard("lead", [...st.special]);
+      if (a === "pass-all") { S.buraPass = spKey; haptic("light"); renderBura(); return; }
+      const can = buraCanAct(st, sel);
+      if (!can[a]) {
+        toast(!sel.length ? T("k_pick_first") : st.phase === "respond" && sel.length !== st.need ? T("b_need", { n: st.need })
+          : a === "down" ? T("must_capture") : T("b_cant"));
+        haptic("rigid"); return;
+      }
       sendCard(a, [...sel]);
     }));
     const rs = $("#resign");
