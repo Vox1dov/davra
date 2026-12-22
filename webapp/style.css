@@ -1128,3 +1128,27 @@ html:has(.pool) body::after { content: ""; position: fixed; inset: 0; z-index: -
 .dtable { transform: rotateX(14deg); transform-origin: 50% 100%; transform-style: preserve-3d; perspective: 700px; }
 .dfelt .pc { box-shadow: 0 1px 0 rgba(255,255,255,.7) inset, 0 6px 12px rgba(60,40,10,.38); }
 .dhand { perspective: 700px; }
+
+/* ---------- karta o'yinlari: butun ekran stol (v2) ---------- */
+html:has(.felt), html:has(.dfelt) { --table-bg: #d9c8a4; }
+html:has(.felt) body, html:has(.dfelt) body { background: transparent; }
+html:has(.felt) body::after, html:has(.dfelt) body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: repeating-linear-gradient(90deg, rgba(110,80,35,.07) 0 2px, transparent 2px 96px), radial-gradient(ellipse at 50% 38%, #e9dcbb 0%, #d4c19a 55%, #b8a278 100%); }
+#view:has(.felt), #view:has(.dfelt) { --text: #33281a; --muted: #7b6a50; --dim: #8d7d63; --card: #f4ecda; --card2: #ece1c9; --card3: #e2d5b8;
+  --line: rgba(90,66,30,.2); --line2: rgba(90,66,30,.32); --shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 4px 10px rgba(80,55,20,.22); color: var(--text); }
+#view:has(.felt) .felt, #view:has(.dfelt) .dfelt { background: none; border: 0; box-shadow: none; }
+#view:has(.felt) .felt::before, #view:has(.dfelt) .dfelt::before { content: none; }
+#view:has(.felt) .sb, #view:has(.felt) .opp, #view:has(.dfelt) .dopp { background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); }
+#view:has(.felt) .opp.turn, #view:has(.dfelt) .dopp.turn { border-color: #c4902f; box-shadow: 0 0 0 3px rgba(196,144,47,.22), var(--shadow); }
+#view:has(.felt) .status-line, #view:has(.dfelt) .dstatus { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 9px 12px; box-shadow: var(--shadow); color: var(--text); }
+#view:has(.felt) .icon-btn, #view:has(.dfelt) .icon-btn { background: var(--card); color: var(--text); border-color: var(--line); }
+#view:has(.felt) .hand .pc { --w: 70px; }
+#view:has(.felt) .btn.danger { background: transparent; color: #a63a35; border-color: rgba(166,58,53,.45); }
+#view:has(.dfelt) .dhint { background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); color: var(--text); }
+#view:has(.dfelt) .dhint.mine { background: #f7e7bd; border-color: #c4902f; color: #4a3410; }
+#view:has(.dfelt) .dtag.att { background: rgba(196,144,47,.2); color: #7a5410; }
+#view:has(.dfelt) .dtag.def { background: rgba(60,100,190,.16); color: #2a4a9a; }
+#view:has(.dfelt) .dchip { background: rgba(255,255,255,.5); color: #3d2f1a; }
+#view:has(.dfelt) .dchip .red-t, #view:has(.felt) .red-t { color: #b23a3e; }
+#view:has(.dfelt) .btn[disabled], #view:has(.felt) .btn[disabled] { opacity: .55; }
+#view:has(.felt) .hand.k .pc.dim { opacity: 1; filter: brightness(.82) saturate(.7); }
