@@ -1438,7 +1438,6 @@ html:has(#turn-timer:not([hidden])) #view:has(.felt.bura) .actions { bottom: cal
 #ny { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
 html.ny body { background: transparent; }
 html.ny { background: var(--bg); }
-html.ny:not(.ny-room) #ny { background: radial-gradient(110% 50% at 50% 0, #241a0c, rgba(36,26,12,0) 75%); }
 html.ny:has(.felt) body::after, html.ny:has(.dfelt) body::after, html.ny:has(.pool) body::after { z-index: -2; }
 .ny-garl { position: absolute; left: 0; top: max(env(safe-area-inset-top), var(--st, 0px)); width: 100%; height: 15px; }
 .ny-tab .ny-garl, #splash .ny-garl { height: 30px; }
@@ -1477,3 +1476,36 @@ html.ny:has(.felt) body::after, html.ny:has(.dfelt) body::after, html.ny:has(.po
 /* shaxmat: qora donalar to'q kataklarda yo'qolib qolmasin - atrofida ingichka och hoshiya */
 .cboard .pz[src*="/b"], .pz.ghost[src*="/b"] { filter: drop-shadow(.9px 0 0 var(--pz-rim)) drop-shadow(-.9px 0 0 var(--pz-rim)) drop-shadow(0 .9px 0 var(--pz-rim)) drop-shadow(0 -.9px 0 var(--pz-rim)) drop-shadow(0 2px 2px rgba(0, 0, 0, .35)); }
 :root { --pz-rim: #e9dcc0; }
+/* bayram ranglari: fon qop-qora emas, har o'yinning o'z rangi bor */
+.ny-lights { position: absolute; inset: 0; background: url("/static/newyear/lights.svg?v=1") center / cover no-repeat; animation: nyGlow 7s ease-in-out infinite; }
+@keyframes nyGlow { 50% { opacity: .55; } }
+html.ny #ny, html.ny #splash { background:
+  radial-gradient(90% 42% at 0 22%, rgba(196,38,52,.42), rgba(196,38,52,0) 100%),
+  radial-gradient(90% 42% at 100% 48%, rgba(24,140,92,.38), rgba(24,140,92,0) 100%),
+  radial-gradient(100% 40% at 10% 92%, rgba(58,92,214,.42), rgba(58,92,214,0) 100%),
+  radial-gradient(110% 34% at 60% 0, rgba(226,160,62,.34), rgba(226,160,62,0) 100%), #10131f; }
+/* karta stoli va bilyardning o'z foni bor: ustidan rang tushmaydi */
+html.ny:has(.felt) #ny, html.ny:has(.dfelt) #ny, html.ny:has(.pool) #ny { background: none; }
+html.ny:has(.felt) .ny-lights, html.ny:has(.dfelt) .ny-lights { display: none; }
+html.ny:has(.pool) #ny { background:
+  radial-gradient(60% 40% at 0 30%, rgba(196,38,52,.34), rgba(196,38,52,0) 100%),
+  radial-gradient(60% 40% at 100% 60%, rgba(40,96,220,.34), rgba(40,96,220,0) 100%); }
+.ny .g-shashka { --g1: #8e2230; --g2: #3a1420; --gi: #ffb0a2; } .ny .g-chess { --g1: #2c4ea6; --g2: #15224a; --gi: #b9d0ff; }
+.ny .g-domino { --g1: #14704f; --g2: #0c3329; --gi: #a5efcb; } .ny .g-pool { --g1: #a05f14; --g2: #42280e; --gi: #ffdc97; }
+.ny .g-k108 { --g1: #6a389f; --g2: #2a1845; --gi: #dfc1ff; } .ny .g-bura { --g1: #12707c; --g2: #0b3139; --gi: #a4eef5; }
+.ny .g-durak { --g1: #96264f; --g2: #3d1325; --gi: #ffb5cf; }
+.ny .games .game { background: radial-gradient(90% 90% at 100% 100%, rgba(255,255,255,.13), rgba(255,255,255,0) 70%), linear-gradient(145deg, var(--g1), var(--g2)); border-color: rgba(255,255,255,.17); box-shadow: 0 6px 18px rgba(0,0,0,.3); }
+.ny .games .game .gi { background: rgba(255,255,255,.14); color: var(--gi); }
+.ny .games .game .gs, .ny .games .game .pl { color: rgba(255,255,255,.8); }
+/* burchakdagi yulduzcha navbat bilan yaltiraydi */
+.ny .games .game::after { content: ""; position: absolute; right: 13px; bottom: 13px; width: 17px; height: 17px; background: url("/static/newyear/star.svg?v=1") center / contain no-repeat; pointer-events: none; animation: nyStar 3.6s ease-in-out infinite; }
+.ny .games .game:nth-child(2)::after { animation-delay: -1.2s; } .ny .games .game:nth-child(3)::after { animation-delay: -2.4s; } .ny .games .game:nth-child(4)::after { animation-delay: -.6s; }
+@keyframes nyStar { 0%, 100% { opacity: .25; transform: scale(.7) rotate(0deg); } 50% { opacity: 1; transform: scale(1.1) rotate(18deg); } }
+.ny-ban { background: linear-gradient(120deg, #7c2029, #9b6a1f); border-color: rgba(255,214,130,.6); }
+.ny-ban .grow b, .ny-n b { color: #ffefc4; } .ny-ban .grow span, .ny-n span { color: rgba(255,255,255,.88); }
+/* o'yin ichida: o'yinchilar qatori ham bayramona */
+.ny-room #view:not(:has(.felt)):not(:has(.dfelt)) .player-bar { background: linear-gradient(100deg, rgba(120,30,44,.72), rgba(24,32,58,.86) 60%); border-color: rgba(255,214,130,.24); }
+.ny-room #view:not(:has(.felt)):not(:has(.dfelt)) .player-bar ~ .player-bar { background: linear-gradient(100deg, rgba(16,92,66,.78), rgba(24,32,58,.86) 60%); }
+.ny-room .player-bar.turn { border-color: rgba(255,206,110,.8) !important; }
+.ny-room .cboard, .ny-room .board { box-shadow: 0 0 34px rgba(255,190,90,.24), 0 8px 24px rgba(0,0,0,.3); }
+@media (prefers-reduced-motion: reduce) { .ny-lights, .ny .games .game::after { animation: none; } }

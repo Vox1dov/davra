@@ -1187,7 +1187,7 @@
       if (!on) { if (el) el.remove(); return; }
       if (el) return;
       el = document.createElement("div"); el.id = "ny"; el.setAttribute("aria-hidden", "true");
-      el.innerHTML = garland() + `<div class="ny-snow">${flakes(26)}</div><div class="ny-drift"></div>`;
+      el.innerHTML = `<div class="ny-lights"></div>` + garland() + `<div class="ny-snow">${flakes(26)}</div><div class="ny-drift"></div>`;
       document.body.prepend(el);
       const sp = $("#splash"); // ochilish ekrani: chiroqlar va qor
       if (sp && !sp.querySelector(".ny-snow")) sp.insertAdjacentHTML("afterbegin", garland() + `<div class="ny-snow">${flakes(22)}</div>`);

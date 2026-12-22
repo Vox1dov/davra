@@ -100,5 +100,6 @@ Loyiha tuzilishi va auditor (ChatGPT) qoidalari: `AGENTS.md`. Bu fayl — asosiy
 ## Yangi yil bezagi
 
 - Foydalanuvchi qarori: qorli va oltin bayram aralash, hamma joyda (o'yinda ham), 22-dekabrdan 10-yanvargacha (Toshkent vaqti). `app.js` dagi `NY`, rasmlari `webapp/newyear/`.
+- Foydalanuvchi qarori: juda qorong'u bo'lmasin. Bayramda fon rangli shu'lali, har o'yin katagining o'z rangi bor (`--g1/--g2/--gi`); karta stollari va bilyardning o'z foni saqlanadi.
 - Bezak mazmun orqasida (`z-index: -1`): karta, tosh va yozuvlarni to'smasin. Sinash: `?dev=...&ny=2027-01-05` yoki `&ny=off`.
 - Yangi yil kuyi hozircha o'chiq (`NY_MUSIC = false`): sintez qilingan "Jingle Bells" foydalanuvchiga yoqmadi, bunaqasini qayta yasama. Yangi mp3 kelsa: `music/newyear.mp3`, faqat bayram kunlari menyuda, bosh sahifadagi ♪ bilan o'chadi.
