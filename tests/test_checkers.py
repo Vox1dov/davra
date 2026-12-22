@@ -245,7 +245,7 @@ def test_room_autoclose():
     import os
     import tempfile
     import time as _t
-    with tempfile.TemporaryDirectory() as d:
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
         from app import config, db
         from app import rooms as R
         config.DB_PATH = os.path.join(d, "t.db")
@@ -300,6 +300,12 @@ def test_room_autoclose():
             await m.tick()
             assert stay.code not in m.rooms
             await m.flush()
+            # fon vazifalari (bot yurishi) bazaga yozib turganda papka o'chirilmasin
+            rest = [t for t in asyncio.all_tasks() if t is not asyncio.current_task()]
+            for t in rest:
+                t.cancel()
+            await asyncio.gather(*rest, return_exceptions=True)
+            await asyncio.sleep(0.1)
         asyncio.run(run())
 
 
