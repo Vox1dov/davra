@@ -171,7 +171,7 @@
       k_nine: "9 ochko bermaydi", k_nine_d: "Raund oxirida qo'ldagi 9 lar sanalmaydi",
       k_107: "107 ham nolga tushadi", k_107_d: "Raund oxirida hisob aynan 107 bo'lsa ham 0 ga tushadi (108 kabi)",
       k_elim: "108 dan oshgan chiqadi, qolganlar davom etadi", k_elim_d: "Oshgan o'yinchi o'yindan butunlay chiqadi, oxirgi qolgan bitta o'yinchi yutadi. Belgilanmasa, kimdir oshsa o'yin tugaydi",
-      k_play: "Tashlash", k_lift: "Ko'tarish", k_pick_first: "Avval kartani tanlang", k_cant_play: "Bu kartani hozir tashlab bo'lmaydi", act_draw: "Karta olish", act_pass: "O'tkazish", act_take: "Jarimani olish ({n})", choose_suit: "Mast tanlang",
+      k_play: "Tashlash", k_lift: "Ko'tarish", k_round_go: "Davom etish", k_pick_first: "Avval kartani tanlang", k_cant_play: "Bu kartani hozir tashlab bo'lmaydi", act_draw: "Karta olish", act_pass: "O'tkazish", act_take: "Jarimani olish ({n})", choose_suit: "Mast tanlang",
       k_st_play: "Sizning navbatingiz: kartani tanlang yoki ko'taring", k_st_draw: "Sizning navbatingiz: kartani tanlang yoki ko'taring",
       k_st_drawn: "Karta tanlab tashlang yoki o'tkazing", k_st_pen: "Sizga {n} ta karta jarima! Qaytaring yoki oling",
       k_st_cover: "Ochiq kartani yoping", k_out: "chiqdi", k_zero: "0 ga tushdi!", k_exact_ev: "Aynan 108!",
@@ -332,7 +332,7 @@
       k_nine: "9 не даёт очков", k_nine_d: "В конце раунда девятки в руке не считаются",
       k_107: "107 тоже обнуляется", k_107_d: "Если в конце раунда ровно 107, счёт тоже обнуляется",
       k_elim: "Перебравший 108 выбывает, остальные играют", k_elim_d: "Выбывший уходит из игры, побеждает последний оставшийся. Иначе игра заканчивается",
-      k_play: "Сбросить", k_lift: "Взять", k_pick_first: "Сначала выберите карту", k_cant_play: "Эту карту сейчас нельзя сбросить", act_draw: "Взять карту", act_pass: "Пропустить", act_take: "Взять штраф ({n})", choose_suit: "Выберите масть",
+      k_play: "Сбросить", k_lift: "Взять", k_round_go: "Продолжить", k_pick_first: "Сначала выберите карту", k_cant_play: "Эту карту сейчас нельзя сбросить", act_draw: "Взять карту", act_pass: "Пропустить", act_take: "Взять штраф ({n})", choose_suit: "Выберите масть",
       k_st_play: "Ваш ход: выберите карту или возьмите", k_st_draw: "Ваш ход: выберите карту или возьмите",
       k_st_drawn: "Выберите карту и сбросьте или пропустите", k_st_pen: "Вам штраф {n} карт! Верните или возьмите",
       k_st_cover: "Покройте открытую карту", k_out: "выбыл", k_zero: "обнулился!", k_exact_ev: "Ровно 108!",
@@ -4770,7 +4770,7 @@
     }).join("");
     return `<div class="overlay"><div class="card"><div class="emoji">🃏</div><h2>${T("round_res", { n: lr.round })}</h2>
       <div style="margin-top:10px">${rows}</div>
-      <button class="btn" id="round-ok" style="margin-top:16px">OK</button></div></div>`;
+      <button class="btn" id="round-ok" style="margin-top:16px">${T("k_round_go")}</button></div></div>`;
   }
 
   function k108Result(r) {
