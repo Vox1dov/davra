@@ -793,8 +793,10 @@
   // bilyard zali muhiti: faqat bilyard xonasida, juda past ovozda, "Musiqa" sozlamasi yoqilganda
   // o'yin xonasi fon ovozi: bilyardda zal muhiti ("Musiqa" sozlamasi bilan),
   // shashkada sokin pianino (xona tepasidagi ♪ tugmasi bilan o'chadi, boshida yoqiq)
+  // Foydalanuvchi qarori: hozircha o'chiq. Qayta yoqish uchun GAME_MUSIC = true (musiqa, xonadagi ♪ va Profil sozlamasi birga qaytadi).
+  const GAME_MUSIC = false;
   const AMB_TRACKS = {
-    shashka: { url: "/static/music/shashka.mp3?v=1", gain: 0.1, on: () => S.gMusic && S.room.status === "playing" }, // faqat o'yin ketayotganda
+    shashka: { url: "/static/music/shashka.mp3?v=1", gain: 0.1, on: () => GAME_MUSIC && S.gMusic && S.room.status === "playing" }, // faqat o'yin ketayotganda
   };
   const Amb = (() => {
     const bufs = {}, loading = {};
@@ -844,6 +846,7 @@
   const ICON_MUS_ON = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/></svg>`;
   const ICON_MUS_OFF = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/><path d="M3 3l18 18"/></svg>`;
   function musBtn() {
+    if (!GAME_MUSIC) return "";
     return `<button class="icon-btn snd ${S.gMusic ? "" : "off"}" data-gmus aria-label="music">${S.gMusic ? ICON_MUS_ON : ICON_MUS_OFF}</button>`;
   }
   document.addEventListener("click", (e) => {
@@ -1630,8 +1633,8 @@
       <div class="list">
         <div class="li" style="flex-wrap:wrap"><span class="ico">${SET_ICO.snd}</span><span class="t grow">${T("s_effects")}</span>${sw("set-sound", S.sound)}
           <input type="range" class="vol" id="set-vol" min="0" max="100" value="${Math.round(S.vol * 100)}" ${S.sound ? "" : "disabled"}></div>
-        <div class="li" style="flex-wrap:wrap"><span class="ico">${SET_ICO.music}</span><div class="grow"><div class="t">${T("s_gmusic")}</div><div class="tiny muted">${T("s_gmusic_d")}</div></div>${sw("set-gmus", S.gMusic)}
-          <input type="range" class="vol" id="set-mvol" min="0" max="100" value="${Math.round(S.mvol * 100)}" ${S.gMusic ? "" : "disabled"}></div>
+        ${GAME_MUSIC ? `<div class="li" style="flex-wrap:wrap"><span class="ico">${SET_ICO.music}</span><div class="grow"><div class="t">${T("s_gmusic")}</div><div class="tiny muted">${T("s_gmusic_d")}</div></div>${sw("set-gmus", S.gMusic)}
+          <input type="range" class="vol" id="set-mvol" min="0" max="100" value="${Math.round(S.mvol * 100)}" ${S.gMusic ? "" : "disabled"}></div>` : ""}
         <div class="li"><span class="ico">${SET_ICO.vibe}</span><span class="t grow">${T("s_vibe")}</span>${sw("set-vibe", S.vibe)}</div>
         <div class="li"><span class="ico">${SET_ICO.bell}</span><span class="t grow">${T("notify")}</span>${sw("set-notify", !!u.notify)}</div>
         <div class="li" style="flex-wrap:wrap"><span class="ico">${SET_ICO.lang}</span><span class="t grow">${T("s_lang")}</span>
@@ -1653,8 +1656,8 @@
     bindPicks(view, drawAccount); bindLooks(view, drawAccount);
     $("#set-sound").onclick = () => { S.sound = !S.sound; localStorage.setItem("sound", S.sound ? "1" : "0"); drawAccount(); Music.update(); if (S.sound) sfx("notify"); };
     $("#set-vol").oninput = (e) => { S.vol = e.target.value / 100; localStorage.setItem("vol", S.vol); rampGain(master, S.vol); rampGain(shBus, S.vol); };
-    $("#set-gmus").onclick = () => { S.gMusic = !S.gMusic; localStorage.setItem("gmus", S.gMusic ? "1" : "0"); drawAccount(); Music.update(); };
-    $("#set-mvol").oninput = (e) => { S.mvol = e.target.value / 100; localStorage.setItem("mvol", S.mvol); rampGain(musicBus, S.mvol); };
+    if (GAME_MUSIC) $("#set-gmus").onclick = () => { S.gMusic = !S.gMusic; localStorage.setItem("gmus", S.gMusic ? "1" : "0"); drawAccount(); Music.update(); };
+    if (GAME_MUSIC) $("#set-mvol").oninput = (e) => { S.mvol = e.target.value / 100; localStorage.setItem("mvol", S.mvol); rampGain(musicBus, S.mvol); };
     $("#set-vol").onchange = () => sfx("cplace");
     $("#set-vibe").onclick = () => { S.vibe = !S.vibe; localStorage.setItem("vibe", S.vibe ? "1" : "0"); drawAccount(); haptic("medium"); };
     $("#set-notify").onclick = async (e) => {

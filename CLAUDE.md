@@ -31,7 +31,7 @@ Loyiha tuzilishi va auditor (ChatGPT) qoidalari: `AGENTS.md`. Bu fayl — asosiy
 - Pulga o'ynash, tikish, qimor mexanikasi — yo'q.
 - Reklama (`webapp/ads.js`) o'chiq qoladi.
 - Domino o'yin mantiqiga so'rovsiz tegilmaydi (istisno: foydalanuvchi ruxsati bilan 3 kishilik o'yin qo'shildi).
-- Asosiy menyu musiqasi olib tashlangan — qaytarilmaydi. Shashka o'yin musiqasi alohida sozlama.
+- Asosiy menyu musiqasi olib tashlangan — qaytarilmaydi. Shashka o'yin musiqasi va ♪ tugmasi hozircha o'chirilgan, lekin saqlangan: `app.js` da `GAME_MUSIC = true` qilinsa, hammasi qaytadi. `webapp/music/shashka.mp3` o'chirilmasin.
 - Ishlayotgan narsani buzma, keraksiz qayta yozma. Yangi server xizmati qo'shishdan oldin tushuntir.
 - Rasm va ovozlarni o'zing sifatsiz yasama: foydalanuvchidan so'ra (rasm — ChatGPT, ovoz — Pixabay).
 - Xonani tark etish/yopish qoidalarini (BOT_AWAY, FRIEND_AWAY, LEAVE_LIMIT, REJOIN_KEEP) foydalanuvchi so'rovisiz o'zgartirma.
