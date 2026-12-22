@@ -1133,7 +1133,13 @@ html:has(.pool) body::after { content: ""; position: fixed; inset: 0; z-index: -
 html:has(.felt), html:has(.dfelt) { --table-bg: #d9c8a4; }
 html:has(.felt) body, html:has(.dfelt) body { background: transparent; }
 html:has(.felt) body::after, html:has(.dfelt) body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background: repeating-linear-gradient(90deg, rgba(110,80,35,.07) 0 2px, transparent 2px 96px), radial-gradient(ellipse at 50% 38%, #e9dcbb 0%, #d4c19a 55%, #b8a278 100%); }
+  background:
+    radial-gradient(ellipse at 50% 46%, rgba(255,246,214,.55) 0%, rgba(255,246,214,0) 58%),
+    radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 55%, rgba(70,45,15,.38) 100%),
+    repeating-linear-gradient(90deg, rgba(95,62,22,.34) 0 2px, rgba(255,250,230,.35) 2px 3px, transparent 3px 118px),
+    repeating-linear-gradient(90deg, rgba(130,90,40,.10) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(0deg, rgba(130,90,40,.06) 0 1px, transparent 1px 10px),
+    linear-gradient(180deg, #e8d5aa, #d6bd8a 55%, #c5a972); }
 #view:has(.felt), #view:has(.dfelt) { --text: #33281a; --muted: #7b6a50; --dim: #8d7d63; --card: #f4ecda; --card2: #ece1c9; --card3: #e2d5b8;
   --line: rgba(90,66,30,.2); --line2: rgba(90,66,30,.32); --shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 4px 10px rgba(80,55,20,.22); color: var(--text); }
 #view:has(.felt) .felt, #view:has(.dfelt) .dfelt { background: none; border: 0; box-shadow: none; }
