@@ -740,6 +740,9 @@ class RoomManager:
             delay = 1.1
             if room.game_type == "bura" and room.game and not room.game.table and getattr(room.game, "trick_no", 0):
                 delay = 2.6  # urish va kartalarni olib ketish animatsiyasi ko'rinib bo'lsin
+                g = room.game
+                if getattr(g, "new_trump", None) and len(g.hands[g.turn]) == g.hand_size:
+                    delay = 4.2  # yangi kozer ochilishi ham ko'rinsin
             if room.game_type == "pool" and room.game:
                 # zarba animatsiyasi tugashini kutamiz, keyin bot "nishonga oladi"
                 delay = max(1.0, room.game.anim_until - time.time() + 1.2)

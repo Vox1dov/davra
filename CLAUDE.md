@@ -60,3 +60,4 @@ Loyiha tuzilishi va auditor (ChatGPT) qoidalari: `AGENTS.md`. Bu fayl — asosiy
 - Karta tanlanganda butun ekran qayta chizilmaydi (`renderBura` ichidagi `refresh`), aks holda karta sakraydi.
 - Animatsiya vaqtlari `app.js` dagi `BT` da; o'zgarsa `rooms.py` dagi bot kutishi (2.6 s) ham moslanadi.
 - Burada ♪ tugmasi yo'q (foydalanuvchi qarori).
+- Dasta tugaganda eng oxirgi olingan YOPIQ kartaning turi yangi kozer bo'ladi (`last_trump`, standart yoqiq). Ochiq kozer karta hisobga olinmaydi; keyingi raund odatdagidek.

@@ -1343,3 +1343,6 @@ html:has(#turn-timer:not([hidden])) #view:has(.felt.bura) .actions { bottom: cal
 /* bura: karta bosilganda bitta silliq harakat bilan ko'tariladi (bosish paytidagi oraliq sakrash yo'q) */
 #view:has(.felt.bura) .hand.k.fan .pc:not(.sel):active { transform: translateY(var(--y, 0px)) rotate(var(--r, 0deg)); z-index: auto; }
 .kact.sent { opacity: .55; pointer-events: none; }
+/* bura: kozer almashganda uchib keladigan karta */
+.pc.bt-nt { position: fixed; z-index: 60; margin: 0; pointer-events: none; transition: none; box-shadow: 0 0 0 2.5px #f0b93f, 0 0 20px 5px rgba(255,200,80,.7), 0 8px 14px rgba(60,40,10,.4); }
+.pc.bt-nt.back > * { visibility: hidden; }

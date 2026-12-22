@@ -45,6 +45,7 @@ DEFAULT_RULES = {
     "must_beat": False,         # urish mumkin bo'lsa, pastlab bo'lmaydi
     "can_decline": True,        # pishgan qo'ldan voz kechish mumkin
     "only_trumps": True,        # navbatsiz faqat 4 ta kozer bilan (standart)
+    "last_trump": True,         # dasta tugaganda oxirgi olingan yopiq kartaning turi yangi kozer bo'ladi
     "moskva": False,            # Moskva navbatsiz yuradi
     "moskva_all": False,        # Moskvada qo'ldagi hamma karta tashlanadi (aks holda 3 ta tuz)
     "konca": False,             # 4 konca navbatsiz yuradi
@@ -78,7 +79,7 @@ def new_deck() -> list[str]:
 def clean_rules(raw: dict | None) -> dict:
     rules = dict(DEFAULT_RULES)
     raw = raw or {}
-    for key in ("five_cards", "must_beat", "can_decline", "only_trumps", "moskva", "moskva_all", "konca"):
+    for key in ("five_cards", "must_beat", "can_decline", "only_trumps", "last_trump", "moskva", "moskva_all", "konca"):
         if key in raw:
             rules[key] = bool(raw[key])
     try:
@@ -188,6 +189,7 @@ class Game:
         self.deck = deck
         self.trump_card = deck[0]  # oxirida olinadigan ochiq karta
         self.trump = card_suit(self.trump_card)
+        self.new_trump: str | None = None    # dasta tugaganda kozerni o'zgartirgan karta
         self.hands: list[list[str]] = [[] for _ in range(self.n)]
         self.taken: list[list[str]] = [[] for _ in range(self.n)]
         for _ in range(self.hand_size):
@@ -351,21 +353,37 @@ class Game:
         self.turn = winner
         # qo'llarni to'ldirish: avval olgan o'yinchi. Qo'llar doim teng bo'lishi uchun
         # koloda hammaga yetmasa, teng bo'linadi, ortgan kartalar olgan o'yinchiga qo'shiladi.
+        had, last = len(self.deck), None
         need = self.hand_size - len(self.hands[winner])
         per = min(need, len(self.deck) // self.n)
         for i in range(self.n):
             s = (winner + i) % self.n
             for _ in range(per):
-                self.hands[s].append(self.deck.pop())
+                card = self.deck.pop()
+                self.hands[s].append(card)
+                if card != self.trump_card:
+                    last = card
             self._sort(self.hands[s])
         if per < need and self.deck:
             self.last_trick["extra"] = list(self.deck)
             self.taken[winner].extend(self.deck)
             self.deck = []
+        if had and not self.deck and last and self.rules.get("last_trump"):  # .get: eski xonalarda bu qoida yo'q
+            self._change_trump(last)
         if all(not h for h in self.hands):
             self._finish_round(winner)
         else:
             self._check_special()
+
+    def _change_trump(self, card: str):
+        """Dasta tugadi: oxirgi olingan yopiq kartaning turi raund oxirigacha kozer bo'ladi."""
+        self.new_trump = card
+        if card_suit(card) == self.trump:
+            return
+        self.trump = card_suit(card)
+        self.declined.clear()  # kozer boshqa: navbatsiz yurish huquqi qaytadan ko'riladi
+        for h in self.hands:
+            self._sort(h)
 
     def _side_points(self) -> list[int]:
         pts = [0] * self.n_sides
@@ -447,6 +465,7 @@ class Game:
             "round": self.round_no,
             "trump": self.trump,
             "trump_card": self.trump_card,
+            "new_trump": getattr(self, "new_trump", None),
             "deck_left": len(self.deck),
             "hand": list(self.hands[seat]) if seat is not None else [],
             "hand_counts": [len(h) for h in self.hands],

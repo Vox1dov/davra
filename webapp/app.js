@@ -138,6 +138,7 @@
       r_five: "Qo'lda 5 ta karta", r_five_d: "Har kimga 5 tadan karta. 5 ta bir mast navbatsiz yuradi, Moskva va 4 konca bu variantda yo'q",
       r_must: "Urish majburiy", r_must_d: "Urish mumkin bo'lsa, pastlab bo'lmaydi",
       r_decline: "Pishgan qo'ldan voz kechish mumkin", r_decline_d: "Navbatsiz yurishga haqli o'yinchi bundan voz kechishi mumkin",
+      r_ltrump: "Oxirgi karta kozerni o'zgartiradi", r_ltrump_d: "Dasta tugaganda eng oxirgi olingan yopiq kartaning turi yangi kozer bo'ladi",
       r_trumps: "Navbatsiz faqat 4 ta kozer bilan", r_trumps_d: "Belgilansa, faqat 4 ta kozeri bor o'yinchi navbatsiz yuradi. Aks holda istalgan 4 ta bir xil mast",
       r_moskva: "Moskva navbatsiz yuradi", r_moskva_d: "3 ta tuz, biri kozer tuzi: shunday qo'l navbatsiz birinchi yuradi",
       r_moskva_all: "Moskvada nima tashlanadi", mk_aces: "3 ta tuz (biri kozer)", mk_all: "Qo'ldagi 4 karta",
@@ -299,6 +300,7 @@
       r_five: "5 карт в руке", r_five_d: "Каждому по 5 карт. 5 одной масти ходят вне очереди, Москвы и 4 концов нет",
       r_must: "Бить обязательно", r_must_d: "Если можно побить, сбрасывать нельзя",
       r_decline: "Можно отказаться от «спелой» руки", r_decline_d: "Игрок с правом хода вне очереди может от него отказаться",
+      r_ltrump: "Последняя карта меняет козырь", r_ltrump_d: "Когда колода кончается, масть последней взятой закрытой карты становится козырем",
       r_trumps: "Вне очереди только с 4 козырями", r_trumps_d: "Если включено, вне очереди ходят только 4 козыря. Иначе любые 4 одной масти",
       r_moskva: "Москва ходит вне очереди", r_moskva_d: "3 туза, один из них козырный: такая рука ходит первой",
       r_moskva_all: "Что сбрасывается при Москве", mk_aces: "3 туза (один козырный)", mk_all: "Все 4 карты",
@@ -379,7 +381,7 @@
     room: null, ws: null, wsCode: null, selected: [], reconnectTimer: null,
     create: { game: "shashka", vs_bot: true, level: "medium", visibility: "private", fmt: "1v1" },
     rulesBy: {
-      bura: { five_cards: false, must_beat: false, can_decline: true, only_trumps: true, moskva: false, moskva_all: false,
+      bura: { five_cards: false, must_beat: false, can_decline: true, only_trumps: true, last_trump: true, moskva: false, moskva_all: false,
         konca: false, limit: 12, low: 30, over: "most", next: "taker" },
       k108: { hand: 4, six: "1", seven: "2", eight: "self", king_spades: false, exact_win: false, last_seven: false,
         six_return: true, till_one: false, only_high: false, eight_until: false, ten_reverse: false, nine_zero: false,
@@ -1277,6 +1279,7 @@
           ${sw("must_beat", "r_must", "r_must_d")}
           ${sw("can_decline", "r_decline", "r_decline_d")}
           ${sw("only_trumps", "r_trumps", "r_trumps_d")}
+          ${sw("last_trump", "r_ltrump", "r_ltrump_d")}
           ${sw("moskva", "r_moskva", "r_moskva_d", rl.five_cards)}
           ${rl.moskva && !rl.five_cards ? sel("moskva_all", "r_moskva_all", "", [[false, T("mk_aces")], [true, T("mk_all")]]) : ""}
           ${sw("konca", "r_konca", "r_konca_d", rl.five_cards)}
@@ -2518,6 +2521,33 @@
       try { tg && tg.HapticFeedback && tg.HapticFeedback.notificationOccurred(lost ? "error" : "success"); } catch (e) {}
     }
     render();
+    if (ps && st && prev.code === room.code && ps.round === st.round && st.new_trump && !ps.new_trump && room.status === "playing") {
+      try { buraNewTrump(st); } catch (e) { dwarn("trump", e); }
+    }
+  }
+
+  // dasta tugadi: oxirgi karta dastadan kozer joyiga uchadi, ochiladi va o'z belgisiga aylanadi
+  function buraNewTrump(st) {
+    const box = view.querySelector(".felt.bura .k-info .suit-big"), deck = view.querySelector(".felt.bura .deck-box");
+    if (!box || !deck || !box.animate || buraStill()) return;
+    const to = fxCenter(box), from = fxCenter(deck), w = 58, tmp = document.createElement("div");
+    tmp.innerHTML = cardHtml(st.new_trump, "back bt-nt");
+    const c = tmp.firstElementChild;
+    c.style.cssText = `--w:${w}px;left:${to.x - w / 2}px;top:${to.y - w * .71}px`;
+    document.body.appendChild(c);
+    const dx = from.x - to.x, dy = from.y - to.y, D = 1900;
+    c.animate([
+      { transform: `translate(${dx}px, ${dy}px) rotate(-12deg) scale(.7)`, opacity: 0, offset: 0, easing: "cubic-bezier(.3,.6,.4,1)" },
+      { opacity: 1, offset: .05 },
+      { transform: `translate(${dx * .5}px, ${dy * .5 - 24}px) rotateY(90deg) scale(1.2)`, offset: .16, easing: "cubic-bezier(.2,.7,.3,1)" },
+      { transform: "translate(0,0) rotateY(0deg) scale(1.25)", offset: .32 },
+      { transform: "translate(0,0) rotateY(0deg) scale(1.25)", opacity: 1, offset: .8, easing: "ease-in" },
+      { transform: "translate(0,0) scale(.4)", opacity: 0 },
+    ], { duration: D, fill: "both" });
+    setTimeout(() => c.classList.remove("back"), D * .16);
+    setTimeout(() => c.remove(), D);
+    box.animate([{ scale: "0", opacity: 0 }, { scale: "0", opacity: 0, offset: .8 }, { scale: "1.35", opacity: 1, offset: .92 }, { scale: "1", opacity: 1 }], { duration: D + 250, easing: "ease-out" });
+    sfxAt("cplace", D * .3); setTimeout(() => haptic("medium"), D * .3);
   }
 
   const ORDER = "6789JQKTA";

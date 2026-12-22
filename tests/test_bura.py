@@ -230,3 +230,53 @@ def test_done_trick_survives_new_round_and_hides_down_cards():
     ta, tb = g.to_json(a)["trick"], g.to_json(b)["trick"]
     assert ta["no"] == 1 and ta["winner"] == a
     assert ta["plays"][1]["cards"] == ["XX"] and tb["plays"][1]["cards"] == ["6S"]
+
+
+def _to_last_refill(g):
+    """Dastada 2 ta karta qolgan holat: yurgan o'yinchi yopiq kartani, raqib ochiq kozerni oladi."""
+    a = g.leader
+    g.special_seat = None
+    g.trump_card, g.trump = "6H", "H"
+    g.deck = ["6H", "KS"]
+    g.hands[a], g.hands[1 - a] = ["9D", "7C", "8C", "7D"], ["6D", "6C", "9C", "8D"]
+    return a
+
+
+def test_last_closed_card_becomes_trump():
+    g = make()
+    a = _to_last_refill(g)
+    g.declined = {a}
+    g.action(a, "lead", ["9D"])
+    assert g.to_json(a)["new_trump"] is None
+    g.action(1 - a, "down", ["6D"])
+    assert not g.deck and "KS" in g.hands[a] and "6H" in g.hands[1 - a]
+    assert g.trump == "S" and not g.declined
+    for s in (0, 1):  # yangi kozer hammaga ko'rinadi
+        assert g.to_json(s)["trump"] == "S" and g.to_json(s)["new_trump"] == "KS"
+    # eski kozer endi oddiy karta
+    assert not bura.beats("7C", "6H", g.trump) and bura.beats("7C", "KS", g.trump)
+    g._start_round()
+    assert g.new_trump is None and g.trump == g.trump_card[1]
+
+
+def test_last_trump_rule_can_be_off_and_old_rooms_keep_working():
+    for change in (lambda r: r.update(last_trump=False), lambda r: r.pop("last_trump")):
+        g = make()
+        change(g.rules)
+        a = _to_last_refill(g)
+        g.action(a, "lead", ["9D"])
+        g.action(1 - a, "down", ["6D"])
+        assert not g.deck and g.trump == "H" and g.new_trump is None
+
+
+def test_last_trump_new_four_trumps_can_go_out_of_turn():
+    g = make()
+    a = _to_last_refill(g)
+    g.deck = ["6H", "KS", "9H", "QS"]  # bittadan emas, ikkitadan olinadi: raqibga KS va 6H
+    g.hands[a], g.hands[1 - a] = ["9D", "8D", "7C", "8C"], ["7D", "6D", "6C", "9C"]
+    g.action(a, "lead", ["9D", "8D"])
+    g.action(1 - a, "down", ["7D", "6D"])
+    assert g.trump == "S" and "KS" in g.hands[1 - a]
+    g.hands[1 - a] = ["6S", "7S", "8S", "KS"]
+    g._check_special()
+    assert g.phase() == "offer" and g.turn == 1 - a
