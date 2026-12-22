@@ -547,7 +547,7 @@ class RoomManager:
             elif room.status == "finished" and people:
                 self._to_waiting(room, people)
             else:
-                raise RoomError("Kamida 2 kishi bo'lishi kerak")
+                raise RoomError("Yana 1 kishi qo'shilsa, boshlay olasiz")
         await self.broadcast(room)
         await self._maybe_notify(room)
 
