@@ -1209,3 +1209,5 @@ html:has(.felt) body::after, html:has(.dfelt) body::after { content: ""; positio
 /* 108: karta dastasi va yopiq karta tekis va aniq (qiyshiq 3D yo'q) */
 .felt.k108 .deck-box, .felt.k108 .pile, .felt.k108 .table-area { transform: none; transform-style: flat; }
 .felt.k108 .deck .deck-back { transform: none; filter: none; opacity: 1; image-rendering: auto; }
+/* bo'sh voqea yozuvi chiziq bo'lib ko'rinmasin */
+#view:has(.felt) .k-info > .small:empty { display: none !important; }
