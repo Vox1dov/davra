@@ -17,6 +17,7 @@ def test_rooms_survive_restart():
                 await db.upsert_user(uid, f"U{uid}", "", "", "")
             m = RoomManager()
             # shaxmat: ikki odam, soat bilan
+            m.last_color[1] = "b"  # endi oq
             ch = await m.create({"id": 1, "first_name": "U1"}, "chess", rules={"time": "5+0", "color": "w"})
             await m.join(ch.code, {"id": 2, "first_name": "U2"})
             await m.chess_move(ch.code, 1, "e2e4")

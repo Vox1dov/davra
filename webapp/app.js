@@ -184,7 +184,7 @@
       k_st_drawn: "Karta tanlab tashlang yoki o'tkazing", k_st_pen: "Sizga {n} ta karta jarima! Qaytaring yoki oling",
       k_st_cover: "Ochiq kartani yoping", k_out: "chiqdi", k_zero: "0 ga tushdi!", k_exact_ev: "Aynan 108!",
       k_suit_now: "Kerakli tur", k_pen_info: "Jarima: {n} ta karta", k_pts: "{n} ochko",
-      c_color: "Siz qaysi rangda o'ynaysiz", c_w: "Oq", c_b: "Qora", c_random: "Tasodifiy",
+      
       tc_none: "Vaqtsiz", "tc_1+0": "1 daq", "tc_3+2": "3 + 2", "tc_5+0": "5 daq", "tc_10+0": "10 daq", "tc_15+10": "15 + 10", "tc_30+0": "30 daq", c_style: "Taxta va donalar",
       c_you_check: "Shoh! Shohingizni himoya qiling", c_opp_think: "{name} o'ylayapti…", c_clock_hint: "Soat ikkala tomon birinchi yurishidan keyin ishga tushadi",
       c_draw: "½ Durang", c_draw_q: "Raqibga durang taklif qilasizmi?", c_draw_sent: "Durang taklifi yuborildi. Raqib javobini kuting.",
@@ -353,7 +353,7 @@
       k_st_cover: "Покройте открытую карту", k_out: "выбыл", k_zero: "обнулился!", k_exact_ev: "Ровно 108!",
       k_suit_now: "Текущая масть", k_pen_info: "Штраф: {n} карт", k_pts: "{n} очков",
       g_chess_d: "Классические шахматы: часы, бот трёх уровней, предложение ничьей и история ходов.",
-      c_color: "Каким цветом играете", c_w: "Белые", c_b: "Чёрные", c_random: "Случайно",
+      
       tc_none: "Без часов", "tc_1+0": "1 мин", "tc_3+2": "3 + 2", "tc_5+0": "5 мин", "tc_10+0": "10 мин", "tc_15+10": "15 + 10", "tc_30+0": "30 мин", c_style: "Доска и фигуры",
       c_you_check: "Шах! Защитите короля", c_opp_think: "{name} думает…", c_clock_hint: "Часы пойдут после первого хода обеих сторон",
       c_draw: "½ Ничья", c_draw_q: "Предложить сопернику ничью?", c_draw_sent: "Предложение ничьей отправлено. Ждём ответа.",
@@ -398,7 +398,7 @@
       k108: { hand: 4, six: "1", seven: "2", eight: "self", king_spades: false, exact_win: false, last_seven: false,
         six_return: true, till_one: false, only_high: false, eight_until: false, ten_reverse: false, nine_zero: false,
         zero_107: false, eliminate: false },
-      chess: { time: "10+0", color: "random" },
+      chess: { time: "10+0" },
       shashka: { time: "10" },
       durak: { perevod: false },
       domino: { variant: "draw", target: 0 },
@@ -1370,9 +1370,6 @@
         <div class="field fr ${c.vs_bot ? "off" : ""}"><div class="hint">${T(isFlex ? "fx_hint" : "fx_hint2")}</div></div>
       </div>
       ${c.game === "chess" ? `
-        <div class="field"><div class="label">${T("c_color")}</div>
-          <div class="seg c-colors sh-times" data-sel="color">${["w", "random", "b"].map((v) => `<button data-v="${v}" class="${rl.color === v ? "on" : ""}">
-            <span class="c-pick">${v === "random" ? `<img src="${chPc("w", "K")}" class="half-l"><img src="${chPc("b", "K")}" class="half-r">` : `<img src="${chPc(v, "K")}">`}</span>${T(v === "random" ? "c_random" : "c_" + v)}</button>`).join("")}</div></div>
         <div class="who-slot">
         <div class="field fr ${c.vs_bot ? "" : "off"}"><div class="label">${T("sh_time")}</div><div class="hint">${T("sh_notime")}</div></div>
         <div class="field ${c.vs_bot ? "off" : ""}"><div class="label">${T("sh_time")}</div>
@@ -5429,7 +5426,7 @@
       <h2 style="margin:6px 0">${T("wait_opponent")}</h2>
       <div class="muted">${T("share_code")}</div>
       <div class="big-code">${r.code}</div>
-      <div class="muted small" style="margin:-6px 0 14px">${T("tc_" + (r.rules.time || "none"))} · ${T("c_" + (r.you || "w"))}</div>
+      <div class="muted small" style="margin:-6px 0 14px">${T("tc_" + (r.rules.time || "none"))}</div>
       <div class="stack"><button class="btn" id="invite">${T("invite")}</button>
         <button class="btn secondary" id="copy">${T("copy")}</button></div></div>
       <div style="height:14px"></div><button class="btn danger" id="close-room">${T("del_room")}</button>`;

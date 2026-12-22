@@ -89,6 +89,8 @@ async def init():
         cols = {r[1] for r in await cur.fetchall()}
         if "source" not in cols:  # foydalanuvchi qayerdan kelgani (reklama havolasi)
             await db.execute("ALTER TABLE users ADD COLUMN source TEXT NOT NULL DEFAULT ''")
+        if "chess_color" not in cols:  # shaxmatda oxirgi o'ynagan rangi: ketma-ket ikki marta bir xil bo'lmasin
+            await db.execute("ALTER TABLE users ADD COLUMN chess_color TEXT NOT NULL DEFAULT ''")
         await db.commit()
 
 
@@ -390,6 +392,19 @@ def _shift(day: str, n: int) -> str:
 async def mark_active(user_id: int, day: str | None = None):
     async with _connect() as db:
         await db.execute("INSERT OR IGNORE INTO activity (user_id, day) VALUES (?, ?)", (user_id, day or day_str()))
+        await db.commit()
+
+
+async def chess_color(user_id: int) -> str:
+    """Shaxmatda oxirgi rangi: "w", "b" yoki "" (hali o'ynamagan)."""
+    async with _connect() as db:
+        row = await (await db.execute("SELECT chess_color FROM users WHERE id = ?", (user_id,))).fetchone()
+        return row[0] if row else ""
+
+
+async def set_chess_color(user_id: int, color: str):
+    async with _connect() as db:
+        await db.execute("UPDATE users SET chess_color = ? WHERE id = ?", (color, user_id))
         await db.commit()
 
 

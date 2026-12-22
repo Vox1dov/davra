@@ -119,7 +119,8 @@ def test_chess_room_flow():
             for uid in (1, 2):
                 await db.upsert_user(uid, f"U{uid}", "", "", "")
             m = RoomManager()
-            room = await m.create({"id": 1, "first_name": "U1"}, "chess", rules={"time": "5+0", "color": "b"})
+            m.last_color[1] = "w"  # oxirgi marta oq edi: endi qora
+            room = await m.create({"id": 1, "first_name": "U1"}, "chess", rules={"time": "5+0", "color": "w"})
             assert room.player(1).color == "b" and room.status == "waiting"
             await m.join(room.code, {"id": 2, "first_name": "U2"})
             assert room.status == "playing" and room.player(2).color == "w"
@@ -137,8 +138,9 @@ def test_chess_room_flow():
             st = room.to_json(1)["state"]
             assert st["sans"][-1] == "Qh4#" and len(st["boards"]) == 5
 
+            m.last_color[1] = "w"
             r2 = await m.create({"id": 1, "first_name": "U1"}, "chess", vs_bot=True, level="easy",
-                                rules={"color": "b", "time": "5+0"})
+                                rules={"time": "5+0"})
             assert r2.game.clock is None and r2.rules["time"] == "none"  # bot bilan vaqtsiz
             for t, want in (("30+0", "30+0"), ("none", "10+0"), ("1+0", "10+0")):
                 rt = await m.create({"id": 1, "first_name": "U1"}, "chess", rules={"time": t})
@@ -152,4 +154,57 @@ def test_chess_room_flow():
             await m.resign(r2.code, 1)
             assert r2.status == "finished" and r2.result["winner"] == "w"
 
+        asyncio.run(run())
+
+
+def test_colors_alternate():
+    """Hech kim ketma-ket ikki marta bir xil rangda o'ynamaydi; server qayta yonsa ham eslab qoladi."""
+    import asyncio
+    import os
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        from app import config, db
+        from app.rooms import RoomManager
+        config.DB_PATH = os.path.join(d, "t.db")
+
+        async def run():
+            await db.init()
+            await db.init()  # ustun ikkinchi marta qo'shilmaydi
+            U = {i: {"id": i, "first_name": f"U{i}"} for i in range(1, 60)}
+            for i in U:
+                await db.upsert_user(i, f"U{i}", "", "", "")
+            m = RoomManager()
+            got = []
+            for k in range(8):
+                r = await m.create(U[1], "chess", vs_bot=True, level="easy")
+                r.status = "finished"
+                got.append(r.player(1).color)
+                await asyncio.sleep(0.05)
+                if k == 3:
+                    m = RoomManager()  # server qayta yondi
+            assert all(a != b for a, b in zip(got, got[1:]))
+            firsts = set()
+            for i in range(10, 40):  # birinchi o'yin tasodifiy
+                r = await m.create(U[i], "chess", vs_bot=True, level="easy")
+                r.status = "finished"
+                firsts.add(r.player(i).color)
+            assert firsts == {"w", "b"}
+            # do'st bilan: birining oxirgi rangi bor, ikkinchisi yangi; ikkalasida qarama-qarshi
+            for a, b, la, lb in ((2, 3, "w", ""), (4, 5, "", "b"), (6, 7, "w", "b"), (8, 9, "b", "w")):
+                m.last_color.update({a: la, b: lb})
+                r = await m.create(U[a], "chess")
+                await m.join(r.code, U[b])
+                assert r.status == "playing" and {p.color for p in r.players} == {"w", "b"}
+                assert r.player(a).color != la and r.player(b).color != lb
+                n = m._next_game(r)  # revansh
+                assert n.player(a).color != r.player(a).color
+                assert m.last_color[a] == n.player(a).color
+            # ikkalasi ham oxirgi marta oq edi: qura, lekin ranglar har xil
+            m.last_color.update({50: "w", 51: "w"})
+            r = await m.create(U[50], "chess")
+            await m.join(r.code, U[51])
+            assert {p.color for p in r.players} == {"w", "b"}
+            await asyncio.sleep(0.2)
+            for i in (2, 3, 6, 7, 8, 9):
+                assert await db.chess_color(i) == m.last_color[i]
         asyncio.run(run())

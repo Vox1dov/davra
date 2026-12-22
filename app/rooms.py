@@ -294,6 +294,7 @@ class RoomManager:
         self._deleted: set[str] = set()
         # o'yin tugaganda chaqiriladi (masalan, turnir keyingi bosqichga o'tkazadi)
         self.finish_hooks: list[Callable[["Room"], Awaitable[None]]] = []
+        self.last_color: dict[int, str] = {}  # shaxmat: o'yinchining oxirgi rangi (bazada ham saqlanadi)
         self.seen: dict[int, float] = {}  # foydalanuvchi -> ilovada oxirgi marta ko'rilgan vaqt
 
     # ---------- yaratish va qo'shilish ----------
@@ -317,6 +318,7 @@ class RoomManager:
             rules = mod.clean_rules(rules)
         elif game_type == "chess":
             rules = chess.clean_rules(rules)
+            rules["color"] = "random"  # rang tanlanmaydi: _chess_color
             if vs_bot:
                 rules["time"] = "none"  # bot bilan vaqtsiz
             elif rules["time"] not in chess.TIMES:
@@ -336,23 +338,43 @@ class RoomManager:
                 room.players.append(Player(None, random.choice(BOT_NAMES), "1", is_bot=True, seat=1))
                 self._start(room)
         elif vs_bot:
-            # shashkada foydalanuvchi oq bilan boshlaydi, shaxmatda rangni o'zi tanlaydi
-            color = "w"
-            if game_type == "chess":
-                color = rules["color"] if rules["color"] in ("w", "b") else random.choice("wb")
+            # shashkada foydalanuvchi oq bilan boshlaydi, shaxmatda ranglar almashib turadi
+            color = await self._chess_color(user["id"]) if game_type == "chess" else "w"
             room.players.append(Player(user["id"], name, color, user.get("photo_url", "")))
             room.players.append(Player(None, random.choice(BOT_NAMES), "b" if color == "w" else "w", is_bot=True))
             self._start(room)
         else:
-            color = random.choice("wb")
-            if game_type == "chess" and rules["color"] in ("w", "b"):
-                color = rules["color"]
+            color = await self._chess_color(user["id"]) if game_type == "chess" else random.choice("wb")
             room.players.append(Player(user["id"], name, color, user.get("photo_url", "")))
         self.rooms[room.code] = room
         self.mark(room)
         if room.visibility == "open" and self.announcer:
             asyncio.create_task(self._safe(self.announcer(room)))
         return room
+
+    async def _last_color(self, uid: int) -> str:
+        if uid not in self.last_color:
+            self.last_color[uid] = await db.chess_color(uid)
+        return self.last_color[uid]
+
+    async def _chess_color(self, uid: int, opp: int | None = None) -> str:
+        """Shaxmatda uid ning rangi: birinchi marta tasodifiy, keyin oxirgisining aksi. Raqibi ham hisobga olinadi;
+        ikkalasi oxirgi marta bir xil rangda o'ynagan bo'lsa, qoidani ikkalasiga bajarib bo'lmaydi - qura."""
+        want = {"w": "b", "b": "w"}
+        mine = await self._last_color(uid)
+        theirs = await self._last_color(opp) if opp else ""
+        if mine and mine != theirs:
+            return want[mine]
+        return theirs if theirs and not mine else random.choice("wb")
+
+    def _note_colors(self, room: Room):
+        for p in room.players:
+            if not p.is_bot and self.last_color.get(p.user_id) != p.color:
+                self.last_color[p.user_id] = p.color
+                asyncio.create_task(self._safe(self._save_color(p.user_id)))
+
+    async def _save_color(self, uid: int):
+        await db.set_chess_color(uid, self.last_color[uid])  # yozish paytidagi eng oxirgi rang
 
     async def join(self, code: str, user: dict) -> Room:
         room = self.get(code)
@@ -372,6 +394,8 @@ class RoomManager:
                 if len(room.players) == room.capacity():
                     self._start(room)
             else:
+                if room.game_type == "chess":
+                    room.players[0].color = await self._chess_color(room.players[0].user_id, user["id"])
                 taken = {p.color for p in room.players}
                 color = "b" if "w" in taken else "w"
                 room.players.append(Player(user["id"], _display_name(user), color, user.get("photo_url", "")))
@@ -386,6 +410,7 @@ class RoomManager:
             room.game = CARD_GAMES[room.game_type].Game(room.fmt, room.rules)
         elif room.game_type == "chess":
             room.game = chess.Game(room.rules)
+            self._note_colors(room)
         else:
             room.game = checkers.Game()
             # bot bilan vaqtsiz: soat ham, "1 daqiqada qaytmasa yutqazadi" qoidasi ham yo'q

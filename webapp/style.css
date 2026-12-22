@@ -467,11 +467,6 @@ input[type=range].vol::-webkit-slider-thumb { -webkit-appearance: none; width: 2
 .suit-btn.red-t { color: #c3262e; }
 
 /* ---------- shaxmat ---------- */
-.c-colors button { display: inline-flex; align-items: center; gap: 6px; }
-.c-pick { position: relative; width: 26px; height: 26px; display: inline-block; }
-.c-pick img { width: 26px; height: 26px; position: absolute; left: 0; top: 0; }
-.c-pick .half-l { clip-path: inset(0 50% 0 0); }
-.c-pick .half-r { clip-path: inset(0 0 0 50%); }
 .c-wait-kings img { width: 52px; height: 52px; }
 .c-bar { padding: 8px 10px; margin: 8px 0; }
 .c-bar .avatar { width: 38px; height: 38px; font-size: 14px; }
@@ -1380,6 +1375,5 @@ html:has(#turn-timer:not([hidden])) #view:has(.felt.bura) .actions { bottom: cal
 .who-slot > .off { visibility: hidden; pointer-events: none; }
 .seg.sh-times[hidden] { display: none; }
 .shs-pick .cpmini { width: 46px; height: 28px; flex: none; }
-.seg.c-colors.sh-times button { justify-content: center; }
 .shstyle .cpmini img { width: 17px; height: 17px; }
 .shstyle #set-cpcs .bpick > span { font-size: 9.5px; letter-spacing: -.2px; }

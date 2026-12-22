@@ -59,6 +59,7 @@ def test_manual_move_resets_afk():
             for uid in (1, 2):
                 await db.upsert_user(uid, f"U{uid}", "", "", "")
             m = RoomManager()
+            m.last_color[1] = "b"  # endi oq
             r = await m.create({"id": 1, "first_name": "U1"}, "chess", rules={"time": "none", "color": "w"})
             r.rules["time"] = "none"  # eski vaqtsiz xona
             await m.join(r.code, {"id": 2, "first_name": "U2"})
