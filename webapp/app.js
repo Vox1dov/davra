@@ -175,7 +175,7 @@
       k_st_play: "Sizning navbatingiz: kartani tanlang yoki ko'taring", k_st_draw: "Sizning navbatingiz: kartani tanlang yoki ko'taring",
       k_st_drawn: "Karta tanlab tashlang yoki o'tkazing", k_st_pen: "Sizga {n} ta karta jarima! Qaytaring yoki oling",
       k_st_cover: "Ochiq kartani yoping", k_out: "chiqdi", k_zero: "0 ga tushdi!", k_exact_ev: "Aynan 108!",
-      k_suit_now: "Hozirgi mast", k_pen_info: "Jarima: {n} ta karta", k_pts: "{n} ochko",
+      k_suit_now: "Mast", k_pen_info: "Jarima: {n} ta karta", k_pts: "{n} ochko",
       c_color: "Siz qaysi rangda o'ynaysiz", c_w: "Oq", c_b: "Qora", c_random: "Tasodifiy",
       c_time: "Vaqt nazorati", tc_none: "Vaqtsiz", "tc_1+0": "1 daq", "tc_3+2": "3 + 2", "tc_5+0": "5 daq", "tc_10+0": "10 daq", "tc_15+10": "15 + 10",
       c_time_hint: "Har bir o'yinchiga shuncha daqiqa beriladi. \"3 + 2\" bo'lsa, 3 daqiqa va har yurishdan keyin +2 soniya qo'shiladi. Vaqti tugagan yutqazadi.",
