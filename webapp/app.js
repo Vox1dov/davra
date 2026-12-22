@@ -1319,9 +1319,6 @@
           ${sel("over", "r_over", "", [["most", T("over_most")], ["all", T("over_all")]])}
           ${sel("next", "r_next", "", [["taker", T("nx_taker")], ["rotate", T("nx_rotate")], ["random", T("nx_random")]])}
         </div>` : ""}
-      ${isPl ? `
-        <h2>${T("rules")}</h2>
-        <div class="card rules-card"><div class="hint" style="margin:0">${T("pl_rus_rules")}</div></div>` : ""}
       ${isDm ? `
         <h2>${T("rules")}</h2>
         <div class="card rules-card">
@@ -1352,7 +1349,8 @@
           ${sw("eliminate", "k_elim", "k_elim_d")}
         </div>` : ""}
 `;
-    const rulesBlock = !isCard ? "" : `
+    // bilyardda tanlanadigan qoida yo'q: "Sozlash" o'rniga qoidaning o'zi yoziladi
+    const rulesBlock = isPl ? `<div class="hint" id="pl-rules" style="margin:4px 2px 14px">${T("pl_rus_rules")}</div>` : !isCard ? "" : `
       <div class="card rules-sum">
         <div class="grow"><div class="rt">${T(changed ? "rules_changed" : "rules_std", { n: changed })}</div>
           ${compact ? "" : `<div class="hint" style="margin-top:2px">${T(changed ? "rules_changed_d" : "rules_std_d")}</div>`}</div>
