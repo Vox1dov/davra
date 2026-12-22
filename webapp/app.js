@@ -42,7 +42,8 @@
       cancel: "Bekor qilish", play_bot: "<img class=\"boti\" src=\"/static/brand/bot.jpg?v=1\" alt=\"\"> Bot bilan o'ynash", opp_found: "RAQIB TOPILDI", starting: "O'yin boshlanmoqda",
       with_you: "Siz", vs_friends: "Do'st bilan yoki bot bilan",
       s_effects: "Ovoz effektlari", s_music: "Fon musiqasi", s_music_d: "Menyuda yengil musiqa, o'yin paytida o'chadi", s_vibe: "Vibratsiya",
-      s_board: "Taxta rangi", s_pcs: "Shashka toshlari", sh_style: "Doska va toshlar", pl_style: "Stol va kiy", pl_table: "Stol", pl_cue: "Kiy", pl_table_owner: "Stolni xona egasi tanlaydi", pl_table_locked: "Stol o'yin tugagach almashtiriladi", t_green: "Yashil", t_blue: "Ko'k", t_bordo: "Bordo", t_black: "Qora-oltin", t_grey: "Kulrang", t_uz: "O'zbekona", cue_classic: "Klassik", cue_blackgold: "Qora-oltin", cue_silver: "Oq-kumush", cue_maple: "Zarang", cue_carbon: "Karbon", cue_uz: "O'zbekona", bot_closed: "O'yin faolsizlik sababli yopildi", sh_turn: "Navbat", sh_st_you: "Siz urgan", sh_st_opp: "Raqib urgan", sh_st_moves: "Yurishlar", s_gmusic: "O'yin musiqasi", s_gmusic_d: "Shashka o'yini paytidagi sokin musiqa", rm_btn: "Revansh", rm_new: "Yangi o'yin", rm_wait: "Raqib javobini kutyapmiz…", rm_got: "Raqib revansh so'ramoqda", rm_declined: "Raqib revanshdan voz kechdi", rm_start: "Revansh boshlandi! Ranglar almashdi", sh_victory: "G'ALABA", sh_quiet: "durangga {n} yurish", sh_draw_agree: "Kelishuv bo'yicha durang", sh_draw_quiet: "Ko'p yurishdan beri urish bo'lmadi — durang", sh_draw_lone: "Yolg'iz damkani yuta olmadi — durang", sh_draw_kings1: "Bittadan damka qoldi — durang", sh_draw_repeat: "Bir xil holat 5 marta takrorlandi — durang", sh_time: "Vaqt", sh_notime: "Vaqtsiz: shoshmasdan o'ylang", sh_time_hint: "Har bir o'yinchiga shuncha daqiqa beriladi. Vaqti tugagan yutqazadi. O'yin paytida o'yindan chiqib, 1 daqiqada qaytmagan o'yinchi ham yutqazadi.", sh_min: "{n} daq", sh_leave_q: "O'yindan chiqasizmi? 1 daqiqa ichida qaytmasangiz, mag'lub hisoblanasiz.", sh_opp_left: "Raqib chiqib ketdi: {s} soniya", sh_left_you: "Siz o'yindan chiqib ketdingiz", sh_left_opp: "Raqib o'yindan chiqib ketdi", sh_to_you: "Vaqtingiz tugadi", sh_to_opp: "Raqibning vaqti tugadi", sh_settings: "Sozlamalar", rejoin: "Qaytish mumkin", with_friend: "Do'st bilan", sh_abandon: "Ikkala o'yinchi ham o'yindan chiqib ketdi — durang", sh_settings_d: "Keyingi o'yin uchun", save: "Saqlash", sh_owner_style: "Doska va toshlarni xona egasi tanlaydi", change: "O'zgartirish", pc_std: "Oddiy", pc_p1: "Klassik", pc_uz: "O'zbek", pc_wood: "Yog'och", pc_p2: "Marmar", pc_p3: "Oltin", s_lang: "Til", wins: "G'alaba", draws: "Durang", losses: "Mag'lubiyat", history: "O'yinlar tarixi",
+      s_board: "Taxta rangi", s_pcs: "Shashka toshlari", sh_style: "Doska va toshlar", pl_style: "Stol va kiy", pl_table: "Stol", pl_cue: "Kiy", pl_table_owner: "Stolni xona egasi tanlaydi", pl_table_locked: "Stol o'yin tugagach almashtiriladi", t_green: "Yashil", t_blue: "Ko'k", t_bordo: "Bordo", t_black: "Qora-oltin", t_grey: "Kulrang", t_uz: "O'zbekona", cue_classic: "Klassik", cue_blackgold: "Qora-oltin", cue_silver: "Oq-kumush", cue_maple: "Zarang", cue_carbon: "Karbon", cue_uz: "O'zbekona", bot_closed: "O'yin faolsizlik sababli yopildi", sh_turn: "Navbat", sh_st_you: "Siz urgan", sh_st_opp: "Raqib urgan", sh_st_moves: "Yurishlar", s_gmusic: "O'yin musiqasi", s_gmusic_d: "Shashka o'yini paytidagi sokin musiqa", rm_btn: "Revansh", rm_new: "Yangi o'yin", rm_wait: "Raqib javobini kutyapmiz…", rm_got: "Raqib revansh so'ramoqda", rm_declined: "Raqib revanshdan voz kechdi", rm_start: "Revansh boshlandi! Ranglar almashdi", sh_victory: "G'ALABA", sh_quiet: "durangga {n} yurish", sh_draw_agree: "Kelishuv bo'yicha durang", sh_draw_quiet: "Ko'p yurishdan beri urish bo'lmadi — durang", sh_draw_lone: "Yolg'iz damkani yuta olmadi — durang", sh_draw_kings1: "Bittadan damka qoldi — durang", sh_draw_repeat: "Bir xil holat 5 marta takrorlandi — durang", sh_time: "Vaqt", lk_cards: "Stol va kartalar", lk_domino: "Taxta va toshlar", lk_deck: "Kartalar", lk_board: "Taxta", lk_tiles: "Toshlar", lk_classic: "Klassik", lk_wood: "Yog'och", lk_emerald: "Zumrad", lk_navy: "To'q ko'k", lk_burgundy: "Bordo", lk_graphite: "Qora marmar", lk_marble: "Marmar", lk_black: "Qora-oltin", lk_ruby: "Yoqut", lk_rishton: "Rishton",
+      sh_notime: "Vaqtsiz: shoshmasdan o'ylang", sh_time_hint: "Har bir o'yinchiga shuncha daqiqa beriladi. Vaqti tugagan yutqazadi. O'yin paytida o'yindan chiqib, 1 daqiqada qaytmagan o'yinchi ham yutqazadi.", sh_min: "{n} daq", sh_leave_q: "O'yindan chiqasizmi? 1 daqiqa ichida qaytmasangiz, mag'lub hisoblanasiz.", sh_opp_left: "Raqib chiqib ketdi: {s} soniya", sh_left_you: "Siz o'yindan chiqib ketdingiz", sh_left_opp: "Raqib o'yindan chiqib ketdi", sh_to_you: "Vaqtingiz tugadi", sh_to_opp: "Raqibning vaqti tugadi", sh_settings: "Sozlamalar", rejoin: "Qaytish mumkin", with_friend: "Do'st bilan", sh_abandon: "Ikkala o'yinchi ham o'yindan chiqib ketdi — durang", sh_settings_d: "Keyingi o'yin uchun", save: "Saqlash", sh_owner_style: "Doska va toshlarni xona egasi tanlaydi", change: "O'zgartirish", pc_std: "Oddiy", pc_p1: "Klassik", pc_uz: "O'zbek", pc_wood: "Yog'och", pc_p2: "Marmar", pc_p3: "Oltin", s_lang: "Til", wins: "G'alaba", draws: "Durang", losses: "Mag'lubiyat", history: "O'yinlar tarixi",
       net_lost: "Internet uzildi. Qayta ulanmoqda…", net_retry: "Qayta ulanish", net_back: "Aloqa tiklandi", net_offline: "Internet yo'q. Ulanishni tekshiring",
       load_err: "Ulanib bo'lmadi. Internetni tekshirib, ilovani qayta oching.",
       tagline: "Online telegram o'yinlari", hero_sub: "Do'stlar bilan qiziqarli o'yinlar. Pul yo'q, faqat o'yin va kulgi.",
@@ -210,7 +211,8 @@
       cancel: "Отмена", play_bot: "<img class=\"boti\" src=\"/static/brand/bot.jpg?v=1\" alt=\"\"> Играть с ботом", opp_found: "СОПЕРНИК НАЙДЕН", starting: "Игра начинается",
       with_you: "Вы", vs_friends: "С другом или с ботом",
       s_effects: "Звуковые эффекты", s_music: "Фоновая музыка", s_music_d: "Лёгкая музыка в меню, в игре выключается", s_vibe: "Вибрация",
-      s_board: "Цвет доски", s_pcs: "Шашки", sh_style: "Доска и шашки", pl_style: "Стол и кий", pl_table: "Стол", pl_cue: "Кий", pl_table_owner: "Стол выбирает владелец комнаты", pl_table_locked: "Стол меняется после партии", t_green: "Зелёный", t_blue: "Синий", t_bordo: "Бордо", t_black: "Чёрно-золотой", t_grey: "Серый", t_uz: "Узбекский", cue_classic: "Классика", cue_blackgold: "Чёрно-золотой", cue_silver: "Бело-серебряный", cue_maple: "Клён", cue_carbon: "Карбон", cue_uz: "Узбекский", bot_closed: "Игра закрыта из-за неактивности", sh_turn: "Ход", sh_st_you: "Вы взяли", sh_st_opp: "Взял соперник", sh_st_moves: "Ходы", s_gmusic: "Музыка в игре", s_gmusic_d: "Спокойная музыка во время партии в шашки", sh_victory: "ПОБЕДА", rm_btn: "Реванш", rm_new: "Новая игра", rm_wait: "Ждём ответа соперника…", rm_got: "Соперник просит реванш", rm_declined: "Соперник отказался от реванша", rm_start: "Реванш начался! Цвета поменялись", sh_quiet: "до ничьей {n} ходов", sh_draw_agree: "Ничья по соглашению", sh_draw_quiet: "Долго не было взятий — ничья", sh_draw_lone: "Одинокую дамку не поймали — ничья", sh_draw_kings1: "Осталось по одной дамке — ничья", sh_draw_repeat: "Позиция повторилась 5 раз — ничья", sh_time: "Время", sh_notime: "Без времени: думайте спокойно", sh_time_hint: "Каждому игроку даётся столько минут. У кого время кончилось — проиграл. Кто вышел из партии и не вернулся за 1 минуту — тоже проиграл.", sh_min: "{n} мин", sh_leave_q: "Выйти из партии? Если не вернётесь за 1 минуту, вам засчитают поражение.", sh_opp_left: "Соперник вышел: {s} сек", sh_left_you: "Вы вышли из партии", sh_left_opp: "Соперник вышел из партии", sh_to_you: "Ваше время вышло", sh_to_opp: "У соперника кончилось время", sh_settings: "Настройки", rejoin: "Можно вернуться", with_friend: "С другом", sh_abandon: "Оба игрока вышли из партии — ничья", sh_settings_d: "Для следующей партии", save: "Сохранить", sh_owner_style: "Доску и шашки выбирает владелец комнаты", change: "Изменить", pc_std: "Обычные", pc_p1: "Классика", pc_uz: "Узбек.", pc_wood: "Дерево", pc_p2: "Мрамор", pc_p3: "Золото", s_lang: "Язык", wins: "Победы", draws: "Ничьи", losses: "Поражения", history: "История игр",
+      s_board: "Цвет доски", s_pcs: "Шашки", sh_style: "Доска и шашки", pl_style: "Стол и кий", pl_table: "Стол", pl_cue: "Кий", pl_table_owner: "Стол выбирает владелец комнаты", pl_table_locked: "Стол меняется после партии", t_green: "Зелёный", t_blue: "Синий", t_bordo: "Бордо", t_black: "Чёрно-золотой", t_grey: "Серый", t_uz: "Узбекский", cue_classic: "Классика", cue_blackgold: "Чёрно-золотой", cue_silver: "Бело-серебряный", cue_maple: "Клён", cue_carbon: "Карбон", cue_uz: "Узбекский", bot_closed: "Игра закрыта из-за неактивности", sh_turn: "Ход", sh_st_you: "Вы взяли", sh_st_opp: "Взял соперник", sh_st_moves: "Ходы", s_gmusic: "Музыка в игре", s_gmusic_d: "Спокойная музыка во время партии в шашки", sh_victory: "ПОБЕДА", rm_btn: "Реванш", rm_new: "Новая игра", rm_wait: "Ждём ответа соперника…", rm_got: "Соперник просит реванш", rm_declined: "Соперник отказался от реванша", rm_start: "Реванш начался! Цвета поменялись", sh_quiet: "до ничьей {n} ходов", sh_draw_agree: "Ничья по соглашению", sh_draw_quiet: "Долго не было взятий — ничья", sh_draw_lone: "Одинокую дамку не поймали — ничья", sh_draw_kings1: "Осталось по одной дамке — ничья", sh_draw_repeat: "Позиция повторилась 5 раз — ничья", sh_time: "Время", lk_cards: "Стол и карты", lk_domino: "Доска и кости", lk_deck: "Карты", lk_board: "Доска", lk_tiles: "Кости", lk_classic: "Классика", lk_wood: "Дерево", lk_emerald: "Изумруд", lk_navy: "Тёмно-синий", lk_burgundy: "Бордо", lk_graphite: "Чёрный мрамор", lk_marble: "Мрамор", lk_black: "Чёрное золото", lk_ruby: "Рубин", lk_rishton: "Риштан",
+      sh_notime: "Без времени: думайте спокойно", sh_time_hint: "Каждому игроку даётся столько минут. У кого время кончилось — проиграл. Кто вышел из партии и не вернулся за 1 минуту — тоже проиграл.", sh_min: "{n} мин", sh_leave_q: "Выйти из партии? Если не вернётесь за 1 минуту, вам засчитают поражение.", sh_opp_left: "Соперник вышел: {s} сек", sh_left_you: "Вы вышли из партии", sh_left_opp: "Соперник вышел из партии", sh_to_you: "Ваше время вышло", sh_to_opp: "У соперника кончилось время", sh_settings: "Настройки", rejoin: "Можно вернуться", with_friend: "С другом", sh_abandon: "Оба игрока вышли из партии — ничья", sh_settings_d: "Для следующей партии", save: "Сохранить", sh_owner_style: "Доску и шашки выбирает владелец комнаты", change: "Изменить", pc_std: "Обычные", pc_p1: "Классика", pc_uz: "Узбек.", pc_wood: "Дерево", pc_p2: "Мрамор", pc_p3: "Золото", s_lang: "Язык", wins: "Победы", draws: "Ничьи", losses: "Поражения", history: "История игр",
       net_lost: "Нет связи. Переподключаемся…", net_retry: "Повторить", net_back: "Связь восстановлена", net_offline: "Нет интернета. Проверьте подключение",
       load_err: "Не удалось подключиться. Проверьте интернет и откройте приложение заново.",
       tagline: "Онлайн-игры в Telegram", hero_sub: "Интересные игры с друзьями. Без денег, только игра и веселье.",
@@ -372,6 +374,14 @@
 
   // ---------------- holat ----------------
   const PCS = ["std", "p1", "p2", "p3", "uz", "wood"]; // shashka tosh to'plamlari (rasmlar: /static/checkers/<nom>_{w,b,kw,kb}.webp)
+  // ko'rinishlar: kalit -> [CSS sinfi boshi, variantlar]; birinchisi standart
+  const LOOK_SETS = {
+    tbl: ["tbl-", ["wood", "emerald", "navy", "burgundy", "graphite", "marble"]],
+    deck: ["cards-", ["classic", "black", "emerald", "ruby", "rishton", "marble"]],
+    dtbl: ["dtbl-", ["classic", "navy", "burgundy", "graphite", "wood", "marble"]],
+    dom: ["dom-", ["classic", "black", "marble", "wood", "navy", "ruby"]],
+  };
+  const lkGet = (k) => { const v = localStorage.getItem("lk_" + k), L = LOOK_SETS[k][1]; return L.includes(v) ? v : L[0]; };
   const S = {
     lang: localStorage.getItem("lang") || "uz",
     theme: "dark",
@@ -383,6 +393,7 @@
     quick: { game: localStorage.getItem("quickGame") || "durak" },
     boardStyle: localStorage.getItem("board") || "marble",
     pcStyle: localStorage.getItem("pcs") || "p3",
+    tbl: lkGet("tbl"), deck: lkGet("deck"), dtbl: lkGet("dtbl"), dom: lkGet("dom"), // stol, karta, domino ko'rinishi (har kim o'zi)
     cPcs: (["cburnett", "fantasy", "celtic", "spatial", "chessnut", "rhosgfx"].includes(localStorage.getItem("cpcs")) ? localStorage.getItem("cpcs") : "cburnett"),
     plTablePref: localStorage.getItem("plTable") || "green",
     plCue: localStorage.getItem("plCue") || "classic",
@@ -898,6 +909,7 @@
     root.classList.toggle("board-green", ef.b === "green");
     root.classList.toggle("board-ruby", ef.b === "ruby");
     PCS.forEach((x) => root.classList.toggle("pcs-" + x, ef.p === x));
+    for (const k in LOOK_SETS) LOOK_SETS[k][1].forEach((x) => root.classList.toggle(LOOK_SETS[k][0] + x, S[k] === x));
     if (tg && tg.setHeaderColor && !applyTheme.done) { // rang o'zgarmaydi: Telegramga bir marta yuboriladi
       applyTheme.done = true;
       try { tg.setHeaderColor("#0a0b0d"); tg.setBackgroundColor("#0a0b0d"); tg.setBottomBarColor && tg.setBottomBarColor("#0a0b0d"); } catch (e) {}
@@ -1289,7 +1301,11 @@
     const compact = isSh || isPl || c.game === "chess"; // bilyard va shaxmat ham shashka kabi ixcham
     const isFlex = FLEX.includes(c.game);
     // stol rasmi oldindan yuklanadi: o'yin ochilganda fon rangi sakramasin
-    if (isFlex && !isDm && !S.woodImg) { S.woodImg = new Image(); S.woodImg.src = "/static/board/table_wood.jpg?v=1"; S.woodImg.decode && S.woodImg.decode().catch(() => {}); }
+    if (isFlex && !isDm && S.tblPre !== S.tbl) { // stol rasmi oldindan yuklanadi: o'yin ochilganda fon kech chiqmasin
+      S.tblPre = S.tbl; S.tblImg = new Image();
+      S.tblImg.src = "/static/" + { wood: "board/table_wood.jpg?v=1", emerald: "pool/felt.jpg?v=4", navy: "pool/felt_blue.jpg?v=4", burgundy: "pool/felt_bordo.jpg?v=4", graphite: "board/marble_d.jpg?v=1", marble: "board/marble_l.jpg?v=1" }[S.tbl];
+      S.tblImg.decode && S.tblImg.decode().catch(() => {});
+    }
     const rl = S.rulesBy[c.game] || {};
     const sw = (key, title, desc, disabled) => `<div class="rule-row ${disabled ? "off" : ""}"><div class="grow"><div class="rt">${T(title)}</div>${desc ? `<div class="hint" style="margin-top:2px">${T(desc)}</div>` : ""}</div>
       <button class="switch ${rl[key] ? "on" : ""}" data-rule="${key}" ${disabled ? "disabled" : ""}></button></div>`;
@@ -1394,9 +1410,12 @@
           <canvas id="pl-prev" class="pl-prev" aria-hidden="true"></canvas>
           <button class="shs-pick" id="pl-style-c">${plTableMini(S.plTablePref)}${plCueMini(S.plCue)}
             <span class="grow">${T("t_" + S.plTablePref)} · ${T("cue_" + S.plCue)}</span><span class="shs-ch">${T("change")}</span></button></div>` : ""}
+      ${isDm || isBura || isK || isD ? `
+        <div class="field"><div class="label">${T(isDm ? "lk_domino" : "lk_cards")}</div>${lkRow(isDm ? "domino" : "cards")}</div>` : ""}
       ${rulesBlock}
       <div style="height:22px"></div>
       <button class="btn" id="create-btn">${T(c.vs_bot ? "fx_begin" : "fx_invite")}</button>`;
+    bindLooks(view, () => renderCreate());
     if (c.game === "chess") { chPreload(S.cPcs); $("#ch-style-c").onclick = () => openChStyle(() => renderCreate()); }
     if (c.game === "pool") {
       $("#pl-style-c").onclick = $("#pl-prev").onclick = () => openPlStyle(null, () => renderCreate());
@@ -1621,6 +1640,8 @@
           ${boardPicks()}</div>
         <div class="li" style="flex-wrap:wrap"><span class="ico">${SET_ICO.board}</span><span class="t grow">${T("s_pcs")}</span>
           ${pcsPicks()}</div>
+        <div class="li" style="flex-wrap:wrap"><span class="ico">${SET_ICO.board}</span><span class="t grow">${T("lk_cards")}</span>${lkRow("cards")}</div>
+        <div class="li" style="flex-wrap:wrap"><span class="ico">${SET_ICO.board}</span><span class="t grow">${T("lk_domino")}</span>${lkRow("domino")}</div>
         ${S.botUsername ? `<div class="li" data-act id="write-admin" style="cursor:pointer"><span class="ico">${SET_ICO.msg}</span><span class="t grow">${T("write_admin")}</span>${ICON.chev}</div>` : ""}
       </div>`;
 
@@ -1629,7 +1650,7 @@
       api("/me/settings", { method: "POST", body: { lang: S.lang } }).catch(() => {});
       applyTheme(); drawAccount();
     }));
-    bindPicks(view, drawAccount);
+    bindPicks(view, drawAccount); bindLooks(view, drawAccount);
     $("#set-sound").onclick = () => { S.sound = !S.sound; localStorage.setItem("sound", S.sound ? "1" : "0"); drawAccount(); Music.update(); if (S.sound) sfx("notify"); };
     $("#set-vol").oninput = (e) => { S.vol = e.target.value / 100; localStorage.setItem("vol", S.vol); rampGain(master, S.vol); rampGain(shBus, S.vol); };
     $("#set-gmus").onclick = () => { S.gMusic = !S.gMusic; localStorage.setItem("gmus", S.gMusic ? "1" : "0"); drawAccount(); Music.update(); };
@@ -1860,6 +1881,36 @@
     const L = ["board/green_l.jpg", "board/green_d.jpg", "board/blue_l.jpg", "board/blue_d.jpg", "board/wood_l.jpg", "board/wood_d.jpg", "board/marble_l.jpg", "board/marble_d.jpg", "board/rish_l.jpg", "board/rish_d.jpg", "checkers/stdm_b.webp", "checkers/stdm_kb.webp"];
     PCS.forEach((x) => ["w", "b", "kw", "kb"].forEach((k) => L.push(`checkers/${x}_${k}.webp`)));
     L.forEach((u) => { const m = u.match(/checkers\/(\w+?)_/); const im = new Image(); im.src = "/static/" + u + "?v=" + ((m && PC_VER[m[1]]) || 1); shPreImgs.push(im); });
+  }
+  // premium ko'rinishlar: karta o'yinlarida stol + karta, dominoda taxta + tosh (har o'yinchi o'zi uchun)
+  const LOOKS = {
+    cards: { title: "lk_cards", a: "tbl", b: "deck", la: "pl_table", lb: "lk_deck" },
+    domino: { title: "lk_domino", a: "dtbl", b: "dom", la: "lk_board", lb: "lk_tiles" },
+  };
+  const lkMini = (k, x) => (k === "tbl" ? `<i class="tbmini tbl-${x}"></i>` : k === "dtbl" ? `<i class="tbmini b dtbl-${x}"></i>`
+    : k === "deck" ? `<span class="dkmini cards-${x}">${cardHtml("XX")}${cardHtml("AH")}</span>` : `<span class="dkmini tile dom-${x}">${tileHtml(6, 3, false)}</span>`);
+  const lkRow = (g) => { const L = LOOKS[g]; return `<button class="shs-pick" data-look="${g}">${lkMini(L.a, S[L.a])}${lkMini(L.b, S[L.b])}<span class="grow">${T("lk_" + S[L.a])} · ${T("lk_" + S[L.b])}</span><span class="shs-ch">${T("change")}</span></button>`; };
+  const bindLooks = (root, after) => root.querySelectorAll("[data-look]").forEach((b) => (b.onclick = () => openLooks(b.dataset.look, after)));
+  function openLooks(g, onClose) {
+    const old = document.getElementById("sh-style-sheet"); if (old) old.remove();
+    const L = LOOKS[g];
+    const el = document.createElement("div");
+    el.className = "overlay shstyle"; el.id = "sh-style-sheet";
+    const picks = (k) => `<div class="bpicks c3 looks">${LOOK_SETS[k][1].map((x) => `<button data-k="${k}" data-v="${x}" class="bpick ${S[k] === x ? "on" : ""}">${lkMini(k, x)}<span>${T("lk_" + x)}</span></button>`).join("")}</div>`;
+    el.innerHTML = `<div class="card"><h2>${T(L.title)}</h2>
+      <div class="shs-t">${T(L.la)}</div>${picks(L.a)}
+      <div class="shs-t">${T(L.lb)}</div>${picks(L.b)}
+      <button class="btn" id="shs-done" style="margin-top:16px">${T("ready")}</button></div>`;
+    document.body.appendChild(el);
+    const close = () => { el.remove(); onClose && onClose(); };
+    el.querySelectorAll("[data-v]").forEach((b) => (b.onclick = () => {
+      const k = b.dataset.k;
+      S[k] = b.dataset.v; localStorage.setItem("lk_" + k, S[k]); applyTheme(); haptic();
+      el.querySelectorAll(`[data-k="${k}"]`).forEach((y) => y.classList.toggle("on", y === b));
+    }));
+    el.querySelector("#shs-done").onclick = close;
+    el.onclick = (e) => { if (e.target === el) close(); };
+    haptic();
   }
   function openShStyle(onClose) {
     const old = document.getElementById("sh-style-sheet"); if (old) old.remove();

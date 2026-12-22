@@ -77,3 +77,9 @@ Loyiha tuzilishi va auditor (ChatGPT) qoidalari: `AGENTS.md`. Bu fayl — asosiy
 - 3-4 kishi: chiqib ketgan, uzilgan yoki `SUB_LIMIT` (20 s) yurmagan o'yinchi o'rniga uning darajasidagi bot o'ynaydi; unga yutuq ham, mag'lubiyat ham yozilmaydi. Qaytsa, o'rnini darhol oladi. Egasi botni chiqarsa, o'yin noldan.
 - 2 kishi: bot almashtirmaydi. Chiqib, `LEAVE_LIMIT` (60 s) ichida qaytmagan yutqazadi.
 - Hamma chiqib ketsa, botlar o'zaro o'ynamaydi: o'yin birinchi qaytgan odamni kutadi.
+
+## Ko'rinishlar (karta, stol, domino)
+
+- Foydalanuvchi qarori: karta, karta stoli, domino toshi va domino taxtasi - har biri 6 xil, premium, minimalistik va nafis.
+- `app.js` dagi `LOOK_SETS` (birinchisi standart, avvalgi ko'rinish), ranglari `style.css` oxiridagi `tbl- / cards- / dtbl- / dom-` sinflarida.
+- Har o'yinchi o'zi uchun tanlaydi (telefonida saqlanadi), boshqalarga ta'sir qilmaydi. Yangi rang qo'shilsa, stol ustidagi yozuvlar o'qilishini tekshir.
