@@ -1245,3 +1245,5 @@ html:has(.felt) .overlay, html:has(.dfelt) .overlay { background: rgba(60,40,14,
 .res-row.mine { border-color: #a8433f; background: rgba(168,67,63,.10); }
 .res-row.win { border-color: #c4902f; background: rgba(196,144,47,.18); }
 .res-row.win.mine { border-color: #c4902f; }
+/* 108: tugmalar qatori joyi saqlanadi, "Taslim bo'lish" sakramaydi */
+#view:has(.felt.k108) .actions { min-height: 52px; }
