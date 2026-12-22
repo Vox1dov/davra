@@ -1211,3 +1211,5 @@ html:has(.felt) body::after, html:has(.dfelt) body::after { content: ""; positio
 .felt.k108 .deck .deck-back { transform: none; filter: none; opacity: 1; image-rendering: auto; }
 /* bo'sh voqea yozuvi chiziq bo'lib ko'rinmasin */
 #view:has(.felt) .k-info > .small:empty { display: none !important; }
+/* 108: yo'nalish belgisi (↻) ko'rsatilmaydi */
+.felt.k108 .k-info .dir { display: none !important; }
