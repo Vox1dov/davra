@@ -264,15 +264,21 @@ def test_room_autoclose():
             stay = await m.create({"id": 3, "first_name": "U3"}, "chess", vs_bot=True, rules={"time": "none"})
             pvp = await m.create({"id": 1, "first_name": "U1"}, "shashka")
             await m.join(pvp.code, {"id": 2, "first_name": "U2"})
-            m.here(3)  # 3-o'yinchi ilovada (boshqa sahifada), xonaga ulanmagan
+            left = await m.create({"id": 3, "first_name": "U3"}, "durak", vs_bot=True)
+            ws = WS()
+            stay.sockets[3] = {ws}  # 3-o'yinchi shu xonada, boshqa bot xonasidan (left) chiqib ketgan
+            m.here(3); m.here(2)
+            await m.tick()
+            assert left.away_since and pvp.away_since is None
+            m.seen[1] = m.seen[2] = 0
             await m.tick()
             assert gone.away_since and pvp.away_since and stay.away_since is None
             old = _t.time() - R.BOT_AWAY - 1
-            gone.away_since = stay.away_since = pvp.away_since = old
-            m.seen[1] = m.seen[2] = 0
+            gone.away_since = left.away_since = pvp.away_since = old
             await m.tick()
             assert gone.code not in m.rooms          # bot xonasi: 10 daqiqa ilovada yo'q -> yopildi
-            assert stay.code in m.rooms               # ilovada -> qoladi
+            assert left.code not in m.rooms          # ilova ochiq bo'lsa ham: xonaga 10 daqiqa qaytmadi -> yopildi
+            assert stay.code in m.rooms               # xona ochiq turibdi -> qoladi
             assert pvp.code in m.rooms                # do'st bilan: hali 20 daqiqa bo'lmadi
             m.here(2)                                 # ikkinchi o'yinchi ilovaga qaytdi
             await m.tick()

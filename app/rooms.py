@@ -30,10 +30,10 @@ REACTIONS = ("👍", "😂", "😮", "😡", "🔥", "👏", "🤝", "😢")
 
 # Navbat uchun vaqt (soniya). Vaqt tugasa harakat avtomatik qilinadi,
 # ketma-ket AFK_LIMIT marta tugasa o'yinchi mag'lub bo'ladi. Bot bilan o'yinda taymer yo'q.
-# Xonani avtomatik yopish (natija yozilmaydi). O'yinchi ilovada bo'lsa (boshqa o'yinda yoki
-# harakatsiz bo'lsa ham) xona saqlanadi. Ilovadan butunlay chiqib ketilsa:
-#   bot bilan xona - BOT_AWAY soniyadan keyin, do'st bilan xona - FRIEND_AWAY soniyadan keyin
-#   (do'st bilan xonada ikkala o'yinchi ham ilovada bo'lmasa).
+# Xonani avtomatik yopish (natija yozilmaydi):
+#   bot bilan xona - o'yinchi shu xonadan chiqib, BOT_AWAY soniya qaytmasa (ilova ochiq bo'lsa ham);
+#   do'st bilan xona - hamma o'yinchi ilovadan butunlay chiqqach, FRIEND_AWAY soniyadan keyin
+#   (ilovada bo'lsa, boshqa o'yinda yoki harakatsiz bo'lsa ham saqlanadi).
 BOT_AWAY = int(os.getenv("BOT_AWAY", "600"))
 FRIEND_AWAY = int(os.getenv("FRIEND_AWAY", "1200"))
 HERE_TTL = 90        # ilova har 30 soniyada "shu yerdaman" yuboradi; 90 soniya jim bo'lsa - chiqib ketgan
@@ -1384,7 +1384,8 @@ class RoomManager:
             if room.status not in ("playing", "waiting"):
                 continue
             humans = [p.user_id for p in room.players if not p.is_bot]
-            if any(self.present(room, uid, now) for uid in humans):
+            here = room.sockets.get if room.vs_bot else (lambda uid: self.present(room, uid, now))
+            if any(here(uid) for uid in humans):
                 room.away_since = None
             elif room.away_since is None:
                 room.away_since = now

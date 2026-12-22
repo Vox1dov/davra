@@ -76,6 +76,7 @@ Loyiha tuzilishi va auditor (ChatGPT) qoidalari: `AGENTS.md`. Bu fayl — asosiy
 - Keyin kelgan tomoshabin bo'ladi (yopiq kartalarni ko'rmaydi). Raund tugagach (Durakda keyingi o'yinda) o'yinga qo'shiladi, hisob hammada noldan.
 - 3-4 kishi: chiqib ketgan, uzilgan yoki `SUB_LIMIT` (20 s) yurmagan o'yinchi o'rniga uning darajasidagi bot o'ynaydi; unga yutuq ham, mag'lubiyat ham yozilmaydi. Qaytsa, o'rnini darhol oladi. Egasi botni chiqarsa, o'yin noldan.
 - 2 kishi: bot almashtirmaydi. Chiqib, `LEAVE_LIMIT` (60 s) ichida qaytmagan yutqazadi.
+- Bot bilan xona: o'yinchi xonadan chiqib 10 daqiqa (`BOT_AWAY`) qaytmasa, ilova ochiq bo'lsa ham yopiladi, natija yozilmaydi (foydalanuvchi qarori). Do'st bilan xona: hamma ilovadan chiqqach 20 daqiqa.
 - Hamma chiqib ketsa, botlar o'zaro o'ynamaydi: o'yin birinchi qaytgan odamni kutadi.
 
 ## Ko'rinishlar (karta, stol, domino)
