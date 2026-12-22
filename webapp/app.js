@@ -146,7 +146,7 @@
       r_low: "Necha balldan kam olsa +4 jarima", r_low_d: "Faqat ikki tomonli o'yinda (1 ga 1 va 2 ga 2). Shu chegaradan 59 ballgacha +2, karta olmagan tomonga +6. 3 tomonli o'yinda: 31 dan kam +2, karta olmagan +6",
       low_n: "{n} dan kam", r_over: "Bir nechta tomon chegaradan oshsa", over_most: "Jarimasi ko'progi yutqazadi", over_all: "Hammasi yutqazadi",
       r_next: "Keyingi raundni kim boshlaydi", nx_taker: "Oxirgi kartalarni olgan", nx_rotate: "Navbat bilan", nx_random: "Tasodifiy",
-      players_n: "O'yinchilar: {n}/{c}", team: "Jamoa {n}", trump: "Kozer", deck: "Kolodada: {n}",
+      players_n: "O'yinchilar: {n}/{c}", team: "Jamoa {n}", trump: "Kozer", deck: "Karta dastasi: {n}",
       pen: "Jarima", pts: "Ochko", my_pts: "Olgan ochkoyingiz: {n}", cards_n: "{n} karta", took_n: "olgan: {n}",
       act_lead: "Yurish", act_beat: "Urish", act_down: "Pastlash", act_special: "Navbatsiz yurish", act_skip: "Voz kechish",
       st_lead: "Sizning navbatingiz: bir xil mastli kartalarni tanlang", st_respond: "{n} ta karta tanlang: urasiz yoki pastlaysiz",
