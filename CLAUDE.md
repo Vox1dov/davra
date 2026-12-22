@@ -60,3 +60,5 @@ Loyiha tuzilishi va auditor (ChatGPT) qoidalari: `AGENTS.md`. Bu fayl — asosiy
 - Karta tanlanganda butun ekran qayta chizilmaydi (`renderBura` ichidagi `refresh`), aks holda karta sakraydi.
 - Animatsiya vaqtlari `app.js` dagi `BT` da; o'zgarsa `rooms.py` dagi bot kutishi (2.6 s) ham moslanadi.
 - Burada ♪ tugmasi yo'q (foydalanuvchi qarori).
+- Tebranish: tanlash `sel`, yurish `light`, urish `heavy`, kartalarni o'zimiz olganda `medium`; raqib olsa va karta stolga tushsa yo'q.
+- Past ekran (balandligi 680 px gacha) uchun alohida o'lchamlar `style.css` oxirida; tugma kartalarni yopmasligi shart.

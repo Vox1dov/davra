@@ -1343,3 +1343,38 @@ html:has(#turn-timer:not([hidden])) #view:has(.felt.bura) .actions { bottom: cal
 /* bura: karta bosilganda bitta silliq harakat bilan ko'tariladi (bosish paytidagi oraliq sakrash yo'q) */
 #view:has(.felt.bura) .hand.k.fan .pc:not(.sel):active { transform: translateY(var(--y, 0px)) rotate(var(--r, 0deg)); z-index: auto; }
 .kact.sent { opacity: .55; pointer-events: none; }
+/* bura: yakun oynasi (108 dagi .card.res uslubi asosida) */
+.bres .res-row small { display: block; font-size: 12.5px; font-weight: 500; color: #6b5a40; }
+.bres .res-pen { text-align: right; line-height: 1.15; }
+.bres .res-pen i { font-style: normal; font-size: 13px; color: #6b5a40; }
+.card.bres .emoji { position: relative; overflow: hidden; }
+.card.bres.won .emoji::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.85) 50%, transparent 65%); transform: translateX(-110%); animation: bresShine .9s ease-in-out .75s 1 both; }
+@keyframes bresShine { to { transform: translateX(110%); } }
+.overlay.still .emoji::after { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .card.bres.won .emoji::after { animation: none; } }
+/* bura: past ekranli telefonlar (tugma kartalarni yopmasin) */
+@media (max-height: 680px) {
+  #view:has(.felt.bura) .felt.bura { min-height: 124px; margin: 2px 0; padding: 2px 6px; }
+  #view:has(.felt.bura) .hand.k .pc { --w: 62px; }
+  #view:has(.felt.bura) .hand.k, #view:has(.felt.bura) .hand.k.fan { padding-top: 40px; padding-bottom: 10px; min-height: 140px; }
+  #view:has(.felt.bura) .status-line + .row { margin-bottom: -20px !important; }
+  #view:has(.felt.bura) .kbtn { height: 46px; }
+  #view:has(.felt.bura) .actions { min-height: 46px; }
+}
+/* bura: pastki bo'sh joy ortiqcha edi, sahifa bekorga surilardi */
+#app.in-room #view:has(.felt.bura) { padding-bottom: calc(16px + var(--sb, 0px)); }
+html:has(#turn-timer:not([hidden])) #app.in-room #view:has(.felt.bura) { padding-bottom: calc(66px + var(--sb, 0px)); }
+/* bura: past ekran + 3–6 kishi (vaqt chizig'i ham joy oladi) */
+@media (max-height: 680px) {
+  #view:has(.felt.bura):has(.opp:nth-child(2)) .felt.bura { min-height: 106px; margin: 0; padding: 0 6px; }
+  #view:has(.felt.bura):has(.opp:nth-child(2)) .table-area { min-height: 104px; }
+  #view:has(.felt.bura):has(.opp:nth-child(2)) .opp { padding: 2px 3px; gap: 0 6px; }
+  #view:has(.felt.bura):has(.opp:nth-child(2)) .opp-cards { min-height: 0; }
+  #view:has(.felt.bura):has(.opp:nth-child(2)) .opp-cards .pc { --w: 18px; }
+  #view:has(.felt.bura):has(.opp:nth-child(2)) .sb { padding: 2px 8px; }
+  #view:has(.felt.bura):has(.opp:nth-child(2)) .sb .bar { display: none; }
+  #view:has(.felt.bura):has(.opp:nth-child(2)) .status-line { padding: 3px 8px; margin: 2px 0; }
+  #view:has(.felt.bura):has(.opp:nth-child(2)) .hand.k { padding-top: 34px; padding-bottom: 6px; min-height: 118px; }
+  #view:has(.felt.bura):has(.opp:nth-child(2)) .hand.k .pc { --w: 56px; }
+  html:has(#turn-timer:not([hidden])) #view:has(.felt.bura) .actions { bottom: calc(50px + var(--sb, 0px)); }
+}

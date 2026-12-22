@@ -602,6 +602,8 @@
       // shashka tovushlari alohida: shSfx() (pastda)
       if (kind === "check" && samples.bell && play(a, mv(), t)) { play(a, "bell", t + 0.04, 0.45); return; }
       if (kind === "card" && play(a, moveN++ % 2 ? "card" : "slide", t)) return;
+      if (kind === "cdown" && play(a, moveN++ % 2 ? "card" : "slide", t, 0.6)) return; // bura: pastlash sokinroq
+      if (kind === "cdown") kind = "card";
       if (kind === "take" && play(a, "take", t)) return;
       if (kind === "tap" && play(a, "move3", t, 0.4)) return;
       if (kind === "click") { knock(a, t, { freq: 3400, q: 2, gain: 0.12, dur: 0.018, thump: 0 }); return; }
@@ -2395,7 +2397,7 @@
     const el = buraSeatEl(seat);
     if (!el || !el.animate || buraStill()) return;
     if (S.room && seat !== S.room.seat) el.animate([{ scale: "1" }, { scale: "1.05", offset: .35 }, { scale: "1" }], { duration: 380, easing: "ease-out" });
-    haptic(S.room && seat === S.room.seat ? "medium" : "light");
+    if (S.room && seat === S.room.seat) haptic("medium"); // faqat o'zimiz olganda
   }
   // kartalar yig'iladi, yopiladi va olgan o'yinchiga uchadi; davomiyligini (ms) qaytaradi
   function buraSweep(seat) {
@@ -2456,7 +2458,7 @@
       { transform: "none", opacity: 1 },
     ], { duration: D, delay, fill: "backwards" });
     if (beat) setTimeout(() => buraImpact(el), delay + D * .85);
-    else sfxAt(kind === "down" ? "card" : "cplace", delay + D * .7);
+    else sfxAt(kind === "down" ? "cdown" : "cplace", delay + D * .7);
   }
 
   // har bir himoya kartasi o'zi urgan kartaning ustiga qo'yiladi
@@ -2501,7 +2503,6 @@
       S.selected = (S.selected || []).filter((c) => typeof c === "string" && hand.has(c));
       if (ps && (ps.move_count !== st.move_count)) {
         if (buraStill()) sfx("card");
-        haptic("light");
       }
       if (ps && st.round > ps.round && st.last_round) {
         const lr = S.roundModal = st.last_round;
@@ -2559,7 +2560,7 @@
     S.ws.send(JSON.stringify({ type: "card", kind, cards: cards || [] }));
     S.buraSent = { move: S.room.state.move_count };
     S.wsPing = Date.now(); // javob kelmasa wsWatch qayta ulaydi
-    haptic("medium");
+    haptic("light");
     return true;
   }
 
@@ -2837,12 +2838,12 @@
         }
         sel.push(c);
       }
-      haptic(); refresh();
+      Hap.sel(); refresh();
     }));
     const bindActs = () => view.querySelectorAll("[data-act]").forEach((b) => (b.onclick = () => {
       if (S.buraSent) return;
       const a = b.dataset.act;
-      if (a === "pick-special") { sel.splice(0, sel.length, ...st.special); haptic(); refresh(); return; }
+      if (a === "pick-special") { sel.splice(0, sel.length, ...st.special); Hap.sel(); refresh(); return; }
       if (a === "special" || a === "skip") return send(a, []);
       if (a === "lead-all") return send("lead", [...st.special]);
       if (a === "pass-all") { S.buraPass = spKey; haptic("light"); refresh(); return; }
@@ -2897,11 +2898,16 @@
     const mine = (res.players || []).find((p) => p.user_id && S.me && p.user_id === S.me.id);
     const delta = mine && !r.vs_bot && mine.rating_delta ? T("rating_delta", { d: (mine.rating_delta > 0 ? "+" : "") + mine.rating_delta }) : "";
     const nSides = st.penalties.length;
-    const table = Array.from({ length: nSides }, (_, side) => `<div class="row small" style="padding:4px 0"><span class="grow" style="text-align:left">${sideLabel(r, side)}</span>
-      <b style="color:${(res.losers || []).includes(side) ? "var(--danger)" : "var(--win)"}">${st.penalties[side]}</b></div>`).join("");
-    return `<div class="overlay"><div class="card"><div class="emoji">${lost ? "😔" : "🏆"}</div><h2>${title}</h2>
+    const losers = res.losers || st.losers || [];
+    // oxirgi raund ochkosi (taslim bo'linganda raund tugamagan, ko'rsatilmaydi)
+    const lr = res.resigned == null ? st.last_round : null;
+    const table = Array.from({ length: nSides }, (_, side) => `<div class="res-row ${side === mySide ? "mine" : ""} ${losers.includes(side) ? "" : "win"}">
+      <span class="grow" style="text-align:left">${losers.includes(side) ? "" : "🏆 "}${sideLabel(r, side)}${lr ? `<small>${T("round_n", { n: lr.round })}: ${lr.points[side]} ${T("pts").toLowerCase()}</small>` : ""}</span>
+      <span class="res-pen"><small>${T("pen")}</small><b>${st.penalties[side]}<i>/${st.rules.limit}</i></b></span></div>`).join("");
+    return `<div class="overlay${kModalStill("bf" + r.code)}"><div class="card res bres ${lost ? "lost" : "won"}"><div class="emoji">${lost ? "😔" : "🏆"}</div><h2>${title}</h2>
       <div class="muted">${sub}</div>${delta ? `<div style="font-weight:800;margin-top:6px">${delta}</div>` : ""}
-      <div style="margin-top:12px">${table}</div>
+      <div class="res-div"><i>✦</i></div>
+      <div class="res-table">${table}</div>
       <div class="stack" style="margin-top:18px"><button class="btn" id="again">${T("again")}</button>
       <button class="btn secondary" id="to-home">${T("home")}</button></div></div></div>`;
   }
