@@ -531,10 +531,23 @@
   let moveN = 0;
   // iPhone (Telegram WebView): ovoz faqat foydalanuvchi teginganda ochiladi. Har teginishda tekshiriladi
   // (ilova fonga o'tib qaytganda iOS kontekstni "interrupted" qilib qo'yadi), birinchi marta jim bufer chalinadi.
-  let audioUnlocked = false;
+  let audioUnlocked = false, audioDirty = false;
+  // Ilova fonga o'tib qaytganda iOS ba'zan kontekstni "running" deb ko'rsatib, aslida ovoz chiqarmaydi.
+  // Shuning uchun qaytgandan keyingi birinchi teginishda kontekst yangidan quriladi (namunalar saqlanadi).
+  function rebuildAudio() {
+    const old = audioCtx;
+    audioCtx = null; master = null; shBus = null; shSynth = null; musicBus = null; synthOut = null; audioUnlocked = false;
+    try { Amb.reset(); } catch (e) {}
+    try { if (old && old.close) old.close().catch(() => {}); } catch (e) {}
+    dwarn("audio rebuilt");
+  }
+  function markAudioDirty() { audioDirty = true; }
+  document.addEventListener("visibilitychange", () => { if (document.hidden) markAudioDirty(); });
+  window.addEventListener("pagehide", markAudioDirty);
   function unlockAudio() {
     if (!S.sound && !S.gMusic) return;
     try {
+      if (audioDirty && audioCtx) { audioDirty = false; rebuildAudio(); }
       const a = actx();
       if (!audioUnlocked) {
         const src = a.createBufferSource(); src.buffer = a.createBuffer(1, 1, 22050);
@@ -797,7 +810,9 @@
       } catch (e) { dwarn("amb stop", e); }
     }
     function update() { try { const k = wantKey(); k ? start(k) : stop(); } catch (e) {} }
-    return { update };
+    // ovoz kontekstini qayta qurganda eski tugunlarni tashlab yuboramiz
+    function reset() { try { if (src) src.stop(); } catch (e) {} src = null; g = null; cur = null; }
+    return { update, reset };
   })();
 
   // xona tepasidagi musiqa tugmasi (hozircha shashkada)
@@ -841,7 +856,7 @@
   });
   try {
     if (tg && tg.onEvent) {
-      tg.onEvent("deactivated", () => { S.appActive = false; Music.update(); });
+      tg.onEvent("deactivated", () => { S.appActive = false; markAudioDirty(); Music.update(); });
       tg.onEvent("activated", () => { S.appActive = true; if (audioCtx && audioCtx.state !== "running") resumeAudio(); Music.update(); });
     }
   } catch (e) { dwarn("tg events", e); }
