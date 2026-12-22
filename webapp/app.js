@@ -2406,9 +2406,12 @@
     const cs = [...hand.querySelectorAll(".pc")], n = cs.length;
     if (n < 2 || n > 9) { hand.classList.remove("fan"); cs.forEach((c) => { c.style.removeProperty("--r"); c.style.removeProperty("--y"); }); return; }
     hand.classList.add("fan");
-    const w = cs[0].getBoundingClientRect().width || 62, avail = Math.max(200, hand.clientWidth - 8);
-    hand.style.setProperty("--ov", Math.max(10, (w * n - avail) / (n - 1)) + "px");
-    const spread = Math.min(7, 44 / (n - 1));
+    const w = cs[0].offsetWidth || 62, h = w * 1.42;
+    const spread = Math.min(6, 36 / (n - 1));
+    // chekkadagi buralgan kartalar ekrandan chiqib ketmasligi uchun joy ajratiladi
+    const edge = 1.3 * h * Math.sin((((n - 1) / 2) * spread * Math.PI) / 180);
+    const avail = Math.max(180, Math.min(hand.clientWidth, innerWidth) - 8 - 2 * edge);
+    hand.style.setProperty("--ov", Math.max(8, (w * n - avail) / (n - 1)) + "px");
     cs.forEach((c, i) => {
       const t = i - (n - 1) / 2;
       c.style.setProperty("--r", (t * spread).toFixed(1) + "deg");
@@ -4580,6 +4583,7 @@
     const url = `https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(text)}`;
     if (tg && tg.openTelegramLink) tg.openTelegramLink(url); else window.open(url, "_blank");
   }
+  if (/[?&]dev=/.test(location.search)) window.__fxFan = fxFan;
   if (/[?&]dev=/.test(location.search)) window.__plDbg = () => ({ anim: !!(S.pl && S.pl.anim), waiting: S.pl && S.pl.waiting, raf: S.plRaf, mine: S.room && plMine(S.room), bih: S.room && S.room.state && S.room.state.ball_in_hand, cue: S.room && S.room.state && S.room.state.balls["0"] });
   window.addEventListener("resize", () => { if (S.room && S.room.game === "pool" && S.tab !== "x") { clearTimeout(S.plRsz); S.plRsz = setTimeout(() => { if (S.room && S.room.game === "pool") renderPool(); }, 150); } });
 
