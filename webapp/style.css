@@ -1375,6 +1375,7 @@ html:has(#turn-timer:not([hidden])) #view:has(.felt.bura) .actions { bottom: cal
 /* Bot / do'st: ikkala blok bitta joyda turadi, shuning uchun almashganda pastdagi narsalar siljimaydi */
 .who-slot { display: grid; }
 .who-slot > .field { grid-area: 1 / 1; min-width: 0; }
-.who-slot > .fr { display: flex; }
+.who-slot > .fr { display: flex; flex-direction: column; }
 .who-slot > .fr .hint { flex: 1; margin: 0; display: flex; align-items: center; padding: 10px 14px; border: 1px solid var(--line2); border-radius: 14px; background: var(--card); }
 .who-slot > .off { visibility: hidden; pointer-events: none; }
+.seg.sh-times[hidden] { display: none; }

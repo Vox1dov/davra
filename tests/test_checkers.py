@@ -350,9 +350,10 @@ def test_kings_one_each_and_two_vs_one_draw():
 def test_shashka_clock_and_rules():
     from app.checkers import clean_rules
     assert clean_rules({}) == {"time": "10"}
-    assert clean_rules({"time": 20, "board": "ruby", "pcs": "wood"}) == {"time": "20", "board": "ruby", "pcs": "wood"}
-    assert clean_rules({"time": 20, "board": "wood", "pcs": "p1"}) == {"time": "20", "board": "wood", "pcs": "p1"}
+    assert clean_rules({"time": 30, "board": "ruby", "pcs": "wood"}) == {"time": "30", "board": "ruby", "pcs": "wood"}
+    assert clean_rules({"time": 30, "board": "wood", "pcs": "p1"}) == {"time": "30", "board": "wood", "pcs": "p1"}
     assert clean_rules({"time": "1440", "board": "x"}) == {"time": "10"}  # ruxsat etilmagan qiymatlar
+    assert clean_rules({"time": "15"}) == clean_rules({"time": "60"}) == {"time": "10"}  # olib tashlangan vaqtlar
     g = Game(); g.start_clock(300)
     _advance(g, 2)
     assert g.clock_running() and g.to_json()["clock"]["running"] == g.turn
@@ -401,14 +402,23 @@ def test_shashka_leave_settings_timeout():
                 await m.shashka_settings(room.code, 2, {"time": "30"})  # faqat xona egasi
             await m.shashka_settings(room.code, 1, {"time": "30", "pcs": "uz"})
             assert room.rules == {"time": "30", "board": "wood", "pcs": "uz"}
-            # bot bilan: soat tugasa yutqazadi
-            br = await m.create({"id": 1, "first_name": "U1"}, "shashka", vs_bot=True, rules={"time": "5"})
-            br.sockets[1] = {object()}
-            g = br.game
+            # do'st bilan: soat tugasa yutqazadi
+            fr = await m.create({"id": 1, "first_name": "U1"}, "shashka", rules={"time": "5"})
+            await m.join(fr.code, {"id": 2, "first_name": "U2"})
+            fr.sockets[1] = {object()}
+            fr.sockets[2] = {object()}
+            g = fr.game
             g.turn_started = _t.monotonic() - 400
             g.clock[g.turn] = 1000
             await m.tick(); await settle()
-            assert br.status == "finished" and br.result["timeout"] and br.result["reason"] == "timeout"
+            assert fr.status == "finished" and fr.result["timeout"] and fr.result["reason"] == "timeout"
+            # bot bilan: vaqtsiz, o'yindan chiqqan o'yinchi yutqazmaydi
+            br = await m.create({"id": 1, "first_name": "U1"}, "shashka", vs_bot=True, rules={"time": "5"})
+            assert br.game.clock is None and br.turn_limit() is None and br.to_json(1)["leave_limit"] is None
+            br.sockets[1] = set()
+            br.left_at[1] = _t.time() - R.LEAVE_LIMIT * 5
+            await m.tick(); await settle()
+            assert br.status == "playing" and not br.turn_deadline
             await m.flush()
         asyncio.run(run())
 

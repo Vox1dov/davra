@@ -38,10 +38,10 @@ Loyiha tuzilishi va auditor (ChatGPT) qoidalari: `AGENTS.md`. Bu fayl — asosiy
 
 ## Shashka: foydalanuvchi tanlagan qoidalar
 
-- Vaqt: 5 / 10 / 15 / 20 / 30 / 60 daqiqa (har o'yinchiga umumiy soat), standart 10. Vaqtsiz varianti yo'q.
+- Vaqt: do'st bilan 5 / 10 / 30 daqiqa (har o'yinchiga umumiy soat), standart 10. Bot bilan vaqtsiz.
 - Vaqt, doska va toshlarni xona egasi tanlaydi; ikkala o'yinchiga bir xil ko'rinadi. O'yin paytida o'zgarmaydi,
   faqat natija ekranida (keyingi o'yin uchun).
-- O'yindan chiqib, 1 daqiqada qaytmagan o'yinchi yutqazadi (bot bilan ham). Ikkalasi ham chiqib ketsa — durang.
+- O'yindan chiqib, 1 daqiqada qaytmagan o'yinchi yutqazadi (faqat do'st bilan). Ikkalasi ham chiqib ketsa — durang.
 - Do'st xonasi o'yindan keyin 10 daqiqa saqlanadi ("Qaytish mumkin"); ikkalasi qaytsa, ranglar almashib yangi o'yin.
 - Durang: 5 yurishdan keyin taklif; do'st bilan har o'yinchiga 3 ta taklif; bot osonroq rozi bo'ladi;
   durangda reyting o'zgarmaydi. Avtomatik durang: damkalar 15 tadan urishsiz, 3 damka vs 1 damka 15 yurish,

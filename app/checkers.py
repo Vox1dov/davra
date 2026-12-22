@@ -27,6 +27,7 @@ DIRS = ((-1, -1), (-1, 1), (1, -1), (1, 1))
 DRAW_PLIES = 30
 # vaqt nazorati: har o'yinchiga umumiy vaqt (daqiqa -> soniya)
 TIME_CONTROLS = {"5": 300, "10": 600, "15": 900, "20": 1200, "30": 1800, "60": 3600}
+TIMES = ("5", "10", "30")  # tanlanadigani; qolgani eski xonalar soati uchun saqlanadi
 DEFAULT_TIME = "10"
 BOARDS = ("marble", "wood", "rishton", "green", "blue", "ruby")
 PIECES = ("std", "p1", "p2", "p3", "uz", "wood")
@@ -36,7 +37,7 @@ def clean_rules(rules: dict | None) -> dict:
     """Xona sozlamalari: vaqt, doska va toshlar (xona egasi tanlaydi, ikkala o'yinchiga bir xil)."""
     rules = rules or {}
     t = str(rules.get("time", DEFAULT_TIME))
-    out = {"time": t if t in TIME_CONTROLS else DEFAULT_TIME}
+    out = {"time": t if t in TIMES else DEFAULT_TIME}
     if rules.get("board") in BOARDS:
         out["board"] = rules["board"]
     if rules.get("pcs") in PIECES:

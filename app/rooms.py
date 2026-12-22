@@ -384,7 +384,8 @@ class RoomManager:
             room.game = chess.Game(room.rules)
         else:
             room.game = checkers.Game()
-            secs = checkers.TIME_CONTROLS.get(str(room.rules.get("time")))
+            # bot bilan vaqtsiz: soat ham, "1 daqiqada qaytmasa yutqazadi" qoidasi ham yo'q
+            secs = None if room.vs_bot else checkers.TIME_CONTROLS.get(str(room.rules.get("time")))
             if secs:
                 room.game.start_clock(secs)
         room.status = "playing"
