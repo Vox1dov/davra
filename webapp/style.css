@@ -1358,3 +1358,6 @@ html:has(#turn-timer:not([hidden])) #view:has(.felt.bura) .actions { bottom: cal
 .fx-note .btn { margin-top: 12px; }
 .fx-sub { text-align: center; font-size: 11px; font-weight: 700; margin-top: 4px; white-space: nowrap; }
 .fx-kick { display: block; margin-inline: auto; margin-top: 4px; min-height: 32px; padding: 4px 12px; border: 0; border-radius: 10px; font: inherit; font-size: 12px; font-weight: 700; background: var(--danger); color: #fff; }
+
+/* Telegramning "Orqaga" tugmasi bor: ikkinchisi kerak emas */
+.tg-back #back { display: none; }

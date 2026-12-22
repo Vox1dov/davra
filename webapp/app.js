@@ -968,6 +968,8 @@
     if (S.tab === "create" || S.tab === "cards") { setTab("home"); }
   }
   if (tg && tg.BackButton) tg.BackButton.onClick(goBack);
+  // Telegramning o'z "Orqaga" tugmasi bor joyda ilovaning "‹" tugmasi yashiriladi (eski Telegram va brauzerda qoladi)
+  if (tg && tg.BackButton && tg.isVersionAtLeast && tg.isVersionAtLeast("6.1") && tg.platform && tg.platform !== "unknown") document.documentElement.classList.add("tg-back");
 
   // ---------------- bosh sahifa ----------------
   const ICON = {
