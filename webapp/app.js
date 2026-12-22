@@ -327,9 +327,9 @@
       players_n: "Игроки: {n}/{c}", team: "Команда {n}", trump: "Козырь", deck: "В колоде: {n}", deck_s: "Колода: {n}",
       pen: "Штраф", pts: "Очки", my_pts: "Ваши очки: {n}", cards_n: "{n} карт", took_n: "взял: {n}",
       act_lead: "Ходить", act_beat: "Бить", act_down: "Сбросить", act_special: "Ход вне очереди", act_skip: "Отказаться",
-      st_lead: "Ваш ход", st_respond: "Выберите {n} карт: бейте или сбрасывайте",
+      st_lead: "Ваш ход", st_respond: "Нужно карт: {n}. Бейте или сбрасывайте",
       st_offer: "У вас особая рука! Ходить вне очереди?", b_need: "Выберите карт: {n}", b_cant: "Эти карты не бьют", st_offer4: "У вас {n} козыря! Пойдёте вне очереди?", st_offer4me: "У вас {n} козыря! Пойдёте всеми сразу?", act_all: "Все {n} козыря", st_wait: "{name} думает…",
-      round_res: "Итоги {n}-го раунда", choose_n: "Выберите {n} карт",
+      round_res: "Итоги {n}-го раунда", choose_n: "Нужно выбрать карт: {n}",
       your_team_won: "Ваша команда победила!", your_team_lost: "Ваша команда проиграла", table_empty: "Стол пуст",
       soon_toast: "Эта игра скоро появится", leave: "Выйти из комнаты", round_n: "Раунд {n}",
       g_k108: "108", g_k108_d: "Избавьтесь от карт первым и не набирайте больше 108 очков. У 6, 7, 8, дамы и туза своя сила.",
@@ -421,10 +421,119 @@
   };
   const RULE_DEFAULTS = JSON.parse(JSON.stringify(S.rulesBy)); // "standart qoidalar"
 
+  // ruscha son bilan so'z moslashuvi: 1 очко, 2 очка, 5 очков
+  const RU_FORMS = [["карта", "карты", "карт"], ["очко", "очка", "очков"], ["ход", "хода", "ходов"], ["удар", "удара", "ударов"],
+    ["игра", "игры", "игр"], ["победа", "победы", "побед"], ["козырь", "козыря", "козырей"]];
+  function ruNum(s) {
+    return s.replace(/(\d+) ([а-яё]+)/g, (m, n, w) => {
+      const f = RU_FORMS.find((x) => x[1] === w || x[2] === w);
+      if (!f) return m;
+      const d = n % 10, h = n % 100;
+      return `${n} ${d === 1 && h !== 11 ? f[0] : d >= 2 && d <= 4 && (h < 12 || h > 14) ? f[1] : f[2]}`;
+    });
+  }
   const T = (key, vars) => {
     let s = (I18N[S.lang] && I18N[S.lang][key]) || I18N.uz[key] || key;
     if (vars) for (const k in vars) s = s.replace("{" + k + "}", vars[k]);
+    if (vars && S.lang === "ru") s = ruNum(s);
     return s;
+  };
+  // Serverdan keladigan ogohlantirishlar o'zbekcha: rus tilida shu yerda tarjima qilinadi (tests/test_i18n.py to'liqligini tekshiradi)
+  const ERR_RU = {
+    "Avval jarimani oling yoki qaytaring": "Сначала возьмите штраф или ответьте на него",
+    "Avval karta oling": "Сначала возьмите карту",
+    "Avval o'yinni tugating": "Сначала завершите игру",
+    "Bir xil mastli kartalarni tanlang": "Выберите карты одной масти",
+    "Birinchi yurishda faqat bir xil qiymatli kartalar": "Первым ходом можно класть только карты одного достоинства",
+    "Botni faqat xona egasi chiqara oladi": "Убрать бота может только владелец комнаты",
+    "Bozordan olib bo'lmaydi": "Нельзя брать с базара",
+    "Bu karta allaqachon yopilgan": "Эта карта уже побита",
+    "Bu karta bilan yopib bo'lmaydi": "Этой картой нельзя побить",
+    "Bu karta sizda yo'q": "У вас нет этой карты",
+    "Bu kartalar ura olmaydi": "Эти карты не бьют",
+    "Bu kartani tashlab bo'lmaydi": "Этой картой нельзя ходить",
+    "Bu o'yin hali tayyor emas": "Эта игра ещё не готова",
+    "Bu o'yin uchun tezkor o'yin yo'q": "Для этой игры нет быстрого поиска",
+    "Bu o'yinchi qaytib keldi": "Этот игрок вернулся",
+    "Bu tosh sizda yo'q": "У вас нет этой кости",
+    "Bu toshni qo'yib bo'lmaydi": "Эту кость нельзя поставить",
+    "Bu uchga qo'yib bo'lmaydi": "С этой стороны поставить нельзя",
+    "Bu zarba allaqachon qabul qilingan": "Этот удар уже принят",
+    "Bugungi bonus olingan": "Сегодняшний бонус уже получен",
+    "Bundan ko'p tashlab bo'lmaydi": "Больше подкинуть нельзя",
+    "Bunday kartalar qo'lingizda yo'q": "У вас нет таких карт",
+    "Bunday vazifa yo'q": "Такого задания нет",
+    "Bunday yurish mumkin emas": "Так ходить нельзя",
+    "Bunday yurish yo'q": "Такого хода нет",
+    "Durang taklifi yo'q": "Ничью никто не предлагал",
+    "Durangni har bir o'yinchi 5 yurish qilgandan keyin taklif qilish mumkin": "Ничью можно предложить после 5 ходов каждого игрока",
+    "Durangni har yurishda taklif qilib bo'lmaydi": "Нельзя предлагать ничью каждый ход",
+    "Faqat stolda bor qiymatdagi kartani tashlash mumkin": "Подкидывать можно только карты того же достоинства, что на столе",
+    "G'olib bu uchrashuvda o'ynamagan": "Победитель не играл в этом матче",
+    "Hozir boshlab bo'lmaydi": "Сейчас начать нельзя",
+    "Hozir ko'tarib bo'lmaydi": "Сейчас нельзя взять карты",
+    "Hozir mumkin emas": "Сейчас нельзя",
+    "Hozir sizning navbatingiz emas": "Сейчас не ваш ход",
+    "Hozir tashlab bo'lmaydi": "Сейчас подкинуть нельзя",
+    "Hozir taslim bo'lib bo'lmaydi": "Сейчас сдаться нельзя",
+    "Hozir yopib bo'lmaydi": "Сейчас отбиваться нельзя",
+    "Hozir yurish mumkin emas": "Сейчас ходить нельзя",
+    "Hozir zarba berib bo'lmaydi": "Сейчас бить нельзя",
+    "Juda ko'p karta": "Слишком много карт",
+    "Juda ko'p so'rov. Biroz kuting": "Слишком много запросов. Подождите немного",
+    "Juda ko'p xona yaratildi. Bir daqiqa kuting": "Создано слишком много комнат. Подождите минуту",
+    "Juda tez. Biroz kuting": "Слишком быстро. Подождите немного",
+    "Kamida 2 o'yinchi kerak": "Нужно минимум 2 игрока",
+    "Karta olindi: tashlang yoki o'tkazing": "Карта взята: сходите или пропустите ход",
+    "Keyingi o'yinchida karta yetarli emas": "У следующего игрока недостаточно карт",
+    "Mast tanlang": "Выберите масть",
+    "Mukofot olingan": "Награда уже получена",
+    "Navbat sizda emas": "Сейчас не ваш ход",
+    "Navbatsiz yurasizmi yoki yo'qmi, tanlang": "Выберите: ходить вне очереди или нет",
+    "Noma'lum amal": "Неизвестное действие",
+    "Noma'lum harakat": "Неизвестное действие",
+    "Noma'lum yurish": "Неизвестный ход",
+    "Noto'g'ri format": "Неверный формат",
+    "Noto'g'ri katak": "Неверная клетка",
+    "Noto'g'ri tosh": "Неверная кость",
+    "Noto'g'ri yurish": "Неверный ход",
+    "Noto'g'ri zarba": "Неверный удар",
+    "O'tkazib bo'lmaydi": "Перевести нельзя",
+    "O'yin paytida sozlamalarni o'zgartirib bo'lmaydi": "Во время игры настройки менять нельзя",
+    "O'yin tugagan": "Игра окончена",
+    "O'yinni xona egasi boshlaydi": "Игру начинает владелец комнаты",
+    "Olinadigan jarima yo'q": "Штрафа нет",
+    "Oq shar joyi noto'g'ri": "Неверное место для белого шара",
+    "Oq sharni bu yerga qo'yib bo'lmaydi": "Белый шар сюда поставить нельзя",
+    "Oq sharni stolga qo'ying": "Поставьте белый шар на стол",
+    "Raqib revanchni rad etdi": "Соперник отказался от реванша",
+    "Revanch mumkin emas": "Реванш невозможен",
+    "Revansh so'ralgan: sozlamalar o'zgarmaydi": "Реванш уже предложен: настройки не меняются",
+    "Sharlar hali harakatda": "Шары ещё катятся",
+    "Siz allaqachon o'yindan chiqqansiz": "Вы уже вышли из игры",
+    "Siz bu xonada emassiz": "Вы не в этой комнате",
+    "Sozlamalarni faqat xona egasi o'zgartiradi": "Настройки меняет только владелец комнаты",
+    "Taklif allaqachon yuborilgan": "Предложение уже отправлено",
+    "Telegram orqali oching": "Откройте через Telegram",
+    "Uchrashuv topilmadi": "Матч не найден",
+    "Urish majburiy": "Бить обязательно",
+    "Vaqt tugadi": "Время вышло",
+    "Vazifa hali bajarilmagan": "Задание ещё не выполнено",
+    "Xona to'la": "Комната заполнена",
+    "Xona to'lgan yoki o'yin boshlangan": "Комната заполнена или игра уже началась",
+    "Xona topilmadi": "Комната не найдена",
+    "Yana 1 kishi qo'shilsa, boshlay olasiz": "Нужен ещё 1 игрок, чтобы начать",
+    "Yo'nalish noto'g'ri": "Неверное направление",
+    "Yurishingiz bor": "У вас есть ход",
+    "Zarba juda kuchsiz": "Удар слишком слабый",
+  };
+  const errText = (m) => {
+    if (S.lang !== "ru" || !m) return m;
+    if (ERR_RU[m]) return ERR_RU[m];
+    const n = (/\d+/.exec(m) || [""])[0];
+    if (/^\d+ ta karta tanlang$/.test(m)) return `Выберите карты: ${n}`;
+    if (/ marta durang taklif qilish mumkin$/.test(m)) return `За игру можно предложить ничью не больше ${n} раз`;
+    return m;
   };
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const $ = (sel, root = document) => root.querySelector(sel);
@@ -438,12 +547,12 @@
 
   async function api(path, opts = {}) {
     const res = await fetch("/api" + path, {
-      method: opts.method || "GET",
+      method: opts.method || "GET", keepalive: !!opts.keep,
       headers: { "Content-Type": "application/json", "X-Init-Data": initData() },
       body: opts.body ? JSON.stringify(opts.body) : undefined,
     });
     const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data.detail || "Xato");
+    if (!res.ok) throw new Error(typeof data.detail === "string" ? errText(data.detail) : T("load_err"));
     return data;
   }
 
@@ -1652,7 +1761,7 @@
 
     view.querySelectorAll("#set-lang button").forEach((b) => (b.onclick = () => {
       S.lang = b.dataset.v; localStorage.setItem("lang", S.lang);
-      api("/me/settings", { method: "POST", body: { lang: S.lang } }).catch(() => {});
+      sendLang();
       applyTheme(); drawAccount();
     }));
     bindPicks(view, drawAccount); bindLooks(view, drawAccount);
@@ -1730,7 +1839,7 @@
       else if (msg.type === "react") { onReact(msg); if (S.room && S.room.game === "pool") renderPool(); }
       else if (msg.type === "aim") plOnAim(msg);
       else if (msg.type === "error") {
-        toast(msg.message === "auth" ? T("open_in_tg") : msg.message); S.selected = [];
+        toast(msg.message === "auth" ? T("open_in_tg") : errText(msg.message)); S.selected = [];
         if (S.room && S.room.game === "bura" && S.buraSent) { S.buraSent = null; renderBura(); }
         if (S.pl && S.pl.waiting) { S.pl.waiting = false; S.pl.cs = null; S.pl.dirty = true; if (S.room && S.room.game === "pool") { plLoop(); plCtlState(S.room); } }
       }
@@ -5824,6 +5933,28 @@
     $("#splash .load").style.display = "none";
     er.hidden = false; er.innerHTML = `${esc(text)}<div style="margin-top:14px"><button class="btn small" onclick="location.reload()">${T("net_retry")}</button></div>`;
   }
+  // Til: asosiysi - serverdagi (bot va ilova uchun bitta). Ilovada tanlangani serverga yetib bormagan bo'lsa (langPend), qayta yuboriladi.
+  function sendLang() {
+    const v = S.lang;
+    localStorage.setItem("langPend", "1");
+    return api("/me/settings", { method: "POST", body: { lang: v }, keep: true })
+      .then(() => { if (S.lang === v) localStorage.removeItem("langPend"); }).catch(() => {});
+  }
+  function syncLang(server) {
+    if (localStorage.getItem("langPend")) { sendLang(); return false; }
+    if (!I18N[server] || server === S.lang) return false;
+    S.lang = server; localStorage.setItem("lang", server); applyTheme();
+    return true;
+  }
+  // ilova orqada turganda botda til almashtirilgan bo'lsa: qaytganda yangilanadi (o'yin ichida emas)
+  let langAt = 0;
+  async function langBack() {
+    if (document.hidden || S.room || !S.me || Date.now() - langAt < 3000) return;
+    langAt = Date.now();
+    try { const m = await api("/me"); if (!S.room && syncLang(m.user.lang) && !document.querySelector(".overlay")) render(); } catch (e) {}
+  }
+  document.addEventListener("visibilitychange", langBack);
+  if (tg && tg.onEvent) tg.onEvent("activated", langBack);
   const BOOT_T = Date.now();
 
   async function boot() {
@@ -5843,7 +5974,7 @@
     if (!me) { splashErr(T("load_err")); return; }
     try {
       S.me = me.user; S.record = me.record; S.botUsername = me.bot_username;
-      if (!localStorage.getItem("lang") && me.user.lang) S.lang = me.user.lang;
+      syncLang(me.user.lang);
       const av = $("#tab-avatar");
       if (S.me.photo_url) av.innerHTML = `<img src="${esc(S.me.photo_url)}" alt="">`;
       else av.textContent = (S.me.first_name || "?")[0].toUpperCase();
