@@ -1371,3 +1371,10 @@ html:has(#turn-timer:not([hidden])) #view:has(.felt.bura) .actions { bottom: cal
 .pl-prev { display: block; margin: 0 auto 10px; border-radius: 9px; box-shadow: 0 10px 26px rgba(0,0,0,.45); opacity: 0; transition: opacity .25s ease; }
 .pl-prev.on { opacity: 1; }
 .pl-prev[style*="width"] + .shs-pick .tmini { display: none; }
+.pl-prev.now { transition: none; }
+/* Bot / do'st: ikkala blok bitta joyda turadi, shuning uchun almashganda pastdagi narsalar siljimaydi */
+.who-slot { display: grid; }
+.who-slot > .field { grid-area: 1 / 1; min-width: 0; }
+.who-slot > .fr { display: flex; }
+.who-slot > .fr .hint { flex: 1; margin: 0; display: flex; align-items: center; padding: 10px 14px; border: 1px solid var(--line2); border-radius: 14px; background: var(--card); }
+.who-slot > .off { visibility: hidden; pointer-events: none; }

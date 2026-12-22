@@ -1364,13 +1364,13 @@
       <div class="field"><div class="seg seg-who" id="seg-format">
           <button data-v="bot" class="${c.vs_bot ? "on" : ""}">${T("with_bot")}</button><button data-v="friend" class="${c.vs_bot ? "" : "on"}">👥 ${T("with_friend")}</button>
         </div></div>
-      ${c.vs_bot ? `
-        <div class="field"><div class="label">${T("level")}</div>
+      <div class="who-slot">
+        <div class="field ${c.vs_bot ? "" : "off"}"><div class="label">${T("level")}</div>
           <div class="seg" id="seg-level">
             ${["easy", "medium", "hard"].map((l) => `<button data-v="${l}" class="${c.level === l ? "on" : ""}">${T(l)}</button>`).join("")}
-          </div>${isD ? `<div class="hint">${T("d_bot_hint")}</div>` : ""}</div>` : `
-        <div class="field">
-          <div class="hint">${T(isFlex ? "fx_hint" : "fx_hint2")}</div></div>`}
+          </div>${isD ? `<div class="hint">${T("d_bot_hint")}</div>` : ""}</div>
+        <div class="field fr ${c.vs_bot ? "off" : ""}"><div class="hint">${T(isFlex ? "fx_hint" : "fx_hint2")}</div></div>
+      </div>
       ${c.game === "chess" ? `
         <div class="field"><div class="label">${T("c_color")}</div>
           <div class="seg c-colors" data-sel="color">${["w", "random", "b"].map((v) => `<button data-v="${v}" class="${rl.color === v ? "on" : ""}">
@@ -3892,7 +3892,7 @@
     const t = PL_PREV_TABLE, ratio = (t.W + 2 * PL_RAIL) / (t.L + 2 * PL_RAIL), dpr = Math.min(3, window.devicePixelRatio || 1);
     cv.style.display = "none";
     const full = cv.parentElement.clientWidth;
-    const free = (bar && bar.offsetHeight ? bar.getBoundingClientRect().top : window.innerHeight) - btn.getBoundingClientRect().bottom - window.scrollY - 50;
+    const free = (bar && bar.offsetHeight ? bar.getBoundingClientRect().top : window.innerHeight) - (btn.getBoundingClientRect().bottom - view.getBoundingClientRect().top + view.offsetTop) - 50; // ochilish animatsiyasi o'lchovga ta'sir qilmaydi
     const H = Math.floor(Math.min(full * ratio, free)), W = Math.floor(H / ratio);
     if (H < 80) return;
     cv.style.cssText = `width:${W}px;height:${H}px`;
@@ -3920,7 +3920,8 @@
       cv.classList.add("on");
       return true;
     };
-    if (!paint()) { let n = 0; const id = setInterval(() => { if (paint() || ++n > 150) clearInterval(id); }, 80); }
+    if (paint()) cv.classList.add("now"); // rasmlar tayyor: qayta chizilganda miltillamasin
+    else { let n = 0; const id = setInterval(() => { if (paint() || ++n > 150) clearInterval(id); }, 80); }
   }
 
   const PL_PREV_TABLE = { L: 2.24, W: 1.12, R: 0.0286, head_x: 0.56, corner: 0.074, side: 0.054,
