@@ -43,8 +43,19 @@ def test_seven_penalty_and_return():
     assert len(g.hands[2]) == 6 and g.turn == 0
 
 
+def test_six_defaults_two_cards_and_optional_return():
+    g = make()
+    assert g.rules["six"] == "2" and g.rules["six_return"] is True
+    setup(g, "9S", [["6S", "8D"], ["6H", "7D"]])
+    g.action(0, "play", "6S")
+    assert g.pending.count == 2 and g.turn == 1
+    assert g.playable(1) == ["6H"]            # qaytarish mumkin, majburiy emas
+    g.action(1, "take")                        # qaytarmasdan jarimani oladi
+    assert len(g.hands[1]) == 4 and g.turn == 0
+
+
 def test_six_modes():
-    g = make(six="1")
+    g = make(six="1", six_return=False)
     setup(g, "9S", [["6S", "8D"], ["6H", "7D"]])
     g.action(0, "play", "6S")
     assert g.pending.count == 1 and g.playable(1) == []  # 6 ga 6 o'chiq

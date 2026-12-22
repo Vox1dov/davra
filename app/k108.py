@@ -34,13 +34,13 @@ FORMATS = {"1v1": 2, "3p": 3, "4p": 4, "5p": 5, "6p": 6}
 
 DEFAULT_RULES = {
     "hand": 4,              # qo'ldagi kartalar: 4 yoki 5
-    "six": "1",             # 6: "1" (1 ta oladi) | "2" (2 ta oladi) | "cover" (o'zi yopadi)
+    "six": "2",             # 6: "1" (1 ta oladi) | "2" (2 ta oladi) | "cover" (o'zi yopadi)
     "seven": "2",           # 7: "1" | "2"
     "eight": "self",        # 8 ni kim yopadi: "next" | "self" (standart: tashlaganning o'zi, yopish ixtiyoriy)
     "king_spades": False,   # ♠ Qirol: keyingisi 4 ta oladi
     "exact_win": False,     # aynan 108 to'plagan yutadi (aks holda nolga tushadi)
     "last_seven": False,    # oxirgi 7 bilan chiqish raundni tugatadi (7 bilan qaytarib bo'lmaydi)
-    "six_return": False,    # 6 ga 6 bilan qaytarish
+    "six_return": True,     # 6 ga 6 bilan qaytarish (ixtiyoriy)
     "till_one": False,      # bitta o'yinchi qolguncha o'ynash
     "only_high": False,     # faqat 10, V, D, K, T sanaladi
     "eight_until": False,   # 8 ni yopguncha karta olinadi
