@@ -1182,8 +1182,8 @@ html:has(.felt) body::after, html:has(.dfelt) body::after { content: ""; positio
 .kact { display: flex; gap: 10px; width: 100%; }
 .kbtn { flex: 1; border: 0; border-radius: 16px; padding: 17px 8px; font-size: 19px; font-weight: 800; letter-spacing: .2px; color: #fff; font-family: inherit; cursor: pointer; transition: transform .12s, opacity .12s; box-shadow: 0 6px 16px rgba(0,0,0,.28); }
 .kbtn:active { transform: scale(.97); }
-.kbtn.play { background: #12b76a; }
-.kbtn.play.off { opacity: .55; box-shadow: none; }
+.kbtn.play { background: #0c9353; }
+.kbtn.play.off { opacity: .8; box-shadow: none; }
 .kbtn.lift { background: #f79009; color: #2a1700; }
 .kbtn.pass { background: transparent; color: var(--text); border: 2px solid var(--line2); box-shadow: none; }
 
@@ -1311,5 +1311,5 @@ html:has(#turn-timer:not([hidden])) #view:has(.felt.bura) .actions { bottom: cal
 /* Bura tugmalari 108 dagidek */
 #view:has(.felt.bura) .kact { gap: 8px; }
 #view:has(.felt.bura) .kbtn { height: 52px; padding: 0 8px; font-size: 16px; font-weight: 700; border-radius: 12px; box-shadow: 0 3px 8px rgba(0,0,0,.25); }
-#view:has(.felt.bura) .kbtn.off { background: color-mix(in srgb, #12b76a 45%, #e9dfc8); color: #fff; opacity: 1; box-shadow: none; }
+#view:has(.felt.bura) .kbtn.off { box-shadow: none; }
 #view:has(.felt.bura) .kbtn.lift.off { background: color-mix(in srgb, #f79009 40%, #e9dfc8); color: rgba(42,23,0,.6); }
