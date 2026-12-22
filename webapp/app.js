@@ -3003,7 +3003,7 @@
         ${p && p === owner ? `<span class="pill">${T("fx_owner")}</span>` : ""}</div>`;
     }).join("");
     const ok = r.players.length >= 2;
-    const go = r.is_owner ? `<button class="btn" id="fx-start" ${ok ? "" : "disabled"}>${T("fx_begin")}</button>${ok ? "" : `<div class="hint" style="text-align:center">${T("fx_need2")}</div>`}`
+    const go = r.is_owner ? `<button class="btn" id="fx-start" ${ok ? "" : "disabled"}>${T("fx_begin")}</button>${ok ? "" : `<div class="fx-need">${T("fx_need2")}</div>`}`
       : `<div class="card fx-note">${T("fx_wait_owner", { name: esc(owner.name || "") })}</div>`;
     view.innerHTML = head + `<div class="card waiting-box">
         <h2 style="margin:2px 0 6px">${T("players_n", { n: r.players.length, c: r.capacity })}</h2>

@@ -1361,3 +1361,9 @@ html:has(#turn-timer:not([hidden])) #view:has(.felt.bura) .actions { bottom: cal
 
 /* Telegramning "Orqaga" tugmasi bor: ikkinchisi kerak emas */
 .tg-back #back { display: none; }
+
+/* kutish xonasi: ekranga to'liq sig'adi, surilib tepadagi nom yashirinib qolmaydi */
+.fx-need { text-align: center; margin-top: 10px; font-size: 17px; line-height: 1.3; font-weight: 700; color: var(--accent); }
+#app.in-room #view:has(.waiting-box) { padding-bottom: calc(12px + var(--sb, 0px)); }
+.waiting-box { padding: 18px 16px; }
+.waiting-box ~ .card .seat-row { padding: 2px 0; }
