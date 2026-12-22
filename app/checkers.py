@@ -28,8 +28,8 @@ DRAW_PLIES = 30
 # vaqt nazorati: har o'yinchiga umumiy vaqt (daqiqa -> soniya)
 TIME_CONTROLS = {"5": 300, "10": 600, "15": 900, "20": 1200, "30": 1800, "60": 3600}
 DEFAULT_TIME = "10"
-BOARDS = ("marble", "wood", "rishton", "green", "blue")
-PIECES = ("std", "p1", "p2", "p3", "uz")
+BOARDS = ("marble", "wood", "rishton", "green", "blue", "ruby")
+PIECES = ("std", "p1", "p2", "p3", "uz", "wood")
 
 
 def clean_rules(rules: dict | None) -> dict:

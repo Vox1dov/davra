@@ -350,6 +350,7 @@ def test_kings_one_each_and_two_vs_one_draw():
 def test_shashka_clock_and_rules():
     from app.checkers import clean_rules
     assert clean_rules({}) == {"time": "10"}
+    assert clean_rules({"time": 20, "board": "ruby", "pcs": "wood"}) == {"time": "20", "board": "ruby", "pcs": "wood"}
     assert clean_rules({"time": 20, "board": "wood", "pcs": "p1"}) == {"time": "20", "board": "wood", "pcs": "p1"}
     assert clean_rules({"time": "1440", "board": "x"}) == {"time": "10"}  # ruxsat etilmagan qiymatlar
     g = Game(); g.start_clock(300)

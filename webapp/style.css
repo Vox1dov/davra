@@ -899,6 +899,12 @@ html:has(.pool) body::after { content: ""; position: fixed; inset: 0; z-index: -
 :root.pcs-uz .board .piece.w.king { --pc: url("/static/checkers/uz_kw.webp?v=1"); }
 :root.pcs-uz .board .piece.b.king { --pc: url("/static/checkers/uz_kb.webp?v=1"); }
 :root.pcs-uz { --pcw: url("/static/checkers/uz_w.webp?v=1"); --pcb: url("/static/checkers/uz_b.webp?v=1"); }
+:root.pcs-wood .board .piece.w, .pmini.pcs-wood .piece.w { --pc: url("/static/checkers/wood_w.webp?v=1"); }
+:root.pcs-wood .board .piece.b, .pmini.pcs-wood .piece.b { --pc: url("/static/checkers/wood_b.webp?v=1"); }
+:root.pcs-wood .board .piece.w.king { --pc: url("/static/checkers/wood_kw.webp?v=1"); }
+:root.pcs-wood .board .piece.b.king { --pc: url("/static/checkers/wood_kb.webp?v=1"); }
+:root.pcs-wood { --pcw: url("/static/checkers/wood_w.webp?v=1"); --pcb: url("/static/checkers/wood_b.webp?v=1"); }
+:root.pcs-wood .board .piece.b { filter: drop-shadow(0 0 1.2px rgba(255,236,200,.75)) drop-shadow(0 3px 2px rgba(0,0,0,.5)); }
 /* tanlangan to'plam toshlari o'yinchi paneli va urilgan toshlarda ham */
 :root.pcs-p1 { --pcw: url("/static/checkers/p1_w.webp?v=3"); --pcb: url("/static/checkers/p1_b.webp?v=3"); }
 :root.pcs-p2 { --pcw: url("/static/checkers/p2_w.webp?v=2"); --pcb: url("/static/checkers/p2_b.webp?v=2"); }
@@ -1108,7 +1114,10 @@ html:has(.pool) body::after { content: ""; position: fixed; inset: 0; z-index: -
 .cpmini > span { flex: 1; display: flex; align-items: center; justify-content: center; }
 .cpmini > span:first-child { background: #6b4226; } .cpmini > span:last-child { background: #e8cf9f; }
 .cpmini img { width: 24px; height: 24px; }
-#set-board .bpick, #set-cpcs .bpick { font-size: 10px; letter-spacing: -.1px; }
+#set-cpcs .bpick { font-size: 10px; letter-spacing: -.1px; }
+/* shashka doska/toshlari: 6 ta katak, uzun nomlar katakdan chiqmasin */
+.bpicks.c6 .bpick { font-size: 10px; letter-spacing: -.2px; padding-left: 0; padding-right: 0; }
+@media (max-width: 380px) { .bpicks.c6 { gap: 6px 4px; } .bpicks.c6 .bpick { font-size: 9px; letter-spacing: -.3px; } }
 
 /* ---------- 3D: stol perspektivasi, yelpig'ich, ag'darilish ---------- */
 .felt { perspective: 820px; perspective-origin: 50% 8%; }
