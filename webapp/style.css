@@ -1474,3 +1474,6 @@ html.ny:has(.felt) body::after, html.ny:has(.dfelt) body::after, html.ny:has(.po
 @media (prefers-reduced-motion: reduce) { .ny-snow i, .ny-garl g { animation-play-state: paused; } }
 .icon-btn.ny-mus { width: 38px; height: 38px; border-radius: 50%; }
 .icon-btn.ny-mus:not(.off) { color: var(--accent); }
+/* shaxmat: qora donalar to'q kataklarda yo'qolib qolmasin - atrofida ingichka och hoshiya */
+.cboard .pz[src*="/b"], .pz.ghost[src*="/b"] { filter: drop-shadow(.9px 0 0 var(--pz-rim)) drop-shadow(-.9px 0 0 var(--pz-rim)) drop-shadow(0 .9px 0 var(--pz-rim)) drop-shadow(0 -.9px 0 var(--pz-rim)) drop-shadow(0 2px 2px rgba(0, 0, 0, .35)); }
+:root { --pz-rim: #e9dcc0; }

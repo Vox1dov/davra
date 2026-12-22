@@ -514,6 +514,11 @@ class Game:
         if self.winner is None:
             self._finish("b" if color == "w" else "w", "resign")
 
+    def abandon(self):
+        """Ikkala o'yinchi ham o'yindan chiqib ketdi — durang."""
+        if self.winner is None:
+            self._finish("draw", "abandon")
+
     def offer_draw(self, color: str):
         if self.winner is not None:
             raise ValueError("O'yin tugagan")

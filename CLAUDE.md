@@ -42,6 +42,9 @@ Loyiha tuzilishi va auditor (ChatGPT) qoidalari: `AGENTS.md`. Bu fayl — asosiy
 - Rang tanlanmaydi: birinchi o'yinda tasodifiy, keyin har o'yinda almashadi (`users.chess_color`). Do'st bilan ikkalasi
   oxirgi marta bir xil rangda o'ynagan bo'lsa - qura.
 
+- Do'st bilan: o'yindan chiqib 1 daqiqada (`LEAVE_LIMIT`) qaytmagan yutqazadi, ikkalasi ham chiqib ketsa durang (shashkadagidek, `Room.leave_loses`).
+  Bot bilan o'yinga tegishli emas.
+
 ## Shashka: foydalanuvchi tanlagan qoidalar
 
 - Vaqt: do'st bilan 5 / 10 / 30 daqiqa (har o'yinchiga umumiy soat), standart 10. Bot bilan vaqtsiz.

@@ -1098,7 +1098,7 @@
 
   function goBack() {
     const lr = S.room;
-    if (lr && lr.game === "shashka" && lr.status === "playing" && lr.leave_limit && !goBack._ok) {
+    if (lr && (lr.game === "shashka" || lr.game === "chess") && lr.status === "playing" && lr.leave_limit && !goBack._ok) {
       const go = (ok) => { if (ok) { goBack._ok = true; try { goBack(); } finally { goBack._ok = false; } } };
       if (tg && tg.showConfirm) tg.showConfirm(T("sh_leave_q"), go); else go(confirm(T("sh_leave_q")));
       return;
@@ -2344,10 +2344,7 @@
       const left = st.draw_left !== undefined ? st.draw_left : (st.quiet >= 6 ? (st.draw_plies || 30) - (st.quiet || 0) : null);
       if (left > 0) status += `<span class="sh-pill quiet">${T("sh_quiet", { n: Math.ceil(left / 2) })}</span>`;
       // raqib o'yindan chiqdi: qaytmasa shuncha soniyadan keyin siz yutasiz
-      if (r.leave_limit && opp && !opp.is_bot && !online.has(opp.user_id)) {
-        if (!S.shAway || S.shAway.code !== r.code) S.shAway = { code: r.code, at: Date.now() };
-        status += `<span class="sh-pill must" data-away="${S.shAway.at + r.leave_limit * 1000}">${T("sh_opp_left", { s: r.leave_limit })}</span>`;
-      } else if (S.shAway && S.shAway.code === r.code) S.shAway = null;
+      status += awayPill(r, opp);
     }
 
     const head = `<div class="room-top"><button class="icon-btn" id="back">‹</button>
@@ -2553,6 +2550,17 @@
   function shDrawLocked(r, st) {
     if ((st.ply || 0) < (st.draw_min_ply || 0)) return true;
     return !r.vs_bot && ((st.offers || {})[r.you] || 0) >= 3;
+  }
+
+  // shashka va shaxmat: raqib chiqib ketdi, qaytishiga necha soniya qoldi
+  function awayPill(r, opp) {
+    if (r.leave_limit && opp && !opp.is_bot && !(r.online || []).includes(opp.user_id)) {
+      if (!S.shAway || S.shAway.code !== r.code) S.shAway = { code: r.code, at: Date.now() };
+      const till = S.shAway.at + r.leave_limit * 1000;
+      return `<span class="sh-pill must" data-away="${till}">${T("sh_opp_left", { s: Math.max(0, Math.ceil((till - Date.now()) / 1000)) })}</span>`;
+    }
+    if (S.shAway && S.shAway.code === r.code) S.shAway = null;
+    return "";
   }
 
   function resultOverlay(r) {
@@ -5567,7 +5575,7 @@
   }
   function tickClocks() {
     const r = S.room;
-    if (r && r.game === "shashka") {
+    if (r) {
       document.querySelectorAll("[data-away]").forEach((el) => { el.textContent = T("sh_opp_left", { s: Math.max(0, Math.ceil((+el.dataset.away - Date.now()) / 1000)) }); });
     }
     if (!r || (r.game !== "chess" && r.game !== "shashka") || !r.state || !r.state.clock) return;
@@ -5678,6 +5686,8 @@
   function chessReason(r) {
     const st = r.state, res = r.result || {};
     const w = st.winner, won = w === r.you;
+    if (st.reason === "abandon") return T("sh_abandon");
+    if (st.reason === "resign" && res.left) return T(res.resigned === r.you ? "sh_left_you" : "sh_left_opp");
     if (st.reason === "resign") return res.resigned === r.you || (w !== r.you && w !== "draw") ? ((r.result || {}).timeout ? T("t_timeout_you") : T("you_resigned")) : ((r.result || {}).timeout ? T("t_timeout_opp") : T("opp_resigned"));
     if (st.reason === "mate") return T(won ? "c_mate_win" : "c_mate_loss");
     if (st.reason === "timeout") return T(won ? "c_timeout_win" : "c_timeout_loss");
@@ -5746,6 +5756,8 @@
       else if (S.cPending) status = T("c_opp_think", { name: esc(opp ? opp.name : "") });
       else if (st.turn === you) status = `<span class="${st.check ? "warn-t" : ""}">${T(st.check ? "c_you_check" : "turn_you")}</span>`;
       else status = T("c_opp_think", { name: esc(opp ? opp.name : "") });
+      const away = awayPill(r, opp);
+      if (away) status = live ? away : status + away; // raqib yo'q: "o'ylayapti" o'rniga qaytish vaqti
     } else if (r.status === "finished") {
       status = live ? `<b>${chessTitle(r)[1]}</b>` : `${T("c_hist", { n: ply })} <button class="link-btn" id="to-live">${T("c_live")}</button>`;
     }
@@ -5816,7 +5828,7 @@
 
     // soat
     clearInterval(S.clockTimer); S.clockTimer = null;
-    if (st.clock && st.clock.running) S.clockTimer = setInterval(tickClocks, 200);
+    if ((st.clock && st.clock.running) || (r.status === "playing" && S.shAway && S.shAway.code === r.code)) S.clockTimer = setInterval(tickClocks, 200);
 
     $("#back").onclick = goBack;
     $("#share") && ($("#share").onclick = shareRoom);

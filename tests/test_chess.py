@@ -208,3 +208,63 @@ def test_colors_alternate():
             for i in (2, 3, 6, 7, 8, 9):
                 assert await db.chess_color(i) == m.last_color[i]
         asyncio.run(run())
+
+
+def test_leave_loses():
+    """Do'st bilan: chiqib 1 daqiqada qaytmagan yutqazadi, qaytsa davom etadi; ikkalasi chiqsa durang; botda bu yo'q."""
+    import time as _t
+    with tempfile.TemporaryDirectory() as d:
+        from app import config, db
+        from app import rooms as R
+        config.DB_PATH = os.path.join(d, "t.db")
+
+        async def run():
+            await db.init()
+            for uid in (1, 2):
+                await db.upsert_user(uid, f"U{uid}", "", "", "")
+            m = R.RoomManager()
+
+            async def tick():
+                await m.tick(); await asyncio.sleep(0.3)
+
+            async def new():
+                r = await m.create({"id": 1, "first_name": "U1"}, "chess", rules={"time": "5+0"})
+                await m.join(r.code, {"id": 2, "first_name": "U2"})
+                r.sockets[1] = {object()}; r.sockets[2] = {object()}
+                return r
+
+            m.broadcast = lambda room: asyncio.sleep(0)
+            r = await new()
+            assert r.to_json(1)["leave_limit"] == R.LEAVE_LIMIT
+            r.sockets[2] = set()
+            await tick()
+            r.left_at[2] -= R.LEAVE_LIMIT - 5
+            await tick()
+            assert r.status == "playing"      # hali 1 daqiqa bo'lmadi
+            r.sockets[2] = {object()}
+            await tick()
+            assert r.status == "playing" and 2 not in r.left_at   # qaytdi: hisob noldan
+            r.sockets[2] = set()
+            await tick()
+            r.left_at[2] -= R.LEAVE_LIMIT + 1
+            await tick()
+            assert r.status == "finished" and r.result["left"] and r.result["resigned"] == r.player(2).color
+            assert r.result["winner"] == r.player(1).color and r.to_json(1)["leave_limit"] is None
+
+            r = await new()                   # ikkalasi ham chiqib ketdi
+            r.sockets[1] = set(); r.sockets[2] = set()
+            await tick()
+            r.left_at[1] -= R.LEAVE_LIMIT + 1
+            await tick()
+            assert r.status == "finished" and r.result["winner"] == "draw" and r.result["reason"] == "abandon"
+            assert all(p["rating_delta"] == 0 for p in r.result["players"])
+
+            b = await m.create({"id": 1, "first_name": "U1"}, "chess", vs_bot=True, level="easy")
+            assert b.to_json(1)["leave_limit"] is None
+            b.sockets[1] = set(); b.left_at[1] = _t.time() - R.LEAVE_LIMIT * 5
+            await tick()
+            assert b.status == "playing"
+            for t in asyncio.all_tasks() - {asyncio.current_task()}:
+                t.cancel()
+
+        asyncio.run(run())

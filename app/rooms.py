@@ -149,6 +149,14 @@ class Room:
         if saved_mono is not None and g is not None and getattr(g, "turn_started", None) is not None:
             g.turn_started += time.monotonic() - saved_mono
 
+    def leave_loses(self) -> bool:
+        """Shashka va shaxmat (do'st bilan): o'yindan chiqib LEAVE_LIMIT ichida qaytmagan yutqazadi."""
+        if self.status != "playing":
+            return False
+        if self.game_type == "shashka":
+            return bool(getattr(self.game, "clock", None))
+        return self.game_type == "chess" and not self.vs_bot and not self.tournament
+
     def rejoinable(self) -> bool:
         """Tugagan do'st xonasi: o'yinchilar qaytib kelib, yangi o'yin boshlashi mumkin."""
         return (self.game_type == "shashka" and self.status == "finished" and not self.vs_bot
@@ -245,10 +253,9 @@ class Room:
             "online": [uid for uid, socks in self.sockets.items() if socks],
             "turn_deadline": int(self.turn_deadline * 1000) if self.turn_deadline else None,
             "turn_limit": self.turn_limit(),
-            # shashka: o'yindan chiqqan o'yinchi shuncha soniyada qaytmasa yutqazadi
-            "leave_limit": LEAVE_LIMIT if self.status == "playing" and (
-                (self.game_type == "shashka" and getattr(self.game, "clock", None))
-                or (self.flex and len(self.players) == 2)) else None,
+            # o'yindan chiqqan o'yinchi shuncha soniyada qaytmasa yutqazadi
+            "leave_limit": LEAVE_LIMIT if self.leave_loses() or (
+                self.status == "playing" and self.flex and len(self.players) == 2) else None,
             "server_now": int(time.time() * 1000),
             "rematch": list(self.rematch),
             "rematch_declined": self.rematch_declined,
@@ -1282,8 +1289,8 @@ class RoomManager:
         rb = ub["rating"] if ub else 1000
         expected_a = 1 / (1 + 10 ** ((rb - ra) / 400))
         if room.game.winner == "draw":
-            if room.game_type == "shashka":
-                return {}  # shashkada durang reytingni o'zgartirmaydi
+            if room.game_type == "shashka" or getattr(room.game, "reason", None) == "abandon":
+                return {}  # shashkada durang (shaxmatda ikkalasi ham chiqib ketsa) reytingni o'zgartirmaydi
             score_a = 0.5
         else:
             score_a = 1.0 if room.game.winner == a.color else 0.0
@@ -1361,7 +1368,7 @@ class RoomManager:
             if room.status == "playing" and room.turn_deadline and now >= room.turn_deadline:
                 room.turn_deadline = None
                 asyncio.create_task(self._safe(self._turn_timeout(room)))
-            if room.game_type == "shashka" and room.status == "playing" and getattr(room.game, "clock", None):
+            if room.leave_loses():
                 self._shashka_watch(room, now)
             if room.flex:
                 self._flex_watch(room, now)
@@ -1393,9 +1400,9 @@ class RoomManager:
                 await self.close_room(room, "away")
 
     def _shashka_watch(self, room: Room, now: float):
-        """Shashka soati tugadimi, o'yinchi o'yindan chiqib 1 daqiqada qaytmadimi."""
+        """Shashka soati tugadimi, o'yinchi o'yindan chiqib 1 daqiqada qaytmadimi (shaxmat soatini _clock_watch kuzatadi)."""
         g = room.game
-        if g.clock_running() and g.remaining(g.turn) <= 0:
+        if room.game_type == "shashka" and g.clock_running() and g.remaining(g.turn) <= 0:
             asyncio.create_task(self._safe(self._shashka_end(room, None)))
             return
         gone = []
@@ -1429,13 +1436,13 @@ class RoomManager:
             elif draw:
                 g.abandon()
                 await self._after_move(room)
-                log.info("Shashka %s: ikkala o'yinchi ham chiqib ketdi — durang", room.code)
+                log.info("%s %s: ikkala o'yinchi ham chiqib ketdi — durang", room.game_type, room.code)
             else:
                 g.resign(leaver.color)
                 await self._after_move(room, resigned=leaver.color)
                 if room.result is not None:
                     room.result["left"] = True
-                log.info("Shashka %s: o'yinchi %s chiqib ketdi", room.code, leaver.user_id)
+                log.info("%s %s: o'yinchi %s chiqib ketdi", room.game_type, room.code, leaver.user_id)
             self.mark(room)
         await self.broadcast(room)
 
