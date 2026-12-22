@@ -1199,3 +1199,10 @@ html:has(.felt) body::after, html:has(.dfelt) body::after { content: ""; positio
 #view:has(.felt.k108) .kbtn { padding: 8px 8px; font-size: 15px; font-weight: 700; border-radius: 12px; box-shadow: 0 3px 8px rgba(0,0,0,.25); }
 #view:has(.felt.k108) .kact { gap: 8px; }
 #view:has(.felt.k108) .kbtn { height: 52px; padding: 0 8px; font-size: 16px; }
+/* 108: D variant (tanlangan) */
+#view:has(.felt.k108) .status-line { display: none; }
+#view:has(.felt.k108) .row.small.muted { margin: 6px 4px 0 !important; }
+#view:has(.felt.k108) .felt.k108 { margin: 12px 0; padding: 16px 8px; }
+#view:has(.felt.k108) .felt.k108 .pile .pc { --w: 80px; }
+#view:has(.felt.k108) .hand.k .pc { --w: 72px; }
+#view:has(.felt.k108) .hand.k { padding-top: 46px; }
