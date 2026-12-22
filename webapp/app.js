@@ -1641,7 +1641,7 @@
   window.addEventListener("error", (e) => showErr("JS: " + e.message + " (" + String(e.filename || "").split("/").pop() + ":" + e.lineno + ")"));
   window.addEventListener("unhandledrejection", (e) => showErr("JS: " + (e.reason && e.reason.message || e.reason)));
   function openRoom(room) {
-    S.room = room; S.selected = []; S.roundModal = null; S.buraQ = null; S.buraSyn = null;
+    S.room = room; S.selected = []; S.roundModal = null; S.buraQ = null; S.buraSyn = null; S.buraSent = null;
     try { if (room.game === "chess") chPreload(S.cPcs); connectWs(room.code); render(); }
     catch (e) { showErr("openRoom: " + (e && e.message) + " | " + String((e && e.stack) || "").split("\n").slice(0, 2).join(" ; ")); throw e; }
   }
@@ -1659,19 +1659,21 @@
 
   function connectWs(code) {
     if (S.ws) { try { S.ws.close(); } catch (e) {} }
-    S.wsCode = code;
+    S.wsCode = code; S.wsAt = Date.now(); S.wsReady = false; S.wsPing = 0; S.buraSent = null;
     const proto = location.protocol === "https:" ? "wss:" : "ws:";
     const ws = new WebSocket(`${proto}//${location.host}/ws/${code}`);
     S.ws = ws;
     ws.onopen = () => ws.send(JSON.stringify({ init_data: initData() }));
     ws.onmessage = (ev) => {
       const msg = JSON.parse(ev.data);
+      if (S.ws === ws) { S.wsReady = true; S.wsSeen = Date.now(); S.wsPing = 0; }
       if (S.wsFails) { S.wsFails = 0; netbar(false); toast(T("net_back")); }
       if (msg.type === "room") onRoomUpdate(msg.room);
       else if (msg.type === "react") { onReact(msg); if (S.room && S.room.game === "pool") renderPool(); }
       else if (msg.type === "aim") plOnAim(msg);
       else if (msg.type === "error") {
         toast(msg.message === "auth" ? T("open_in_tg") : msg.message); S.selected = [];
+        if (S.room && S.room.game === "bura" && S.buraSent) { S.buraSent = null; renderBura(); }
         if (S.pl && S.pl.waiting) { S.pl.waiting = false; S.pl.cs = null; S.pl.dirty = true; if (S.room && S.room.game === "pool") { plLoop(); plCtlState(S.room); } }
       }
       else if (msg.type === "closed") { toast(T("bot_closed")); closeRoom(); S.tab = "home"; render(); } // xona faolsizlikdan yopildi
@@ -1694,6 +1696,25 @@
       }
     };
   }
+
+  // Internet "jimgina" uzilsa brauzer buni aytmaydi: server jim qolsa ping yuboramiz, javob kelmasa qayta ulanamiz
+  const WS_IDLE = 10000, WS_WAIT = 5000, WS_OPEN = 8000;
+  let wsTick = Date.now();
+  function wsWatch(resumed) {
+    const now = Date.now(), slept = resumed === true || now - wsTick > 6000, ws = S.ws;
+    wsTick = now;
+    if (!S.wsCode || !ws || ws.readyState > 1 || document.hidden || S.appActive === false) return;
+    if (slept) { S.wsPing = 0; S.wsSeen = 0; S.wsAt = now; } // fondan qaytdi: ulanish tirikligini darrov tekshiramiz
+    if (S.wsReady ? S.wsPing && now - S.wsPing > WS_WAIT : now - S.wsAt > WS_OPEN) {
+      S.wsFails = (S.wsFails || 0) + 1; netbar(true); clearTimeout(S.reconnectTimer); connectWs(S.wsCode);
+    } else if (S.wsReady && !S.wsPing && now - (S.wsSeen || 0) > WS_IDLE) {
+      S.wsPing = now;
+      try { ws.send(JSON.stringify({ type: "ping" })); } catch (e) { dwarn("ping", e); }
+    }
+  }
+  setInterval(wsWatch, 2000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) wsWatch(true); });
+  if (tg && tg.onEvent) tg.onEvent("activated", () => wsWatch(true));
 
   function netbar(show) {
     const el = $("#netbar");
@@ -2318,9 +2339,13 @@
   // Bura: qo'l tugaganda avval oxirgi karta stolga tushadi, so'ng hamma karta olgan o'yinchiga uchadi,
   // shundan keyingina yangi holat chiziladi. Shu paytda kelgan yangilanishlar navbatda turadi.
   function onBuraUpdate(room) {
+    if (S.buraSent && !(room.status === "playing" && room.state && room.state.move_count === S.buraSent.move)) S.buraSent = null;
     if (S.buraQ) { S.buraQ.push(room); return; }
     if (!buraStage(room)) buraApply(room);
   }
+
+  // animatsiya davomiyligi (ms); o'zgarsa app/rooms.py dagi bot kutishi ham moslansin
+  const BT = { lead: 420, beat: 600, down: 400, show: 550, sweep: 700, deal: 520, dealGap: 80 };
 
   function buraStage(room) {
     const prev = S.room, ps = prev && prev.state, st = room.state;
@@ -2343,9 +2368,9 @@
     };
     try {
       render();
-      const land = 640 + (last.cards.length - 1) * 130;
+      const land = BT[last.beat ? "beat" : "down"] + (last.cards.length - 1) * 130;
       setTimeout(() => { if (live()) buraWinner(st.trick.winner); }, land);
-      setTimeout(() => { if (!live()) return; let ms = 0; try { ms = buraSweep(st.trick.winner); } catch (e) {} setTimeout(done, ms); }, land + 620);
+      setTimeout(() => { if (!live()) return; let ms = 0; try { ms = buraSweep(st.trick.winner); } catch (e) {} setTimeout(done, ms); }, land + BT.show);
     } catch (e) { done(); }
     return true;
   }
@@ -2377,7 +2402,7 @@
     const cs = [...view.querySelectorAll(".felt.bura .bt")], to = buraSeatEl(seat);
     if (!cs.length || !to || !cs[0].animate || buraStill()) return 0;
     const row = fxCenter(view.querySelector(".bt-row"), fxCenter(cs[0])), tp = fxCenter(to);
-    const mine = seat === S.room.seat, D = 860, step = Math.min(38, 200 / cs.length);
+    const mine = seat === S.room.seat, D = BT.sweep, step = Math.min(38, 200 / cs.length);
     cs.forEach((c, i) => {
       const b = fxCenter(c), gx = row.x - b.x + (i - cs.length / 2) * 2, gy = row.y - b.y - i * 1.5;
       const ex = tp.x - b.x, ey = tp.y - b.y, side = i % 2 ? 1 : -1, end = (mine ? 40 : 26) / c.offsetWidth;
@@ -2413,7 +2438,7 @@
   // kind: lead — oddiy tashlash, beat — zarb bilan ustiga urish, down — yopiq pastlash
   function buraThrow(el, from, kind, o) {
     const b = fxCenter(el), dx = from.x - b.x, dy = from.y - b.y, delay = o.delay || 0;
-    const beat = kind === "beat", D = beat ? 640 : 520, flip = o.flip;
+    const beat = kind === "beat", D = BT[kind], flip = o.flip;
     const f = (deg) => (flip ? ` rotateY(${deg}deg)` : "");
     if (flip) { el.classList.add("back"); setTimeout(() => el.classList.remove("back"), delay + D * .4); }
     el.animate(beat ? [
@@ -2478,7 +2503,11 @@
         if (buraStill()) sfx("card");
         haptic("light");
       }
-      if (ps && st.round > ps.round && st.last_round) S.roundModal = st.last_round;
+      if (ps && st.round > ps.round && st.last_round) {
+        const lr = S.roundModal = st.last_round;
+        // do'st bilan o'yinda navbat vaqti ketadi: oyna o'zi yopiladi
+        if (!room.vs_bot) setTimeout(() => { if (S.roundModal === lr && S.room && S.room.code === room.code) { S.roundModal = null; renderBura(); } }, 5000);
+      }
       if (st.turn !== room.seat || st.phase !== (ps && ps.phase)) {
         if (!ps || ps.turn !== st.turn) S.selected = [];
       }
@@ -2523,11 +2552,15 @@
     return out;
   }
 
+  // javob kelguncha tugmalar qulflanadi; ulanish yo'q bo'lsa tanlov saqlanib qoladi
   function sendCard(kind, cards) {
-    if (!S.ws) return;
+    if (S.buraSent) return false;
+    if (!S.ws || S.ws.readyState !== 1 || !S.wsReady) { toast(T("net_lost")); haptic("rigid"); return false; }
     S.ws.send(JSON.stringify({ type: "card", kind, cards: cards || [] }));
-    S.selected = [];
+    S.buraSent = { move: S.room.state.move_count };
+    S.wsPing = Date.now(); // javob kelmasa wsWatch qayta ulaydi
     haptic("medium");
+    return true;
   }
 
   // ---------------- karta animatsiyalari (bura, 108) ----------------
@@ -2562,7 +2595,11 @@
     ], { duration: half, delay, easing: "cubic-bezier(.22,.8,.25,1)", fill: "both" });
     a.onfinish = a.oncancel = () => back.remove();
     el.style.visibility = "hidden";
+    const card = el.dataset.card, fly = S.fx && S.fx.fly;
+    if (card && fly) fly[card] = performance.now() + delay + half - 8;
     setTimeout(() => {
+      // shu orada ekran qayta chizilgan bo'lsa, yangi elementni ochamiz
+      if (!el.isConnected && card) el = view.querySelector(`.hand [data-card="${card}"]`) || el;
       el.style.visibility = "";
       el.animate([{ rotate: "y -90deg", scale: "1.04" }, { rotate: "y 0deg", scale: "1" }], { duration: d - half, easing: "cubic-bezier(.2,.9,.3,1.25)" });
     }, delay + half - 8);
@@ -2595,7 +2632,7 @@
       if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const st = r.state; if (!st) return;
       let F = S.fx;
-      if (!F || F.code !== r.code) F = S.fx = { code: r.code, hand: null, table: null, pile: null };
+      if (!F || F.code !== r.code) F = S.fx = { code: r.code, hand: null, table: null, pile: null, fly: {} };
       const deckEl = view.querySelector(".felt .deck, .felt .deck-box, .felt .pc.back");
       const deckP = fxCenter(deckEl, { x: 60, y: 300 });
       const handEl = view.querySelector(".hand");
@@ -2604,11 +2641,15 @@
       // qo'lga tushgan yangi kartalar kolodadan uchib keladi
       const hs = [...view.querySelectorAll(".hand [data-card]")];
       const names = new Set(hs.map((e) => e.dataset.card));
-      const fresh = hs.filter((e) => !F.hand || !F.hand.has(e.dataset.card));
+      const wait = game === "bura" && !!S.roundModal; // raund natijasi ochiq: kartalar "OK"dan keyin tarqatiladi
+      const fresh = wait ? [] : hs.filter((e) => !F.hand || !F.hand.has(e.dataset.card));
+      const bt = game === "bura", now0 = performance.now();
       fxFan(handEl);
-      fresh.forEach((e, i) => fxFlip(e, deckP, { delay: i * 100, d: 680 }));
+      if (wait) hs.forEach((e) => { e.style.visibility = "hidden"; });
+      else hs.forEach((e) => { if (F.fly[e.dataset.card] > now0 && !fresh.includes(e)) e.style.visibility = "hidden"; }); // hali uchib kelyapti
+      fresh.forEach((e, i) => fxFlip(e, deckP, { delay: i * (bt ? BT.dealGap : 100), d: bt ? BT.deal : 680 }));
       if (fresh.length >= 2 && S.sound) for (let i = 0; i < Math.min(fresh.length, 6); i++) sfxAt("cdeal", i * 90);
-      F.hand = names;
+      F.hand = wait ? null : names;
       if (game === "bura") {
         const key = `${st.trick ? st.trick.no : 0}`, same = F.table && F.table.key === key;
         const now = {}, cs = [...view.querySelectorAll(".felt.bura .bt")];
@@ -2646,7 +2687,7 @@
     const head = `<div class="room-top"><button class="icon-btn" id="back">‹</button>
       <div class="grow"><div class="title">${T("g_" + r.game)} <span class="muted small">· ${r.vs_bot ? T("vs_bot_short") : T("f_" + r.fmt)}</span></div>
         <div class="small muted">${r.code}</div></div>
-      ${!r.vs_bot && r.status !== "finished" ? `<button class="icon-btn" id="share">📨</button>` : ""}${musBtn()}${soundBtn()}</div>`;
+      ${!r.vs_bot && r.status !== "finished" ? `<button class="icon-btn" id="share">📨</button>` : ""}${soundBtn()}</div>`;
 
     if (r.status === "waiting") {
       const cap = r.capacity;
@@ -2716,44 +2757,48 @@
     const spN = (st.special || []).length;
     const allTr = spN > 0 && st.special.every((c) => c[1] === st.trump);
     const spKey = `${r.code}:${st.round}:${st.move_count}`;
-    const askMe = myTurn && st.phase === "lead" && allTr && S.buraPass !== spKey && !(S.selected || []).length;
+    const sel = S.selected = S.selected || [];
 
-    // holat
-    let status = "";
-    if (r.status === "playing") {
-      if (myTurn) {
-        status = askMe ? T("st_offer4me", { n: spN }) : st.phase === "offer" ? (allTr ? T("st_offer4", { n: spN }) : T("st_offer")) : st.phase === "lead" ? T("st_lead") : T("st_respond", { n: st.need });
-        if (st.phase === "respond" && st.rules.must_beat && st.can_beat) status += " · " + T("must_capture").replace("!", "");
-      } else {
-        status = st.turn < 0 ? "&nbsp;" : T("st_wait", { name: esc(seatName(r, st.turn)) });
+    // holat va tugmalar: tanlov o'zgarganda faqat shu qism yangilanadi, kartalar qayta chizilmaydi
+    const parts = () => {
+      const askMe = myTurn && st.phase === "lead" && allTr && S.buraPass !== spKey && !sel.length;
+      let status = "";
+      if (r.status === "playing") {
+        if (myTurn) {
+          status = askMe ? T("st_offer4me", { n: spN }) : st.phase === "offer" ? (allTr ? T("st_offer4", { n: spN }) : T("st_offer")) : st.phase === "lead" ? T("st_lead") : T("st_respond", { n: st.need });
+          if (st.phase === "respond" && st.rules.must_beat && st.can_beat) status += " · " + T("must_capture").replace("!", "");
+        } else {
+          status = st.turn < 0 ? "&nbsp;" : T("st_wait", { name: esc(seatName(r, st.turn)) });
+        }
       }
-    }
+
+      let actions = "";
+      if (myTurn) {
+        const can = buraCanAct(st, sel);
+        if (st.phase === "offer") {
+          actions = `<button class="kbtn play" data-act="special">${T("act_special")}</button>
+            ${st.rules.can_decline ? `<button class="kbtn lift" data-act="skip">${T("act_skip")}</button>` : ""}`;
+        } else if (askMe) {
+          actions = `<button class="kbtn play" data-act="lead-all">${T("act_all", { n: spN })}</button>
+            <button class="kbtn lift" data-act="pass-all">${T("act_skip")}</button>`;
+        } else if (st.phase === "lead") {
+          actions = `<button class="kbtn play ${can.lead ? "" : "off"}" data-act="lead">${T("act_lead")}${sel.length ? ` (${sel.length})` : ""}</button>
+            ${st.special && !allTr ? `<button class="kbtn lift" data-act="pick-special">${T("act_special")}</button>` : ""}`;
+        } else if (st.phase === "respond") {
+          actions = `<button class="kbtn play ${can.beat ? "" : "off"}" data-act="beat">${T("act_beat")}</button>
+            <button class="kbtn lift ${can.down ? "" : "off"}" data-act="down">${T("act_down")}</button>`;
+        }
+        actions = `<div class="kact ${S.buraSent ? "sent" : ""}">${actions}</div>`;
+      }
+      return { status, actions };
+    };
+    const { status, actions } = parts();
 
     // qo'l
-    const sel = S.selected || [];
     const special = new Set(st.special || []);
     // tanlash 108 dagidek: karta ko'tariladi, tugmalar doim bosiladi, xato tanlov ogohlantiriladi
     const hand = `<div class="hand k ${myTurn ? "active" : ""}">${st.hand.map((c) =>
       cardHtml(c, `${sel.includes(c) ? "sel" : ""} ${special.has(c) && myTurn ? "glow" : ""}`, `data-card="${c}"`)).join("")}</div>`;
-
-    let actions = "";
-    if (myTurn) {
-      const can = buraCanAct(st, sel);
-      if (st.phase === "offer") {
-        actions = `<button class="kbtn play" data-act="special">${T("act_special")}</button>
-          ${st.rules.can_decline ? `<button class="kbtn lift" data-act="skip">${T("act_skip")}</button>` : ""}`;
-      } else if (askMe) {
-        actions = `<button class="kbtn play" data-act="lead-all">${T("act_all", { n: spN })}</button>
-          <button class="kbtn lift" data-act="pass-all">${T("act_skip")}</button>`;
-      } else if (st.phase === "lead") {
-        actions = `<button class="kbtn play ${can.lead ? "" : "off"}" data-act="lead">${T("act_lead")}${sel.length ? ` (${sel.length})` : ""}</button>
-          ${st.special && !allTr ? `<button class="kbtn lift" data-act="pick-special">${T("act_special")}</button>` : ""}`;
-      } else if (st.phase === "respond") {
-        actions = `<button class="kbtn play ${can.beat ? "" : "off"}" data-act="beat">${T("act_beat")}</button>
-          <button class="kbtn lift ${can.down ? "" : "off"}" data-act="down">${T("act_down")}</button>`;
-      }
-      actions = `<div class="kact">${actions}</div>`;
-    }
 
     view.innerHTML = head + score + opp +
       `<div class="felt bura">${deck}<div class="table-area">${tableHtml}</div>${trumpBox}</div>` +
@@ -2767,8 +2812,16 @@
     $("#back").onclick = goBack;
     $("#share") && ($("#share").onclick = shareRoom);
     fxCards(r, "bura");
+    const refresh = () => {
+      const p = parts();
+      view.querySelectorAll(".hand [data-card]").forEach((el) => el.classList.toggle("sel", sel.includes(el.dataset.card)));
+      view.querySelector(".status-line").innerHTML = p.status;
+      view.querySelector(".actions").innerHTML = p.actions;
+      bindActs();
+    };
+    const send = (kind, cards) => { if (sendCard(kind, cards)) refresh(); };
     view.querySelectorAll("[data-card]").forEach((el) => (el.onclick = () => {
-      if (!myTurn || st.phase === "offer") return;
+      if (!myTurn || st.phase === "offer" || S.buraSent) return;
       const c = el.dataset.card;
       const i = sel.indexOf(c);
       if (i >= 0) sel.splice(i, 1);
@@ -2784,22 +2837,24 @@
         }
         sel.push(c);
       }
-      S.selected = sel; haptic(); renderBura();
+      haptic(); refresh();
     }));
-    view.querySelectorAll("[data-act]").forEach((b) => (b.onclick = () => {
+    const bindActs = () => view.querySelectorAll("[data-act]").forEach((b) => (b.onclick = () => {
+      if (S.buraSent) return;
       const a = b.dataset.act;
-      if (a === "pick-special") { S.selected = [...st.special]; renderBura(); return; }
-      if (a === "special" || a === "skip") return sendCard(a, []);
-      if (a === "lead-all") return sendCard("lead", [...st.special]);
-      if (a === "pass-all") { S.buraPass = spKey; haptic("light"); renderBura(); return; }
+      if (a === "pick-special") { sel.splice(0, sel.length, ...st.special); haptic(); refresh(); return; }
+      if (a === "special" || a === "skip") return send(a, []);
+      if (a === "lead-all") return send("lead", [...st.special]);
+      if (a === "pass-all") { S.buraPass = spKey; haptic("light"); refresh(); return; }
       const can = buraCanAct(st, sel);
       if (!can[a]) {
         toast(!sel.length ? T("k_pick_first") : st.phase === "respond" && sel.length !== st.need ? T("b_need", { n: st.need })
           : a === "down" ? T("must_capture") : T("b_cant"));
         haptic("rigid"); return;
       }
-      sendCard(a, [...sel]);
+      send(a, [...sel]);
     }));
+    bindActs();
     const rs = $("#resign");
     if (rs) rs.onclick = () => {
       const doIt = (ok) => ok && S.ws && S.ws.send(JSON.stringify({ type: "resign" }));
@@ -2824,7 +2879,7 @@
     const rows = Array.from({ length: nSides }, (_, side) => `<div class="row" style="padding:6px 0;border-bottom:1px solid var(--line)">
       <span class="grow" style="text-align:left">${sideLabel(r, side)}</span><span>${lr.points[side]} ${T("pts").toLowerCase()}</span>
       <b style="min-width:52px;text-align:right;color:${lr.penalties[side] ? "var(--danger)" : "var(--win)"}">+${lr.penalties[side]}</b></div>`).join("");
-    return `<div class="overlay"><div class="card"><div class="emoji">🃏</div><h2>${T("round_res", { n: lr.round })}</h2>
+    return `<div class="overlay${kModalStill("b" + r.code + lr.round)}"><div class="card"><div class="emoji">🃏</div><h2>${T("round_res", { n: lr.round })}</h2>
       <div style="margin-top:10px">${rows}</div>
       <div class="small muted" style="margin-top:10px">${T("pen")}: ${st.penalties.join(" · ")} / ${st.rules.limit}</div>
       <button class="btn" id="round-ok" style="margin-top:16px">OK</button></div></div>`;

@@ -1340,3 +1340,6 @@ html:has(#turn-timer:not([hidden])) #view:has(.felt.bura) .actions { bottom: cal
 .status-line.quiet { visibility: hidden; }
 /* karta kamayganda (1 yoki 0 ta) tugmalar joyidan siljimasin */
 #view:has(.felt.bura) .hand.k { box-sizing: border-box; padding-top: 46px; padding-bottom: 14px; min-height: 160px; }
+/* bura: karta bosilganda bitta silliq harakat bilan ko'tariladi (bosish paytidagi oraliq sakrash yo'q) */
+#view:has(.felt.bura) .hand.k.fan .pc:not(.sel):active { transform: translateY(var(--y, 0px)) rotate(var(--r, 0deg)); z-index: auto; }
+.kact.sent { opacity: .55; pointer-events: none; }

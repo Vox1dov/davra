@@ -57,3 +57,6 @@ Loyiha tuzilishi va auditor (ChatGPT) qoidalari: `AGENTS.md`. Bu fayl — asosiy
 - Keyingi raundni oxirgi olgan o'yinchi boshlaydi.
 - Stolda "kim oldi" yozuvi va ochko ko'rsatilmaydi: urish va kartalarni kim olgani faqat animatsiyadan bilinadi.
   Ochko raund oxirida chiqadi.
+- Karta tanlanganda butun ekran qayta chizilmaydi (`renderBura` ichidagi `refresh`), aks holda karta sakraydi.
+- Animatsiya vaqtlari `app.js` dagi `BT` da; o'zgarsa `rooms.py` dagi bot kutishi (2.6 s) ham moslanadi.
+- Burada ♪ tugmasi yo'q (foydalanuvchi qarori).
