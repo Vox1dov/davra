@@ -205,6 +205,17 @@ class Game:
         self.round_first = self.leader
         self._check_special()
 
+    def expand(self, fmt: str):
+        """Raund orasida yangi o'yinchilar qo'shildi: jarima noldan, kartalar qayta tarqatiladi."""
+        self.fmt = fmt
+        self.n, self.teams = FORMATS[fmt]
+        self.n_sides = max(self.teams) + 1
+        self.penalties = [0] * self.n_sides
+        if self.last_round:
+            self.last_round = {**self.last_round, "reset": True}
+        self.round_no -= 1
+        self._start_round()
+
     def _sort(self, hand: list[str]):
         hand.sort(key=lambda c: (c[1] == self.trump, SUITS.index(c[1]), strength(c)))
 

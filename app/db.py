@@ -296,6 +296,27 @@ async def leaderboard(period: str, limit: int = 50, game: str | None = None) -> 
         return [dict(r) for r in await cur.fetchall()]
 
 
+async def play_level(user_id: int, game: str) -> str:
+    """O'yinchi o'rniga o'ynaydigan bot darajasi: reytingi va shu o'yindagi 1 ga 1 natijalari bo'yicha."""
+    async with _connect() as db:
+        cur = await db.execute("SELECT rating FROM users WHERE id = ?", (user_id,))
+        row = await cur.fetchone()
+        cur = await db.execute(
+            """SELECT COUNT(*), SUM(gp.result = 'win') FROM game_players gp JOIN games g ON g.id = gp.game_id
+               WHERE gp.user_id = ? AND g.game = ? AND g.vs_bot = 0
+                 AND (SELECT COUNT(*) FROM game_players x WHERE x.game_id = g.id) = 2""",
+            (user_id, game),
+        )
+        n, won = await cur.fetchone()
+    rating = row[0] if row and row[0] is not None else 1000
+    share = (won or 0) / n if n and n >= 10 else 0.5
+    if rating >= 1100 or share >= 0.65:
+        return "hard"
+    if rating <= 900 or share <= 0.3:
+        return "easy"
+    return "medium"
+
+
 async def user_record(user_id: int) -> dict:
     """Odamlar bilan o'yinlar: yutuq / durang / mag'lubiyat."""
     async with _connect() as db:

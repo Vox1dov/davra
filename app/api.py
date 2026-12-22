@@ -14,7 +14,7 @@ from . import bot as botmod
 from . import daily, db
 from .auth import validate_init_data
 from .matchmaking import Matchmaker
-from .rooms import RoomError, manager
+from .rooms import FRIENDS, RoomError, manager
 
 matcher = Matchmaker(manager)
 
@@ -153,8 +153,10 @@ async def create_room(body: RoomIn, user: dict = Depends(current_user)):
     if not rate_ok(f"create{user['id']}", 12, 60):
         raise HTTPException(429, "Juda ko'p xona yaratildi. Bir daqiqa kuting")
     try:
+        # ko'pi bilan 4 kishi: eski ilovadan kelgan 5-6 kishilik so'rov ham do'stlar xonasi bo'ladi
+        fmt = FRIENDS if body.fmt in ("222", "5p", "6p") else body.fmt
         room = await manager.create(user, body.game, body.vs_bot, body.level, body.visibility,
-                                    body.fmt, body.rules)
+                                    fmt, body.rules)
     except RoomError as e:
         room_error(e)
     return room.to_json(user["id"])
@@ -258,7 +260,12 @@ async def room_socket(ws: WebSocket, code: str):
         await ws.close(code=4404)
         return
     uid = user["id"]
-    if not room.player(uid):  # faqat xona a'zolari ulana oladi
+    if room.flex and not room.player(uid) and not room.watcher(uid):
+        try:  # kutish paytida uzilib qolgan bo'lsa, yana xonaga kiradi (joy bo'lsa)
+            await manager.join(code, user)
+        except RoomError:
+            pass
+    if not room.player(uid) and not room.watcher(uid):  # faqat xona a'zolari ulana oladi
         await ws.send_json({"type": "error", "message": "Siz bu xonada emassiz"})
         await ws.close(code=4403)
         return
@@ -296,6 +303,13 @@ async def room_socket(ws: WebSocket, code: str):
                     await manager.chess_draw(room.code, uid, str(msg.get("action", "")))
                 elif kind == "resign":
                     await manager.resign(room.code, uid)
+                elif kind == "start":
+                    await manager.start(room.code, uid)
+                elif kind == "back":
+                    await manager.take_back(room, uid)
+                elif kind == "kick":
+                    target = msg.get("user_id")
+                    await manager.kick_bot(room.code, uid, target if isinstance(target, int) else 0)
                 elif kind == "settings":
                     await manager.shashka_settings(room.code, uid, msg.get("rules") or {})
                 elif kind == "rematch":

@@ -133,6 +133,17 @@ class Game:
         for h in self.hands:
             self._sort(h)
 
+    def expand(self, fmt: str):
+        """Raund orasida yangi o'yinchilar qo'shildi: hisob noldan, kartalar qayta tarqatiladi."""
+        self.fmt = fmt
+        self.n = FORMATS[fmt]
+        self.scores = [0] * self.n
+        self.alive = [True] * self.n
+        if self.last_round:
+            self.last_round = {**self.last_round, "reset": True}
+        self.round_no -= 1
+        self._start_round()
+
     def _sort(self, hand: list[str]):
         hand.sort(key=lambda c: (SUITS.index(suit(c)), RANKS.index(rank(c))))
 
