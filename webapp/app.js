@@ -725,6 +725,7 @@
     });
   }
   function sfx(kind) {
+    if (kind === "win" || kind === "kwin") NYFx.win(); // ovoz o'chiq bo'lsa ham
     if (!S.sound) return;
     try {
       const a = actx(), t = a.currentTime + 0.01;
@@ -742,7 +743,7 @@
       if (kind === "take" && play(a, "take", t)) return;
       if (kind === "tap" && play(a, "move3", t, 0.4)) return;
       if (kind === "click") { knock(a, t, { freq: 3400, q: 2, gain: 0.12, dur: 0.018, thump: 0 }); return; }
-      if (kind === "win") confetti();
+      if (kind === "win" && !NY.info()) confetti(); // bayramda o'rniga mushak
       // mukofot tovushi (Pixabay): g'alaba va kunlik bonus/vazifa
       if ((kind === "win" || kind === "reward") && play(a, "win", t, 0.8)) return;
       if (kind === "lose" && play(a, "lose", t)) return; // yutqazish (Pixabay: floraphonic "Violin lose 4")
@@ -782,6 +783,7 @@
   const REDUCED = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
   const SH_FALLBACK = { select: "tap", move: "move", opp: "move", cap: "capture", capx: "capture", king: "check", win: "win", lose: "lose", draw: "draw" };
   function shSfx(kind) {
+    if (kind === "win") NYFx.win();
     if (!S.sound || document.hidden) return; // yashirin sahifada to'planib qolib keyin birdan chalinmasin
     try {
       const a = actx(), t = a.currentTime + 0.005;
@@ -1199,6 +1201,131 @@
         ${d.left ? `<div class="ny-n"><b class="num">${d.left}</b><span>${T("ny_left", { n: d.left }).replace(/^\d+ /, "")}</span></div>` : ""}</div>`;
     }
     return { apply, banner, info };
+  })();
+  // O'yin ichidagi bayram effektlari (faqat bayram kunlari): har o'yinning o'z uchquni, butun o'yin yutilganda mushak.
+  // Alohida qatlamda chiziladi, bosishga xalaqit bermaydi, bir soniyadan kam turadi.
+  const NYFx = (() => {
+    const KIND = { // ranglar, shakl (s - yulduz, f - qor parchasi, "" - uchqun), soni, sochilish (px)
+      shashka: { c: ["#ffd56b", "#ff7a59", "#fff1c9"], k: ["s", "", ""], n: 14, d: 62 },
+      king: { c: ["#ffd56b", "#fff1c9"], k: ["s", "s", ""], n: 20, d: 84 },
+      chess: { c: ["#cfe4ff", "#8fb8ff", "#ffffff"], k: ["f", "", ""], n: 15, d: 66 },
+      check: { c: ["#ff6a5a", "#ffd56b"], k: ["s", "", ""], n: 16, d: 74 },
+      domino: { c: ["#5fe0a4", "#ffd56b", "#ffffff"], k: ["s", "", ""], n: 12, d: 52 },
+      pool: { c: ["#ffd56b", "#ff6a5a", "#7aa8ff", "#5fe0a4"], k: ["s", "", ""], n: 16, d: 58 },
+      k108: { c: ["#c98bff", "#ffd56b", "#ff8fc0"], k: ["s", "", ""], n: 14, d: 84 },
+      bura: { c: ["#ffffff", "#bfeaf2", "#7fd6e2"], k: ["f", "", "f"], n: 14, d: 84 },
+      durak: { c: ["#ff5f7e", "#ffd56b", "#ffffff"], k: ["s", "", ""], n: 13, d: 76 },
+      bito: { c: ["#ffffff", "#d6ecff"], k: ["f", "f", ""], n: 18, d: 120 },
+    };
+    let live = 0;
+    const ok = () => !document.hidden && !REDUCED.matches && live < 6 && !!NY.info();
+    function layer() {
+      let l = $("#nyfx");
+      if (!l) { l = document.createElement("div"); l.id = "nyfx"; l.setAttribute("aria-hidden", "true"); document.body.appendChild(l); }
+      return l;
+    }
+    function burst(x, y, o) {
+      const box = document.createElement("div"); box.className = "nyfx-b"; box.style.left = x + "px"; box.style.top = y + "px";
+      const T0 = 780;
+      const glow = document.createElement("b"); glow.className = "glow"; glow.style.background = `radial-gradient(circle, ${o.c[0]}, transparent 68%)`;
+      box.appendChild(glow);
+      glow.animate([{ transform: "scale(.2)", opacity: .75 }, { transform: `scale(1.2)`, opacity: 0 }], { duration: T0 * .6, easing: "ease-out", fill: "both" });
+      for (let i = 0; i < o.n; i++) {
+        const e = document.createElement("i"), k = o.k[i % o.k.length], sz = k ? 11 + Math.random() * 7 : 4 + Math.random() * 3.5;
+        const a = (i / o.n) * Math.PI * 2 + Math.random() * .5, d = o.d * (.55 + Math.random() * .6), g = 20 + Math.random() * 14;
+        const X = Math.cos(a) * d, Y = Math.sin(a) * d, rot = Math.round(Math.random() * 180 - 90);
+        e.className = k; e.style.cssText = `width:${sz}px;height:${sz}px;margin:${-sz / 2}px;${k ? "" : `background:${o.c[i % o.c.length]};`}`;
+        e.animate([{ transform: "translate(0,0) scale(.3)", opacity: 1, easing: "cubic-bezier(.1,.7,.3,1)" },
+          { transform: `translate(${X}px,${Y}px) scale(1) rotate(${rot / 2}deg)`, opacity: 1, offset: .5, easing: "ease-in" },
+          { transform: `translate(${X * 1.12}px,${Y + g}px) scale(.35) rotate(${rot}deg)`, opacity: 0 }], { duration: T0 * (.8 + Math.random() * .2), fill: "both" });
+        box.appendChild(e);
+      }
+      layer().appendChild(box); live++;
+      setTimeout(() => { live--; box.remove(); }, T0 + 40);
+    }
+    // el: element yoki uni topib beradigan funksiya (kechikish vaqtida ekran qayta chizilishi mumkin)
+    function at(kind, el, delay = 0) {
+      if (!ok()) return;
+      const code = S.room && S.room.code;
+      setTimeout(() => {
+        try {
+          if (!ok() || !S.room || S.room.code !== code) return;
+          const e = typeof el === "function" ? el() : el;
+          if (!e || !e.isConnected) return;
+          const b = e.getBoundingClientRect();
+          if (b.width) burst(b.left + b.width / 2, b.top + b.height / 2, KIND[kind]);
+        } catch (x) { dwarn("nyfx", x); }
+      }, delay);
+    }
+    function xy(kind, x, y) { if (ok()) burst(x, y, KIND[kind]); }
+    // g'alaba mushagi: raketalar ko'tarilib, shar / halqa / yulduz / oltin tol shaklida ochiladi (~5 s, bitta canvas)
+    let fw = null;
+    function win() {
+      if (fw || document.hidden || REDUCED.matches || !NY.info() || !S.room || S.room.status !== "finished") return;
+      const code = S.room.code, cv = document.createElement("canvas"), c = cv.getContext("2d");
+      const dpr = Math.min(2, devicePixelRatio || 1), W = innerWidth, H = innerHeight;
+      cv.className = "ny-fw"; cv.width = W * dpr; cv.height = H * dpr; c.scale(dpr, dpr); c.lineCap = "round";
+      layer().appendChild(cv);
+      const R = Math.random, PAL = [["#ffd56b", "#fff3cf"], ["#ff5f6d", "#ffd56b"], ["#4fe3a1", "#eafff4"], ["#6fa8ff", "#ffffff"], ["#d08bff", "#ffc4ec"], ["#ff9d4d", "#fff1c9"]];
+      // [boshlanish (s), x, balandlik, shakl, rang]
+      const plan = [[0, .5, .2, "ball", 0], [.45, .2, .27, "ring", 1], [.75, .8, .24, "star", 3], [1.25, .34, .15, "ball", 2], [1.55, .68, .17, "ring", 4], [2.1, .16, .2, "star", 5], [2.35, .85, .19, "ball", 1], [2.85, .5, .16, "willow", 0], [3, .27, .27, "ball", 4], [3.1, .75, .27, "ball", 3]];
+      const rockets = [], ps = [], flashes = [];
+      const size = Math.min(W, 520) / 393;
+      function boom(x, y, shape, pal) {
+        const [a, b] = PAL[pal], n = shape === "willow" ? 70 : shape === "ball" ? 58 : 44;
+        flashes.push({ x, y, t: 0, col: a });
+        for (let i = 0; i < n; i++) {
+          const g = (i / n) * Math.PI * 2;
+          let v = 165, an = g + R() * .08;
+          if (shape === "ball") v = 60 + 135 * Math.sqrt(R());
+          else if (shape === "willow") v = 40 + 150 * Math.sqrt(R());
+          else if (shape === "star") v = 88 + 92 * Math.abs(((i / n * 5) % 1) * 2 - 1);
+          else v = i % 3 ? 165 : 78;
+          v *= size;
+          ps.push({ x, y, vx: Math.cos(an - Math.PI / 2) * v, vy: Math.sin(an - Math.PI / 2) * v, t: 0, life: shape === "willow" ? 1.9 + R() * .5 : 1.05 + R() * .45, w: shape === "willow" ? 1.5 : 2.1, col: i % 4 ? a : b, g: shape === "willow" ? 62 : 46, tw: i % 3 === 0 });
+        }
+        haptic("light");
+      }
+      let t0 = 0, prev = 0, pi = 0;
+      const stop = () => { if (!fw) return; cancelAnimationFrame(fw); fw = null; cv.remove(); };
+      const step = (now) => {
+        if (document.hidden || !S.room || S.room.code !== code || S.room.status !== "finished") return stop();
+        if (!t0) t0 = prev = now;
+        const T = (now - t0) / 1000, dt = Math.min(.04, (now - prev) / 1000); prev = now;
+        while (pi < plan.length && plan[pi][0] <= T) { const [, x, y, sh, pal] = plan[pi++]; rockets.push({ x0: W * x + (R() - .5) * 40, x1: W * x, y1: H * y, t: 0, sh, pal }); }
+        // eski izlar asta so'nadi
+        c.globalCompositeOperation = "destination-out"; c.fillStyle = `rgba(0,0,0,${1 - Math.pow(.0009, dt)})`; c.fillRect(0, 0, W, H);
+        c.globalCompositeOperation = "lighter";
+        for (let i = rockets.length - 1; i >= 0; i--) {
+          const q = rockets[i], a0 = Math.min(1, q.t / .62), e0 = 1 - Math.pow(1 - a0, 2.2);
+          q.t += dt;
+          const a1 = Math.min(1, q.t / .62), e1 = 1 - Math.pow(1 - a1, 2.2), X = (e) => q.x0 + (q.x1 - q.x0) * e, Y = (e) => H + (q.y1 - H) * e;
+          c.globalAlpha = .9; c.strokeStyle = "#ffe2a0"; c.lineWidth = 2.4; c.beginPath(); c.moveTo(X(e0), Y(e0)); c.lineTo(X(e1), Y(e1)); c.stroke();
+          if (a1 >= 1) { rockets.splice(i, 1); boom(q.x1, q.y1, q.sh, q.pal); }
+        }
+        for (let i = flashes.length - 1; i >= 0; i--) {
+          const f = flashes[i]; f.t += dt; const k = f.t / .22;
+          if (k >= 1) { flashes.splice(i, 1); continue; }
+          const rad = 70 * size * (.4 + k * .6), gr = c.createRadialGradient(f.x, f.y, 0, f.x, f.y, rad);
+          gr.addColorStop(0, "#fff"); gr.addColorStop(.3, f.col); gr.addColorStop(1, "rgba(0,0,0,0)");
+          c.globalAlpha = (1 - k) * .35; c.fillStyle = gr; c.fillRect(f.x - rad, f.y - rad, rad * 2, rad * 2);
+        }
+        const drag = Math.pow(.2, dt);
+        for (let i = ps.length - 1; i >= 0; i--) {
+          const q = ps[i]; q.t += dt;
+          if (q.t >= q.life) { ps[i] = ps[ps.length - 1]; ps.pop(); continue; }
+          const ox = q.x, oy = q.y, k = 1 - q.t / q.life;
+          q.vx *= drag; q.vy = q.vy * drag + q.g * dt; q.x += q.vx * dt; q.y += q.vy * dt;
+          c.globalAlpha = Math.min(1, k * 1.6) * (q.tw && k < .55 ? (R() < .5 ? .15 : 1) : 1);
+          c.strokeStyle = q.col; c.lineWidth = q.w * (.5 + k * .7); c.beginPath(); c.moveTo(ox, oy); c.lineTo(q.x + .1, q.y); c.stroke();
+        }
+        if (pi >= plan.length && !rockets.length && !ps.length && !flashes.length) { cv.style.opacity = 0; if (T > 7) return stop(); }
+        if (T > 9) return stop();
+        fw = requestAnimationFrame(step);
+      };
+      fw = requestAnimationFrame(step);
+    }
+    return { at, xy, win };
   })();
   const MARK = `<svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="mkg" gradientUnits="userSpaceOnUse" x1="30" y1="14" x2="108" y2="106"><stop offset="0" stop-color="#f6dc98"/><stop offset=".5" stop-color="#d6a84e"/><stop offset="1" stop-color="#9c7027"/></linearGradient></defs><path fill="#f3f4f6" d="M18 14h31L19 106h-1z"/><path fill="url(#mkg)" fill-rule="evenodd" d="M60 14a46 46 0 0 1 0 92H30z M65 40L52 80H62A20 20 0 0 0 65 40z"/></svg>`;
   // bosh sahifadagi rasm tanlangan o'yinga qarab almashadi
@@ -2223,6 +2350,7 @@
       const g = document.createElement("span");
       g.className = `piece ghost ${ch.toLowerCase()} ${ch === ch.toUpperCase() ? "king" : ""}`;
       sq.appendChild(g);
+      NYFx.at("shashka", sq, STEP * (i + 0.5) + 60);
       g.animate(RM ? [{ opacity: 1 }, { opacity: 0 }] : [{ opacity: 1, transform: "scale(1)" }, { opacity: 0.9, transform: "scale(1.06)", offset: 0.25 }, { opacity: 0, transform: "scale(.5)" }],
         { duration: RM ? 120 : 260, delay: STEP * (i + 0.5), easing: "cubic-bezier(.4,0,.8,.4)", fill: "forwards" }).onfinish = () => g.remove();
       return g;
@@ -2256,6 +2384,7 @@
         pc.classList.add("king");
         if (!RM) pc.animate([{ transform: "scale(1)", filter: "brightness(1)" }, { transform: "scale(1.22)", filter: "brightness(1.35)", offset: 0.4 }, { transform: "scale(1)", filter: "brightness(1)" }], { duration: 460, easing: "ease-out" });
         shSfx("king"); Hap.impact("heavy");
+        NYFx.at("king", pc);
       }
     };
   }
@@ -2734,6 +2863,7 @@
       { transform: `translate(0,-3px) rotate(2deg) scale(1.05)${f(0)}`, offset: .82 },
       { transform: "none", opacity: 1 },
     ], { duration: D, delay, fill: "backwards" });
+    NYFx.at("bura", el, delay + D * .85);
     if (beat) setTimeout(() => buraImpact(el), delay + D * .85);
     else sfxAt(kind === "down" ? "card" : "cplace", delay + D * .7);
   }
@@ -2981,6 +3111,7 @@
           if (ev && ev.type === "play" && ev.seat !== r.seat) fxFlip(pc, seatP(ev.seat), { d: 620 });
           else fxFly(pc, ev && ev.type === "play" ? seatP(ev.seat) : deckP, { rot: 8, d: 460 });
         }
+        if (F.pile != null && F.pile !== top && pc && st.last_event && st.last_event.type === "play") NYFx.at("k108", () => view.querySelector(".pile .pc"), 430);
         F.pile = top;
       }
     } catch (e) { /* animatsiya xato bersa o'yin to'xtamasin */ }
@@ -3371,7 +3502,7 @@
           if (extra.length) { sfx("cplace"); delay = 260; }
           S.dGhost = { pairs, kind: last.type, toMe: last.seat === mine, t: Date.now() + delay };
           setTimeout(() => { S.dGhost = null; if (S.room && S.room.game === "durak") renderDurak(); }, delay + 750);
-          if (last.type === "bito") { sfxAt("bito", delay); if (last.seat !== mine) dBubble(last.seat, "d_b_bito"); }
+          if (last.type === "bito") { sfxAt("bito", delay); NYFx.at("bito", () => view.querySelector(".dtable"), delay + 120); if (last.seat !== mine) dBubble(last.seat, "d_b_bito"); }
           else sfxAt("ctake", delay);
           const had = new Set(ps.hand);
           const got = st.hand.filter((c) => !had.has(c) && !(last.type === "take" && last.seat === mine && (last.cards || []).includes(c)));
@@ -3545,6 +3676,8 @@
       `<div class="dhint ${myTurn ? "mine" : ""}">${status || "&nbsp;"}</div>` +
       myBar + dHandHtml(st, sel, playable, myTurn) + `<div class="actions dacts">${actions}</div></div>` +
       (r.status === "finished" && !S.dHideResult ? durakResult(r) : "");
+    if (nw) st.table.flatMap(([a, d], i) => [[a, i, "att"], [d, i, "def"]]).filter(([c]) => c && nw.cards.has(c)).slice(0, 2)
+      .forEach(([, i, cl], n) => NYFx.at("durak", () => view.querySelector(`.dtable > [data-pair="${i}"] .${cl}`), 260 + n * 110));
     S.dNew = null; S.dHandNew = null;
 
     $("#back").onclick = goBack;
@@ -3780,7 +3913,7 @@
       const dbl = l === r;
       const [a, b] = it.flip ? [r, l] : [l, r];
       const fresh = nw && nw.tile === `${Math.min(l, r)}-${Math.max(l, r)}` ? (nw.mine ? "new up" : "new down") : "";
-      return tileHtml(a, b, dbl, fresh, `style="${style}"`);
+      return tileHtml(a, b, dbl, fresh, `style="${style}"${fresh ? " data-new" : ""}`);
     }).join("");
   }
 
@@ -3896,6 +4029,7 @@
       `<div class="dhint ${myTurn ? "mine" : ""}">${status || "&nbsp;"}</div>` + myBar + handHtml +
       `<div class="actions dacts">${actions}</div>${tray}</div>` + roundPop +
       (r.status === "finished" && !S.dmHideResult ? dominoResult(r) : "");
+    if (S.dmNew) NYFx.at("domino", () => view.querySelector(".dt[data-new]"), 220);
     S.dmNew = null; S.dmHandNew = null;
 
     $("#back").onclick = goBack;
@@ -4621,6 +4755,14 @@
     plLoop();
   }
 
+  // shar tushdi: cho'ntakdan bayram uchqunlari (oq shar tushsa - yo'q)
+  function plPotFx(st, k) {
+    const cv = $("#pl-cv"), pk = st.table.pockets[k];
+    if (!cv || !pk) return;
+    const b = cv.getBoundingClientRect(), [x, y] = plGeom(cv, st).w2s(pk[0], pk[1]);
+    NYFx.xy("pool", Math.max(24, Math.min(innerWidth - 24, b.left + x)), b.top + y);
+  }
+
   function plAnimPos(P, st, now) {
     const A = P.anim, last = A.last;
     const e = Math.max(0, now - A.t0);
@@ -4636,7 +4778,7 @@
       if (ev[1] === "b") plSfx("ball", ev[2]);
       else if (ev[1] === "c") plSfx("rail", ev[2]);
       else if (ev[1] === "h") plSfx("cue", ev[2]);
-      else if (ev[1] === "p") { plSfx("pocket"); A.pot[ev[2]] = { t: ev[0], k: ev[3] }; haptic(ev[2] === 0 || ev[2] === 8 ? "heavy" : "light"); }
+      else if (ev[1] === "p") { plSfx("pocket"); A.pot[ev[2]] = { t: ev[0], k: ev[3] }; if (ev[2] !== 0) plPotFx(st, ev[3]); haptic(ev[2] === 0 || ev[2] === 8 ? "heavy" : "light"); }
     }
     ids.forEach((id, i) => {
       const x0 = fr[k][2 * i], y0 = fr[k][2 * i + 1];
@@ -4952,6 +5094,7 @@
     if (prev && prev.code === room.code && prev.status !== "finished" && room.status === "finished" && st) {
       const won = st.winner === room.seat;
       const delay = P.anim ? Math.max(0, P.anim.last.dur - (performance.now() - P.anim.t0)) + 300 : 300;
+      if (won) setTimeout(() => NYFx.win(), delay);
       setTimeout(() => { // bilyard g'alaba/mag'lubiyat (ElevenLabs); yuklanmagan bo'lsa umumiy tovush
         try { if (S.sound && play(actx(), won ? "pwin" : "plose", actx().currentTime + 0.005, 0.95)) return; } catch (e) {}
         sfx(won ? "win" : "lose");
@@ -5917,6 +6060,7 @@
       const rs = CH_SQ(rf), rto = CH_SQ(rt), rimg = rto && rto.querySelector(".pz");
       if (rs && rimg) { const a = rs.getBoundingClientRect(), b = rto.getBoundingClientRect(); slide(rimg, a.left - b.left, a.top - b.top, 1.06); }
     }
+    if (S.room.state.check && !S.cPending) NYFx.at("check", () => CH_SQ(cidx(S.room.state.check)), dur);
     // urib olish
     if (!prev) return;
     let capIdx = -1;
@@ -5934,6 +6078,7 @@
       an.onfinish = () => g.remove(); an.oncancel = () => g.remove();
     }
     const big = "qr".includes(capP.toLowerCase());
+    NYFx.at("chess", csqEl, Math.round(dur * 0.62));
     chessBurst(csqEl, { n: big ? 14 : 9, delay: rm ? 0 : Math.round(dur * 0.62), power: big ? 1.25 : 1 });
     const bd = $("#cboard");
     if (bd && !rm && big) bd.animate([{ transform: "translate(0,0)" }, { transform: "translate(-2px,1px)", offset: 0.3 }, { transform: "translate(2px,-1px)", offset: 0.6 }, { transform: "translate(0,0)" }], { duration: 160, delay: Math.round(dur * 0.62) });

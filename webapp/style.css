@@ -1509,3 +1509,13 @@ html.ny:has(.pool) #ny { background:
 .ny-room .player-bar.turn { border-color: rgba(255,206,110,.8) !important; }
 .ny-room .cboard, .ny-room .board { box-shadow: 0 0 34px rgba(255,190,90,.24), 0 8px 24px rgba(0,0,0,.3); }
 @media (prefers-reduced-motion: reduce) { .ny-lights, .ny .games .game::after { animation: none; } }
+/* o'yin ichidagi bayram uchqunlari (app.js: NYFx) */
+#nyfx { position: fixed; inset: 0; z-index: 65; pointer-events: none; overflow: hidden; }
+.nyfx-b { position: absolute; width: 0; height: 0; }
+.nyfx-b i { position: absolute; left: 0; top: 0; border-radius: 50%; will-change: transform, opacity; }
+.nyfx-b i.s { border-radius: 0; background: url("/static/newyear/star.svg?v=1") center / contain no-repeat; }
+.nyfx-b i.f { border-radius: 0; background: url("/static/newyear/flake.svg?v=1") center / contain no-repeat; }
+.nyfx-b .glow { position: absolute; left: -46px; top: -46px; width: 92px; height: 92px; border-radius: 50%; }
+.ny-fw { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .5s; }
+/* natija oynasi ochiq: orqadagi (xiralashgan) qor va chiroqlar to'xtab turadi, telefon mushakka ulguradi */
+html.ny:has(.overlay) #ny *, html.ny:has(.overlay) .ny-lights { animation-play-state: paused !important; }
