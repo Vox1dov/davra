@@ -1213,3 +1213,10 @@ html:has(.felt) body::after, html:has(.dfelt) body::after { content: ""; positio
 #view:has(.felt) .k-info > .small:empty { display: none !important; }
 /* 108: yo'nalish belgisi (↻) ko'rsatilmaydi */
 .felt.k108 .k-info .dir { display: none !important; }
+/* 108: o'ng tomon chap tomonning ko'zgusi: yuqorida belgi, pastda "Kerakli tur" */
+.felt.k108 .deck-box, .felt.k108 .k-info { align-self: flex-start; }
+.felt.k108 .k-info { display: flex; flex-direction: column; align-items: center; }
+.felt.k108 .k-info .suit-big { order: 1; height: 66px; margin: 0 0 4px; font-size: 62px; line-height: 66px; }
+.felt.k108 .k-info > .small:first-child { order: 2; }
+.felt.k108 .k-info .pen-badge { order: 3; margin-top: 6px; }
+.felt.k108 .k-info > .small:last-child { order: 4; }
