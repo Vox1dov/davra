@@ -1251,3 +1251,5 @@ html:has(.felt) .overlay, html:has(.dfelt) .overlay { background: rgba(60,40,14,
 body:has(.overlay) .fxclone { visibility: hidden !important; }
 /* oyna qayta chizilganda animatsiya takrorlanmaydi */
 .overlay.still, .overlay.still .card, .overlay.still .emoji { animation: none !important; }
+/* bot rasmi matn ichida */
+.boti { width: 1.5em; height: 1.5em; border-radius: 50%; vertical-align: middle; object-fit: cover; margin-right: 4px; }

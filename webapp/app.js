@@ -39,7 +39,7 @@
       gs_durak: "2–6 kishi", gs_chess: "1 ga 1 · vaqt bilan", gs_shashka: "Rus shashkasi", gs_bura: "4 karta · 2–6 kishi", gs_k108: "2–6 kishi",
       q_chess: "Shaxmat · 10 daq", searching: "Raqib qidirilmoqda…", search_note: "Raqib topilishi bilan o'yin o'zi boshlanadi",
       search_long: "Hozir bu o'yinda navbat bo'sh. Bot bilan o'ynab turishingiz mumkin — qidiruv to'xtaydi.",
-      cancel: "Bekor qilish", play_bot: "🤖 Bot bilan o'ynash", opp_found: "RAQIB TOPILDI", starting: "O'yin boshlanmoqda",
+      cancel: "Bekor qilish", play_bot: "<img class=\"boti\" src=\"/static/brand/bot.jpg?v=1\" alt=\"\"> Bot bilan o'ynash", opp_found: "RAQIB TOPILDI", starting: "O'yin boshlanmoqda",
       with_you: "Siz", vs_friends: "Do'st bilan yoki bot bilan",
       s_effects: "Ovoz effektlari", s_music: "Fon musiqasi", s_music_d: "Menyuda yengil musiqa, o'yin paytida o'chadi", s_vibe: "Vibratsiya",
       s_board: "Taxta rangi", s_pcs: "Shashka toshlari", sh_style: "Doska va toshlar", pl_style: "Stol va kiy", pl_table: "Stol", pl_cue: "Kiy", pl_table_owner: "Stolni xona egasi tanlaydi", pl_table_locked: "Stol o'yin tugagach almashtiriladi", t_green: "Yashil", t_blue: "Ko'k", t_bordo: "Bordo", t_black: "Qora-oltin", t_grey: "Kulrang", t_uz: "O'zbekona", cue_classic: "Klassik", cue_blackgold: "Qora-oltin", cue_silver: "Oq-kumush", cue_maple: "Zarang", cue_carbon: "Karbon", cue_uz: "O'zbekona", bot_closed: "O'yin faolsizlik sababli yopildi", sh_turn: "Navbat", sh_st_you: "Siz urgan", sh_st_opp: "Raqib urgan", sh_st_moves: "Yurishlar", s_gmusic: "O'yin musiqasi", s_gmusic_d: "Shashka o'yini paytidagi sokin musiqa", rm_btn: "Revansh", rm_new: "Yangi o'yin", rm_wait: "Raqib javobini kutyapmiz…", rm_got: "Raqib revansh so'ramoqda", rm_declined: "Raqib revanshdan voz kechdi", rm_start: "Revansh boshlandi! Ranglar almashdi", sh_victory: "G'ALABA", sh_quiet: "durangga {n} yurish", sh_draw_agree: "Kelishuv bo'yicha durang", sh_draw_quiet: "Ko'p yurishdan beri urish bo'lmadi — durang", sh_draw_lone: "Yolg'iz damkani yuta olmadi — durang", sh_draw_kings1: "Bittadan damka qoldi — durang", sh_draw_repeat: "Bir xil holat 5 marta takrorlandi — durang", sh_time: "Vaqt", sh_time_hint: "Har bir o'yinchiga shuncha daqiqa beriladi. Vaqti tugagan yutqazadi. O'yin paytida o'yindan chiqib, 1 daqiqada qaytmagan o'yinchi ham yutqazadi.", sh_min: "{n} daq", sh_leave_q: "O'yindan chiqasizmi? 1 daqiqa ichida qaytmasangiz, mag'lub hisoblanasiz.", sh_opp_left: "Raqib chiqib ketdi: {s} soniya", sh_left_you: "Siz o'yindan chiqib ketdingiz", sh_left_opp: "Raqib o'yindan chiqib ketdi", sh_to_you: "Vaqtingiz tugadi", sh_to_opp: "Raqibning vaqti tugadi", sh_settings: "Sozlamalar", rejoin: "Qaytish mumkin", with_friend: "Do'st bilan", sh_abandon: "Ikkala o'yinchi ham o'yindan chiqib ketdi — durang", sh_settings_d: "Keyingi o'yin uchun vaqt, doska va toshlar", save: "Saqlash", sh_owner_style: "Doska va toshlarni xona egasi tanlaydi", change: "O'zgartirish", pc_std: "Oddiy", pc_p1: "Klassik", pc_uz: "O'zbekona", pc_p2: "Marmar", pc_p3: "Oltin", s_lang: "Til", wins: "G'alaba", draws: "Durang", losses: "Mag'lubiyat", history: "O'yinlar tarixi",
@@ -56,7 +56,7 @@
       g_words: "So'z o'yinlari", g_words_d: "Begona: so'zni ta'riflang, begonani toping.",
       g_party: "Davra o'yinlari", g_party_d: "Mafia: katta davra uchun.",
       g_eco: "Iqtisodiy o'yinlar", g_eco_d: "Boyvachcha: shaharlarni sotib oling, boyib boring.",
-      format: "Format", one_v_one: "1 ga 1", with_bot: "🤖 Bot bilan", level: "Bot darajasi",
+      format: "Format", one_v_one: "1 ga 1", with_bot: "<img class=\"boti\" src=\"/static/brand/bot.jpg?v=1\" alt=\"\"> Bot bilan", level: "Bot darajasi",
       easy: "Oson", medium: "O'rta", hard: "Qiyin", room_type: "Xona turi", private: "Xususiy", open: "Ochiq",
       private_hint: "Faqat xona kodi yoki taklif havolasi bilan kiriladi: tanishlar bilan o'ynash uchun.",
       open_hint: "Xona \"Ochiq xonalar\" ro'yxatida ko'rinadi, istalgan o'yinchi qo'shila oladi.",
@@ -200,7 +200,7 @@
       gs_durak: "2–6 игроков", gs_chess: "1 на 1 · с часами", gs_shashka: "Русские шашки", gs_bura: "4 карты · 2–6 игроков", gs_k108: "2–6 игроков",
       q_chess: "Шахматы · 10 мин", searching: "Ищем соперника…", search_note: "Игра начнётся, как только найдётся соперник",
       search_long: "Сейчас в этой игре никого нет. Можно сыграть с ботом — поиск остановится.",
-      cancel: "Отмена", play_bot: "🤖 Играть с ботом", opp_found: "СОПЕРНИК НАЙДЕН", starting: "Игра начинается",
+      cancel: "Отмена", play_bot: "<img class=\"boti\" src=\"/static/brand/bot.jpg?v=1\" alt=\"\"> Играть с ботом", opp_found: "СОПЕРНИК НАЙДЕН", starting: "Игра начинается",
       with_you: "Вы", vs_friends: "С другом или с ботом",
       s_effects: "Звуковые эффекты", s_music: "Фоновая музыка", s_music_d: "Лёгкая музыка в меню, в игре выключается", s_vibe: "Вибрация",
       s_board: "Цвет доски", s_pcs: "Шашки", sh_style: "Доска и шашки", pl_style: "Стол и кий", pl_table: "Стол", pl_cue: "Кий", pl_table_owner: "Стол выбирает владелец комнаты", pl_table_locked: "Стол меняется после партии", t_green: "Зелёный", t_blue: "Синий", t_bordo: "Бордо", t_black: "Чёрно-золотой", t_grey: "Серый", t_uz: "Узбекский", cue_classic: "Классика", cue_blackgold: "Чёрно-золотой", cue_silver: "Бело-серебряный", cue_maple: "Клён", cue_carbon: "Карбон", cue_uz: "Узбекский", bot_closed: "Игра закрыта из-за неактивности", sh_turn: "Ход", sh_st_you: "Вы взяли", sh_st_opp: "Взял соперник", sh_st_moves: "Ходы", s_gmusic: "Музыка в игре", s_gmusic_d: "Спокойная музыка во время партии в шашки", sh_victory: "ПОБЕДА", rm_btn: "Реванш", rm_new: "Новая игра", rm_wait: "Ждём ответа соперника…", rm_got: "Соперник просит реванш", rm_declined: "Соперник отказался от реванша", rm_start: "Реванш начался! Цвета поменялись", sh_quiet: "до ничьей {n} ходов", sh_draw_agree: "Ничья по соглашению", sh_draw_quiet: "Долго не было взятий — ничья", sh_draw_lone: "Одинокую дамку не поймали — ничья", sh_draw_kings1: "Осталось по одной дамке — ничья", sh_draw_repeat: "Позиция повторилась 5 раз — ничья", sh_time: "Время", sh_time_hint: "Каждому игроку даётся столько минут. У кого время кончилось — проиграл. Кто вышел из партии и не вернулся за 1 минуту — тоже проиграл.", sh_min: "{n} мин", sh_leave_q: "Выйти из партии? Если не вернётесь за 1 минуту, вам засчитают поражение.", sh_opp_left: "Соперник вышел: {s} сек", sh_left_you: "Вы вышли из партии", sh_left_opp: "Соперник вышел из партии", sh_to_you: "Ваше время вышло", sh_to_opp: "У соперника кончилось время", sh_settings: "Настройки", rejoin: "Можно вернуться", with_friend: "С другом", sh_abandon: "Оба игрока вышли из партии — ничья", sh_settings_d: "Время, доска и шашки для следующей партии", save: "Сохранить", sh_owner_style: "Доску и шашки выбирает владелец комнаты", change: "Изменить", pc_std: "Обычные", pc_p1: "Классика", pc_uz: "Узбекские", pc_p2: "Мрамор", pc_p3: "Золото", s_lang: "Язык", wins: "Победы", draws: "Ничьи", losses: "Поражения", history: "История игр",
@@ -217,7 +217,7 @@
       g_words: "Игры в слова", g_words_d: "Чужой: опишите слово и найдите чужого.",
       g_party: "Игры для компании", g_party_d: "Мафия: для большой компании.",
       g_eco: "Экономические игры", g_eco_d: "Богач: покупайте города и богатейте.",
-      format: "Формат", one_v_one: "1 на 1", with_bot: "🤖 С ботом", level: "Уровень бота",
+      format: "Формат", one_v_one: "1 на 1", with_bot: "<img class=\"boti\" src=\"/static/brand/bot.jpg?v=1\" alt=\"\"> С ботом", level: "Уровень бота",
       easy: "Лёгкий", medium: "Средний", hard: "Сложный", room_type: "Тип комнаты", private: "Закрытая", open: "Открытая",
       private_hint: "Вход только по коду или ссылке: для игры со знакомыми.",
       open_hint: "Комната видна в списке «Открытые комнаты», войти может любой.",
@@ -1543,7 +1543,7 @@
     const rate = stats.played ? Math.round((stats.won / stats.played) * 100) : 0;
     const bars = (list) => list.map((st) => {
       const r = st.played ? Math.round((st.won / st.played) * 100) : 0;
-      return `<div style="margin-top:12px"><b>${st.vs_bot ? "🤖 " : ""}${T("g_" + st.game)}</b>
+      return `<div style="margin-top:12px"><b>${st.vs_bot ? '<img class="boti" src="/static/brand/bot.jpg?v=1" alt=""> ' : ""}${T("g_" + st.game)}</b>
         <div class="small muted">${T("games_wins", { p: st.played, w: st.won, r })}</div><div class="bar"><i style="width:${r}%"></i></div></div>`;
     }).join("");
     const sw = (id, on) => `<button class="switch ${on ? "on" : ""}" id="${id}" aria-pressed="${on}"></button>`;
@@ -1571,7 +1571,7 @@
           <div class="hist">
             <div class="row"><span class="res-${g.result}">${T(g.result)}</span><b class="grow">${T("g_" + g.game)}</b>
               <span class="small muted">${T("moves", { n: g.moves })} · ${fmtDateTime(g.finished_at)}</span></div>
-            ${g.players.map((p) => `<div class="row small" style="margin-top:6px">${p.is_bot ? "🤖" : ""}
+            ${g.players.map((p) => `<div class="row small" style="margin-top:6px">${p.is_bot ? '<img class="boti" src="/static/brand/bot.jpg?v=1" alt="">' : ""}
               <span class="grow">${p.user_id === u.id ? `<b>${T("you")}</b>` : esc(p.name)}</span><b>${p.score}</b></div>`).join("")}
           </div>`).join("") : `<div class="empty">${T("no_games")}</div>`}
       </div>
