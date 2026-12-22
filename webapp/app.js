@@ -900,7 +900,8 @@
     root.classList.toggle("board-green", ef.b === "green");
     root.classList.toggle("board-ruby", ef.b === "ruby");
     PCS.forEach((x) => root.classList.toggle("pcs-" + x, ef.p === x));
-    if (tg && tg.setHeaderColor) {
+    if (tg && tg.setHeaderColor && !applyTheme.done) { // rang o'zgarmaydi: Telegramga bir marta yuboriladi
+      applyTheme.done = true;
       try { tg.setHeaderColor("#0a0b0d"); tg.setBackgroundColor("#0a0b0d"); tg.setBottomBarColor && tg.setBottomBarColor("#0a0b0d"); } catch (e) {}
     }
     document.querySelectorAll("[data-i18n]").forEach((el) => (el.textContent = T(el.dataset.i18n)));
@@ -930,8 +931,11 @@
     $("#app").classList.toggle("in-room", !!S.room);
     const viewKey = S.room ? "room:" + S.room.code : S.tab;
     if (viewKey !== S._viewKey) {
+      // o'yinga kirish/chiqishda ekran xiralashib paydo bo'lmaydi: orqadagi qora fon bir lahza ko'rinib qolardi
+      const room = !!S.room || String(S._viewKey).startsWith("room:");
       S._viewKey = viewKey;
-      view.classList.remove("enter"); void view.offsetWidth; view.classList.add("enter");
+      view.classList.remove("enter");
+      if (!room) { void view.offsetWidth; view.classList.add("enter"); }
       window.scrollTo(0, 0);
     }
     const inGame = !!(S.room && S.room.status === "playing");
@@ -1283,6 +1287,8 @@
     const isSh = c.game === "shashka"; // shashka: ixcham ekran, tushuntirish matnlarisiz
     const compact = isSh || isPl; // bilyard ham shashka kabi ixcham
     const isFlex = FLEX.includes(c.game);
+    // stol rasmi oldindan yuklanadi: o'yin ochilganda fon rangi sakramasin
+    if (isFlex && !S.woodImg) { S.woodImg = new Image(); S.woodImg.src = "/static/board/table_wood.jpg?v=1"; S.woodImg.decode && S.woodImg.decode().catch(() => {}); }
     const rl = S.rulesBy[c.game] || {};
     const sw = (key, title, desc, disabled) => `<div class="rule-row ${disabled ? "off" : ""}"><div class="grow"><div class="rt">${T(title)}</div>${desc ? `<div class="hint" style="margin-top:2px">${T(desc)}</div>` : ""}</div>
       <button class="switch ${rl[key] ? "on" : ""}" data-rule="${key}" ${disabled ? "disabled" : ""}></button></div>`;
