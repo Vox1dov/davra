@@ -239,6 +239,7 @@ class Room:
             "state": self._state_json(me),
             "result": self.result,
             "rules": self.rules,
+            "owner_id": self.owner_id,
             "is_owner": bool(for_user and for_user == self.owner_id),
             "online": [uid for uid, socks in self.sockets.items() if socks],
             "turn_deadline": int(self.turn_deadline * 1000) if self.turn_deadline else None,

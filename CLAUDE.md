@@ -61,3 +61,13 @@ Loyiha tuzilishi va auditor (ChatGPT) qoidalari: `AGENTS.md`. Bu fayl — asosiy
 - Animatsiya vaqtlari `app.js` dagi `BT` da; o'zgarsa `rooms.py` dagi bot kutishi (2.6 s) ham moslanadi.
 - Burada ♪ tugmasi yo'q (foydalanuvchi qarori).
 - Dasta tugaganda eng oxirgi olingan YOPIQ kartaning turi yangi kozer bo'ladi (`last_trump`, standart yoqiq). Ochiq kozer karta hisobga olinmaydi; keyingi raund odatdagidek.
+
+## Do'st bilan xona: foydalanuvchi qarorlari
+
+- O'yin ochilganda ikki tanlov: "Bot bilan" va "Do'st bilan". Ochiq/xususiy tanlovi va ochiq xonalar ro'yxati yashirilgan (`OPEN_ON`), hamma xona havola/kod bilan.
+- Bura, 108, Durak (`fmt="friends"`, `Room.flex`): soni oldindan tanlanmaydi, 2-4 kishi, bitta havola. Burada 4 kishi 2 ga 2. Domino 2 yoki 4, qolganlari 2 kishi.
+- Faqat xona egasi (odam) boshlaydi; ketsa, egalik keyingi odamga o'tadi. Bot hech qachon egasi bo'lmaydi va hech narsani hal qilmaydi.
+- Keyin kelgan tomoshabin bo'ladi (yopiq kartalarni ko'rmaydi). Raund tugagach (Durakda keyingi o'yinda) o'yinga qo'shiladi, hisob hammada noldan.
+- 3-4 kishi: chiqib ketgan, uzilgan yoki `SUB_LIMIT` (20 s) yurmagan o'yinchi o'rniga uning darajasidagi bot o'ynaydi; unga yutuq ham, mag'lubiyat ham yozilmaydi. Qaytsa, o'rnini darhol oladi. Egasi botni chiqarsa, o'yin noldan.
+- 2 kishi: bot almashtirmaydi. Chiqib, `LEAVE_LIMIT` (60 s) ichida qaytmagan yutqazadi.
+- Hamma chiqib ketsa, botlar o'zaro o'ynamaydi: o'yin birinchi qaytgan odamni kutadi.

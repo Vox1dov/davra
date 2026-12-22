@@ -113,17 +113,20 @@ def test_owner_passes_to_human():
     play(go)
 
 
+@pytest.mark.parametrize("late", ((3,), (3, 4)))
 @pytest.mark.parametrize("game", ("bura", "k108"))
-def test_watchers_join_after_round(game):
+def test_watchers_join_after_round(game, late):
     async def go(m):
         r, _ = await seat(m, game, 2)
         await m.start(r.code, 1)
-        for i in (3, 4):
+        n = 2 + len(late)
+        for i in late:
             await m.join(r.code, U(i))
             w = WS()
             await m.connect(r, i, w)
-        with pytest.raises(RoomError):
-            await m.join(r.code, U(5))
+        if n == 4:
+            with pytest.raises(RoomError):
+                await m.join(r.code, U(5))
         g = r.game
         view = r.to_json(3)
         assert view["watching"] and view["seat"] is None and view["state"]["hand"] == []
@@ -132,12 +135,12 @@ def test_watchers_join_after_round(game):
         assert r.owner_id == 1
         for _ in range(400):
             # tomoshabin yopiq kartalarni ko'rmaydi
-            js = r.to_json(4)["state"]
+            js = r.to_json(3)["state"]
             assert js["hand"] == [] and "playable" not in js and "special" not in js
             await human_step(m, r)
             if g.round_no == 2 or r.status != "playing":
                 break
-        assert r.status == "playing" and r.game is g and g.n == 4 and len(g.hands) == 4
+        assert r.status == "playing" and r.game is g and g.n == n and len(g.hands) == n
         assert not r.watchers and all(len(h) == 4 for h in g.hands)
         assert sum(g.scores if game == "k108" else g.penalties) == 0
         assert g.last_round["reset"] and g.round_no == 2

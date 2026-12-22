@@ -1346,3 +1346,15 @@ html:has(#turn-timer:not([hidden])) #view:has(.felt.bura) .actions { bottom: cal
 /* bura: kozer almashganda uchib keladigan karta */
 .pc.bt-nt { position: fixed; z-index: 60; margin: 0; pointer-events: none; transition: none; box-shadow: 0 0 0 2.5px #f0b93f, 0 0 20px 5px rgba(255,200,80,.7), 0 8px 14px rgba(60,40,10,.4); }
 .pc.bt-nt.back > * { visibility: hidden; }
+
+/* do'st bilan xona: tomoshabin va o'rinbosar bot */
+.watching .hand, .watching .dhand, .watching .dme, .watching .actions { display: none; }
+.subbed .actions, .subbed .status-line, .subbed .dhint { display: none; }
+.subbed .hand, .subbed .dhand { pointer-events: none; opacity: .55; }
+.seg-who { display: grid; grid-template-columns: 1fr 1fr; }
+.seg-who button { justify-content: center; padding: 14px 8px; font-weight: 700; }
+.fx-line { font-size: 13px; padding: 2px 4px 8px; opacity: .85; }
+.fx-note { text-align: center; margin-top: 12px; }
+.fx-note .btn { margin-top: 12px; }
+.fx-sub { text-align: center; font-size: 11px; font-weight: 700; margin-top: 4px; white-space: nowrap; }
+.fx-kick { display: block; margin-inline: auto; margin-top: 4px; min-height: 32px; padding: 4px 12px; border: 0; border-radius: 10px; font: inherit; font-size: 12px; font-weight: 700; background: var(--danger); color: #fff; }

@@ -36,7 +36,7 @@
       hello: "Xush kelibsiz", quick_lbl: "Tezkor o'yin", quick_title: "Raqib topib beramiz", play: "O'ynash",
       quick_wait: "O'rtacha kutish: {s} soniya", quick_online: "Hozir onlayn: {n}", quick_first: "Birinchi bo'lib navbatga turing",
       continue: "Davom ettirish", games_h: "O'yinlar", g_now: "{n} kishi o'ynayapti", dl_title: "Kunlik bonus", dl_streak: "{n} kunlik seriya", dl_sub: "Har kuni kiring: seriya o'sgani sari bonus kattalashadi", dl_back: "Bugungi bonus olindi. Ertaga qaytib keling!", dl_day: "{n}-kun", dl_claim: "Bonusni olish +{n} 🪙", dl_quests: "Bugungi vazifalar", q_play: "{n} ta o'yin o'ynang", q_win: "1 marta g'alaba qozoning", q_human: "Odam bilan 1 ta o'yin o'ynang", q_game: "{g} o'ynang", dl_note: "Tangalar tez orada do'konda bezaklarga almashtiriladi. Seriya uzilsa ham tangalar saqlanadi.", rules_std: "Qoidalar: standart", rules_std_d: "Ko'pchilik o'ynaydigan qoidalar. O'zgartirish shart emas.", rules_changed: "Qoidalar: {n} ta o'zgartirilgan", rules_changed_d: "Siz tanlagan qoidalar bilan o'ynaladi.", rules_setup: "Sozlash", rules_hide: "Yopish", rules_reset: "Standart qoidalarga qaytarish", ws_other: "Bu o'yin boshqa oynada ochildi", st_your_turn: "SIZNING NAVBATINGIZ", st_opp_turn: "RAQIB NAVBATI", st_waiting: "RAQIB KUTILMOQDA",
-      gs_durak: "2–6 kishi", gs_chess: "1 ga 1 · vaqt bilan", gs_shashka: "Rus shashkasi", gs_bura: "4 karta · 2–6 kishi", gs_k108: "2–6 kishi",
+      gs_durak: "2–4 kishi", gs_chess: "1 ga 1 · vaqt bilan", gs_shashka: "Rus shashkasi", gs_bura: "4 karta · 2–4 kishi", gs_k108: "2–4 kishi",
       q_chess: "Shaxmat · 10 daq", searching: "Raqib qidirilmoqda…", search_note: "Raqib topilishi bilan o'yin o'zi boshlanadi",
       search_long: "Hozir bu o'yinda navbat bo'sh. Bot bilan o'ynab turishingiz mumkin — qidiruv to'xtaydi.",
       cancel: "Bekor qilish", play_bot: "<img class=\"boti\" src=\"/static/brand/bot.jpg?v=1\" alt=\"\"> Bot bilan o'ynash", opp_found: "RAQIB TOPILDI", starting: "O'yin boshlanmoqda",
@@ -113,7 +113,7 @@
       pl_share_win: "DAVRA'da Rus bilyardi o'ynab yutdim! 🎱🏆 Sen ham kuchingni sinab ko'r:", pl_share_lose: "DAVRA'da Rus bilyardi o'ynadim 🎱 Qasos olishga yordam ber:",
       leave_q: "O'yindan chiqib, xonani yopasizmi? Sizga mag'lubiyat yoziladi.", leave_q_bot: "Bot bilan o'yinni yopasizmi? O'yin mag'lubiyat bilan tugaydi.",
       week: "Hafta", lb_all_games: "Hammasi", lb_wl: "{w} G · {l} M · {p}%",
-      g_durak: "Durak", g_durak_d: "Oddiy durak: 2–6 kishi, har kim o'zi uchun. Oxirida kartasi qolgan durak bo'ladi.",
+      g_durak: "Durak", g_durak_d: "Oddiy durak: 2–4 kishi, har kim o'zi uchun. Oxirida kartasi qolgan durak bo'ladi.",
       d_perevod: "Perevod (o'tkazish)", d_perevod_d: "Himoyachi bir xil qiymatli karta qo'yib hujumni keyingi o'yinchiga o'tkaza oladi",
       d_bot_hint: "1 ga 1, kompyuterga qarshi. Natijalar do'stlar bilan o'yinlar statistikasiga qo'shilmaydi.",
       d_level: "Bot darajasi: {l}", d_attack: "hujum", d_defend: "himoya", d_out: "chiqdi", d_durak_tag: "durak",
@@ -134,6 +134,13 @@
       d_cant_beat: "Bu karta bilan yopib bo'lmaydi", d_look: "Stolni ko'rish", d_pick_card: "Avval qo'lingizdan karta tanlang",
       exit_q: "Xonadan chiqasizmi? O'yin to'xtaydi va siz durak hisoblanasiz.", gmus_on: "Musiqa yoqildi", gmus_off: "Musiqa o'chirildi", sound_on: "Ovoz yoqildi", sound_off: "Ovoz o'chirildi", g_108: "108", g_108_d: "Kartalardan birinchi bo'lib quting.",
       cards_title: "Karta o'yinlari",
+      fx_hint: "Xona ochiladi va havolani yuborasiz. 2 tadan 4 tagacha kishi o'ynaydi, hammani kutish shart emas.", fx_hint2: "Xona ochiladi va havolani do'stingizga yuborasiz.",
+      fx_invite: "Do'stni chaqirish", fx_begin: "Boshlash", fx_need2: "Boshlash uchun kamida 2 kishi kerak", fx_wait_owner: "O'yinni {name} boshlaydi", fx_empty: "Bo'sh joy", fx_owner: "Xona egasi", fx_teams4: "4 kishi bo'lsa, 2 ga 2 o'ynaladi",
+      fx_watch: "Siz tomosha qilyapsiz", fx_watch_round: "Shu raund tugagach, sizga ham karta beriladi", fx_watch_game: "Keyingi o'yinga qo'shilasiz", fx_watch_bot: "Kutmasdan bot bilan o'ynash", fx_watchers: "Kutyapti: {n}",
+      fx_sub: "Bot o'ynayapti", fx_sub_me: "O'rningizda bot o'ynayapti", fx_back: "O'yinga qaytish", fx_kick: "Chiqarish", fx_kick_q: "Botni chiqarsangiz, o'yin qolganlar bilan noldan boshlanadi. Chiqarasizmi?", fx_kicked: "Xona egasi o'yinni sizsiz qayta boshladi",
+      fx_leave: "O'yindan chiqish", fx_leave_q: "O'rningizda bot o'ynab turadi. O'yin tugamaguncha qaytishingiz mumkin. Chiqasizmi?", fx_leave2_q: "1 daqiqada qaytmasangiz, yutqazasiz. Chiqasizmi?", fx_leave_note: "20 soniyadan keyin o'rningizda bot o'ynaydi",
+      fx_owner_now: "Endi xona egasi sizsiz", fx_came: "{name} xonaga kirdi", fx_seated: "Siz o'yinga qo'shildingiz", fx_away: "{name} o'rnida bot o'ynayapti", fx_returned: "{name} qaytdi", fx_reset: "Yangi o'yinchi qo'shildi: hisob hammada 0 dan boshlanadi",
+      fx_over: "O'yin tugadi", fx_here: "Xonada: {n}", fx_left_opp: "Raqib chiqib ketdi va qaytmadi", fx_left_you: "Siz vaqtida qaytmadingiz", f_friends: "Do'stlar", dm_n2: "2 kishi", dm_n4: "4 kishi (2 ga 2)",
       f_1v1: "1 ga 1", f_3p: "3 kishilik", f_2v2: "2 ga 2", f_222: "2:2:2 (jamoalar)", rules: "Qoidalar",
       r_five: "Qo'lda 5 ta karta", r_five_d: "Har kimga 5 tadan karta. 5 ta bir mast navbatsiz yuradi, Moskva va 4 konca bu variantda yo'q",
       r_must: "Urish majburiy", r_must_d: "Urish mumkin bo'lsa, pastlab bo'lmaydi",
@@ -198,7 +205,7 @@
       hello: "Добро пожаловать", quick_lbl: "Быстрая игра", quick_title: "Найдём соперника", play: "Играть",
       quick_wait: "Среднее ожидание: {s} сек", quick_online: "Сейчас онлайн: {n}", quick_first: "Встаньте в очередь первым",
       continue: "Продолжить", games_h: "Игры", g_now: "Играют: {n}", dl_title: "Ежедневный бонус", dl_streak: "Серия {n} дн.", dl_sub: "Заходите каждый день: чем длиннее серия, тем больше бонус", dl_back: "Бонус получен. Возвращайтесь завтра!", dl_day: "{n} день", dl_claim: "Забрать бонус +{n} 🪙", dl_quests: "Задания на сегодня", q_play: "Сыграйте {n} игры", q_win: "Победите 1 раз", q_human: "Сыграйте 1 игру с человеком", q_game: "Сыграйте в {g}", dl_note: "Скоро монеты можно будет обменять на украшения в магазине. Монеты сохраняются, даже если серия прервётся.", rules_std: "Правила: стандартные", rules_std_d: "Самые популярные правила. Менять не обязательно.", rules_changed: "Правила: изменено {n}", rules_changed_d: "Игра пойдёт по выбранным вами правилам.", rules_setup: "Настроить", rules_hide: "Скрыть", rules_reset: "Вернуть стандартные правила", ws_other: "Эта игра открыта в другом окне", st_your_turn: "ВАШ ХОД", st_opp_turn: "ХОД СОПЕРНИКА", st_waiting: "ЖДЁМ СОПЕРНИКА",
-      gs_durak: "2–6 игроков", gs_chess: "1 на 1 · с часами", gs_shashka: "Русские шашки", gs_bura: "4 карты · 2–6 игроков", gs_k108: "2–6 игроков",
+      gs_durak: "2–4 игрока", gs_chess: "1 на 1 · с часами", gs_shashka: "Русские шашки", gs_bura: "4 карты · 2–4 игрока", gs_k108: "2–4 игрока",
       q_chess: "Шахматы · 10 мин", searching: "Ищем соперника…", search_note: "Игра начнётся, как только найдётся соперник",
       search_long: "Сейчас в этой игре никого нет. Можно сыграть с ботом — поиск остановится.",
       cancel: "Отмена", play_bot: "<img class=\"boti\" src=\"/static/brand/bot.jpg?v=1\" alt=\"\"> Играть с ботом", opp_found: "СОПЕРНИК НАЙДЕН", starting: "Игра начинается",
@@ -275,7 +282,7 @@
       pl_share_win: "Выиграл в бильярд в DAVRA! 🎱🏆 Попробуй и ты:", pl_share_lose: "Сыграл в бильярд (8 Ball Pool) в DAVRA 🎱 Помоги отыграться:",
       leave_q: "Выйти из игры и закрыть комнату? Вам засчитается поражение.", leave_q_bot: "Закрыть игру с ботом? Игра закончится поражением.",
       week: "Неделя", lb_all_games: "Все", lb_wl: "{w} П · {l} Пр · {p}%",
-      g_durak: "Дурак", g_durak_d: "Обычный дурак: 2–6 игроков, каждый сам за себя. Кто остался с картами — дурак.",
+      g_durak: "Дурак", g_durak_d: "Обычный дурак: 2–4 игрока, каждый сам за себя. Кто остался с картами — дурак.",
       d_perevod: "Переводной", d_perevod_d: "Защитник может перевести атаку на следующего, положив карту того же достоинства",
       d_bot_hint: "1 на 1 против компьютера. Результаты не идут в статистику игр с друзьями.",
       d_level: "Уровень бота: {l}", d_attack: "атака", d_defend: "защита", d_out: "вышел", d_durak_tag: "дурак",
@@ -296,6 +303,13 @@
       d_cant_beat: "Этой картой не побить", d_look: "Посмотреть стол", d_pick_card: "Сначала выберите карту из руки",
       exit_q: "Выйти из комнаты? Игра остановится, и вы будете считаться дураком.", sound_on: "Звук включён", sound_off: "Звук выключен", gmus_on: "Музыка включена", gmus_off: "Музыка выключена", g_108: "108", g_108_d: "Избавьтесь от карт первым.",
       cards_title: "Карточные игры",
+      fx_hint: "Откроется комната, и вы отправите ссылку. Играют от 2 до 4 человек, ждать всех не нужно.", fx_hint2: "Откроется комната, и вы отправите ссылку другу.",
+      fx_invite: "Позвать друга", fx_begin: "Начать", fx_need2: "Для начала нужно хотя бы 2 игрока", fx_wait_owner: "Игру начнёт {name}", fx_empty: "Свободно", fx_owner: "Хозяин комнаты", fx_teams4: "Вчетвером играют 2 на 2",
+      fx_watch: "Вы смотрите игру", fx_watch_round: "После этого раунда карты раздадут и вам", fx_watch_game: "Вы вступите в следующую игру", fx_watch_bot: "Не ждать, играть с ботом", fx_watchers: "Ждут: {n}",
+      fx_sub: "Играет бот", fx_sub_me: "Вместо вас играет бот", fx_back: "Вернуться в игру", fx_kick: "Убрать", fx_kick_q: "Если убрать бота, игра начнётся заново с остальными. Убрать?", fx_kicked: "Хозяин комнаты начал игру заново без вас",
+      fx_leave: "Выйти из игры", fx_leave_q: "Вместо вас будет играть бот. До конца игры можно вернуться. Выйти?", fx_leave2_q: "Если не вернётесь за 1 минуту, вы проиграете. Выйти?", fx_leave_note: "Через 20 секунд вместо вас сыграет бот",
+      fx_owner_now: "Теперь вы хозяин комнаты", fx_came: "{name} в комнате", fx_seated: "Вы вступили в игру", fx_away: "Вместо {name} играет бот", fx_returned: "{name} снова в игре", fx_reset: "Новый игрок: счёт у всех с нуля",
+      fx_over: "Игра окончена", fx_here: "В комнате: {n}", fx_left_opp: "Соперник вышел и не вернулся", fx_left_you: "Вы не вернулись вовремя", f_friends: "Друзья", dm_n2: "2 игрока", dm_n4: "4 игрока (2 на 2)",
       f_1v1: "1 на 1", f_3p: "На троих", f_2v2: "2 на 2", f_222: "2:2:2 (команды)", rules: "Правила",
       r_five: "5 карт в руке", r_five_d: "Каждому по 5 карт. 5 одной масти ходят вне очереди, Москвы и 4 концов нет",
       r_must: "Бить обязательно", r_must_d: "Если можно побить, сбрасывать нельзя",
@@ -909,7 +923,7 @@
 
   function render() {
     applyTheme();
-    view.classList.remove("cr-compact");
+    view.classList.remove("cr-compact", "watching", "subbed");
     if (tg && tg.BackButton) {
       if (S.room || S.tab === "create" || S.tab === "cards" || S.tab === "search") { tg.BackButton.show(); } else { tg.BackButton.hide(); }
     }
@@ -938,6 +952,12 @@
       const go = (ok) => { if (ok) { goBack._ok = true; try { goBack(); } finally { goBack._ok = false; } } };
       if (tg && tg.showConfirm) tg.showConfirm(T("sh_leave_q"), go); else go(confirm(T("sh_leave_q")));
       return;
+    }
+    if (lr && lr.flex && !goBack._ok) {
+      const go = (ok) => { if (ok) { goBack._ok = true; try { goBack(); } finally { goBack._ok = false; } } };
+      if (lr.status === "finished" || lr.watching) flexQuit(lr);
+      else if (lr.status === "playing" && lr.leave_limit) return flexAsk("fx_leave2_q", go);
+      else if (lr.autosub && !lr.sub) toast(T("fx_leave_note"));
     }
     if (S.room) { closeRoom(); S.tab = S.tab === "create" ? "home" : S.tab; render(); refreshBadge(); return; }
     if (S.tab === "search") { cancelSearch(); return; }
@@ -1228,7 +1248,9 @@
     }, 550);
   }
 
-  const FORMATS = { shashka: ["1v1"], chess: ["1v1"], pool: ["1v1"], bura: ["1v1", "3p", "2v2", "222"], k108: ["1v1", "3p", "4p", "5p", "6p"], durak: ["1v1", "3p", "4p", "5p", "6p"], domino: ["1v1", "2v2"] };
+  const FORMATS = { shashka: ["1v1"], chess: ["1v1"], pool: ["1v1"], bura: ["1v1"], k108: ["1v1"], durak: ["1v1"], domino: ["1v1", "2v2"] };
+  const FLEX = ["bura", "k108", "durak"]; // do'st bilan: bitta havola, 2-4 kishi, soni oldindan tanlanmaydi
+  const OPEN_ON = false; // ochiq xonalar yashirilgan: hamma xona faqat havola/kod bilan
   const CARD_GAMES = [{ id: "bura", ready: true, sample: ["KD", "7S"] }, { id: "k108", ready: true, sample: ["QS", "AH"] }, { id: "durak", ready: true, sample: ["AS", "KH"] }];
   function renderCards() {
     view.innerHTML = `
@@ -1260,8 +1282,7 @@
     const isCard = isBura || isK || isD || isDm || isPl;
     const isSh = c.game === "shashka"; // shashka: ixcham ekran, tushuntirish matnlarisiz
     const compact = isSh || isPl; // bilyard ham shashka kabi ixcham
-    const fmts = ["bot"].concat(FORMATS[c.game]);
-    const curFmt = c.vs_bot ? "bot" : c.fmt;
+    const isFlex = FLEX.includes(c.game);
     const rl = S.rulesBy[c.game] || {};
     const sw = (key, title, desc, disabled) => `<div class="rule-row ${disabled ? "off" : ""}"><div class="grow"><div class="rt">${T(title)}</div>${desc ? `<div class="hint" style="margin-top:2px">${T(desc)}</div>` : ""}</div>
       <button class="switch ${rl[key] ? "on" : ""}" data-rule="${key}" ${disabled ? "disabled" : ""}></button></div>`;
@@ -1333,21 +1354,16 @@
     view.innerHTML = `
       <div class="row"><button class="icon-btn" id="back">‹</button><h1 class="grow" style="margin:0">${T("g_" + c.game)}</h1></div>
       ${compact ? "" : `<p class="muted">${T("g_" + c.game + "_d")}</p>`}
-      <div class="field"><div class="label">${T("format")}</div>
-        <div class="seg" id="seg-format">
-          ${fmts.map((f) => `<button data-v="${f}" class="${curFmt === f ? "on" : ""}">${f === "bot" ? T("with_bot") : compact ? "👥 " + T("with_friend") : T(isCard ? "f_" + f : "one_v_one")}</button>`).join("")}
+      <div class="field"><div class="seg seg-who" id="seg-format">
+          <button data-v="bot" class="${c.vs_bot ? "on" : ""}">${T("with_bot")}</button><button data-v="friend" class="${c.vs_bot ? "" : "on"}">👥 ${T("with_friend")}</button>
         </div></div>
       ${c.vs_bot ? `
         <div class="field"><div class="label">${T("level")}</div>
           <div class="seg" id="seg-level">
             ${["easy", "medium", "hard"].map((l) => `<button data-v="${l}" class="${c.level === l ? "on" : ""}">${T(l)}</button>`).join("")}
           </div>${isD ? `<div class="hint">${T("d_bot_hint")}</div>` : ""}</div>` : `
-        <div class="field"><div class="label">${T("room_type")}</div>
-          <div class="seg" id="seg-vis">
-            <button data-v="private" class="${c.visibility === "private" ? "on" : ""}">${T("private")}</button>
-            <button data-v="open" class="${c.visibility === "open" ? "on" : ""}">${T("open")}</button>
-          </div>
-          ${compact ? "" : `<div class="hint">${T(c.visibility === "open" ? "open_hint" : "private_hint")}</div>`}</div>`}
+        <div class="field">${isDm ? `<div class="seg" id="seg-n"><button data-v="1v1" class="${c.fmt === "2v2" ? "" : "on"}">${T("dm_n2")}</button><button data-v="2v2" class="${c.fmt === "2v2" ? "on" : ""}">${T("dm_n4")}</button></div>` : ""}
+          <div class="hint">${T(isFlex ? "fx_hint" : "fx_hint2")}</div></div>`}
       ${c.game === "chess" ? `
         <div class="field"><div class="label">${T("c_color")}</div>
           <div class="seg c-colors" data-sel="color">${["w", "random", "b"].map((v) => `<button data-v="${v}" class="${rl.color === v ? "on" : ""}">
@@ -1371,7 +1387,7 @@
             <span class="grow">${T("t_" + S.plTablePref)} · ${T("cue_" + S.plCue)}</span><span class="shs-ch">${T("change")}</span></button></div>` : ""}
       ${rulesBlock}
       <div style="height:22px"></div>
-      <button class="btn" id="create-btn">${T("create")}</button>`;
+      <button class="btn" id="create-btn">${T(c.vs_bot ? "fx_begin" : "fx_invite")}</button>`;
     if (c.game === "chess") { bindPicks(view); bindChessPcs(view); chPreload(S.cPcs); }
     $("#pl-style-c") && ($("#pl-style-c").onclick = () => openPlStyle(null, () => renderCreate()));
     $("#sh-style-c") && ($("#sh-style-c").onclick = () => openShStyle(() => renderCreate()));
@@ -1382,10 +1398,10 @@
     const rr = $("#rules-reset");
     if (rr) rr.onclick = () => { S.rulesBy[c.game] = JSON.parse(JSON.stringify(def)); render(); };
     view.querySelectorAll("#seg-format button").forEach((b) => (b.onclick = () => {
-      c.vs_bot = b.dataset.v === "bot"; if (!c.vs_bot) c.fmt = b.dataset.v; else c.fmt = "1v1"; render();
+      c.vs_bot = b.dataset.v === "bot"; haptic("light"); render();
     }));
     view.querySelectorAll("#seg-level button").forEach((b) => (b.onclick = () => { c.level = b.dataset.v; render(); }));
-    view.querySelectorAll("#seg-vis button").forEach((b) => (b.onclick = () => { c.visibility = b.dataset.v; render(); }));
+    view.querySelectorAll("#seg-n button").forEach((b) => (b.onclick = () => { c.fmt = b.dataset.v; render(); }));
     view.querySelectorAll("[data-rule]").forEach((b) => (b.onclick = () => { rl[b.dataset.rule] = !rl[b.dataset.rule]; render(); }));
     view.querySelectorAll("[data-sel]").forEach((g) => g.querySelectorAll("button").forEach((b) => (b.onclick = () => {
       const v = b.dataset.v; rl[g.dataset.sel] = v === "true" ? true : v === "false" ? false : (isNaN(+v) || c.game === "chess" || c.game === "shashka") ? v : +v; render();
@@ -1395,13 +1411,14 @@
     $("#create-btn").onclick = async (e) => {
       e.target.disabled = true;
       try {
-        const body = { game: c.game, vs_bot: c.vs_bot, level: c.level, visibility: c.visibility, fmt: c.vs_bot ? "1v1" : c.fmt };
+        const body = { game: c.game, vs_bot: c.vs_bot, level: c.level, visibility: "private", fmt: c.vs_bot ? "1v1" : isFlex ? "friends" : isDm ? c.fmt : "1v1" };
         if (isCard || c.game === "chess") body.rules = rl;
         if (c.game === "shashka") body.rules = { time: String(rl.time || "10"), board: S.boardStyle, pcs: S.pcStyle };
         if (c.game === "pool") body.rules = { ...rl, table: S.plTablePref };
         await Ads.show("before_game");
         const room = await api("/rooms", { method: "POST", body });
         openRoom(room);
+        if (!c.vs_bot) setTimeout(() => { if (S.room && S.room.code === room.code) shareRoom(); }, 400); // do'st tanlash oynasi darrov chiqadi
       } catch (err) { toast(err.message); showErr("create: " + (err && err.message)); e.target.disabled = false; }
     };
   }
@@ -1417,12 +1434,12 @@
   async function renderRooms() {
     view.innerHTML = `<h1>${T("rooms")}</h1><h2 style="margin-top:0">${T("join_by_code")}</h2>${codeJoinHtml()}
       <h2>${T("my_rooms")}</h2><div id="mine" class="card" style="padding:0"><div class="empty">…</div></div>
-      <div class="row" style="margin-top:22px"><h2 class="grow" style="margin:0">${T("open_rooms")}</h2><button class="icon-btn" id="refresh">↻</button></div>
-      <div id="open" class="stack" style="margin-top:10px"></div>`;
+      ${OPEN_ON ? `<div class="row" style="margin-top:22px"><h2 class="grow" style="margin:0">${T("open_rooms")}</h2><button class="icon-btn" id="refresh">↻</button></div>
+      <div id="open" class="stack" style="margin-top:10px"></div>` : ""}`;
     bindCodeJoin();
-    $("#refresh").onclick = renderRooms;
+    $("#refresh") && ($("#refresh").onclick = renderRooms);
     try {
-      const [mine, open] = await Promise.all([api("/rooms/mine"), api("/rooms/open")]);
+      const [mine, open] = await Promise.all([api("/rooms/mine"), OPEN_ON ? api("/rooms/open") : []]);
       if (S.tab !== "rooms" || S.room) return;
       $("#mine").innerHTML = mine.length ? mine.map((r) => `
         <div class="room-item" style="border-bottom:1px solid var(--line)">
@@ -1431,9 +1448,9 @@
             <div class="code muted small">${r.code}</div>
           </div>
           ${statusPill(r)}
-          ${r.status === "finished" || (r.status === "waiting" && r.players_count === 1) ? `<button class="icon-btn" data-hide="${r.code}" title="${T("hide")}">✕</button>` : `<span data-open="${r.code}" style="cursor:pointer;font-size:20px;padding:0 4px">▶</span>${r.status === "playing" ? `<button class="icon-btn" data-leave="${r.code}" data-bot="${r.vs_bot ? 1 : ""}" title="${T("hide")}">✕</button>` : ""}`}
+          ${r.status === "finished" || (r.status === "waiting" && (r.players_count === 1 || r.flex)) || r.watching ? `<button class="icon-btn" data-hide="${r.code}" title="${T("hide")}">✕</button>` : `<span data-open="${r.code}" style="cursor:pointer;font-size:20px;padding:0 4px">▶</span>${r.status === "playing" ? `<button class="icon-btn" data-leave="${r.code}" data-bot="${r.vs_bot ? 1 : ""}" title="${T("hide")}">✕</button>` : ""}`}
         </div>`).join("") : `<div class="empty">${T("no_rooms")}</div>`;
-      $("#open").innerHTML = open.length ? open.map((r) => `
+      if (OPEN_ON) $("#open").innerHTML = open.length ? open.map((r) => `
         <button class="card room-item" data-join="${r.code}" style="width:100%;border:0;text-align:left">
           <div class="grow"><b>${T("g_" + r.game)}</b> <span class="muted small">· ${r.game === "bura" || r.game === "k108" || r.game === "durak" || r.game === "domino" || r.game === "pool" ? T("f_" + r.fmt) : T("one_v_one")}${r.game === "chess" && r.time ? " · " + T("tc_" + r.time) : ""}</span></div>
           <span class="muted small">${esc(r.owner_name)}</span>
@@ -1446,7 +1463,8 @@
       }));
       // davom etayotgan o'yinni yopish: tasdiqdan keyin taslim bo'linadi
       view.querySelectorAll("[data-leave]").forEach((el) => (el.onclick = () => {
-        const q = T(el.dataset.bot ? "leave_q_bot" : "leave_q");
+        const mr = mine.find((x) => x.code === el.dataset.leave) || {};
+        const q = T(el.dataset.bot ? "leave_q_bot" : mr.flex && !["1v1", "friends"].includes(mr.fmt) ? "fx_leave_q" : "leave_q");
         const go = async (ok) => {
           if (!ok) return;
           try { await api(`/rooms/${el.dataset.leave}?leave=1`, { method: "DELETE" }); haptic("medium"); renderRooms(); refreshBadge(); } catch (e) { toast(e.message); }
@@ -1644,7 +1662,7 @@
   window.addEventListener("error", (e) => showErr("JS: " + e.message + " (" + String(e.filename || "").split("/").pop() + ":" + e.lineno + ")"));
   window.addEventListener("unhandledrejection", (e) => showErr("JS: " + (e.reason && e.reason.message || e.reason)));
   function openRoom(room) {
-    S.room = room; S.selected = []; S.roundModal = null; S.buraQ = null; S.buraSyn = null; S.buraSent = null;
+    S.room = S.flexPrev = room; S.selected = []; S.roundModal = null; S.buraQ = null; S.buraSyn = null; S.buraSent = null;
     try { if (room.game === "chess") chPreload(S.cPcs); connectWs(room.code); render(); }
     catch (e) { showErr("openRoom: " + (e && e.message) + " | " + String((e && e.stack) || "").split("\n").slice(0, 2).join(" ; ")); throw e; }
   }
@@ -1679,7 +1697,7 @@
         if (S.room && S.room.game === "bura" && S.buraSent) { S.buraSent = null; renderBura(); }
         if (S.pl && S.pl.waiting) { S.pl.waiting = false; S.pl.cs = null; S.pl.dirty = true; if (S.room && S.room.game === "pool") { plLoop(); plCtlState(S.room); } }
       }
-      else if (msg.type === "closed") { toast(T("bot_closed")); closeRoom(); S.tab = "home"; render(); } // xona faolsizlikdan yopildi
+      else if (msg.type === "closed") { toast(T(msg.reason === "kicked" ? "fx_kicked" : "bot_closed")); closeRoom(); S.tab = "home"; render(); } // xona faolsizlikdan yopildi
     };
     ws.onclose = (ev) => {
       if (S.ws !== ws) return;
@@ -1748,6 +1766,7 @@
 
   function onRoomUpdate(room) {
     room._recv = Date.now();
+    if (room.flex) { flexNews(S.flexPrev && S.flexPrev.code === room.code ? S.flexPrev : S.room, room); S.flexPrev = room; }
     if (room.game === "bura") return onBuraUpdate(room);
     if (room.game === "k108") return onK108Update(room);
     if (room.game === "durak") return onDurakUpdate(room);
@@ -2515,7 +2534,7 @@
         if (!ps || ps.turn !== st.turn) S.selected = [];
       }
     }
-    if (prev && prev.status !== "finished" && room.status === "finished") {
+    if (prev && prev.status !== "finished" && room.status === "finished" && !room.watching) {
       const lost = st && st.losers.includes(st.teams[room.seat]);
       sfx(lost ? "klose" : "kwin");
       try { tg && tg.HapticFeedback && tg.HapticFeedback.notificationOccurred(lost ? "error" : "success"); } catch (e) {}
@@ -2719,6 +2738,7 @@
         <div class="small muted">${r.code}</div></div>
       ${!r.vs_bot && r.status !== "finished" ? `<button class="icon-btn" id="share">📨</button>` : ""}${soundBtn()}</div>`;
 
+    if (r.status === "waiting" && r.flex) return renderFlexWait(r, head);
     if (r.status === "waiting") {
       const cap = r.capacity;
       const teams = { "1v1": [0, 1], "3p": [0, 1, 2], "2v2": [0, 1, 0, 1], "222": [0, 1, 2, 0, 1, 2] }[r.fmt] || [];
@@ -2748,7 +2768,7 @@
     }
 
     const n = st.teams.length;
-    const me = r.seat;
+    const me = r.seat ?? -1; // tomoshabin: -1
     const myTurn = r.status === "playing" && st.turn === me;
     const teamMode = r.fmt === "2v2" || r.fmt === "222";
     const nSides = Math.max(...st.teams) + 1;
@@ -2763,7 +2783,7 @@
     }).join("")}</div>`;
 
     // raqiblar
-    const others = Array.from({ length: n - 1 }, (_, i) => (me + 1 + i) % n);
+    const others = Array.from({ length: me < 0 ? n : n - 1 }, (_, i) => (me + 1 + i) % n);
     const opp = `<div class="opp-row">${others.map((seat) => {
       const p = seatPlayer(r, seat) || {};
       const turn = r.status === "playing" && st.turn === seat;
@@ -2901,17 +2921,18 @@
     };
     const home = $("#to-home");
     if (home) home.onclick = () => setTab("home");
+    flexUi(r);
   }
 
   function roundModal(r, lr) {
     const st = r.state;
     const nSides = lr.points.length;
     const rows = Array.from({ length: nSides }, (_, side) => `<div class="row" style="padding:6px 0;border-bottom:1px solid var(--line)">
-      <span class="grow" style="text-align:left">${sideLabel(r, side)}</span><span>${lr.points[side]} ${T("pts").toLowerCase()}</span>
+      <span class="grow" style="text-align:left">${lr.reset ? esc(seatName(r, side)) : sideLabel(r, side)}</span><span>${lr.points[side]} ${T("pts").toLowerCase()}</span>
       <b style="min-width:52px;text-align:right;color:${lr.penalties[side] ? "var(--danger)" : "var(--win)"}">+${lr.penalties[side]}</b></div>`).join("");
     return `<div class="overlay${kModalStill("b" + r.code + lr.round)}"><div class="card"><div class="emoji">🃏</div><h2>${T("round_res", { n: lr.round })}</h2>
       <div style="margin-top:10px">${rows}</div>
-      <div class="small muted" style="margin-top:10px">${T("pen")}: ${st.penalties.join(" · ")} / ${st.rules.limit}</div>
+      <div class="small muted" style="margin-top:10px">${lr.reset ? T("fx_reset") : `${T("pen")}: ${st.penalties.join(" · ")} / ${st.rules.limit}`}</div>
       <button class="btn" id="round-ok" style="margin-top:16px">OK</button></div></div>`;
   }
 
@@ -2934,6 +2955,107 @@
       <div style="margin-top:12px">${table}</div>
       <div class="stack" style="margin-top:18px"><button class="btn" id="again">${T("again")}</button>
       <button class="btn secondary" id="to-home">${T("home")}</button></div></div></div>`;
+  }
+
+  // ---------------- do'st bilan xona (bura, 108, durak): 2-4 kishi, tomoshabinlar, o'rinbosar bot ----------------
+  const flexSend = (o) => { if (S.ws && S.ws.readyState === 1) { S.ws.send(JSON.stringify(o)); haptic("medium"); } else toast(T("net_lost")); };
+  function flexAsk(key, go) { if (tg && tg.showConfirm) tg.showConfirm(T(key), go); else go(confirm(T(key))); }
+  // xonadan butunlay chiqish (tomoshabin yoki o'yin tugagach): joy bo'shaydi, egalik keyingi odamga o'tadi
+  function flexQuit(r) { api(`/rooms/${r.code}?leave=1`, { method: "DELETE" }).catch(() => {}); }
+
+  // xonadagi o'zgarishlar: qisqa xabar; yangi o'yin boshlansa eski o'yin qoldiqlari tozalanadi
+  function flexNews(prev, room) {
+    if (!prev || prev.code !== room.code) return;
+    const meId = S.me && S.me.id;
+    if (prev.game_no !== room.game_no || (prev.state && !room.state)) {
+      S.buraQ = null; S.buraSyn = null; S.buraSent = null; S.roundModal = null; S.selected = []; S.fx = null; S.kSel = null; S.suitPick = null;
+      S.dGhost = null; S.dNew = null; S.dHandNew = null; S.dBubbles = {}; S.dHideResult = false; S.dShuffled = null; S._kModal = null;
+      S.room = { ...S.room, state: null, status: "waiting" };
+    }
+    const ids = (r) => new Set([...r.players, ...(r.watchers || [])].map((p) => p.user_id));
+    const was = ids(prev), subs = (r) => new Set(r.players.filter((p) => p.sub).map((p) => p.user_id)), s0 = subs(prev), s1 = subs(room);
+    let msg = "";
+    [...room.players, ...(room.watchers || [])].forEach((p) => { if (!was.has(p.user_id) && p.user_id !== meId) msg = T("fx_came", { name: p.name }); });
+    room.players.forEach((p) => {
+      if (p.user_id === meId) return;
+      if (s1.has(p.user_id) && !s0.has(p.user_id)) msg = T("fx_away", { name: p.name });
+      if (s0.has(p.user_id) && !s1.has(p.user_id) && prev.game_no === room.game_no) msg = T("fx_returned", { name: p.name });
+    });
+    if (prev.watching && room.seat != null) msg = T("fx_seated");
+    if (!prev.is_owner && room.is_owner) msg = T("fx_owner_now");
+    if (msg) { toast(msg); sfx("notify"); }
+  }
+
+  function renderFlexWait(r, head) {
+    const online = new Set(r.online || []), owner = r.players.find((p) => p.user_id === r.owner_id) || {};
+    const rows = Array.from({ length: r.capacity }, (_, i) => {
+      const p = r.players[i];
+      return `<div class="row seat-row">${p ? avatarHtml(p.name, p.photo_url) : `<span class="avatar" style="background:var(--line)">+</span>`}
+        <span class="grow ell">${p ? esc(p.seat === r.seat ? T("you") : p.name) + (online.has(p.user_id) ? '<span class="dot-online"></span>' : "") : `<span class="muted">${T("fx_empty")}</span>`}</span>
+        ${p && p === owner ? `<span class="pill">${T("fx_owner")}</span>` : ""}</div>`;
+    }).join("");
+    const ok = r.players.length >= 2;
+    const go = r.is_owner ? `<button class="btn" id="fx-start" ${ok ? "" : "disabled"}>${T("fx_begin")}</button>${ok ? "" : `<div class="hint" style="text-align:center">${T("fx_need2")}</div>`}`
+      : `<div class="card fx-note">${T("fx_wait_owner", { name: esc(owner.name || "") })}</div>`;
+    view.innerHTML = head + `<div class="card waiting-box">
+        <h2 style="margin:2px 0 6px">${T("players_n", { n: r.players.length, c: r.capacity })}</h2>
+        <div class="muted small">${T("share_code")}</div>
+        <div class="big-code">${r.code}</div>
+        <div class="row" style="gap:8px"><button class="btn ${ok ? "secondary" : ""} grow" id="invite">${T("fx_invite")}</button><button class="btn secondary" id="copy" style="width:auto">${T("copy")}</button></div></div>
+      <div class="card" style="margin-top:12px">${rows}${r.game === "bura" ? `<div class="hint">${T("fx_teams4")}</div>` : ""}</div>
+      <div style="height:14px"></div>${go}
+      <button class="btn danger" id="close-room" style="margin-top:12px">${T(r.players.length === 1 ? "del_room" : "leave")}</button>`;
+    $("#back").onclick = goBack;
+    $("#share") && $("#share").remove();
+    $("#invite").onclick = shareRoom;
+    $("#copy").onclick = () => { navigator.clipboard && navigator.clipboard.writeText(r.code); toast(T("copied")); };
+    $("#fx-start") && ($("#fx-start").onclick = () => flexSend({ type: "start" }));
+    $("#close-room").onclick = async () => {
+      try { await api("/rooms/" + r.code, { method: "DELETE" }); goBack(); } catch (e) { toast(e.message); }
+    };
+  }
+
+  // o'yin ekrani chizilgandan keyin do'st xonasiga xos qismlarni qo'shadi (uchala o'yin uchun bitta joy)
+  function flexUi(r) {
+    if (!r || !r.flex || !r.state) return;
+    const playing = r.status === "playing", rounds = r.game !== "durak", watchers = r.watchers || [];
+    view.classList.toggle("watching", !!r.watching);
+    view.classList.toggle("subbed", !!r.sub && playing);
+    if (r.players_count >= r.capacity && $("#share")) $("#share").remove();
+    const top = view.querySelector(".room-top");
+    if (playing && watchers.length && !r.watching && top) top.insertAdjacentHTML("afterend", `<div class="fx-line ell">👁 ${T("fx_watchers", { n: watchers.map((p) => esc(p.name)).join(", ") })}</div>`);
+    if (playing) r.players.filter((p) => p.sub && p.seat !== r.seat).forEach((p) => {
+      const el = view.querySelector(`.opp[data-seat="${p.seat}"], .dopp[data-seat="${p.seat}"]`);
+      if (el) el.insertAdjacentHTML("beforeend", `<div class="fx-sub">🤖 ${T("fx_sub")}</div>${r.is_owner ? `<button class="fx-kick" data-kick="${p.user_id}">${T("fx_kick")}</button>` : ""}`);
+    });
+    view.querySelectorAll("[data-kick]").forEach((b) => (b.onclick = (e) => { e.stopPropagation(); flexAsk("fx_kick_q", (ok) => ok && flexSend({ type: "kick", user_id: +b.dataset.kick })); }));
+    const hand = view.querySelector(".hand, .dhand"), quit = $("#resign") || $("#exit"), stop = $("#round-stop");
+    if (r.watching) {
+      quit && quit.remove(); stop && stop.remove();
+      if (playing && hand) {
+        hand.insertAdjacentHTML("afterend", `<div class="card fx-note"><b>${T("fx_watch")}</b><div class="small muted">${T(rounds ? "fx_watch_round" : "fx_watch_game")}</div><button class="btn secondary" id="fx-bot">${T("fx_watch_bot")}</button></div>`);
+        $("#fx-bot").onclick = () => { flexQuit(r); closeRoom(); S.create.game = r.game; S.create.vs_bot = true; S.tab = "create"; render(); };
+      }
+    } else if (playing && r.sub && hand) {
+      hand.insertAdjacentHTML("afterend", `<div class="card fx-note"><b>${T("fx_sub_me")}</b><button class="btn" id="fx-back">${T("fx_back")}</button></div>`);
+      $("#fx-back").onclick = () => flexSend({ type: "back" });
+    }
+    if (quit && playing && r.autosub && !r.watching) {
+      if (quit.id === "resign") quit.textContent = T("fx_leave");
+      quit.onclick = () => flexAsk("fx_leave_q", (ok) => { if (!ok) return; flexSend({ type: "resign" }); setTab("home"); refreshBadge(); });
+    }
+    if (r.status !== "finished") return;
+    const box = view.querySelector(".overlay .card"), again = $("#again"), home = $("#to-home");
+    if (!box || !again) return;
+    const online = new Set(r.online || []), here = [...r.players, ...watchers].filter((p) => online.has(p.user_id));
+    if (r.watching) { box.querySelector("h2").textContent = T("fx_over"); const em = box.querySelector(".emoji"); if (em) em.textContent = "🏁"; }
+    const sub = box.querySelector(".muted");
+    if (r.result && r.result.left && sub && !r.watching) sub.textContent = T(String(r.result.resigned) === String(r.seat) ? "fx_left_you" : "fx_left_opp");
+    const owner = [...r.players, ...watchers].find((p) => p.user_id === r.owner_id) || {};
+    again.closest(".stack").insertAdjacentHTML("beforebegin", `<div class="small muted" style="margin-top:12px">${T("fx_here", { n: here.map((p) => esc(p.user_id === (S.me && S.me.id) ? T("you") : p.name)).join(", ") })}</div>`);
+    if (r.is_owner) { again.textContent = T(here.length >= 2 ? "again" : "fx_invite"); again.onclick = () => flexSend({ type: "start" }); }
+    else { again.disabled = true; again.textContent = T("fx_wait_owner", { name: owner.name || "" }); }
+    if (home) home.onclick = () => { flexQuit(r); setTab("home"); };
   }
 
   const REACT_SET = ["👍", "😂", "😮", "😡", "🔥", "👏", "🤝", "😢"];
@@ -3007,7 +3129,7 @@
       S.selected = (S.selected || []).filter((c) => typeof c === "string" && hand.has(c));
       if (!ps || ps.turn !== st.turn || ps.phase !== st.phase) S.selected = [];
     }
-    if (prev && prev.status !== "finished" && room.status === "finished" && st) {
+    if (prev && prev.status !== "finished" && room.status === "finished" && st && !room.watching) {
       const won = st.durak !== room.seat;
       const draw = st.durak == null;
       setTimeout(() => sfx(draw ? "draw" : won ? "kwin" : "klose"), 500);
@@ -3053,7 +3175,7 @@
     if (r.status === "waiting") return renderBura();
     const st = r.state;
     const online = new Set(r.online || []);
-    const me = r.seat;
+    const me = r.seat ?? -1;
     const n = st.n;
     const playing = r.status === "playing";
     const myTurn = playing && st.turn === me;
@@ -3070,7 +3192,7 @@
     // raqiblar
     const bub = S.dBubbles || {};
     const others = [];
-    for (let i = 1; i < n; i++) others.push((me + i) % n);
+    for (let i = 1; i < (me < 0 ? n + 1 : n); i++) others.push((me + i) % n);
     const opp = `<div class="dopps n${others.length}">${others.map((seat) => {
       const p = seatPlayer(r, seat) || {};
       const turn = playing && st.turn === seat;
@@ -3078,7 +3200,7 @@
       const cnt = st.hand_counts[seat];
       const isDurak = r.status === "finished" && st.durak === seat;
       const b = bub[seat] && Date.now() - bub[seat].t < 2200 ? bub[seat].text : "";
-      return `<div class="dopp ${turn ? "turn" : ""} ${rc === "out" ? "out" : ""}">
+      return `<div class="dopp ${turn ? "turn" : ""} ${rc === "out" ? "out" : ""}" data-seat="${seat}">
         ${b ? `<div class="dbub">${esc(b)}</div>` : ""}
         <div class="row" style="gap:6px;justify-content:center">${avatarHtml(p.name, p.photo_url, "sm", p.is_bot)}
           <div style="min-width:0;text-align:left"><div class="opp-name">${esc(p.name || "?")}${!p.is_bot && online.has(p.user_id) ? '<span class="dot-online"></span>' : ""}</div>
@@ -3225,6 +3347,7 @@
     };
     const home = $("#to-home");
     if (home) home.onclick = () => setTab("home");
+    flexUi(r);
     const look = $("#look");
     if (look) look.onclick = () => { S.dHideResult = true; renderDurak(); };
   }
@@ -3416,7 +3539,7 @@
     const r = S.room;
     if (r.status === "waiting") return renderBura();
     const st = r.state;
-    const me = r.seat;
+    const me = r.seat ?? -1;
     const n = st.n;
     const playing = r.status === "playing";
     const myTurn = playing && st.turn === me;
@@ -4868,7 +4991,7 @@
       if (st.round > ps.round && st.last_round) S.roundModal = st.last_round;
       if (ps.turn !== st.turn) S.suitPick = null;
     }
-    if (prev && prev.status !== "finished" && room.status === "finished") {
+    if (prev && prev.status !== "finished" && room.status === "finished" && !room.watching) {
       const won = st && st.winners.includes(room.seat);
       sfx(won ? "kwin" : "klose");
       try { tg && tg.HapticFeedback && tg.HapticFeedback.notificationOccurred(won ? "success" : "error"); } catch (e) {}
@@ -4881,7 +5004,7 @@
     if (r.status === "waiting") return renderBura();
     const st = r.state;
     const online = new Set(r.online || []);
-    const me = r.seat;
+    const me = r.seat ?? -1; // tomoshabin: -1, hamma o'yinchi yuqorida ko'rinadi
     const n = st.hand_counts.length;
     const myTurn = r.status === "playing" && st.turn === me;
     const head = `<div class="room-top"><button class="icon-btn" id="back">‹</button>
@@ -4898,7 +5021,7 @@
     }).join("")}</div>`;
 
     const others = [];
-    for (let i = 1; i < n; i++) others.push((me + i) % n);
+    for (let i = 1; i < (me < 0 ? n + 1 : n); i++) others.push((me + i) % n);
     const opp = `<div class="opp-row">${others.map((seat) => {
       const p = seatPlayer(r, seat) || {};
       const turn = r.status === "playing" && st.turn === seat;
@@ -5016,6 +5139,7 @@
     };
     const home = $("#to-home");
     if (home) home.onclick = () => setTab("home");
+    flexUi(r);
   }
 
   function kPts(c, rules) {
@@ -5042,7 +5166,7 @@
     }).join("");
     const still = kModalStill("r" + r.code + lr.round);
     return `<div class="overlay${still}"><div class="card"><div class="emoji">🃏</div><h2>${T("round_res", { n: lr.round })}</h2>
-      <div style="margin-top:10px">${rows}</div>
+      <div style="margin-top:10px">${rows}</div>${lr.reset ? `<div class="small muted" style="margin-top:10px">${T("fx_reset")}</div>` : ""}
       <div class="stack" style="margin-top:16px"><button class="btn" id="round-ok">${T("k_round_go")}</button><button class="btn secondary" id="round-stop">${T("k_round_stop")}</button></div></div></div>`;
   }
 
