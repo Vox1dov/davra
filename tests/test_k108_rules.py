@@ -252,13 +252,29 @@ def test_draw_not_allowed_twice_in_one_turn():
         g.action(0, "draw")
 
 
-def test_draw_still_forbidden_when_eight_must_be_covered():
+def test_eight_cover_is_optional_draw_allowed_even_with_matching_card():
     g = make("3p", eight="next")
     setup(g, "9S", [["8S", "7D"], ["8H", "6C"], ["6D"]])
     g.action(0, "play", "8S")
     assert g.cover == 1 and g.playable(1) == ["8H"]
-    with pytest.raises(ValueError):
-        g.action(1, "draw")
+    g.deck = ["TD"]
+    g.action(1, "draw")          # yopish majburiy emas: karta olish mumkin
+    assert g.drawn == "TD"
+    g.action(1, "pass")          # olingan karta ham tashlanmasa bo'ladi
+    assert g.turn == 2 and "TD" in g.hands[1]
+
+
+def test_eight_self_default_and_on_eight_continues_with_new_suit():
+    g = make("1v1")
+    assert g.rules["eight"] == "self"
+    setup(g, "9S", [["8S", "8H", "7D"], ["6C"]])
+    g.action(0, "play", "8S")
+    assert g.turn == 0 and g.cover == 0
+    g.action(0, "play", "8H")     # 8 ustiga 8: davom etadi, tur o'zgaradi
+    assert g.suit == "H" and g.turn == 0 and g.cover == 0
+    g.deck = ["TC"]
+    g.action(0, "draw")           # yopish majburiy emas: karta olish mumkin
+    assert g.turn == 1            # olingan karta mos kelmadi: navbat o'tdi
 
 
 def test_can_draw_flag_in_json_with_playable_card():

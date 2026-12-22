@@ -36,7 +36,7 @@ DEFAULT_RULES = {
     "hand": 4,              # qo'ldagi kartalar: 4 yoki 5
     "six": "1",             # 6: "1" (1 ta oladi) | "2" (2 ta oladi) | "cover" (o'zi yopadi)
     "seven": "2",           # 7: "1" | "2"
-    "eight": "next",        # 8 ni kim yopadi: "next" | "self"
+    "eight": "self",        # 8 ni kim yopadi: "next" | "self" (standart: tashlaganning o'zi, yopish ixtiyoriy)
     "king_spades": False,   # ♠ Qirol: keyingisi 4 ta oladi
     "exact_win": False,     # aynan 108 to'plagan yutadi (aks holda nolga tushadi)
     "last_seven": False,    # oxirgi 7 bilan chiqish raundni tugatadi (7 bilan qaytarib bo'lmaydi)
@@ -240,9 +240,7 @@ class Game:
                 raise ValueError("Avval jarimani oling yoki qaytaring")
             if self.drawn:
                 raise ValueError("Karta olindi: tashlang yoki o'tkazing")
-            # mos karta bo'lsa ham karta olish mumkin (o'yinchi ixtiyori); 8 ni yopish majburiy bo'lsa - yo'q
-            if self.cover is not None and self.playable(seat):
-                raise ValueError("Mos karta bor, uni tashlang")
+            # mos karta bo'lsa ham karta olish mumkin (o'yinchi ixtiyori); 8 ni yopish ham majburiy emas
             self.move_count += 1
             if self.cover is not None and self.rules["eight_until"] and rank(self.top) == "8":
                 # mos karta chiqquncha olinadi
@@ -478,7 +476,7 @@ class Game:
         if me_turn:
             data["playable"] = self.playable(seat)
             data["drawn"] = self.drawn
-            data["can_draw"] = not self.pending and not self.drawn and (self.cover is None or not data["playable"])
+            data["can_draw"] = not self.pending and not self.drawn and True
         return data
 
 
