@@ -1367,3 +1367,7 @@ html:has(#turn-timer:not([hidden])) #view:has(.felt.bura) .actions { bottom: cal
 #app.in-room #view:has(.waiting-box) { padding-bottom: calc(12px + var(--sb, 0px)); }
 .waiting-box { padding: 18px 16px; }
 .waiting-box ~ .card .seat-row { padding: 2px 0; }
+/* Bilyard yaratish ekrani: tanlangan stolning katta ko'rinishi */
+.pl-prev { display: block; margin: 0 auto 10px; border-radius: 9px; box-shadow: 0 10px 26px rgba(0,0,0,.45); opacity: 0; transition: opacity .25s ease; }
+.pl-prev.on { opacity: 1; }
+.pl-prev[style*="width"] + .shs-pick .tmini { display: none; }

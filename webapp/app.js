@@ -1350,7 +1350,7 @@
         </div>` : ""}
 `;
     // bilyardda tanlanadigan qoida yo'q: "Sozlash" o'rniga qoidaning o'zi yoziladi
-    const rulesBlock = isPl ? `<div class="hint" id="pl-rules" style="margin:4px 2px 14px">${T("pl_rus_rules")}</div>` : !isCard ? "" : `
+    const rulesBlock = isPl ? `<div class="hint" id="pl-rules" style="margin:12px 2px 0">${T("pl_rus_rules")}</div>` : !isCard ? "" : `
       <div class="card rules-sum">
         <div class="grow"><div class="rt">${T(changed ? "rules_changed" : "rules_std", { n: changed })}</div>
           ${compact ? "" : `<div class="hint" style="margin-top:2px">${T(changed ? "rules_changed_d" : "rules_std_d")}</div>`}</div>
@@ -1390,13 +1390,17 @@
             <span class="grow">${T("b_" + S.boardStyle)} · ${T("pc_" + S.pcStyle)}</span><span class="shs-ch">${T("change")}</span></button></div>` : ""}
       ${c.game === "pool" ? `
         <div class="field"><div class="label">${T("pl_style")}</div>
+          <canvas id="pl-prev" class="pl-prev" aria-hidden="true"></canvas>
           <button class="shs-pick" id="pl-style-c">${plTableMini(S.plTablePref)}${plCueMini(S.plCue)}
             <span class="grow">${T("t_" + S.plTablePref)} · ${T("cue_" + S.plCue)}</span><span class="shs-ch">${T("change")}</span></button></div>` : ""}
       ${rulesBlock}
       <div style="height:22px"></div>
       <button class="btn" id="create-btn">${T(c.vs_bot ? "fx_begin" : "fx_invite")}</button>`;
     if (c.game === "chess") { bindPicks(view); bindChessPcs(view); chPreload(S.cPcs); }
-    $("#pl-style-c") && ($("#pl-style-c").onclick = () => openPlStyle(null, () => renderCreate()));
+    if (c.game === "pool") {
+      $("#pl-style-c").onclick = $("#pl-prev").onclick = () => openPlStyle(null, () => renderCreate());
+      plPreview();
+    }
     $("#sh-style-c") && ($("#sh-style-c").onclick = () => openShStyle(() => renderCreate()));
     if (c.game === "shashka") setTimeout(shPreload, 600);
     $("#back").onclick = goBack;
@@ -3880,6 +3884,47 @@
     });
   }
 
+  // ---- yaratish ekrani: tanlangan stol, terilgan sharlar va kiyning haqiqiy ko'rinishi ----
+  // Bo'sh joyga moslashadi: ekran sig'masa kichrayadi, juda tor bo'lsa ko'rinmaydi (sahifa surilmasin).
+  function plPreview() {
+    const cv = $("#pl-prev"), btn = $("#create-btn"), bar = $("#tabbar");
+    if (!cv || !btn) return;
+    const t = PL_PREV_TABLE, ratio = (t.W + 2 * PL_RAIL) / (t.L + 2 * PL_RAIL), dpr = Math.min(3, window.devicePixelRatio || 1);
+    cv.style.display = "none";
+    const full = cv.parentElement.clientWidth;
+    const free = (bar && bar.offsetHeight ? bar.getBoundingClientRect().top : window.innerHeight) - btn.getBoundingClientRect().bottom - window.scrollY - 50;
+    const H = Math.floor(Math.min(full * ratio, free)), W = Math.floor(H / ratio);
+    if (H < 80) return;
+    cv.style.cssText = `width:${W}px;height:${H}px`;
+    cv.width = W * dpr; cv.height = H * dpr; cv._dpr = dpr;
+    const tid = PL_TBL[S.plTablePref] ? S.plTablePref : "green", TB = PL_TBL[tid], cue = S.plCue;
+    const paint = () => {
+      if (!cv.isConnected) return true;
+      plTexLoad();
+      const ok = [TB.felt + ".jpg", TB.rail + ".jpg", plCueFile(cue)].map(plImg).every(Boolean) && PL_TEX.capS && PL_TEX.capC;
+      if (!ok) return false; // hammasi yuklangach bir marta chiziladi (yarim rasm ko'rinib qolmasin)
+      const g = plGeom(cv, { table: t }), x = cv.getContext("2d"), rs = t.R * g.s;
+      x.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const key = `${cv.width}:${tid}`;
+      if (S.plPrevKey !== key) { S.plPrevImg = plDrawTable(g, W, H, tid); S.plPrevKey = key; }
+      x.drawImage(S.plPrevImg, 0, 0, W, H);
+      const P = S.plPrevP || (S.plPrevP = { rus: true }), step = 2 * t.R + 0.0004, cb = { x: t.head_x * 1.5, y: t.W / 2 + 0.17 };
+      const nums = [1, 9, 2, 10, 8, 3, 11, 7, 14, 4, 5, 13, 15, 6, 12];
+      for (let row = 0, k = 0; row < 5; row++) for (let j = 0; j <= row; j++, k++) {
+        const [px, py] = g.w2s(t.L * 0.75 + row * step * 0.866, t.W / 2 + (j - row / 2) * step);
+        plBall3d(x, P, nums[k], px, py, rs, dpr, W, H, false);
+      }
+      const [cx, cy] = g.w2s(cb.x, cb.y);
+      plBall3d(x, P, 0, cx, cy, rs, dpr, W, H, false);
+      plCueAt(x, g, cb, 0.84, -0.17, rs * 1.8, rs, cue);
+      cv.classList.add("on");
+      return true;
+    };
+    if (!paint()) { let n = 0; const id = setInterval(() => { if (paint() || ++n > 150) clearInterval(id); }, 80); }
+  }
+
+  const PL_PREV_TABLE = { L: 2.24, W: 1.12, R: 0.0286, head_x: 0.56, corner: 0.074, side: 0.054,
+    pockets: [[0.012, 0.012], [1.12, -0.004], [2.228, 0.012], [0.012, 1.108], [1.12, 1.124], [2.228, 1.108]] };
   // ---- stol (bir marta chiziladi va keshlanadi) ----
   function plDrawTable(g, W, H, tid) {
     const TB = PL_TBL[tid] || PL_TBL.green, FELT = plImg(TB.felt + ".jpg"), RAIL = plImg(TB.rail + ".jpg"), TC = TB.c;
