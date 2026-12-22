@@ -377,7 +377,7 @@
     tab: "home",
     me: null, record: null, botUsername: "",
     room: null, ws: null, wsCode: null, selected: [], reconnectTimer: null,
-    create: { game: "shashka", vs_bot: false, level: "medium", visibility: "private", fmt: "1v1" },
+    create: { game: "shashka", vs_bot: true, level: "medium", visibility: "private", fmt: "1v1" },
     rulesBy: {
       bura: { five_cards: false, must_beat: false, can_decline: true, only_trumps: false, moskva: false, moskva_all: false,
         konca: false, limit: 12, low: 30, over: "most", next: "taker" },
@@ -1258,7 +1258,7 @@
     const isCard = isBura || isK || isD || isDm || isPl;
     const isSh = c.game === "shashka"; // shashka: ixcham ekran, tushuntirish matnlarisiz
     const compact = isSh || isPl; // bilyard ham shashka kabi ixcham
-    const fmts = FORMATS[c.game].concat(["bot"]);
+    const fmts = ["bot"].concat(FORMATS[c.game]);
     const curFmt = c.vs_bot ? "bot" : c.fmt;
     const rl = S.rulesBy[c.game] || {};
     const sw = (key, title, desc, disabled) => `<div class="rule-row ${disabled ? "off" : ""}"><div class="grow"><div class="rt">${T(title)}</div>${desc ? `<div class="hint" style="margin-top:2px">${T(desc)}</div>` : ""}</div>
