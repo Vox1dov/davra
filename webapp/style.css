@@ -822,7 +822,14 @@ input[type=range].vol::-webkit-slider-thumb { -webkit-appearance: none; width: 2
   .plmid .small { display: none; }
 }
 .pc.dimc { filter: brightness(.55) saturate(.6); }
-.games .game:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 5px); }
+.games .game { height: 106px; padding: 12px 14px; }
+.games .game .gt { margin-top: 9px; }
+.games.gr_cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.games.gr_cards .game { padding: 12px; }
+.games.gr_cards .pl { right: 10px; }
+@media (max-width: 350px) { .games.gr_cards .game { padding: 12px 9px; } .games.gr_cards .pl { right: 7px; gap: 4px; } }
+.game.g-chess .gi svg { transform: scale(1.22); }
+#view .sec:has(+ .games), #view .sec:has(+ .codebox) { margin: 18px 0 9px; }
 /* to'liq ekranda: aylantirilgan kontent kamera va Telegram tugmalari ostida ko'rinmasin */
 html.fs body::before { content: ""; position: fixed; left: 0; right: 0; top: 0; height: calc(var(--st, 0px) - 6px); z-index: 9; pointer-events: none;
   background: linear-gradient(var(--bg) 78%, rgba(10,11,13,0)); }

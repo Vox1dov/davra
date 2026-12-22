@@ -84,3 +84,7 @@ Loyiha tuzilishi va auditor (ChatGPT) qoidalari: `AGENTS.md`. Bu fayl — asosiy
 - Foydalanuvchi qarori: karta, karta stoli, domino toshi va domino taxtasi - har biri 6 xil, premium, minimalistik va nafis.
 - `app.js` dagi `LOOK_SETS` (birinchisi standart, avvalgi ko'rinish), ranglari `style.css` oxiridagi `tbl- / cards- / dtbl- / dom-` sinflarida.
 - Har o'yinchi o'zi uchun tanlaydi (telefonida saqlanadi), boshqalarga ta'sir qilmaydi. Yangi rang qo'shilsa, stol ustidagi yozuvlar o'qilishini tekshir.
+
+## Bosh sahifa
+
+- O'yinlar ikki guruhda (`HOME_GROUPS`): Stol o'yinlari (Shashka, Shaxmat, Domino, Bilyard) 2 tadan, Karta o'yinlari (108, Bura, Durak) 3 tasi bir qatorda. Yolg'iz qolgan katak bo'lmasin.
