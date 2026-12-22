@@ -171,9 +171,9 @@
       k_nine: "9 ochko bermaydi", k_nine_d: "Raund oxirida qo'ldagi 9 lar sanalmaydi",
       k_107: "107 ham nolga tushadi", k_107_d: "Raund oxirida hisob aynan 107 bo'lsa ham 0 ga tushadi (108 kabi)",
       k_elim: "108 dan oshgan chiqadi, qolganlar davom etadi", k_elim_d: "Oshgan o'yinchi o'yindan butunlay chiqadi, oxirgi qolgan bitta o'yinchi yutadi. Belgilanmasa, kimdir oshsa o'yin tugaydi",
-      act_draw: "Karta olish", act_pass: "O'tkazish", act_take: "Jarimani olish ({n})", choose_suit: "Mast tanlang",
-      k_st_play: "Sizning navbatingiz: mos kartani bosing", k_st_draw: "Mos karta yo'q: karta oling",
-      k_st_drawn: "Olingan kartani tashlang yoki o'tkazing", k_st_pen: "Sizga {n} ta karta jarima! Qaytaring yoki oling",
+      k_play: "Tashlash", k_lift: "Ko'tarish", k_pick_first: "Avval kartani tanlang", k_cant_play: "Bu kartani hozir tashlab bo'lmaydi", act_draw: "Karta olish", act_pass: "O'tkazish", act_take: "Jarimani olish ({n})", choose_suit: "Mast tanlang",
+      k_st_play: "Sizning navbatingiz: kartani tanlang yoki ko'taring", k_st_draw: "Sizning navbatingiz: kartani tanlang yoki ko'taring",
+      k_st_drawn: "Karta tanlab tashlang yoki o'tkazing", k_st_pen: "Sizga {n} ta karta jarima! Qaytaring yoki oling",
       k_st_cover: "Ochiq kartani yoping", k_out: "chiqdi", k_zero: "0 ga tushdi!", k_exact_ev: "Aynan 108!",
       k_suit_now: "Hozirgi mast", k_pen_info: "Jarima: {n} ta karta", k_pts: "{n} ochko",
       c_color: "Siz qaysi rangda o'ynaysiz", c_w: "Oq", c_b: "Qora", c_random: "Tasodifiy",
@@ -332,9 +332,9 @@
       k_nine: "9 не даёт очков", k_nine_d: "В конце раунда девятки в руке не считаются",
       k_107: "107 тоже обнуляется", k_107_d: "Если в конце раунда ровно 107, счёт тоже обнуляется",
       k_elim: "Перебравший 108 выбывает, остальные играют", k_elim_d: "Выбывший уходит из игры, побеждает последний оставшийся. Иначе игра заканчивается",
-      act_draw: "Взять карту", act_pass: "Пропустить", act_take: "Взять штраф ({n})", choose_suit: "Выберите масть",
-      k_st_play: "Ваш ход: нажмите подходящую карту", k_st_draw: "Нет подходящей карты: возьмите карту",
-      k_st_drawn: "Сыграйте взятую карту или пропустите", k_st_pen: "Вам штраф {n} карт! Верните или возьмите",
+      k_play: "Сбросить", k_lift: "Взять", k_pick_first: "Сначала выберите карту", k_cant_play: "Эту карту сейчас нельзя сбросить", act_draw: "Взять карту", act_pass: "Пропустить", act_take: "Взять штраф ({n})", choose_suit: "Выберите масть",
+      k_st_play: "Ваш ход: выберите карту или возьмите", k_st_draw: "Ваш ход: выберите карту или возьмите",
+      k_st_drawn: "Выберите карту и сбросьте или пропустите", k_st_pen: "Вам штраф {n} карт! Верните или возьмите",
       k_st_cover: "Покройте открытую карту", k_out: "выбыл", k_zero: "обнулился!", k_exact_ev: "Ровно 108!",
       k_suit_now: "Текущая масть", k_pen_info: "Штраф: {n} карт", k_pts: "{n} очков",
       g_chess_d: "Классические шахматы: часы, бот трёх уровней, предложение ничьей и история ходов.",
@@ -4677,8 +4677,10 @@
     }
 
     const playable = new Set(myTurn ? st.playable || [] : []);
+    // o'yinchi kartani o'zi tanlaydi: mos/nomos kartalar belgilanmaydi
+    if (!myTurn || (S.kSel && !st.hand.includes(S.kSel))) S.kSel = null;
     const hand = `<div class="hand k ${myTurn ? "active" : ""}">${st.hand.map((c) =>
-      cardHtml(c, `${playable.has(c) ? "can" : myTurn ? "dim" : ""} ${S.suitPick === c ? "sel" : ""} ${st.drawn === c ? "glow" : ""}`, `data-card="${c}"`)).join("")}</div>`;
+      cardHtml(c, S.kSel === c ? "sel" : "", `data-card="${c}"`)).join("")}</div>`;
 
     let actions = "";
     if (myTurn) {
@@ -4686,11 +4688,14 @@
         actions = `<div class="suit-pick"><div class="small muted" style="width:100%;text-align:center">${T("choose_suit")}</div>
           ${["S", "H", "D", "C"].map((su) => `<button class="btn secondary suit-btn ${red(su)}" data-suit="${su}">${SUIT[su]}</button>`).join("")}</div>`;
       } else if (st.phase === "penalty") {
-        actions = `<button class="btn" data-k="take">${T("act_take", { n: st.pending.count })}</button>`;
+        actions = `<div class="kact"><button class="kbtn play ${S.kSel ? "" : "off"}" data-k="kplay">${T("k_play")}</button>
+          <button class="kbtn lift" data-k="take">${T("act_take", { n: st.pending.count })}</button></div>`;
       } else if (st.drawn) {
-        actions = `<button class="btn secondary" data-k="pass">${T("act_pass")}</button>`;
-      } else if (st.can_draw) {
-        actions = `<button class="btn" data-k="draw">${T("act_draw")}</button>`;
+        actions = `<div class="kact"><button class="kbtn play ${S.kSel ? "" : "off"}" data-k="kplay">${T("k_play")}</button>
+          <button class="kbtn pass" data-k="pass">${T("act_pass")}</button></div>`;
+      } else {
+        actions = `<div class="kact"><button class="kbtn play ${S.kSel ? "" : "off"}" data-k="kplay">${T("k_play")}</button>
+          ${st.can_draw ? `<button class="kbtn lift" data-k="draw">${T("k_lift")}</button>` : ""}</div>`;
       }
     }
 
@@ -4705,19 +4710,27 @@
     const send = (kind, card, suit) => {
       if (!S.ws) return;
       S.ws.send(JSON.stringify({ type: "card", kind, cards: card ? [card] : [], suit: suit || null }));
-      S.suitPick = null; haptic("medium");
+      S.suitPick = null; S.kSel = null; haptic("medium");
     };
     $("#back").onclick = goBack;
     $("#share") && ($("#share").onclick = shareRoom);
     fxCards(r, "k108");
     view.querySelectorAll("[data-card]").forEach((el) => (el.onclick = () => {
+      if (!myTurn) return;
       const c = el.dataset.card;
-      if (!playable.has(c)) { if (myTurn) haptic("rigid"); return; }
-      if (c[0] === "Q" && !st.pending) { S.suitPick = S.suitPick === c ? null : c; renderK108(); return; }
-      send("play", c);
+      S.kSel = S.kSel === c ? null : c; S.suitPick = null; haptic("light");
+      renderK108();
     }));
     view.querySelectorAll("[data-suit]").forEach((b) => (b.onclick = () => send("play", S.suitPick, b.dataset.suit)));
-    view.querySelectorAll("[data-k]").forEach((b) => (b.onclick = () => send(b.dataset.k)));
+    view.querySelectorAll("[data-k]").forEach((b) => (b.onclick = () => {
+      const k = b.dataset.k;
+      if (k !== "kplay") return send(k);
+      const c = S.kSel;
+      if (!c) { toast(T("k_pick_first")); haptic("rigid"); return; }
+      if (!playable.has(c)) { toast(T("k_cant_play")); haptic("rigid"); return; }
+      if (c[0] === "Q" && !st.pending) { S.suitPick = c; renderK108(); return; }
+      send("play", c);
+    }));
     const rs = $("#resign");
     if (rs) rs.onclick = () => {
       const doIt = (ok) => ok && S.ws && S.ws.send(JSON.stringify({ type: "resign" }));
