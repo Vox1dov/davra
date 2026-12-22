@@ -7,10 +7,10 @@ import tempfile
 
 import pytest
 
-from app import bura, config, db, durak, k108, rooms
+from app import bura, config, db, domino, durak, k108, rooms
 from app.rooms import RoomError, RoomManager
 
-GAMES = ("bura", "k108", "durak")
+GAMES = ("bura", "k108", "durak", "domino")
 U = lambda i: {"id": i, "first_name": f"U{i}"}
 
 
@@ -59,7 +59,7 @@ async def until(cond, t=6):
 
 
 def mod(r):
-    return {"bura": bura, "k108": k108, "durak": durak}[r.game_type]
+    return {"bura": bura, "k108": k108, "durak": durak, "domino": domino}[r.game_type]
 
 
 async def human_step(m, r):
@@ -69,6 +69,8 @@ async def human_step(m, r):
         await m.card_action(r.code, p.user_id, mv[0], mv[1])
     elif r.game_type == "k108":
         await m.card_action(r.code, p.user_id, mv[0], [mv[1]] if mv[1] else [], mv[2])
+    elif r.game_type == "domino":
+        await m.card_action(r.code, p.user_id, mv[0], [mv[1]] if len(mv) > 1 else [], None, mv[2] if len(mv) > 2 else None)
     else:
         await m.card_action(r.code, p.user_id, mv[0], mv[1] if len(mv) > 1 else [], mv[2] if len(mv) > 2 else None)
 
@@ -76,7 +78,7 @@ async def human_step(m, r):
 @pytest.mark.parametrize("game", GAMES)
 def test_owner_starts_with_any_number(game):
     async def go(m):
-        for n, fmt in ((2, "1v1"), (3, "3p"), (4, "2v2" if game == "bura" else "4p")):
+        for n, fmt in ((2, "1v1"), (3, "3p"), (4, "2v2" if game in ("bura", "domino") else "4p")):
             r, _ = await seat(m, game, n)
             assert r.status == "waiting" and r.capacity() == 4
             with pytest.raises(RoomError):
@@ -114,10 +116,10 @@ def test_owner_passes_to_human():
 
 
 @pytest.mark.parametrize("late", ((3,), (3, 4)))
-@pytest.mark.parametrize("game", ("bura", "k108"))
+@pytest.mark.parametrize("game", ("bura", "k108", "domino"))
 def test_watchers_join_after_round(game, late):
     async def go(m):
-        r, _ = await seat(m, game, 2)
+        r, _ = await seat(m, game, 2, target=101)
         await m.start(r.code, 1)
         n = 2 + len(late)
         for i in late:
@@ -141,10 +143,11 @@ def test_watchers_join_after_round(game, late):
             if g.round_no == 2 or r.status != "playing":
                 break
         assert r.status == "playing" and r.game is g and g.n == n and len(g.hands) == n
-        assert not r.watchers and all(len(h) == 4 for h in g.hands)
-        assert sum(g.scores if game == "k108" else g.penalties) == 0
+        size = 7 if game == "domino" else 4
+        assert not r.watchers and all(len(h) == size for h in g.hands)
+        assert sum(g.penalties if game == "bura" else g.scores) == 0
         assert g.last_round["reset"] and g.round_no == 2
-        assert r.to_json(3)["seat"] == 2 and len(r.to_json(3)["state"]["hand"]) == 4
+        assert r.to_json(3)["seat"] == 2 and len(r.to_json(3)["state"]["hand"]) == size
         no = g.round_no
         for _ in range(600):  # keyingi raund ham buzilmasdan o'ynaladi
             if r.status != "playing" or g.round_no != no:
@@ -306,4 +309,47 @@ def test_play_level():
                 {"user_id": 2, "name": "b", "is_bot": False, "score": 0, "result": "loss", "rating_delta": 0}])
         assert await db.play_level(1, "bura") == "hard" and await db.play_level(2, "bura") == "easy"
         assert await db.play_level(1, "durak") == "medium"
+    play(go)
+
+
+def test_domino_three_players():
+    """3 kishi: har kim o'zi uchun, 7 tadan tosh, 7 tasi bozorda; g'olib ikkala raqib ochkosini oladi."""
+    import random
+    for seed in range(120):
+        for variant in ("draw", "block"):
+            g = domino.Game("3p", {"variant": variant, "target": 51}, seed)
+            assert [len(h) for h in g.hands] == [7, 7, 7] and len(g.boneyard) == 7 and g.scores == [0, 0, 0]
+            steps = 0
+            while not g.winner:
+                steps += 1
+                assert steps < 3000
+                no = g.round_no
+                if no == g.round_no and not g.winner:
+                    tiles = [t for h in g.hands for t in h] + g.boneyard + [tuple(sorted(t)) for t in g.chain]
+                    assert sorted(tiles) == sorted(domino.ALL_TILES)
+                before = list(g.scores)
+                g.action(g.turn, *domino.bot_action(g, g.turn, "medium"))
+                if g.round_no != no or g.winner:
+                    lr = g.last_round
+                    w = lr["winner"]
+                    if w is None:
+                        assert g.scores == before and lr["pips"].count(min(lr["pips"])) > 1
+                    else:
+                        assert lr["points"] == sum(lr["pips"]) - lr["pips"][w]
+                        assert g.scores[w] == before[w] + lr["points"]
+            assert g.scores[g.match_winner] == max(g.scores) >= 51
+    g = domino.Game("3p", {}, 1)
+    assert domino.bot_action(g, g.turn, "hard")[0] == "play"
+
+
+def test_domino_single_round_then_watchers():
+    async def go(m):
+        r, _ = await seat(m, "domino", 2)
+        await m.start(r.code, 1)
+        await m.join(r.code, U(3))
+        while r.status == "playing":
+            await human_step(m, r)
+        assert r.result["side"] in (0, 1, None)
+        await m.start(r.code, 1)
+        assert r.game.n == 3 and r.fmt == "3p"
     play(go)

@@ -48,13 +48,14 @@ STEP_OUT = 10  # xonadan shuncha soniyadan ko'p tashqarida bo'lsa "chiqib ketgan
 TURN_LIMIT = {"shashka": 120, "chess": 180, "bura": 45, "k108": 40, "durak": 40, "domino": 40, "pool": 45}
 AFK_LIMIT = {"shashka": 2, "chess": 2, "bura": 2, "k108": 2, "durak": 2, "domino": 2, "pool": 2}
 
-# Do'st bilan xona (bura, 108, durak): o'yinchilar soni oldindan tanlanmaydi, bitta havola, ko'pi bilan 4 kishi.
+# Do'st bilan xona (bura, 108, durak, domino): o'yinchilar soni oldindan tanlanmaydi, bitta havola, ko'pi bilan 4 kishi.
 # 2+ kishi yig'ilsa xona egasi boshlaydi; keyin kelganlar tomoshabin bo'lib, raund oxirida o'yinga qo'shiladi.
 FRIENDS = "friends"
 FLEX_CAP = 4
 FLEX_FMT = {"bura": {2: "1v1", 3: "3p", 4: "2v2"},
             "k108": {2: "1v1", 3: "3p", 4: "4p"},
-            "durak": {2: "1v1", 3: "3p", 4: "4p"}}
+            "durak": {2: "1v1", 3: "3p", 4: "4p"},
+            "domino": {2: "1v1", 3: "3p", 4: "2v2"}}
 # 3-4 kishilik do'st xonasi: shuncha soniya yurmagan yoki yo'q bo'lgan o'yinchi o'rniga bot o'ynaydi
 SUB_LIMIT = int(os.getenv("SUB_LIMIT", "20"))
 ROUND_PAUSE = 8  # yangi raundning birinchi yurishiga qo'shimcha vaqt: raund natijasi oynasi ochiq turadi

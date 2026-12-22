@@ -82,15 +82,15 @@
       share_text: "Davra'da {g} o'ynaymiz! Xona kodi: {c}", hide: "Yashirish",
       captured: "Urgan: {n}", del_room: "Xonani yopish",
       g_bura: "Bura (4 karta)", g_bura_d: "Ball yig'ish o'yini: 36 karta, kozer, urish yoki pastlash. 12 jarimaga birinchi yetgan yutqazadi.",
-      g_domino: "Domino", g_domino_d: "Klassik domino: 28 tosh, 0 dan 6 gacha. 1 ga 1 yoki 2 ga 2 jamoa bo'lib.", gs_domino: "1 ga 1 · 2 ga 2",
-      dm_variant: "Yurish bo'lmasa", dm_v_draw: "Bozordan olinadi", dm_v_block: "Navbat o'tadi", dm_variant_d: "2 ga 2 da hamma tosh tarqatiladi, bozor bo'lmaydi.",
+      g_domino: "Domino", g_domino_d: "Klassik domino: 28 tosh, 0 dan 6 gacha. 2–4 kishi, 4 kishi 2 ga 2 o'ynaydi.", gs_domino: "2–4 kishi",
+      dm_variant: "Yurish bo'lmasa", dm_v_draw: "Bozordan olinadi", dm_v_block: "Navbat o'tadi", dm_variant_d: "4 kishi bo'lsa, hamma tosh tarqatiladi va bozor bo'lmaydi.",
       dm_target: "Hisob", dm_t0: "Bitta raund", dm_t51: "51 gacha", dm_t101: "101 gacha", dm_target_d: "Raund g'olibi raqiblar qo'lida qolgan nuqtalar yig'indisini oladi.",
       dm_round: "{n}-raund", dm_one_round: "Bitta raund", dm_bone: "Bozor: {n}", dm_us: "Bizning jamoa", dm_them: "Raqiblar", dm_partner: "sherik",
       dm_empty: "Taxta bo'sh", dm_opening_hint: "{t} dubl bilan boshlanadi", dm_you_open: "Siz boshlaysiz: {t} toshini qo'ying",
       dm_your_turn: "Navbatingiz: mos toshni tanlang yoki sudrang", dm_pick_end: "Qaysi uchga qo'yasiz?", dm_must_draw: "Mos tosh yo'q: bozordan oling",
       dm_wait: "{name} yurmoqda…", dm_left: "Chapga", dm_right: "O'ngga", dm_draw_btn: "Bozordan olish ({n})", dm_cant: "Bu tosh uchlarga mos kelmaydi",
       dm_b_pass: "Yurish yo'q", dm_b_draw: "Bozordan oldi", dm_you_pass: "Mos tosh yo'q: navbat o'tdi", dm_turn_tag: "navbat", dm_pips: "{n} ochko",
-      dm_round_end: "{n}-raund yakunlandi", dm_round_won: "Raund sizniki! 🎉", dm_round_lost: "Raundni raqib oldi", dm_round_draw: "Raund durang",
+      dm_round_end: "{n}-raund yakunlandi", dm_round_won: "Raund sizniki! 🎉", dm_round_by: "Raund g'olibi: {name}", dm_round_lost: "Raundni raqib oldi", dm_round_draw: "Raund durang",
       dm_fish: "Baliq: yo'l yopildi, kam ochko yutdi", dm_domino_by: "{name} toshlarini tugatdi", dm_win: "G'alaba! 🎉", dm_lose: "Mag'lubiyat", dm_draw_res: "Durang",
       dm_share: "Natijani ulashish", dm_look: "Taxtani ko'rish", dm_exit_q: "O'yindan chiqasizmi? Siz (va jamoangiz) mag'lub hisoblanasiz.",
       dm_share_win: "DAVRA'da {g} o'yinida {a}:{b} hisobida yutdim! 🏆 Sen ham kuchingni sinab ko'r:", dm_share_lose: "DAVRA'da {g} o'ynadim, hisob {a}:{b}. Qasos olishga yordam ber:", dm_share_draw: "DAVRA'da {g}: {a}:{b} durang! Sen ham qo'shil:",
@@ -136,11 +136,11 @@
       cards_title: "Karta o'yinlari",
       fx_hint: "Xona ochiladi va havolani yuborasiz. 2 tadan 4 tagacha kishi o'ynaydi, hammani kutish shart emas.", fx_hint2: "Xona ochiladi va havolani do'stingizga yuborasiz.",
       fx_invite: "Do'stni chaqirish", fx_begin: "Boshlash", fx_need2: "Yana 1 kishi qo'shilsa, boshlay olasiz", fx_wait_owner: "O'yinni {name} boshlaydi", fx_empty: "Bo'sh joy", fx_owner: "Xona egasi", fx_teams4: "4 kishi bo'lsa, 2 ga 2 o'ynaladi",
-      fx_watch: "Siz tomosha qilyapsiz", fx_watch_round: "Shu raund tugagach, sizga ham karta beriladi", fx_watch_game: "Keyingi o'yinga qo'shilasiz", fx_watch_bot: "Kutmasdan bot bilan o'ynash", fx_watchers: "Kutyapti: {n}",
+      fx_watch: "Siz tomosha qilyapsiz", fx_watch_dm: "Shu raund tugagach, sizga ham tosh beriladi", fx_watch_round: "Shu raund tugagach, sizga ham karta beriladi", fx_watch_game: "Keyingi o'yinga qo'shilasiz", fx_watch_bot: "Kutmasdan bot bilan o'ynash", fx_watchers: "Kutyapti: {n}",
       fx_sub: "Bot o'ynayapti", fx_sub_me: "O'rningizda bot o'ynayapti", fx_back: "O'yinga qaytish", fx_kick: "Chiqarish", fx_kick_q: "Botni chiqarsangiz, o'yin qolganlar bilan noldan boshlanadi. Chiqarasizmi?", fx_kicked: "Xona egasi o'yinni sizsiz qayta boshladi",
       fx_leave: "O'yindan chiqish", fx_leave_q: "O'rningizda bot o'ynab turadi. O'yin tugamaguncha qaytishingiz mumkin. Chiqasizmi?", fx_leave2_q: "1 daqiqada qaytmasangiz, yutqazasiz. Chiqasizmi?", fx_leave_note: "20 soniyadan keyin o'rningizda bot o'ynaydi",
       fx_owner_now: "Endi xona egasi sizsiz", fx_came: "{name} xonaga kirdi", fx_seated: "Siz o'yinga qo'shildingiz", fx_away: "{name} o'rnida bot o'ynayapti", fx_returned: "{name} qaytdi", fx_reset: "Yangi o'yinchi qo'shildi: hisob hammada 0 dan boshlanadi",
-      fx_over: "O'yin tugadi", fx_here: "Xonada: {n}", fx_left_opp: "Raqib chiqib ketdi va qaytmadi", fx_left_you: "Siz vaqtida qaytmadingiz", f_friends: "Do'stlar", dm_n2: "2 kishi", dm_n4: "4 kishi (2 ga 2)",
+      fx_over: "O'yin tugadi", fx_here: "Xonada: {n}", fx_left_opp: "Raqib chiqib ketdi va qaytmadi", fx_left_you: "Siz vaqtida qaytmadingiz", f_friends: "Do'stlar",
       f_1v1: "1 ga 1", f_3p: "3 kishilik", f_2v2: "2 ga 2", f_222: "2:2:2 (jamoalar)", rules: "Qoidalar",
       r_five: "Qo'lda 5 ta karta", r_five_d: "Har kimga 5 tadan karta. 5 ta bir mast navbatsiz yuradi, Moskva va 4 konca bu variantda yo'q",
       r_must: "Urish majburiy", r_must_d: "Urish mumkin bo'lsa, pastlab bo'lmaydi",
@@ -251,15 +251,15 @@
       share_text: "Сыграем в Davra: {g}! Код комнаты: {c}", hide: "Скрыть",
       captured: "Сбито: {n}", del_room: "Закрыть комнату",
       g_bura: "Бура (4 карты)", g_bura_d: "Игра на очки: 36 карт, козырь, бить или сбрасывать. Кто первым наберёт 12 штрафов, проигрывает.",
-      g_domino: "Домино", g_domino_d: "Классическое домино: 28 костей от 0 до 6. 1 на 1 или 2 на 2 командами.", gs_domino: "1 на 1 · 2 на 2",
-      dm_variant: "Если нечем ходить", dm_v_draw: "Брать из базара", dm_v_block: "Пропуск хода", dm_variant_d: "В 2 на 2 раздаются все кости, базара нет.",
+      g_domino: "Домино", g_domino_d: "Классическое домино: 28 костей от 0 до 6. 2–4 игрока, вчетвером 2 на 2.", gs_domino: "2–4 игрока",
+      dm_variant: "Если нечем ходить", dm_v_draw: "Брать из базара", dm_v_block: "Пропуск хода", dm_variant_d: "Вчетвером раздаются все кости, базара нет.",
       dm_target: "Счёт", dm_t0: "Один раунд", dm_t51: "До 51", dm_t101: "До 101", dm_target_d: "Победитель раунда получает сумму очков в руках соперников.",
       dm_round: "Раунд {n}", dm_one_round: "Один раунд", dm_bone: "Базар: {n}", dm_us: "Наша команда", dm_them: "Соперники", dm_partner: "партнёр",
       dm_empty: "Стол пуст", dm_opening_hint: "Начинается с дубля {t}", dm_you_open: "Вы начинаете: положите {t}",
       dm_your_turn: "Ваш ход: выберите или перетащите кость", dm_pick_end: "К какому концу положить?", dm_must_draw: "Нечем ходить: возьмите из базара",
       dm_wait: "Ходит {name}…", dm_left: "Влево", dm_right: "Вправо", dm_draw_btn: "Взять из базара ({n})", dm_cant: "Эта кость не подходит к концам",
       dm_b_pass: "Нет хода", dm_b_draw: "Взял из базара", dm_you_pass: "Нечем ходить: ход пропущен", dm_turn_tag: "ход", dm_pips: "{n} очков",
-      dm_round_end: "Раунд {n} окончен", dm_round_won: "Раунд ваш! 🎉", dm_round_lost: "Раунд за соперником", dm_round_draw: "Ничья в раунде",
+      dm_round_end: "Раунд {n} окончен", dm_round_won: "Раунд ваш! 🎉", dm_round_by: "Раунд выиграл: {name}", dm_round_lost: "Раунд за соперником", dm_round_draw: "Ничья в раунде",
       dm_fish: "Рыба: ходов нет, победили меньшие очки", dm_domino_by: "{name} выложил все кости", dm_win: "Победа! 🎉", dm_lose: "Поражение", dm_draw_res: "Ничья",
       dm_share: "Поделиться результатом", dm_look: "Посмотреть стол", dm_exit_q: "Выйти из игры? Вам (и команде) засчитается поражение.",
       dm_share_win: "Выиграл в {g} в DAVRA со счётом {a}:{b}! 🏆 Попробуй и ты:", dm_share_lose: "Сыграл в {g} в DAVRA, счёт {a}:{b}. Помоги отыграться:", dm_share_draw: "{g} в DAVRA: ничья {a}:{b}! Присоединяйся:",
@@ -305,11 +305,11 @@
       cards_title: "Карточные игры",
       fx_hint: "Откроется комната, и вы отправите ссылку. Играют от 2 до 4 человек, ждать всех не нужно.", fx_hint2: "Откроется комната, и вы отправите ссылку другу.",
       fx_invite: "Позвать друга", fx_begin: "Начать", fx_need2: "Нужен ещё 1 игрок, и можно начинать", fx_wait_owner: "Игру начнёт {name}", fx_empty: "Свободно", fx_owner: "Хозяин комнаты", fx_teams4: "Вчетвером играют 2 на 2",
-      fx_watch: "Вы смотрите игру", fx_watch_round: "После этого раунда карты раздадут и вам", fx_watch_game: "Вы вступите в следующую игру", fx_watch_bot: "Не ждать, играть с ботом", fx_watchers: "Ждут: {n}",
+      fx_watch: "Вы смотрите игру", fx_watch_dm: "После этого раунда кости раздадут и вам", fx_watch_round: "После этого раунда карты раздадут и вам", fx_watch_game: "Вы вступите в следующую игру", fx_watch_bot: "Не ждать, играть с ботом", fx_watchers: "Ждут: {n}",
       fx_sub: "Играет бот", fx_sub_me: "Вместо вас играет бот", fx_back: "Вернуться в игру", fx_kick: "Убрать", fx_kick_q: "Если убрать бота, игра начнётся заново с остальными. Убрать?", fx_kicked: "Хозяин комнаты начал игру заново без вас",
       fx_leave: "Выйти из игры", fx_leave_q: "Вместо вас будет играть бот. До конца игры можно вернуться. Выйти?", fx_leave2_q: "Если не вернётесь за 1 минуту, вы проиграете. Выйти?", fx_leave_note: "Через 20 секунд вместо вас сыграет бот",
       fx_owner_now: "Теперь вы хозяин комнаты", fx_came: "{name} в комнате", fx_seated: "Вы вступили в игру", fx_away: "Вместо {name} играет бот", fx_returned: "{name} снова в игре", fx_reset: "Новый игрок: счёт у всех с нуля",
-      fx_over: "Игра окончена", fx_here: "В комнате: {n}", fx_left_opp: "Соперник вышел и не вернулся", fx_left_you: "Вы не вернулись вовремя", f_friends: "Друзья", dm_n2: "2 игрока", dm_n4: "4 игрока (2 на 2)",
+      fx_over: "Игра окончена", fx_here: "В комнате: {n}", fx_left_opp: "Соперник вышел и не вернулся", fx_left_you: "Вы не вернулись вовремя", f_friends: "Друзья",
       f_1v1: "1 на 1", f_3p: "На троих", f_2v2: "2 на 2", f_222: "2:2:2 (команды)", rules: "Правила",
       r_five: "5 карт в руке", r_five_d: "Каждому по 5 карт. 5 одной масти ходят вне очереди, Москвы и 4 концов нет",
       r_must: "Бить обязательно", r_must_d: "Если можно побить, сбрасывать нельзя",
@@ -1256,7 +1256,7 @@
   }
 
   const FORMATS = { shashka: ["1v1"], chess: ["1v1"], pool: ["1v1"], bura: ["1v1"], k108: ["1v1"], durak: ["1v1"], domino: ["1v1", "2v2"] };
-  const FLEX = ["bura", "k108", "durak"]; // do'st bilan: bitta havola, 2-4 kishi, soni oldindan tanlanmaydi
+  const FLEX = ["bura", "k108", "durak", "domino"]; // do'st bilan: bitta havola, 2-4 kishi, soni oldindan tanlanmaydi
   const OPEN_ON = false; // ochiq xonalar yashirilgan: hamma xona faqat havola/kod bilan
   const CARD_GAMES = [{ id: "bura", ready: true, sample: ["KD", "7S"] }, { id: "k108", ready: true, sample: ["QS", "AH"] }, { id: "durak", ready: true, sample: ["AS", "KH"] }];
   function renderCards() {
@@ -1291,7 +1291,7 @@
     const compact = isSh || isPl; // bilyard ham shashka kabi ixcham
     const isFlex = FLEX.includes(c.game);
     // stol rasmi oldindan yuklanadi: o'yin ochilganda fon rangi sakramasin
-    if (isFlex && !S.woodImg) { S.woodImg = new Image(); S.woodImg.src = "/static/board/table_wood.jpg?v=1"; S.woodImg.decode && S.woodImg.decode().catch(() => {}); }
+    if (isFlex && !isDm && !S.woodImg) { S.woodImg = new Image(); S.woodImg.src = "/static/board/table_wood.jpg?v=1"; S.woodImg.decode && S.woodImg.decode().catch(() => {}); }
     const rl = S.rulesBy[c.game] || {};
     const sw = (key, title, desc, disabled) => `<div class="rule-row ${disabled ? "off" : ""}"><div class="grow"><div class="rt">${T(title)}</div>${desc ? `<div class="hint" style="margin-top:2px">${T(desc)}</div>` : ""}</div>
       <button class="switch ${rl[key] ? "on" : ""}" data-rule="${key}" ${disabled ? "disabled" : ""}></button></div>`;
@@ -1325,7 +1325,7 @@
       ${isDm ? `
         <h2>${T("rules")}</h2>
         <div class="card rules-card">
-          ${!c.vs_bot && c.fmt === "2v2" ? `<div class="hint" style="margin-top:0">${T("dm_variant_d")}</div>` : sel("variant", "dm_variant", "", [["draw", T("dm_v_draw")], ["block", T("dm_v_block")]])}
+          ${sel("variant", "dm_variant", c.vs_bot ? "" : "dm_variant_d", [["draw", T("dm_v_draw")], ["block", T("dm_v_block")]])}
           ${sel("target", "dm_target", "dm_target_d", [[0, T("dm_t0")], [51, T("dm_t51")], [101, T("dm_t101")]])}
         </div>` : ""}
       ${isD ? `
@@ -1371,7 +1371,7 @@
           <div class="seg" id="seg-level">
             ${["easy", "medium", "hard"].map((l) => `<button data-v="${l}" class="${c.level === l ? "on" : ""}">${T(l)}</button>`).join("")}
           </div>${isD ? `<div class="hint">${T("d_bot_hint")}</div>` : ""}</div>` : `
-        <div class="field">${isDm ? `<div class="seg" id="seg-n"><button data-v="1v1" class="${c.fmt === "2v2" ? "" : "on"}">${T("dm_n2")}</button><button data-v="2v2" class="${c.fmt === "2v2" ? "on" : ""}">${T("dm_n4")}</button></div>` : ""}
+        <div class="field">
           <div class="hint">${T(isFlex ? "fx_hint" : "fx_hint2")}</div></div>`}
       ${c.game === "chess" ? `
         <div class="field"><div class="label">${T("c_color")}</div>
@@ -1410,7 +1410,6 @@
       c.vs_bot = b.dataset.v === "bot"; haptic("light"); render();
     }));
     view.querySelectorAll("#seg-level button").forEach((b) => (b.onclick = () => { c.level = b.dataset.v; render(); }));
-    view.querySelectorAll("#seg-n button").forEach((b) => (b.onclick = () => { c.fmt = b.dataset.v; render(); }));
     view.querySelectorAll("[data-rule]").forEach((b) => (b.onclick = () => { rl[b.dataset.rule] = !rl[b.dataset.rule]; render(); }));
     view.querySelectorAll("[data-sel]").forEach((g) => g.querySelectorAll("button").forEach((b) => (b.onclick = () => {
       const v = b.dataset.v; rl[g.dataset.sel] = v === "true" ? true : v === "false" ? false : (isNaN(+v) || c.game === "chess" || c.game === "shashka") ? v : +v; render();
@@ -1420,7 +1419,7 @@
     $("#create-btn").onclick = async (e) => {
       e.target.disabled = true;
       try {
-        const body = { game: c.game, vs_bot: c.vs_bot, level: c.level, visibility: "private", fmt: c.vs_bot ? "1v1" : isFlex ? "friends" : isDm ? c.fmt : "1v1" };
+        const body = { game: c.game, vs_bot: c.vs_bot, level: c.level, visibility: "private", fmt: c.vs_bot ? "1v1" : isFlex ? "friends" : "1v1" };
         if (isCard || c.game === "chess") body.rules = rl;
         if (c.game === "shashka") body.rules = { time: String(rl.time || "10"), board: S.boardStyle, pcs: S.pcStyle };
         if (c.game === "pool") body.rules = { ...rl, table: S.plTablePref };
@@ -1671,7 +1670,7 @@
   window.addEventListener("error", (e) => showErr("JS: " + e.message + " (" + String(e.filename || "").split("/").pop() + ":" + e.lineno + ")"));
   window.addEventListener("unhandledrejection", (e) => showErr("JS: " + (e.reason && e.reason.message || e.reason)));
   function openRoom(room) {
-    S.room = S.flexPrev = room; S.selected = []; S.roundModal = null; S.buraQ = null; S.buraSyn = null; S.buraSent = null;
+    S.dmHideResult = false; S.dmRoundShow = null; S.dmSel = null; S.room = S.flexPrev = room; S.selected = []; S.roundModal = null; S.buraQ = null; S.buraSyn = null; S.buraSent = null;
     try { if (room.game === "chess") chPreload(S.cPcs); connectWs(room.code); render(); }
     catch (e) { showErr("openRoom: " + (e && e.message) + " | " + String((e && e.stack) || "").split("\n").slice(0, 2).join(" ; ")); throw e; }
   }
@@ -2978,7 +2977,7 @@
     const meId = S.me && S.me.id;
     if (prev.game_no !== room.game_no || (prev.state && !room.state)) {
       S.buraQ = null; S.buraSyn = null; S.buraSent = null; S.roundModal = null; S.selected = []; S.fx = null; S.kSel = null; S.suitPick = null;
-      S.dGhost = null; S.dNew = null; S.dHandNew = null; S.dBubbles = {}; S.dHideResult = false; S.dShuffled = null; S._kModal = null;
+      S.dGhost = null; S.dNew = null; S.dHandNew = null; S.dBubbles = {}; S.dHideResult = false; S.dShuffled = null; S._kModal = null; S.dmDealt = null; S.dmSel = null; S.dmRoundShow = null; S.dmHideResult = false; S.dmBub = {}; S.dmTray = false;
       S.room = { ...S.room, state: null, status: "waiting" };
     }
     const ids = (r) => new Set([...r.players, ...(r.watchers || [])].map((p) => p.user_id));
@@ -3011,7 +3010,7 @@
         <div class="muted small">${T("share_code")}</div>
         <div class="big-code">${r.code}</div>
         <div class="row" style="gap:8px"><button class="btn ${ok ? "secondary" : ""} grow" id="invite">${T("fx_invite")}</button><button class="btn secondary" id="copy" style="width:auto">${T("copy")}</button></div></div>
-      <div class="card" style="margin-top:12px">${rows}${r.game === "bura" ? `<div class="hint">${T("fx_teams4")}</div>` : ""}</div>
+      <div class="card" style="margin-top:12px">${rows}${r.game === "bura" || r.game === "domino" ? `<div class="hint">${T("fx_teams4")}</div>` : ""}</div>
       <div style="height:14px"></div>${go}
       <button class="btn danger" id="close-room" style="margin-top:12px">${T(r.players.length === 1 ? "del_room" : "leave")}</button>`;
     $("#back").onclick = goBack;
@@ -3027,22 +3026,22 @@
   // o'yin ekrani chizilgandan keyin do'st xonasiga xos qismlarni qo'shadi (uchala o'yin uchun bitta joy)
   function flexUi(r) {
     if (!r || !r.flex || !r.state) return;
-    const playing = r.status === "playing", rounds = r.game !== "durak", watchers = r.watchers || [];
+    const playing = r.status === "playing", rounds = r.game === "domino" ? !!r.state.target : r.game !== "durak", watchers = r.watchers || [];
     view.classList.toggle("watching", !!r.watching);
     view.classList.toggle("subbed", !!r.sub && playing);
     if (r.players_count >= r.capacity && $("#share")) $("#share").remove();
     const top = view.querySelector(".room-top");
     if (playing && watchers.length && !r.watching && top) top.insertAdjacentHTML("afterend", `<div class="fx-line ell">👁 ${T("fx_watchers", { n: watchers.map((p) => esc(p.name)).join(", ") })}</div>`);
     if (playing) r.players.filter((p) => p.sub && p.seat !== r.seat).forEach((p) => {
-      const el = view.querySelector(`.opp[data-seat="${p.seat}"], .dopp[data-seat="${p.seat}"]`);
+      const el = view.querySelector(`.opp[data-seat="${p.seat}"], .dopp[data-seat="${p.seat}"], .dmopp[data-seat="${p.seat}"]`);
       if (el) el.insertAdjacentHTML("beforeend", `<div class="fx-sub">🤖 ${T("fx_sub")}</div>${r.is_owner ? `<button class="fx-kick" data-kick="${p.user_id}">${T("fx_kick")}</button>` : ""}`);
     });
     view.querySelectorAll("[data-kick]").forEach((b) => (b.onclick = (e) => { e.stopPropagation(); flexAsk("fx_kick_q", (ok) => ok && flexSend({ type: "kick", user_id: +b.dataset.kick })); }));
-    const hand = view.querySelector(".hand, .dhand"), quit = $("#resign") || $("#exit"), stop = $("#round-stop");
+    const hand = view.querySelector(".hand, .dhand, .dmhand"), quit = $("#resign") || $("#exit"), stop = $("#round-stop");
     if (r.watching) {
-      quit && quit.remove(); stop && stop.remove();
+      quit && quit.remove(); stop && stop.remove(); $("#react-btn") && $("#react-btn").remove();
       if (playing && hand) {
-        hand.insertAdjacentHTML("afterend", `<div class="card fx-note"><b>${T("fx_watch")}</b><div class="small muted">${T(rounds ? "fx_watch_round" : "fx_watch_game")}</div><button class="btn secondary" id="fx-bot">${T("fx_watch_bot")}</button></div>`);
+        hand.insertAdjacentHTML("afterend", `<div class="card fx-note"><b>${T("fx_watch")}</b><div class="small muted">${T(!rounds ? "fx_watch_game" : r.game === "domino" ? "fx_watch_dm" : "fx_watch_round")}</div><button class="btn secondary" id="fx-bot">${T("fx_watch_bot")}</button></div>`);
         $("#fx-bot").onclick = () => { flexQuit(r); closeRoom(); S.create.game = r.game; S.create.vs_bot = true; S.tab = "create"; render(); };
       }
     } else if (playing && r.sub && hand) {
@@ -3433,6 +3432,7 @@
           // raund tugadi: oxirgi qo'yilgan tosh tovushi va qisqa natija
           if (ps.chain.length) sfx("move");
           const lr = st.last_round;
+          S.dmBub = {};
           if (lr && room.status !== "finished") { S.dmRoundShow = { ...lr, t: Date.now() }; sfxAt("notify", 350); S.dmHandNew = new Set(st.hand); }
           S.dmSel = null;
         } else if (last.type === "play") {
@@ -3451,7 +3451,7 @@
       if (S.dmSel && !st.hand.includes(S.dmSel)) S.dmSel = null;
       if (st.turn !== room.seat) S.dmSel = null;
     }
-    if (prev && prev.status !== "finished" && room.status === "finished" && st) {
+    if (prev && prev.status !== "finished" && room.status === "finished" && st && !room.watching) {
       const mySide = st.teams[room.seat];
       const res = st.match_winner == null ? "draw" : st.match_winner === mySide ? "win" : "lose";
       setTimeout(() => sfx(res), 450);
@@ -3537,12 +3537,19 @@
 
   function dmSideName(r, side) {
     const st = r.state;
-    if (st.n === 2) {
-      const seat = side;
+    if (st.n !== 4) {
+      const seat = side; // 2 yoki 3 kishi: har kim o'zi uchun
       return seat === r.seat ? T("you") : esc(seatName(r, seat));
     }
+    if (r.seat == null) return T("team", { n: side + 1 }); // tomoshabin
     return side === st.teams[r.seat] ? T("dm_us") : T("dm_them");
   }
+  // tomonlar tartibi: avval o'zimiz, keyin qolganlar (2 yoki 3 ta tomon)
+  function dmSides(r, scores) {
+    const my = r.seat == null ? undefined : r.state.teams[r.seat], all = scores.map((_, i) => i);
+    return my === undefined || my >= all.length ? all : [my, ...all.filter((i) => i !== my)];
+  }
+  const dmScoreText = (r, scores) => dmSides(r, scores).map((i) => scores[i]).join(" : ");
 
   function renderDomino() {
     const r = S.room;
@@ -3570,12 +3577,12 @@
     const mySide = st.teams[me];
     const el = Math.max(0, Math.floor((now - (st.started || now)) / 1000));
     const score = `<div class="dmscore">
-      ${[mySide, 1 - mySide].map((side) => `<div class="sb ${side === mySide ? "mine" : ""}"><div class="sb-name ell">${dmSideName(r, side)}</div><div class="sb-num num">${st.scores[side]}${st.target ? `<span class="muted small">/${st.target}</span>` : ""}</div></div>`).join('<div class="dmvs">:</div>')}
+      ${dmSides(r, st.scores).map((side) => `<div class="sb ${side === mySide ? "mine" : ""}"><div class="sb-name ell">${dmSideName(r, side)}</div><div class="sb-num num">${st.scores[side]}${st.target ? `<span class="muted small">/${st.target}</span>` : ""}</div></div>`).join('<div class="dmvs">:</div>')}
       <div class="dminfo"><div>${st.target ? T("dm_round", { n: st.round }) : T("dm_one_round")}</div><div class="num" id="dm-clock">${Math.floor(el / 60)}:${String(el % 60).padStart(2, "0")}</div></div></div>`;
 
     // raqiblar
     const bub = S.dmBub || {}, rx = S.reacts || {};
-    const others = Array.from({ length: n - 1 }, (_, i) => (me + 1 + i) % n);
+    const others = Array.from({ length: me < 0 ? n : n - 1 }, (_, i) => (me + 1 + i) % n);
     const opp = `<div class="dmopps n${others.length}">${others.map((seat) => {
       const p = seatPlayer(r, seat) || {};
       const turn = playing && st.turn === seat;
@@ -3583,7 +3590,7 @@
       const cnt = st.hand_counts[seat];
       const b = bub[seat] && now - bub[seat].t < 2500 ? bub[seat].text : "";
       const e = rx[seat] && now - rx[seat].t < 2600 ? rx[seat].e : "";
-      return `<div class="dmopp ${turn ? "turn" : ""} ${partner ? "partner" : ""}">
+      return `<div class="dmopp ${turn ? "turn" : ""} ${partner ? "partner" : ""}" data-seat="${seat}">
         ${e ? `<div class="rxb">${e}</div>` : b ? `<div class="dbub">${esc(b)}</div>` : ""}
         ${avatarHtml(p.name, p.photo_url, "sm", p.is_bot)}
         <div class="opp-name ell">${esc(p.name || "?")}${!p.is_bot && online.has(p.user_id) ? '<span class="dot-online"></span>' : ""}</div>
@@ -3593,7 +3600,9 @@
 
     // taxta
     const W = Math.min(window.innerWidth - 32, 528) - 16;
-    const H = Math.max(200, Math.min(330, window.innerHeight - 470));
+    // do'stlar xonasidagi qo'shimcha qatorlar (kutayotganlar, "Chiqarish" tugmasi) uchun taxta kichrayadi
+    const extra = !r.flex ? 0 : (n === 4 ? 20 : 0) + ((r.watchers || []).length ? 26 : 0) + (r.players.some((p) => p.sub) ? 62 : 0) + (r.watching || (seatPlayer(r, me) || {}).sub ? 60 : 0);
+    const H = Math.max(extra ? 140 : 200, Math.min(330, window.innerHeight - 470 - extra));
     const ghosts = myTurn && sel ? selEnds : [];
     const board = `<div class="dmboard" id="dm-board" style="height:${H + 16}px">
       <div class="dmboard-in" style="width:${W}px;height:${H}px">${st.chain.length || ghosts.length ? dmBoardHtml(st, ghosts, W, H) : `<div class="dmempty">${st.opening ? T("dm_opening_hint", { t: st.opening.replace("-", "|") }) : T("dm_empty")}</div>`}</div>
@@ -3685,6 +3694,7 @@
     if (home) home.onclick = () => { Ads.show("after_game"); setTab("home"); };
     const look = $("#look");
     if (look) look.onclick = () => { S.dmHideResult = true; renderDomino(); };
+    flexUi(r);
   }
 
   // bosish va sudrab qo'yish
@@ -3734,11 +3744,12 @@
   function dmRoundPop(r, lr) {
     const st = r.state;
     const mySide = st.teams[r.seat];
-    const title = lr.winner == null ? T("dm_round_draw") : lr.winner === mySide ? T("dm_round_won") : T("dm_round_lost");
+    const names = dmSides(r, lr.scores).map((i) => esc(seatName(r, i))).join(" · ");
+    const title = lr.winner == null ? T("dm_round_draw") : r.seat == null || lr.reset ? T("dm_round_by", { name: names && (lr.reset || lr.scores.length > 2 || st.n < 4 ? esc(seatName(r, lr.winner)) : T("team", { n: lr.winner + 1 })) }) : lr.winner === mySide ? T("dm_round_won") : T("dm_round_lost");
     const why = lr.reason === "blocked" ? T("dm_fish") : T("dm_domino_by", { name: esc(lr.seat === r.seat ? T("you") : seatName(r, lr.seat)) });
     return `<div class="dmround" id="round-pop"><div class="k">${T("dm_round_end", { n: lr.no })}</div><b>${title}</b>
       <div class="small muted">${why}${lr.points ? ` · +${lr.points}` : ""}</div>
-      <div class="num" style="font-size:20px;font-weight:800;margin-top:4px">${lr.scores[mySide]} : ${lr.scores[1 - mySide]}</div></div>`;
+      <div class="num" style="font-size:20px;font-weight:800;margin-top:4px">${dmScoreText(r, lr.scores)}</div>${lr.scores.length > 2 || lr.reset ? `<div class="small muted">${names}</div>` : ""}${lr.reset ? `<div class="small muted" style="margin-top:4px">${T("fx_reset")}</div>` : ""}</div>`;
   }
 
   function dominoResult(r) {
@@ -3764,7 +3775,7 @@
     }).join("");
     return `<div class="overlay"><div class="card"><div class="emoji">${draw ? "🤝" : won ? "🏆" : "😔"}</div><h2>${title}</h2>
       <div class="muted">${sub}</div>
-      <div class="num" style="font-size:28px;font-weight:800;margin-top:8px">${st.scores[mySide]} : ${st.scores[1 - mySide]}</div>
+      <div class="num" style="font-size:28px;font-weight:800;margin-top:8px">${dmScoreText(r, st.scores)}</div>${st.scores.length > 2 ? `<div class="small muted">${dmSides(r, st.scores).map((i) => esc(seatName(r, i))).join(" · ")}</div>` : ""}
       ${delta ? `<div style="font-weight:800;margin-top:4px">${delta}</div>` : ""}
       <div style="margin-top:10px">${rows}</div>
       <div class="stack" style="margin-top:18px"><button class="btn" id="again">${T("again")}</button>
@@ -3779,7 +3790,7 @@
     const draw = st.match_winner == null;
     const won = !draw && st.match_winner === mySide;
     const link = S.botUsername ? `https://t.me/${S.botUsername}` : location.origin;
-    const text = T(draw ? "dm_share_draw" : won ? "dm_share_win" : "dm_share_lose", { a: st.scores[mySide], b: st.scores[1 - mySide], g: T("g_" + r.game) });
+    const text = T(draw ? "dm_share_draw" : won ? "dm_share_win" : "dm_share_lose", { a: st.scores[mySide], b: Math.max(...st.scores.filter((_, i) => i !== mySide)), g: T("g_" + r.game) });
     const url = `https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(text)}`;
     if (tg && tg.openTelegramLink) tg.openTelegramLink(url); else window.open(url, "_blank");
   }

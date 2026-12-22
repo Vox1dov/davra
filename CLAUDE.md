@@ -30,7 +30,7 @@ Loyiha tuzilishi va auditor (ChatGPT) qoidalari: `AGENTS.md`. Bu fayl — asosiy
 
 - Pulga o'ynash, tikish, qimor mexanikasi — yo'q.
 - Reklama (`webapp/ads.js`) o'chiq qoladi.
-- Domino o'yin mantiqiga tegilmaydi (faqat ko'rinish).
+- Domino o'yin mantiqiga so'rovsiz tegilmaydi (istisno: foydalanuvchi ruxsati bilan 3 kishilik o'yin qo'shildi).
 - Asosiy menyu musiqasi olib tashlangan — qaytarilmaydi. Shashka o'yin musiqasi alohida sozlama.
 - Ishlayotgan narsani buzma, keraksiz qayta yozma. Yangi server xizmati qo'shishdan oldin tushuntir.
 - Rasm va ovozlarni o'zing sifatsiz yasama: foydalanuvchidan so'ra (rasm — ChatGPT, ovoz — Pixabay).
@@ -65,7 +65,7 @@ Loyiha tuzilishi va auditor (ChatGPT) qoidalari: `AGENTS.md`. Bu fayl — asosiy
 ## Do'st bilan xona: foydalanuvchi qarorlari
 
 - O'yin ochilganda ikki tanlov: "Bot bilan" va "Do'st bilan". Ochiq/xususiy tanlovi va ochiq xonalar ro'yxati yashirilgan (`OPEN_ON`), hamma xona havola/kod bilan.
-- Bura, 108, Durak (`fmt="friends"`, `Room.flex`): soni oldindan tanlanmaydi, 2-4 kishi, bitta havola. Burada 4 kishi 2 ga 2. Domino 2 yoki 4, qolganlari 2 kishi.
+- Bura, 108, Durak, Domino (`fmt="friends"`, `Room.flex`): soni oldindan tanlanmaydi, 2-4 kishi, bitta havola. Bura va Dominoda 4 kishi 2 ga 2; Dominoda 3 kishi har kim o'zi uchun (7 tadan tosh, 7 tasi bozorda). Shashka, shaxmat, bilyard 2 kishi.
 - Faqat xona egasi (odam) boshlaydi; ketsa, egalik keyingi odamga o'tadi. Bot hech qachon egasi bo'lmaydi va hech narsani hal qilmaydi.
 - Keyin kelgan tomoshabin bo'ladi (yopiq kartalarni ko'rmaydi). Raund tugagach (Durakda keyingi o'yinda) o'yinga qo'shiladi, hisob hammada noldan.
 - 3-4 kishi: chiqib ketgan, uzilgan yoki `SUB_LIMIT` (20 s) yurmagan o'yinchi o'rniga uning darajasidagi bot o'ynaydi; unga yutuq ham, mag'lubiyat ham yozilmaydi. Qaytsa, o'rnini darhol oladi. Egasi botni chiqarsa, o'yin noldan.

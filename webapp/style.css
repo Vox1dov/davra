@@ -1348,9 +1348,9 @@ html:has(#turn-timer:not([hidden])) #view:has(.felt.bura) .actions { bottom: cal
 .pc.bt-nt.back > * { visibility: hidden; }
 
 /* do'st bilan xona: tomoshabin va o'rinbosar bot */
-.watching .hand, .watching .dhand, .watching .dme, .watching .actions { display: none; }
+.watching .hand, .watching .dhand, .watching .dmhand, .watching .dme, .watching .actions { display: none; }
 .subbed .actions, .subbed .status-line, .subbed .dhint { display: none; }
-.subbed .hand, .subbed .dhand { pointer-events: none; opacity: .55; }
+.subbed .hand, .subbed .dhand, .subbed .dmhand { pointer-events: none; opacity: .55; }
 .seg-who { display: grid; grid-template-columns: 1fr 1fr; }
 .seg-who button { justify-content: center; padding: 14px 8px; font-weight: 700; }
 .fx-line { font-size: 13px; padding: 2px 4px 8px; opacity: .85; }

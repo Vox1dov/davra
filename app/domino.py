@@ -1,4 +1,4 @@
-"""Domino (Double-Six): 28 tosh, 1 ga 1 va 2 ga 2, bozordan olish yoki "blok" varianti, botlar.
+"""Domino (Double-Six): 28 tosh, 1 ga 1 va 2 ga 2, 3 kishi (har kim o'zi), bozordan olish yoki "blok" varianti, botlar.
 
 Tosh "a-b" ko'rinishida yoziladi (a <= b). Zanjir chapdan o'ngga [chap, o'ng] juftliklar ro'yxati:
 chap uch = chain[0][0], o'ng uch = chain[-1][1].
@@ -8,7 +8,7 @@ from __future__ import annotations
 import random
 import time
 
-FORMATS = {"1v1": 2, "2v2": 4}
+FORMATS = {"1v1": 2, "3p": 3, "2v2": 4}
 TARGETS = (0, 51, 101)  # 0 = bitta raund
 HARD_TIME = 0.9  # qiyin bot o'ylash vaqti (soniya)
 
@@ -54,14 +54,9 @@ class Game:
         if fmt not in FORMATS:
             raise ValueError("Noto'g'ri format")
         self.fmt = fmt
-        self.n = FORMATS[fmt]
         self.rules = clean_rules(rules)
-        if self.n == 4:
-            self.rules["variant"] = "block"  # 4 kishida hamma tosh tarqatiladi, bozor bo'lmaydi
-        self.teams = [i % 2 for i in range(self.n)] if self.n == 4 else list(range(self.n))
-        self.n_sides = 2
+        self._set_fmt(fmt)
         self.rng = random.Random(seed)
-        self.scores = [0, 0]  # tomonlar bo'yicha ochko
         self.round_no = 0
         self.move_count = 0
         self.winner: str | None = None  # "done" o'yin tugaganda
@@ -71,6 +66,23 @@ class Game:
         self.last_round: dict | None = None
         self.started_at = time.time()
         self.round_started_at = time.time()
+        self._new_round(leader=None)
+
+    def _set_fmt(self, fmt: str):
+        self.fmt = fmt
+        self.n = FORMATS[fmt]
+        if self.n == 4:
+            self.rules["variant"] = "block"  # 4 kishida hamma tosh tarqatiladi, bozor bo'lmaydi
+        self.teams = [i % 2 for i in range(self.n)] if self.n == 4 else list(range(self.n))
+        self.n_sides = max(self.teams) + 1
+        self.scores = [0] * self.n_sides  # tomonlar bo'yicha ochko
+
+    def expand(self, fmt: str):
+        """Raund orasida yangi o'yinchilar qo'shildi: hisob noldan, toshlar qayta tarqatiladi."""
+        self._set_fmt(fmt)
+        if self.last_round:
+            self.last_round = {**self.last_round, "reset": True}
+        self.round_no -= 1
         self._new_round(leader=None)
 
     # ---------- raund ----------
@@ -239,17 +251,17 @@ class Game:
 
     def _end_round(self, domino_seat: int | None):
         hands_left = {s: [key(t) for t in self.hands[s]] for s in range(self.n)}
-        totals = [self.side_pips(0), self.side_pips(1)]
+        totals = [self.side_pips(i) for i in range(self.n_sides)]
         if domino_seat is not None:
             win_side = self.teams[domino_seat]
             reason = "domino"
-        elif totals[0] != totals[1]:
-            win_side = 0 if totals[0] < totals[1] else 1  # baliq: kam ochkoli tomon yutadi
+        elif totals.count(min(totals)) == 1:
+            win_side = totals.index(min(totals))  # baliq: kam ochkoli tomon yutadi
             reason = "blocked"
         else:
             win_side = None
             reason = "blocked"
-        points = totals[1 - win_side] if win_side is not None else 0  # yutqazgan tomonning qolgan ochkosi
+        points = sum(totals) - totals[win_side] if win_side is not None else 0  # raqiblar qo'lida qolgan ochko
         if win_side is not None:
             self.scores[win_side] += points
         self.last_round = {"no": self.round_no, "winner": win_side, "seat": domino_seat, "reason": reason,
@@ -262,8 +274,8 @@ class Game:
             self.winner = "done"
             return
         best = max(self.scores)
-        if best >= target and self.scores[0] != self.scores[1]:
-            self.match_winner = 0 if self.scores[0] > self.scores[1] else 1
+        if best >= target and self.scores.count(best) == 1:
+            self.match_winner = self.scores.index(best)
             self.winner = "done"
             return
         # keyingi raundni oldingi raund g'olibi (yoki navbatdagi o'yinchi) boshlaydi, istalgan tosh bilan
@@ -274,7 +286,9 @@ class Game:
         if self.winner:
             return
         self.resigned = seat
-        self.match_winner = 1 - self.teams[seat]
+        rest = [i for i in range(self.n_sides) if i != self.teams[seat]]
+        top = [i for i in rest if self.scores[i] == max(self.scores[j] for j in rest)]
+        self.match_winner = top[0] if len(top) == 1 else None
         self.winner = "done"
         self.move_count += 1
 
