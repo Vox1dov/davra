@@ -1526,6 +1526,17 @@ html.ny:has(.overlay) #ny *, html.ny:has(.overlay) .ny-lights { animation-play-s
 .domino .dacts { position: sticky; bottom: calc(10px + var(--sb, 0px)); z-index: 20; }
 
 /* ---------- Dengiz jangi ---------- */
+/* suv: --wi rasm, --wf ramka, --wh kema soyasi (to'q suvda yorug' hoshiya), --wx tekkan katak */
+:root, .wtr-bright { --wi: linear-gradient(rgba(9,96,178,.16), rgba(9,96,178,.3)), #35c9ee url("/static/sea/water.jpg?v=1") center / cover; --wf: #bff1ff; --wh: drop-shadow(0 2px 2px rgba(0,50,100,.5)); --wx: rgba(255,132,92,.88); }
+.wtr-deep { --wi: #0a3a86 url("/static/sea/w_deep.jpg?v=1") center / cover; --wf: #6fa4ea; --wh: drop-shadow(0 0 1.5px rgba(190,220,255,.95)); --wx: rgba(226,84,54,.8); }
+.wtr-lagoon { --wi: linear-gradient(rgba(0,80,70,.2), rgba(0,70,64,.34)), #2bb583 url("/static/sea/w_lagoon.jpg?v=1") center / cover; --wf: #c4f5de; --wh: drop-shadow(0 2px 2px rgba(0,50,40,.6)); --wx: rgba(255,124,84,.9); }
+.wtr-sunset { --wi: linear-gradient(rgba(110,30,70,.1), rgba(90,20,70,.26)), #ee8a72 url("/static/sea/w_sunset.jpg?v=1") center / cover; --wf: #ffdcc0; --wh: drop-shadow(0 2px 2px rgba(80,10,40,.6)); --wx: rgba(118,16,44,.72); }
+.wtr-ice { --wi: linear-gradient(rgba(40,90,130,.1), rgba(40,90,130,.24)), #a6c3d4 url("/static/sea/w_ice.jpg?v=1") center / cover; --wf: #f2faff; --wh: drop-shadow(0 2px 2px rgba(10,40,70,.65)); --wx: rgba(255,112,80,.9); }
+.wtr-night { --wi: #2a2462 url("/static/sea/w_night.jpg?v=1") center / cover; --wf: #8f88d8; --wh: drop-shadow(0 0 1.5px rgba(214,210,255,.95)); --wx: rgba(226,84,70,.8); }
+.tbmini.s { background: var(--wi); }
+.shmini { flex: none; display: grid; place-items: center; width: 74px; height: 34px; border-radius: 8px; background: var(--wi); }
+.shmini img { width: 90%; height: 74%; object-fit: contain; filter: var(--wh); }
+.looks .shmini { width: 100%; height: 40px; }
 .searoom { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; --b: min(100vw - 28px, 532px, 100dvh - var(--st, 0px) - var(--sb, 0px) - 338px); }
 .searoom .room-top { margin-bottom: 8px; }
 .s-status { display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap; margin: 8px 0; min-height: 31px; }
@@ -1533,7 +1544,7 @@ html.ny:has(.overlay) #ny *, html.ny:has(.overlay) .ny-lights { animation-play-s
 .s-opp { padding: 7px 12px; }
 #app.in-room #view:has(.searoom) { padding-bottom: calc(16px + var(--sb, 0px)); }
 .s-board { position: relative; aspect-ratio: 1; border-radius: 14px; overflow: hidden; touch-action: manipulation; flex: none;
-  background: linear-gradient(rgba(9,96,178,.16), rgba(9,96,178,.3)), #35c9ee url("/static/sea/water.jpg?v=1") center / cover; box-shadow: 0 0 0 2px #bff1ff, 0 8px 22px rgba(0,60,120,.45); }
+  background: var(--wi); box-shadow: 0 0 0 2px var(--wf), 0 8px 22px rgba(0,30,70,.45); }
 .s-board::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(90deg, rgba(255,255,255,.6) 1px, transparent 1px), linear-gradient(rgba(255,255,255,.6) 1px, transparent 1px); background-size: 12.5% 12.5%; background-size: calc(100% / 8) calc(100% / 8); background-position: -.5px -.5px; }
 .s-ships, .s-marks { position: absolute; inset: 0; }
 .s-marks { pointer-events: none; }
@@ -1541,7 +1552,7 @@ html.ny:has(.overlay) #ny *, html.ny:has(.overlay) .ny-lights { animation-play-s
 #sea-big.on { box-shadow: 0 0 0 3px #ffd56b, 0 8px 26px rgba(255,190,60,.35); cursor: crosshair; }
 #sea-big.off { filter: saturate(.75) brightness(.82); }
 #sea-big.place { touch-action: none; }
-.s-ship { position: absolute; width: calc(12.5% * var(--n)); height: 12.5%; filter: drop-shadow(0 2px 2px rgba(0,50,100,.5)); }
+.s-ship { position: absolute; width: calc(12.5% * var(--n)); height: 12.5%; filter: var(--wh); }
 .s-ship.v { width: 12.5%; height: calc(12.5% * var(--n)); }
 .s-ship img { position: absolute; left: 3%; top: 6%; width: 94%; height: 88%; object-fit: contain; pointer-events: none; }
 .s-ship.v img { left: 50%; top: 50%; width: calc(94% * var(--n)); height: calc(88% / var(--n)); transform: translate(-50%, -50%) rotate(-90deg); }
@@ -1555,7 +1566,7 @@ html.ny:has(.overlay) #ny *, html.ny:has(.overlay) .ny-lights { animation-play-s
 .s-m { position: absolute; width: 12.5%; height: 12.5%; display: grid; place-items: center; pointer-events: none; }
 .s-m.miss::after { content: ""; width: 34%; height: 34%; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px rgba(6,82,150,.55); }
 .s-m.auto::after { content: ""; width: 20%; height: 20%; border-radius: 50%; background: rgba(255,255,255,.9); box-shadow: 0 0 0 1px rgba(6,82,150,.4); }
-.s-m.hit { background: rgba(255,132,92,.88); }
+.s-m.hit { background: var(--wx); }
 #sea-mini .s-m.hit { background: rgba(255,90,50,.55); }
 .s-m svg { width: 82%; height: 82%; filter: drop-shadow(0 1px 1px rgba(90,10,0,.6)); }
 .s-m.dead svg { width: 58%; height: 58%; }
@@ -1583,9 +1594,9 @@ html.ny:has(.overlay) #ny *, html.ny:has(.overlay) .ny-lights { animation-play-s
 .s-fx .boom { width: 130%; height: 130%; background: radial-gradient(circle, #fff 0, #ffe07a 25%, #ff7a2e 55%, transparent 72%); }
 .s-fx .spark { width: 6px; height: 6px; }
 .s-wait { width: 210px; max-width: 70%; margin: 6px 0; }
-.s-prev { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 14px; padding: 16px 12px; border-radius: 16px; margin-top: 14px;
-  background: linear-gradient(rgba(9,96,178,.16), rgba(9,96,178,.3)), #35c9ee url("/static/sea/water.jpg?v=1") center / cover; }
-.s-prev img { height: 26px; width: calc(26px * var(--n) + 6px); object-fit: contain; filter: drop-shadow(0 2px 2px rgba(0,50,100,.5)); }
+.s-prev { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 14px; padding: 16px 12px; border-radius: 16px; margin-bottom: 8px; cursor: pointer;
+  background: var(--wi); }
+.s-prev img { height: 26px; width: calc(26px * var(--n) + 6px); object-fit: contain; filter: var(--wh); }
 .vs-ico .s-vs { width: 30px; height: 24px; object-fit: contain; }
 .vs-ico svg { max-width: 26px; }
 /* bosh sahifa: beshinchi stol o'yini butun qatorni egallaydi */

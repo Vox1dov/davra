@@ -115,7 +115,7 @@ Foydalanuvchi tanlagan qoidalar (so'ramasdan o'zgartirilmaydi):
 - maydon 8x8, 7 ta kema: 4, 3, 2, 2, 1, 1, 1; kemalar tegmaydi (burchagi bilan ham);
 - tegsa yana otadi; kema cho'ksa atrofi o'zi belgilanadi;
 - bot (3 daraja) va do'st bilan; do'st bilan umumiy soat 5/10/30 daqiqa (standart 10), bot bilan vaqtsiz;
-- ko'rinishi "Yorqin dengiz". Kema va suv rasmlari OpenAI, `sounds/sea_*.wav` ElevenLabs.
+- ko'rinishi: 6 xil dengiz va 6 xil kema (`wtr`, `shp`), har kim o'zi tanlaydi; standart "Yorqin" + "Rangli". Kema va suv rasmlari OpenAI, `sounds/sea_*.wav` ElevenLabs.
 Texnik: joylash uchun do'st bilan 90 soniya (`PLACE_LIMIT`), keyin server o'zi joylaydi; chiqib ketish qoidasi
 shaxmatdagidek (`LEAVE_LIMIT`). Raqib kemalari `to_json(seat)` da faqat o'yin tugagach ochiladi. Bot yashirin kemalarni ko'rmaydi.
 Bosh sahifada beshinchi stol o'yini butun qatorni egallaydi (yolg'iz katak qolmasin).
