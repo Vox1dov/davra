@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import html
 import logging
+import re
 import time
 from pathlib import Path
 
@@ -114,6 +115,10 @@ async def cmd_start(message: Message, command: CommandObject, state: FSMContext)
         kb = play_keyboard(lang, code, "btn_enter_room")
         await message.answer(text if kb else t(lang, "no_webapp"), reply_markup=kb)
         return
+    if arg.startswith("video_"):
+        await set_menu_button(message.bot, message.chat.id, lang, admin=is_admin(message))
+        await send_video(message, db.video_id(arg), lang)
+        return
     name = html.escape(message.from_user.first_name or "")
     kb = play_keyboard(lang)
     if kb and is_admin(message):  # admin uchun panelga tezkor kirish
@@ -121,6 +126,21 @@ async def cmd_start(message: Message, command: CommandObject, state: FSMContext)
     await drop_old_keyboard(message)
     await set_menu_button(message.bot, message.chat.id, lang, admin=is_admin(message))
     await send_welcome(message, t(lang, "welcome", name=name), kb)
+
+
+async def send_video(message: Message, vid: int | None, lang: str):
+    """Kanal yoki Instagramdan kelgan odamga to'liq video va tagida "O'ynash" tugmasi."""
+    v = await db.get_video(vid) if vid else None
+    kb = play_keyboard(lang)
+    if v:
+        send = message.answer_animation if v["kind"] == "animation" else message.answer_video
+        try:
+            await send(v["file_id"], caption=v["caption"] or None, reply_markup=kb)
+            await db.video_sent(vid)
+            return
+        except Exception:
+            log.exception("Video yuborilmadi: %s", vid)
+    await message.answer(t(lang, "video_gone"), reply_markup=kb)
 
 
 async def drop_old_keyboard(message: Message):
@@ -170,7 +190,6 @@ async def cmd_help(message: Message):
 # ---------------- admin: javob berish va hammaga xabar ----------------
 
 import asyncio  # noqa: E402
-import re  # noqa: E402
 
 ID_RE = re.compile(r"ID\s*(\d{3,})")
 _broadcast: dict[int, dict] = {}  # admin uchun tasdiqlanmagan e'lon
@@ -187,7 +206,8 @@ def admin_keyboard() -> InlineKeyboardMarkup:
         [InlineKeyboardButton(text="📈 Statistika", callback_data="adm:stats"),
          InlineKeyboardButton(text="🔗 Reklama havolasi", callback_data="adm:links")],
         [InlineKeyboardButton(text="📢 Hammaga xabar", callback_data="adm:bc"),
-         InlineKeyboardButton(text="🔄 Yangilash", callback_data="adm:home")],
+         InlineKeyboardButton(text="🎬 Videolar", callback_data="adm:videos")],
+        [InlineKeyboardButton(text="🔄 Yangilash", callback_data="adm:home")],
     ])
 
 
@@ -227,6 +247,39 @@ def admin_links_text() -> str:
         f"• TikTok: <code>https://t.me/{b}?start=src_tiktok</code>\n\n"
         "<i>Faqat yangi foydalanuvchilar hisoblanadi. Natija «📈 Statistika» bo'limida.</i>"
     )
+
+
+def video_link(vid: int) -> str:
+    return f"https://t.me/{BOT_USERNAME or 'bot'}?start=video_{vid}"
+
+
+async def admin_videos_text() -> str:
+    rows = await db.list_videos()
+    items = "\n\n".join(
+        f"<b>#{v['id']}</b> {html.escape(re.sub(r'<[^>]+>', '', v['caption'])[:50]) or 'izohsiz'}\n"
+        f"yuborildi: {v['sent']} · yangi odam: {v['users']}\n<code>{video_link(v['id'])}</code>" for v in rows)
+    return ("🎬 <b>Videolar</b>\n\n"
+            "Yangi video qo'shish:\n1) To'liq videoni shu botga yuboring (izohi bilan).\n"
+            "2) O'sha videoga <b>Reply</b> qilib <code>/video</code> deb yozing.\n"
+            "3) Bot havola beradi, uni kanal yoki Instagramga qo'yasiz.\n\n" + (items or "Hali video yo'q."))
+
+
+@router.message(Command("video"), F.chat.type == ChatType.PRIVATE)
+async def cmd_video(message: Message):
+    if not is_admin(message):
+        return
+    r = message.reply_to_message
+    if not r:
+        await message.answer(await admin_videos_text())
+        return
+    kind = "animation" if r.animation else "video"
+    media = r.animation or r.video
+    if not media:
+        await message.answer("Bu video emas. Videoni <b>fayl qilib emas</b>, oddiy video qilib yuboring va unga Reply qilib /video deb yozing.")
+        return
+    vid = await db.add_video(kind, media.file_id, r.html_text if r.caption else "")
+    await message.answer(f"✅ Video #{vid} saqlandi. Havolasi:\n\n<code>{video_link(vid)}</code>\n\n"
+                         "Odam shu havolani ochib Start bosadi va to'liq videoni oladi.")
 
 
 async def admin_home_text() -> str:
@@ -275,6 +328,8 @@ async def cb_admin(cb: CallbackQuery):
         text, kb = await admin_stats_text(), back
     elif what == "links":
         text, kb = admin_links_text(), back
+    elif what == "videos":
+        text, kb = await admin_videos_text(), back
     elif what == "fb":
         rows = await db.recent_feedback(10)
         if not rows:
@@ -604,6 +659,7 @@ async def setup_commands(bot: Bot):
     if config.ADMIN_ID:  # faqat admin ko'radigan qo'shimcha buyruqlar
         admin = [BotCommand(command="admin", description="🛠 Admin paneli"),
                  BotCommand(command="xabar", description="📢 Hammaga xabar"),
+                 BotCommand(command="video", description="🎬 Video qo'shish"),
                  BotCommand(command="start", description=t("uz", "cmd_start")),
                  BotCommand(command="izoh", description=t("uz", "cmd_izoh")),
                  BotCommand(command="settings", description=t("uz", "cmd_settings"))]

@@ -42,6 +42,7 @@ TEXTS = {
         "choose_lang": "Tilni tanlang · Выберите язык",
         "your_turn": "♟ Navbatingiz keldi! {game}, xona <code>{code}</code>.",
         "btn_enter_room": "🎲 Xonaga kirish",
+        "video_gone": "Bu video endi yo'q. Lekin o'yinlar shu yerda 👇",
         "room_invite": "🎲 Sizni xonaga taklif qilishdi: {game}, xona <code>{code}</code>.",
         "room_open": "🎲 <b>Yangi ochiq xona!</b> {game}\nXona egasi: {owner}\nXona kodi: <code>{code}</code>\n\n"
                      "O'ynamoqchi bo'lsangiz, pastdagi tugmani bosing yoki kodni ilovada kiriting.",
@@ -103,6 +104,7 @@ TEXTS = {
         "choose_lang": "Tilni tanlang · Выберите язык",
         "your_turn": "♟ Ваш ход! {game}, комната <code>{code}</code>.",
         "btn_enter_room": "🎲 Войти в комнату",
+        "video_gone": "Этого видео больше нет. Зато игры здесь 👇",
         "room_invite": "🎲 Вас пригласили в комнату: {game}, комната <code>{code}</code>.",
         "room_open": "🎲 <b>Новая открытая комната!</b> {game}\nВладелец: {owner}\nКод комнаты: <code>{code}</code>\n\n"
                      "Хотите играть? Нажмите кнопку ниже или введите код в приложении.",

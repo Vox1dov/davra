@@ -71,6 +71,15 @@ CREATE TABLE IF NOT EXISTS feedback (
     text       TEXT NOT NULL,
     created_at INTEGER NOT NULL
 );
+-- kanal va Instagram uchun to'liq videolar: bot Start'dan keyin yuboradi (/video)
+CREATE TABLE IF NOT EXISTS videos (
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    kind       TEXT NOT NULL,
+    file_id    TEXT NOT NULL,
+    caption    TEXT NOT NULL DEFAULT '',
+    sent       INTEGER NOT NULL DEFAULT 0,
+    created_at INTEGER NOT NULL
+);
 """
 
 # O'zbekiston vaqti (UTC+5): "Bugun" reytingi shu bo'yicha hisoblanadi
@@ -374,12 +383,51 @@ async def recent_feedback(limit: int = 10) -> list[dict]:
 
 # ---------- analitika: faollik, qaytish (retention), manbalar ----------
 
+async def add_video(kind: str, file_id: str, caption: str) -> int:
+    async with _connect() as db:
+        cur = await db.execute("INSERT INTO videos (kind, file_id, caption, created_at) VALUES (?, ?, ?, ?)",
+                               (kind, file_id, caption, int(time.time())))
+        await db.commit()
+        return cur.lastrowid
+
+
+async def get_video(vid: int) -> dict | None:
+    async with _connect() as db:
+        db.row_factory = aiosqlite.Row
+        row = await (await db.execute("SELECT * FROM videos WHERE id = ?", (vid,))).fetchone()
+        return dict(row) if row else None
+
+
+async def video_sent(vid: int):
+    async with _connect() as db:
+        await db.execute("UPDATE videos SET sent = sent + 1 WHERE id = ?", (vid,))
+        await db.commit()
+
+
+async def list_videos(limit: int = 15) -> list[dict]:
+    """Oxirgi videolar: necha marta yuborilgani va shu video olib kelgan yangi odamlar soni."""
+    async with _connect() as db:
+        db.row_factory = aiosqlite.Row
+        cur = await db.execute(
+            """SELECT v.*, (SELECT COUNT(*) FROM users u WHERE u.source = 'video_' || v.id) AS users
+               FROM videos v ORDER BY v.id DESC LIMIT ?""", (limit,))
+        return [dict(r) for r in await cur.fetchall()]
+
+
+def video_id(arg: str) -> int | None:
+    """/start video_12 -> 12"""
+    n = (arg or "").strip()[6:] if (arg or "").strip().startswith("video_") else ""
+    return int(n) if n.isascii() and n.isdigit() and len(n) < 10 else None
+
+
 def clean_source(arg: str) -> str | None:
     """/start yoki startapp parametri -> manba nomi. src_kanal1 -> 'kanal1', room_XXX -> 'invite'."""
     import re
     arg = (arg or "").strip()
     if arg.startswith("room_"):
         return "invite"
+    if video_id(arg):
+        return f"video_{video_id(arg)}"
     if arg.startswith("src_"):
         src = re.sub(r"[^a-z0-9_-]", "", arg[4:].lower())[:32]
         return src or None
