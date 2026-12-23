@@ -1609,3 +1609,18 @@ html.ny:has(.overlay) #ny *, html.ny:has(.overlay) .ny-lights { animation-play-s
 .games .g-sea .pl { background: rgba(8,40,70,.72); color: #fff; padding: 3px 8px; border-radius: 99px; right: 10px; }
 .ny .g-sea { --g1: #0d6f9c; --g2: #0b2c4c; --gi: #a8ecff; }
 @media (prefers-reduced-motion: reduce) { .s-m.aim::after { animation: none; } }
+
+/* shaxmat: qanday mot bo'lgani (hujum o'qi, yopiq kataklar) */
+.cboard-wrap { position: relative; }
+.cm-svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 9; pointer-events: none; overflow: visible; }
+.cm-svg > * { animation: cmIn .32s ease-out both; }
+.cm-k { fill: none; stroke: #ff2d1f; stroke-width: 4; }
+.cm-a circle { fill: none; stroke: #ff2d1f; stroke-width: 3; }
+.cm-a path { fill: none; stroke: #ff2d1f; stroke-width: 7; stroke-linecap: round; opacity: .88; }
+.cm-a .h { fill: #ff2d1f; stroke-width: 1; }
+.cm-x circle { fill: rgba(190,16,16,.82); }
+.cm-x path { fill: none; stroke: #fff; stroke-width: 3.2; stroke-linecap: round; }
+@keyframes cmIn { from { opacity: 0; } }
+.cm-pill { display: inline-block; padding: 7px 14px; border-radius: 14px; font-size: 14px; line-height: 1.3; color: #ffe3de; background: rgba(150,22,16,.85); border: 1px solid rgba(255,120,100,.5); }
+.cm-pill b { color: #fff; margin-right: 6px; font-size: 16px; }
+.cm-g circle, .cm-g path { fill: none; stroke: #ffc21f; stroke-width: 4; } .cm-g path { stroke-dasharray: 9 6; }

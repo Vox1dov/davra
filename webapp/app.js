@@ -198,6 +198,8 @@
       c_draw_got: "Raqib durang taklif qilmoqda", c_accept: "Qabul qilish", c_decline: "Rad etish", c_draw_declined: "Durang taklifi rad etildi",
       c_promo: "Piyoda nimaga aylansin?", c_q: "Farzin", c_r: "Ruh", c_b2: "Fil", c_n: "Ot",
       c_view: "Taxtani ko'rish", c_live: "Hozirgi holat ▶", c_hist: "{n}-yurishni ko'ryapsiz",
+      c_p: "Piyoda", c_mate_word: "Mot!", c_mate_by: "{p} shohingizga hujum qildi, qochishga joy yo'q", c_mate_by_win: "{p} raqib shohini qamadi, qochishga joy yo'q", c_how: "Qanday mot bo'ldi? Qayta ko'rish",
+      sh_how_none_you: "Hamma toshlaringiz urildi", sh_how_none_opp: "Raqibning hamma toshlari urildi", sh_how_stuck_you: "Toshlaringiz qamalib qoldi, yurish yo'q", sh_how_stuck_opp: "Raqib toshlari qamalib qoldi, yurishi yo'q",
       c_mate_win: "Mot! Raqib shohi qochib qutula olmadi", c_mate_loss: "Mot: shohingiz qochib qutula olmadi",
       c_timeout_win: "Raqibning vaqti tugadi", c_timeout_loss: "Vaqtingiz tugadi",
       c_r_stalemate: "Pat: yurishga joy yo'q, lekin shoh ham berilmagan", c_r_timeout_draw: "Vaqt tugadi, lekin raqibda mot qo'yishga kuch yo'q",
@@ -374,6 +376,8 @@
       c_draw_got: "Соперник предлагает ничью", c_accept: "Принять", c_decline: "Отклонить", c_draw_declined: "Предложение ничьей отклонено",
       c_promo: "Во что превратить пешку?", c_q: "Ферзь", c_r: "Ладья", c_b2: "Слон", c_n: "Конь",
       c_view: "Посмотреть доску", c_live: "Текущая позиция ▶", c_hist: "Вы смотрите ход {n}",
+      c_p: "Пешка", c_mate_word: "Мат!", c_mate_by: "{p} атакует вашего короля, отступать некуда", c_mate_by_win: "{p} атакует короля соперника, отступать некуда", c_how: "Как получился мат? Повторить",
+      sh_how_none_you: "Все ваши шашки побиты", sh_how_none_opp: "Все шашки соперника побиты", sh_how_stuck_you: "Ваши шашки заперты, ходов нет", sh_how_stuck_opp: "Шашки соперника заперты, ходов нет",
       c_mate_win: "Мат! Королю соперника некуда уйти", c_mate_loss: "Мат: вашему королю некуда уйти",
       c_timeout_win: "У соперника кончилось время", c_timeout_loss: "Ваше время кончилось",
       c_r_stalemate: "Пат: ходить некуда, но шаха нет", c_r_timeout_draw: "Время кончилось, но у соперника не хватает сил для мата",
@@ -2070,7 +2074,7 @@
     S.ws = null; S.room = null; S.selected = []; S.buraQ = null; S.buraSyn = null;
     clearTimeout(S.reconnectTimer); S.wsFails = 0; netbar(false);
     clearInterval(S.clockTimer); S.clockTimer = null;
-    S.cSel = null; S.cView = null; S.cPending = null; S.promo = null; S.cHideResult = false;
+    S.cSel = null; S.cView = null; S.cPending = null; S.promo = null; S.cHideResult = false; S.cEnd = null; S.cMateAt = 0;
     S.dBubbles = {}; S.dGhost = null; S.dNew = null; S.dHandNew = null; S.dHideResult = false;
     try { tg && tg.enableVerticalSwipes && tg.enableVerticalSwipes(); } catch (e) {}
   }
@@ -2211,7 +2215,9 @@
       const won = room.state && room.state.winner === room.you;
       const drawn = room.state && room.state.winner === "draw";
       // natija ovozi va oynasi oxirgi yurish animatsiyasi tugagach
-      const wait = S.shAnim ? shAnimDur(S.shAnim) + 450 : 0;
+      // oddiy tugashda (tosh qolmadi / qamaldi) taxta 2 soniya ochiq turadi, sababi holat qatorida yoziladi
+      const res = room.result || {}, plain = !drawn && res.resigned == null && res.reason !== "timeout";
+      const wait = (S.shAnim ? shAnimDur(S.shAnim) + 450 : 0) + (plain ? 1700 : 0);
       S.shResAt = Date.now() + wait;
       shLater(() => { shSfx(drawn ? "draw" : won ? "win" : "lose"); Hap.note(won ? "success" : drawn ? "warning" : "error"); }, wait);
     }
@@ -2531,6 +2537,8 @@
       if (left > 0) status += `<span class="sh-pill quiet">${T("sh_quiet", { n: Math.ceil(left / 2) })}</span>`;
       // raqib o'yindan chiqdi: qaytmasa shuncha soniyadan keyin siz yutasiz
       status += awayPill(r, opp);
+    } else if (r.status === "finished" && r.result && r.result.winner && r.result.winner !== "draw" && r.result.resigned == null && r.result.reason !== "timeout") {
+      status = `<span class="sh-pill must">${shHow(r)}</span>`;
     }
 
     const head = `<div class="room-top"><button class="icon-btn" id="back">‹</button>
@@ -2749,6 +2757,11 @@
     return "";
   }
 
+  // shashka: nega yutqazdi - toshlari tugadimi yoki qamalib qoldimi
+  function shHow(r) {
+    const w = r.result.winner, l = w === "w" ? "b" : "w", left = r.state.board.some((row) => [...row].some((c) => c.toLowerCase() === l));
+    return T((left ? "sh_how_stuck" : "sh_how_none") + (w === r.you ? "_opp" : "_you"));
+  }
   function resultOverlay(r) {
     const res = r.result || {};
     const w = res.winner;
@@ -2759,6 +2772,7 @@
     if (res.resigned && res.left) sub = T(res.resigned === r.you ? "sh_left_you" : "sh_left_opp");
     else if (res.resigned) sub = res.resigned === r.you ? (res.timeout ? T("t_timeout_you") : T("you_resigned")) : (res.timeout ? T("t_timeout_opp") : T("opp_resigned"));
     else if (res.reason === "timeout") sub = T(w === r.you ? "sh_to_opp" : "sh_to_you");
+    else if (w && w !== "draw") sub = shHow(r);
     else if (w === "draw") sub = T({ agreement: "sh_draw_agree", lone: "sh_draw_lone", kings1: "sh_draw_kings1", repeat: "sh_draw_repeat", abandon: "sh_abandon" }[res.reason] || "sh_draw_quiet");
     const mine = (res.players || []).find((p) => p.user_id && S.me && p.user_id === S.me.id) || (res.players || []).find((p) => !p.is_bot && r.players.find((x) => x.user_id === p.user_id && x.color === r.you));
     const d = mine && !r.vs_bot ? mine.rating_delta : 0;
@@ -5793,6 +5807,86 @@
     return out;
   }
 
+  // natija oynasi darrov chiqmaydi: avval taxtada nima bo'lgani ko'rinadi (mot, pat). Taxtaga bosilsa kutilmaydi.
+  function chessEnd(room, ms) {
+    const e = S.cEnd = { code: room.code, done: false };
+    e.go = () => {
+      clearTimeout(e.t);
+      if (e.done || S.cEnd !== e) return;
+      e.done = true;
+      if (!S.room || S.room.code !== e.code) return;
+      const w = room.state.winner;
+      sfx(w === "draw" ? "draw" : w === room.you ? "win" : "lose");
+      renderChess();
+    };
+    e.t = setTimeout(e.go, ms);
+  }
+  // sq katagiga shu rangdagi qaysi donalar hujum qilyapti
+  function chessAttackers(b, sq, white) {
+    const R = sq >> 3, C = sq % 8, out = [];
+    const at = (r, c) => (r < 0 || c < 0 || r > 7 || c > 7 ? null : b[r * 8 + c]);
+    const is = (p, k) => p && p !== "." && isWhite(p) === white && k.includes(p.toLowerCase());
+    const ray = (dr, dc, k) => { for (let i = 1; i < 8; i++) { const p = at(R + dr * i, C + dc * i); if (p === null) return; if (p !== ".") { if (is(p, k) || (i === 1 && is(p, "k"))) out.push((R + dr * i) * 8 + C + dc * i); return; } } };
+    [[0, 1], [0, -1], [1, 0], [-1, 0]].forEach(([a, c]) => ray(a, c, "rq"));
+    [[1, 1], [1, -1], [-1, 1], [-1, -1]].forEach(([a, c]) => ray(a, c, "bq"));
+    [[1, 2], [1, -2], [-1, 2], [-1, -2], [2, 1], [2, -1], [-2, 1], [-2, -1]].forEach(([a, c]) => { if (is(at(R + a, C + c), "n")) out.push((R + a) * 8 + C + c); });
+    [-1, 1].forEach((c) => { const y = R + (white ? 1 : -1); if (is(at(y, C + c), "p")) out.push(y * 8 + C + c); });
+    return out;
+  }
+  // mot tafsiloti: shoh, shoh bergan donalar va shoh qocha olmaydigan kataklar
+  function chessMateInfo(st) {
+    const white = st.winner === "b", b = [...st.board], k = b.indexOf(white ? "K" : "k");
+    if (k < 0) return null;
+    const by = chessAttackers(b, k, !white), shut = [];
+    const guard = []; // shoh yonidagi hujumchini himoya qilayotgan dona: [himoyachi, hujumchi]
+    const free = b.slice(); free[k] = "."; // shoh o'z orqasini to'sib turmasin
+    for (let r = -1; r < 2; r++) for (let c = -1; c < 2; c++) {
+      const y = (k >> 3) + r, x = k % 8 + c, i = y * 8 + x;
+      if ((!r && !c) || y < 0 || x < 0 || y > 7 || x > 7 || (b[i] !== "." && isWhite(b[i]) === white)) continue;
+      const f = free.slice(); f[i] = ".";
+      const g = chessAttackers(f, i, !white);
+      if (g.length) { shut.push(i); if (by.includes(i)) guard.push([g[0], i]); }
+    }
+    return { k, by, shut, guard };
+  }
+  function chessMateText(st) {
+    const m = chessMateInfo(st);
+    if (!m || !m.by.length) return "";
+    const nm = m.by.map((i) => { const p = st.board[i].toLowerCase(); return T(p === "b" ? "c_b2" : "c_" + p); }).join(" + ");
+    return T(st.winner === S.room.you ? "c_mate_by_win" : "c_mate_by", { p: nm });
+  }
+  // taxta ustiga chizma: hujum o'qi, shoh atrofi, yopiq kataklar (X)
+  function chessMateDraw(st) {
+    const m = chessMateInfo(st), wrap = view.querySelector(".cboard-wrap");
+    if (!m || !wrap) return;
+    const W = wrap.getBoundingClientRect(), mid = (i) => { const q = CH_SQ(i).getBoundingClientRect(); return [q.left - W.left + q.width / 2, q.top - W.top + q.height / 2, q.width]; };
+    const el = S.cMateAt ? performance.now() - S.cMateAt : 1e5, d = (ms) => `style="animation-delay:${Math.round(ms - el)}ms"`;
+    const [kx, ky, q] = mid(m.k);
+    let s = `<circle class="cm-k" ${d(350)} cx="${kx}" cy="${ky}" r="${q * .54}"/>`;
+    m.by.forEach((i) => {
+      const [x, y] = mid(i), L = Math.hypot(kx - x, ky - y), ux = (kx - x) / L, uy = (ky - y) / L;
+      const ex = kx - ux * q * .5, ey = ky - uy * q * .5, bx = ex - ux * q * .34, by = ey - uy * q * .34, h = q * .24;
+      s += `<g class="cm-a" ${d(700)}><circle cx="${x}" cy="${y}" r="${q * .47}"/><path d="M${x + ux * q * .47} ${y + uy * q * .47}L${bx} ${by}"/><path class="h" d="M${ex} ${ey}L${bx - uy * h} ${by + ux * h}L${bx + uy * h} ${by - ux * h}Z"/></g>`;
+    });
+    m.guard.forEach(([g, i]) => { const [x, y] = mid(g), [x2, y2] = mid(i), L = Math.hypot(x2 - x, y2 - y), u = q * .47 / L; s += `<g class="cm-g" ${d(1300)}><circle cx="${x}" cy="${y}" r="${q * .47}"/><path d="M${x + (x2 - x) * u} ${y + (y2 - y) * u}L${x2 - (x2 - x) * u} ${y2 - (y2 - y) * u}"/></g>`; });
+    m.shut.forEach((i, n) => {
+      if (m.by.includes(i)) return;
+      const [x, y] = mid(i), z = q * .17;
+      s += `<g class="cm-x" ${d(1300 + n * 130)}><circle cx="${x}" cy="${y}" r="${q * .3}"/><path d="M${x - z} ${y - z}L${x + z} ${y + z}M${x + z} ${y - z}L${x - z} ${y + z}"/></g>`;
+    });
+    wrap.insertAdjacentHTML("beforeend", `<svg class="cm-svg" viewBox="0 0 ${W.width} ${W.height}" aria-hidden="true">${s}</svg>`);
+  }
+  // oxirgi yurishni qayta ko'rsatish: bir yurish orqaga, keyin mot
+  function chessMateReplay() {
+    const r = S.room, st = r.state, code = r.code;
+    S.cHideResult = true; S.cView = st.boards.length - 2; renderChess();
+    setTimeout(() => {
+      if (!S.room || S.room.code !== code || S.cView !== st.boards.length - 2) return;
+      S.cView = null; S.cAnim = st.ucis[st.ucis.length - 1]; S.cMateFx = null; S.cMateAt = performance.now();
+      sfx("c_mate"); Hap.impact("heavy"); renderChess();
+    }, 900);
+  }
+
   function onChessUpdate(room) {
     const prev = S.room && S.room.code === room.code ? S.room : null;
     const pst = prev && prev.state;
@@ -5822,7 +5916,8 @@
     if (prev && prev.status !== "finished" && room.status === "finished") {
       S.cHideResult = false;
       const won = st && st.winner === room.you;
-      setTimeout(() => sfx(st.winner === "draw" ? "draw" : won ? "win" : "lose"), st.reason === "mate" ? 1700 : 250);
+      if (st.reason === "mate") S.cMateAt = performance.now();
+      chessEnd(room, { mate: 4200, stalemate: 2400 }[st.reason] || 700);
       try { tg && tg.HapticFeedback && tg.HapticFeedback.notificationOccurred(won ? "success" : st.winner === "draw" ? "warning" : "error"); } catch (e) {}
     }
     if (firstOpen) S.cHideResult = false;
@@ -5959,7 +6054,7 @@
       const away = awayPill(r, opp);
       if (away) status = live ? away : status + away; // raqib yo'q: "o'ylayapti" o'rniga qaytish vaqti
     } else if (r.status === "finished") {
-      status = live ? `<b>${chessTitle(r)[1]}</b>` : `${T("c_hist", { n: ply })} <button class="link-btn" id="to-live">${T("c_live")}</button>`;
+      status = live && st.reason === "mate" ? `<span class="cm-pill"><b>${T("c_mate_word")}</b>${chessMateText(st)}</span>` : live && st.reason === "stalemate" ? `<span class="sh-pill must">${chessReason(r)}</span>` : live ? `<b>${chessTitle(r)[1]}</b>` : `${T("c_hist", { n: ply })} <button class="link-btn" id="to-live">${T("c_live")}</button>`;
     }
     const hint = r.status === "playing" && st.clock && !st.clock.running && st.move_count < 2 ? `<div class="hint c-hint">⏱ ${T("c_clock_hint")}</div>` : "";
 
@@ -5983,18 +6078,19 @@
     }
 
     let result = "";
-    if (r.status === "finished") {
-      const [emoji, title] = chessTitle(r), delta = chessDelta(r);
-      const body = `<div class="muted">${chessReason(r)}</div>${delta ? `<div style="font-weight:800;margin-top:6px">${delta}</div>` : ""}`;
+    if (r.status === "finished" && (!S.cEnd || S.cEnd.code !== r.code || S.cEnd.done)) {
+      const [emoji, title] = chessTitle(r), delta = chessDelta(r), mate = st.reason === "mate";
+      const how = mate ? `<button class="btn secondary" id="c-how">${T("c_how")}</button>` : "";
+      const body = `<div class="muted">${mate && chessMateText(st) ? T("c_mate_word") + " " + chessMateText(st) : chessReason(r)}</div>${delta ? `<div style="font-weight:800;margin-top:6px">${delta}</div>` : ""}`;
       if (!S.cHideResult) {
         result = `<div class="overlay"><div class="card"><div class="emoji">${emoji}</div><h2>${title}</h2>${body}
           <div class="muted small" style="margin-top:6px">${T("c_moves_n", { n: Math.ceil(st.move_count / 2) })}</div>
           <div class="stack" style="margin-top:18px"><button class="btn" id="again">${T("again")}</button>
-          <button class="btn secondary" id="c-view">${T("c_view")}</button>
+          ${how || `<button class="btn secondary" id="c-view">${T("c_view")}</button>`}
           <button class="btn secondary" id="to-home">${T("home")}</button></div></div></div>`;
       } else {
         result = `<div class="card c-final"><div class="row"><span style="font-size:30px">${emoji}</span><div class="grow"><b>${title}</b>${body}</div></div>
-          <div class="row" style="margin-top:12px"><button class="btn" id="again">${T("again")}</button><button class="btn secondary" id="to-home">${T("home")}</button></div></div>`;
+          ${how ? `<div style="margin-top:12px">${how}</div>` : ""}<div class="row" style="margin-top:10px"><button class="btn" id="again">${T("again")}</button><button class="btn secondary" id="to-home">${T("home")}</button></div></div>`;
       }
     }
 
@@ -6025,6 +6121,9 @@
       });
     }, 1800);
     if (mateSq >= 0 && S.cMateFx !== r.code) { S.cMateFx = r.code; try { chessMateFx(mateSq); } catch (e) { dwarn("mateFx", e); } }
+
+    if (mateSq >= 0) { try { chessMateDraw(st); } catch (e) { dwarn("mateDraw", e); } }
+    if (S.cEnd && S.cEnd.code === r.code && !S.cEnd.done) $("#cboard").onclick = () => { if (S.cEnd && performance.now() - (S.cMateAt || 0) > 900) S.cEnd.go(); };
 
     // soat
     clearInterval(S.clockTimer); S.clockTimer = null;
@@ -6058,6 +6157,7 @@
       chessSend(csq(pr.from) + csq(pr.to) + b.dataset.q);
     }));
     const px = $("#promo-x"); if (px) px.onclick = () => { S.promo = null; renderChess(); };
+    const ch = $("#c-how"); if (ch) ch.onclick = chessMateReplay;
     const cv = $("#c-view"); if (cv) cv.onclick = () => { S.cHideResult = true; renderChess(); };
     const again = $("#again");
     if (again) again.onclick = async () => {
@@ -6509,10 +6609,10 @@
   function chessMateFx(sqIdx) {
     const sq = CH_SQ(sqIdx), king = sq && sq.querySelector(".pz");
     if (!sq || !king || REDUCED.matches) return;
-    king.animate([{ transform: "none" }, { transform: "rotate(82deg) translate(10%, 8%)" }], { duration: 560, delay: 500, easing: "cubic-bezier(.5,0,.9,.5)", fill: "backwards" });
-    chessBurst(sq, { n: 18, delay: 880, color: "#ff6b5a", power: 1.6 });
+    king.animate([{ transform: "none" }, { transform: "rotate(82deg) translate(10%, 8%)" }], { duration: 560, delay: 2300, easing: "cubic-bezier(.5,0,.9,.5)", fill: "backwards" });
+    chessBurst(sq, { n: 18, delay: 2680, color: "#ff6b5a", power: 1.6 });
     const bd = $("#cboard");
-    if (bd) bd.animate([{ transform: "translate(0,0)" }, { transform: "translate(-3px,2px)", offset: 0.25 }, { transform: "translate(3px,-2px)", offset: 0.5 }, { transform: "translate(-2px,1px)", offset: 0.75 }, { transform: "translate(0,0)" }], { duration: 260, delay: 880 });
+    if (bd) bd.animate([{ transform: "translate(0,0)" }, { transform: "translate(-3px,2px)", offset: 0.25 }, { transform: "translate(3px,-2px)", offset: 0.5 }, { transform: "translate(-2px,1px)", offset: 0.75 }, { transform: "translate(0,0)" }], { duration: 260, delay: 2680 });
   }
 
   // bosish va sudrab yurish

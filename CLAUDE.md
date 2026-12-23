@@ -119,3 +119,8 @@ Foydalanuvchi tanlagan qoidalar (so'ramasdan o'zgartirilmaydi):
 Texnik: joylash uchun do'st bilan 90 soniya (`PLACE_LIMIT`), keyin server o'zi joylaydi; chiqib ketish qoidasi
 shaxmatdagidek (`LEAVE_LIMIT`). Raqib kemalari `to_json(seat)` da faqat o'yin tugagach ochiladi. Bot yashirin kemalarni ko'rmaydi.
 Bosh sahifada beshinchi stol o'yini butun qatorni egallaydi (yolg'iz katak qolmasin).
+
+## O'yin tugashi: nima bo'lgani ko'rinsin (foydalanuvchi talabi)
+
+Shaxmatda motdan keyin natija oynasi 4,2 soniya kutadi (`chessEnd`): qizil o'q - shoh bergan dona, X - yopiq kataklar,
+sariq chiziq - hujumchini himoya qilgan dona. Natijada "Qanday mot bo'ldi?" qayta ko'rsatadi. Shashkada sababi yoziladi, taxta ~2 soniya ochiq turadi.
