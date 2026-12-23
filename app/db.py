@@ -71,6 +71,12 @@ CREATE TABLE IF NOT EXISTS feedback (
     text       TEXT NOT NULL,
     created_at INTEGER NOT NULL
 );
+-- kanalga rejadan chiqqan postlar: bittasi ikki marta chiqmasin (app/autopost.py)
+CREATE TABLE IF NOT EXISTS posts (
+    id     TEXT PRIMARY KEY,
+    status TEXT NOT NULL,
+    at     INTEGER NOT NULL
+) WITHOUT ROWID;
 """
 
 # O'zbekiston vaqti (UTC+5): "Bugun" reytingi shu bo'yicha hisoblanadi
@@ -412,6 +418,31 @@ async def set_chess_color(user_id: int, color: str):
     async with _connect() as db:
         await db.execute("UPDATE users SET chess_color = ? WHERE id = ?", (color, user_id))
         await db.commit()
+
+
+async def post_claim(post_id: str) -> bool:
+    """Postni band qiladi. False: u allaqachon yuborilgan (yoki yuborilyapti)."""
+    async with _connect() as db:
+        cur = await db.execute("INSERT OR IGNORE INTO posts (id, status, at) VALUES (?, 'sending', ?)",
+                               (post_id, int(time.time())))
+        await db.commit()
+        return cur.rowcount == 1
+
+
+async def post_status(post_id: str, status: str | None):
+    """status=None: bandlikni bekor qilish (keyin qayta urinadi)."""
+    async with _connect() as db:
+        if status is None:
+            await db.execute("DELETE FROM posts WHERE id = ?", (post_id,))
+        else:
+            await db.execute("UPDATE posts SET status = ? WHERE id = ?", (status, post_id))
+        await db.commit()
+
+
+async def post_statuses() -> dict[str, str]:
+    async with _connect() as db:
+        cur = await db.execute("SELECT id, status FROM posts")
+        return dict(await cur.fetchall())
 
 
 async def set_source(user_id: int, source: str):

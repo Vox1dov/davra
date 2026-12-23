@@ -18,7 +18,7 @@ from fastapi import FastAPI
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
-from . import api, config, db
+from . import api, autopost, config, db
 from . import bot as botmod
 from .rooms import manager
 
@@ -77,6 +77,7 @@ async def lifespan(app: FastAPI):
         dp = Dispatcher(storage=MemoryStorage())
         dp.include_router(botmod.router)
         tasks.append(asyncio.create_task(dp.start_polling(bot, handle_signals=False)))
+        tasks.append(asyncio.create_task(autopost.loop(bot)))
         log.info("Bot ishga tushdi: @%s", botmod.BOT_USERNAME)
     else:
         log.warning("BOT_TOKEN yo'q: faqat Mini App serveri ishlaydi")

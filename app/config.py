@@ -21,6 +21,8 @@ ADMIN_ID = _int("ADMIN_ID")
 ANNOUNCE_CHAT_ID = _int("ANNOUNCE_CHAT_ID")
 GROUP_URL = os.getenv("GROUP_URL", "").strip()
 CHANNEL_URL = os.getenv("CHANNEL_URL", "").strip()
+# Rejadagi postlar (content/plan.json) chiqadigan kanal; bot u yerda admin bo'lishi kerak
+POST_CHANNEL = os.getenv("POST_CHANNEL", "@davra_online").strip()
 
 DB_PATH = os.getenv("DB_PATH", str(BASE_DIR / "davra.db"))
 HOST = os.getenv("HOST", "0.0.0.0")

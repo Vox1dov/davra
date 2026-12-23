@@ -16,7 +16,7 @@ from aiogram.types import (BotCommand, BotCommandScopeAllGroupChats, BotCommandS
                            FSInputFile, MenuButtonCommands, MenuButtonWebApp, Message, ReplyKeyboardMarkup,
                            WebAppInfo)
 
-from . import config, db
+from . import autopost, config, db
 from .i18n import TEXTS, t
 from .rooms import Room, RoomError, manager
 
@@ -245,6 +245,13 @@ async def cmd_admin(message: Message):
     if not is_admin(message):
         return
     await message.answer(await admin_home_text(), reply_markup=admin_keyboard())
+
+
+@router.message(Command("kanal"), F.chat.type == ChatType.PRIVATE)
+async def cmd_kanal(message: Message):
+    """Kanal rejasi: qaysi post qachon chiqadi va bot kanalga yoza oladimi."""
+    if is_admin(message):
+        await message.answer(await autopost.status_text(message.bot))
 
 
 @router.callback_query(F.data.startswith("adm:"))
@@ -594,6 +601,7 @@ async def setup_commands(bot: Bot):
     if config.ADMIN_ID:  # faqat admin ko'radigan qo'shimcha buyruqlar
         admin = [BotCommand(command="admin", description="🛠 Admin paneli"),
                  BotCommand(command="xabar", description="📢 Hammaga xabar"),
+                 BotCommand(command="kanal", description="🗓 Kanal rejasi"),
                  BotCommand(command="start", description=t("uz", "cmd_start")),
                  BotCommand(command="izoh", description=t("uz", "cmd_izoh")),
                  BotCommand(command="settings", description=t("uz", "cmd_settings"))]
