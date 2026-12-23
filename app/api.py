@@ -119,7 +119,7 @@ async def stats(user: dict = Depends(current_user)):
 @router.get("/leaderboard")
 async def leaderboard(period: str = "today", game: str = "", user: dict = Depends(current_user)):
     period = period if period in ("today", "week", "all") else "today"
-    game = game if game in ("shashka", "chess", "bura", "k108", "durak", "domino", "pool", "sea") else None
+    game = game if game in ("shashka", "chess", "bura", "k108", "durak", "domino", "pool", "sea", "narda") else None
     rows = await db.leaderboard(period, game=game)
     my_place = next((i + 1 for i, r in enumerate(rows) if r["id"] == user["id"]), None)
     return {"rows": rows, "my_place": my_place}
@@ -319,6 +319,8 @@ async def room_socket(ws: WebSocket, code: str):
                 elif kind == "sea":
                     act = str(msg.get("act", ""))
                     await manager.sea_action(room.code, uid, act, msg.get("ships" if act == "place" else "cell"))
+                elif kind == "narda":
+                    await manager.narda_action(room.code, uid, str(msg.get("act", "")), msg.get("step"), msg.get("mc"))
                 elif kind == "react":
                     if rate_ok(f"react{uid}", 3, 4):
                         await manager.react(room, uid, str(msg.get("emoji", "")))

@@ -16,7 +16,7 @@ from . import db
 # seriya kuniga qarab kunlik bonus (7-kundan keyin 7-kunniki takrorlanadi)
 STREAK_REWARDS = [10, 15, 20, 25, 30, 40, 50]
 MIN_MOVES = 3
-GAMES = ("durak", "bura", "k108", "domino", "pool", "chess", "shashka", "sea")
+GAMES = ("durak", "bura", "k108", "domino", "pool", "chess", "shashka", "sea", "narda")
 
 def reward_for(streak_day: int) -> int:
     return STREAK_REWARDS[min(streak_day, len(STREAK_REWARDS)) - 1]

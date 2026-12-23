@@ -96,6 +96,12 @@
       dm_fish: "Baliq: yo'l yopildi, kam ochko yutdi", dm_domino_by: "{name} toshlarini tugatdi", dm_win: "G'alaba! 🎉", dm_lose: "Mag'lubiyat", dm_draw_res: "Durang",
       dm_share: "Natijani ulashish", dm_look: "Taxtani ko'rish", dm_exit_q: "O'yindan chiqasizmi? Siz (va jamoangiz) mag'lub hisoblanasiz.",
       dm_share_win: "DAVRA'da {g} o'yinida {a}:{b} hisobida yutdim! 🏆 Sen ham kuchingni sinab ko'r:", dm_share_lose: "DAVRA'da {g} o'ynadim, hisob {a}:{b}. Qasos olishga yordam ber:", dm_share_draw: "DAVRA'da {g}: {a}:{b} durang! Sen ham qo'shil:",
+      g_narda: "Narda", g_narda_d: "Uzun narda. 15 ta toshni aylantirib, birinchi bo'lib chiqaring.", gs_narda: "2 kishi", lk_narda: "Taxta va toshlar", lk_walnut: "Yong'oq", lk_ivory: "Fil suyagi", lk_plain: "Oddiy", lk_metal: "Oltin",
+      nd_rules: "Uzun narda: toshlar bir tomonga aylanadi, urish yo'q. Boshdan bir navbatda bitta tosh olinadi. Raqib toshi turgan xonaga yurib bo'lmaydi. 15 toshni uyga yig'ib, birinchi chiqargan yutadi.",
+      nd_yours: "Navbat sizda: toshni tanlang", nd_pick_to: "Qayerga? Belgilangan joyni bosing", nd_ready: "Yurdingiz. Tayyormi?", nd_bear: "Toshlarni chiqaring", nd_theirs: "{name} yuryapti…", nd_undo: "Qaytarish", nd_done: "Tayyor",
+      nd_skip_you: "Yurish yo'q, navbat raqibga o'tdi", nd_skip_opp: "Raqibda yurish yo'q, navbat sizga o'tdi", nd_open_you: "Zar: siz {a}, raqib {b}. Siz boshlaysiz", nd_open_opp: "Zar: siz {a}, raqib {b}. Raqib boshlaydi",
+      nd_head: "Boshdan bir navbatda bitta tosh olinadi", nd_pips: "Qolgan yo'l: {n}", nd_win: "Hamma toshni birinchi chiqardingiz. Raqibda {n} ta qoldi", nd_lose: "Raqib hamma toshini chiqardi. Sizda {n} ta qoldi",
+      nd_mars_win: "Mars! Raqib birorta tosh ham chiqara olmadi", nd_mars_lose: "Mars: birorta tosh chiqarishga ulgurmadingiz", nd_stuck: "Ikkala tomonda ham yurish qolmadi", nd_st_me: "Siz chiqardingiz", nd_st_opp: "Raqib chiqardi", nd_st_turns: "Navbat",
       g_sea: "Dengiz jangi", g_sea_d: "8×8 dengiz, 7 ta kema. Raqib kemalarini topib cho'ktiring.", gs_sea: "2 kishi",
       se_rules: "Raqibning 7 ta kemasini birinchi bo'lib cho'ktirgan yutadi. Tegsa — yana otasiz.", se_place: "Kemalarni joylang", se_place_hint: "Kemani suring — joyi o'zgaradi. Bosing — buriladi.",
       se_mix: "Aralashtirish", se_ready: "Tayyor", se_wait_place: "Raqib kemalarini joylayapti…", se_ready_hint: "Kemalaringiz tayyor. Raqib tayyor bo'lsa, jang boshlanadi.", se_opp_ready: "Tayyor", se_opp_placing: "Kemalarini joylayapti…",
@@ -273,6 +279,12 @@
       dm_fish: "Рыба: ходов нет, победили меньшие очки", dm_domino_by: "{name} выложил все кости", dm_win: "Победа! 🎉", dm_lose: "Поражение", dm_draw_res: "Ничья",
       dm_share: "Поделиться результатом", dm_look: "Посмотреть стол", dm_exit_q: "Выйти из игры? Вам (и команде) засчитается поражение.",
       dm_share_win: "Выиграл в {g} в DAVRA со счётом {a}:{b}! 🏆 Попробуй и ты:", dm_share_lose: "Сыграл в {g} в DAVRA, счёт {a}:{b}. Помоги отыграться:", dm_share_draw: "{g} в DAVRA: ничья {a}:{b}! Присоединяйся:",
+      g_narda: "Нарды", g_narda_d: "Длинные нарды. Проведите 15 шашек по кругу и выбросьте их первым.", gs_narda: "2 игрока", lk_narda: "Доска и шашки", lk_walnut: "Орех", lk_ivory: "Слоновая кость", lk_plain: "Простые", lk_metal: "Золото",
+      nd_rules: "Длинные нарды: шашки идут по кругу в одну сторону, бить нельзя. С головы за ход снимают одну шашку. На пункт с шашкой соперника ходить нельзя. Побеждает тот, кто первым соберёт 15 шашек в доме и выбросит их.",
+      nd_yours: "Ваш ход: выберите шашку", nd_pick_to: "Куда? Нажмите на отмеченное место", nd_ready: "Ход сделан. Готово?", nd_bear: "Выбрасывайте шашки", nd_theirs: "{name} ходит…", nd_undo: "Вернуть", nd_done: "Готово",
+      nd_skip_you: "Ходов нет, ход переходит сопернику", nd_skip_opp: "У соперника нет ходов, ваш ход", nd_open_you: "Кубики: вы {a}, соперник {b}. Начинаете вы", nd_open_opp: "Кубики: вы {a}, соперник {b}. Начинает соперник",
+      nd_head: "С головы за ход снимают одну шашку", nd_pips: "Осталось пути: {n}", nd_win: "Вы первым выбросили все шашки. У соперника осталось {n}", nd_lose: "Соперник выбросил все шашки. У вас осталось {n}",
+      nd_mars_win: "Марс! Соперник не выбросил ни одной шашки", nd_mars_lose: "Марс: вы не успели выбросить ни одной шашки", nd_stuck: "Ни у кого не осталось ходов", nd_st_me: "Вы выбросили", nd_st_opp: "Соперник выбросил", nd_st_turns: "Ходов",
       g_sea: "Морской бой", g_sea_d: "Море 8×8, 7 кораблей. Найдите и потопите корабли соперника.", gs_sea: "2 игрока",
       se_rules: "Побеждает тот, кто первым потопит все 7 кораблей. Попали — стреляете ещё раз.", se_place: "Расставьте корабли", se_place_hint: "Перетащите корабль, чтобы переставить. Нажмите, чтобы повернуть.",
       se_mix: "Перемешать", se_ready: "Готово", se_wait_place: "Соперник расставляет корабли…", se_ready_hint: "Ваши корабли готовы. Бой начнётся, когда соперник будет готов.", se_opp_ready: "Готов", se_opp_placing: "Расставляет корабли…",
@@ -398,6 +410,8 @@
     dom: ["dom-", ["classic", "black", "marble", "wood", "navy", "ruby"]],
     wtr: ["wtr-", ["bright", "deep", "lagoon", "sunset", "ice", "night"]], // dengiz jangi: suv va kemalar
     shp: ["shp-", ["color", "steel", "wood", "gold", "white", "neon"]],
+    nbd: ["nbd-", ["walnut", "emerald", "marble", "ivory", "ruby", "navy"]], // narda: taxta va toshlar
+    npc: ["npc-", ["classic", "wood", "marble", "metal", "rishton", "plain"]],
   };
   const lkGet = (k) => { const v = localStorage.getItem("lk_" + k), L = LOOK_SETS[k][1]; return L.includes(v) ? v : L[0]; };
   const S = {
@@ -411,7 +425,7 @@
     quick: { game: localStorage.getItem("quickGame") || "durak" },
     boardStyle: localStorage.getItem("board") || "marble",
     pcStyle: localStorage.getItem("pcs") || "p3",
-    tbl: lkGet("tbl"), deck: lkGet("deck"), dtbl: lkGet("dtbl"), dom: lkGet("dom"), wtr: lkGet("wtr"), shp: lkGet("shp"), // stol, karta, domino ko'rinishi (har kim o'zi)
+    tbl: lkGet("tbl"), deck: lkGet("deck"), dtbl: lkGet("dtbl"), dom: lkGet("dom"), wtr: lkGet("wtr"), shp: lkGet("shp"), nbd: lkGet("nbd"), npc: lkGet("npc"), // stol, karta, domino ko'rinishi (har kim o'zi)
     cPcs: (["cburnett", "fantasy", "celtic", "spatial", "chessnut", "rhosgfx"].includes(localStorage.getItem("cpcs")) ? localStorage.getItem("cpcs") : "cburnett"),
     plTablePref: localStorage.getItem("plTable") || "green",
     plCue: localStorage.getItem("plCue") || "classic",
@@ -434,6 +448,7 @@
       domino: { variant: "draw", target: 0 },
       pool: { kind: "rus", call8: false },
       sea: { time: "10" },
+      narda: { time: "10" },
     },
     seenRound: null,
     lbPeriod: "today",
@@ -460,6 +475,9 @@
   };
   // Serverdan keladigan ogohlantirishlar o'zbekcha: rus tilida shu yerda tarjima qilinadi (tests/test_i18n.py to'liqligini tekshiradi)
   const ERR_RU = {
+    "Qaytaradigan yurish yo'q": "Нет хода для возврата",
+    "Hali yurishingiz kerak": "Вы ещё должны походить",
+    "Noma'lum amal": "Неизвестное действие",
     "Kemalar noto'g'ri joylashgan": "Корабли расставлены неправильно",
     "Kemalar allaqachon joylangan": "Корабли уже расставлены",
     "Hozir otib bo'lmaydi": "Сейчас нельзя стрелять",
@@ -1123,7 +1141,7 @@
 
   function goBack() {
     const lr = S.room;
-    if (lr && (lr.game === "shashka" || lr.game === "chess" || lr.game === "sea") && lr.status === "playing" && lr.leave_limit && !goBack._ok) {
+    if (lr && (lr.game === "shashka" || lr.game === "chess" || lr.game === "sea" || lr.game === "narda") && lr.status === "playing" && lr.leave_limit && !goBack._ok) {
       const go = (ok) => { if (ok) { goBack._ok = true; try { goBack(); } finally { goBack._ok = false; } } };
       if (tg && tg.showConfirm) tg.showConfirm(T("sh_leave_q"), go); else go(confirm(T("sh_leave_q")));
       return;
@@ -1146,6 +1164,7 @@
   // ---------------- bosh sahifa ----------------
   const ICON = {
     durak: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c3 4 7 6.5 7 10a4 4 0 0 1-6.2 3.3L14 21h-4l1.2-5.7A4 4 0 0 1 5 12c0-3.5 4-6 7-10z"/></svg>`,
+    narda: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.500" y="3.500" width="19" height="17" rx="2.500"/><path d="M12 3.500v17M5 4l1.800 6L8.600 4M15.400 4l1.800 6L19 4"/><circle cx="6.800" cy="16.300" r="1.900"/><circle cx="17.200" cy="16.300" r="1.900"/></svg>`,
     sea: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.4"/><path d="M12 7.400V21M8 11h8M4 13.500c.4 4.400 3.700 7.200 8 7.500 4.300-.3 7.600-3.100 8-7.500M2.600 15.600 4 13.400l2.200 1.300M21.400 15.600 20 13.400l-2.200 1.300"/></svg>`,
     domino: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M7 12h10"/><circle cx="12" cy="7.2" r="1.3" fill="currentColor" stroke="none"/><circle cx="10" cy="15.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="14" cy="18" r="1.2" fill="currentColor" stroke="none"/></svg>`,
     chess: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 3h6l-1 3 3 2-1 4h2v3H6v-3h2L7 8l3-2z"/><rect x="5" y="17" width="14" height="4" rx="1"/></svg>`,
@@ -1158,9 +1177,9 @@
     chev: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>`,
   };
   // bosh sahifada ikki guruh: stol o'yinlari 2 tadan, karta o'yinlari 3 ta bir qatorda
-  const HOME_GROUPS = [["gr_board", ["shashka", "chess", "domino", "pool", "sea"]], ["gr_cards", ["k108", "bura", "durak"]]];
+  const HOME_GROUPS = [["gr_board", ["shashka", "chess", "narda", "domino", "pool", "sea"]], ["gr_cards", ["k108", "bura", "durak"]]];
   const GAMES = HOME_GROUPS.flatMap((x) => x[1]);
-  const QUICK = [{ game: "shashka" }, { game: "chess", time: "10+0" }, { game: "k108" }, { game: "bura" }, { game: "pool" }, { game: "domino" }, { game: "durak" }];
+  const QUICK = [{ game: "shashka" }, { game: "chess", time: "10+0" }, { game: "k108" }, { game: "bura" }, { game: "pool" }, { game: "domino" }, { game: "narda" }, { game: "durak" }];
   const CARD_SET = new Set(["bura", "k108", "durak", "domino"]);
   // eski nom: karta sahifasidagi ro'yxat
   const GAMES_OLD = GAMES;
@@ -1236,6 +1255,7 @@
       check: { c: ["#ff6a5a", "#ffd56b"], k: ["s", "", ""], n: 16, d: 74 },
       domino: { c: ["#5fe0a4", "#ffd56b", "#ffffff"], k: ["s", "", ""], n: 12, d: 52 },
       sea: { c: ["#7fe3ff", "#ffd56b", "#ffffff"], k: ["s", "", "f"], n: 14, d: 60 },
+      narda: { c: ["#ffd56b", "#ff9a5a", "#ffffff"], k: ["s", "", ""], n: 12, d: 54 },
       pool: { c: ["#ffd56b", "#ff6a5a", "#7aa8ff", "#5fe0a4"], k: ["s", "", ""], n: 16, d: 58 },
       k108: { c: ["#c98bff", "#ffd56b", "#ff8fc0"], k: ["s", "", ""], n: 14, d: 84 },
       bura: { c: ["#ffffff", "#bfeaf2", "#7fd6e2"], k: ["f", "", "f"], n: 14, d: 84 },
@@ -1287,6 +1307,7 @@
     // har o'yinning o'z belgisi (chiziqlar -1..1 oralig'ida) va ranglari
     const circ = (x, y, q, n = 14) => Array.from({ length: n + 1 }, (_, i) => [x + Math.cos(i / n * Math.PI * 2) * q, y + Math.sin(i / n * Math.PI * 2) * q]);
     const SIGN = {
+      narda: { pal: [0, 1, 5], n: 100, lines: [[[-.85, -.85], [.85, -.85], [.85, .85], [-.85, .85], [-.85, -.85]], circ(-.42, -.42, .15, 8), circ(.42, -.42, .15, 8), circ(0, 0, .15, 8), circ(-.42, .42, .15, 8), circ(.42, .42, .15, 8)] }, // zar
       sea: { pal: [3, 6, 0], n: 104, lines: [circ(0, -.74, .2, 10), [[0, -.54], [0, .9]], [[-.4, -.24], [.4, -.24]], Array.from({ length: 13 }, (_, i) => { const a = Math.PI * i / 12; return [Math.cos(a) * .85, .1 + Math.sin(a) * .8]; }), [[-1, .36], [-.85, .08], [-.6, .28]], [[1, .36], [.85, .08], [.6, .28]]] }, // langar
       shashka: { pal: [0, 5, 1], n: 84, lines: [[[-.9, .6], [-1, -.5], [-.45, .05], [0, -.8], [.45, .05], [1, -.5], [.9, .6], [-.9, .6]]] }, // toj
       chess: { pal: [3, 4, 0], n: 80, lines: [Array.from({ length: 11 }, (_, i) => { const q = i % 2 ? .42 : 1, a = i / 10 * Math.PI * 2 - Math.PI / 2; return [Math.cos(a) * q, Math.sin(a) * q]; })] }, // yulduz
@@ -1441,7 +1462,7 @@
       ${gi ? "" : `<div class="codebox" id="codebox" hidden>${codeJoinHtml()}<div style="height:12px"></div></div>`}
       <div class="games ${title}">${list.map((g) => {
         const n = (lobby.playing || {})[g] || 0;
-        return `<button class="game g-${g}" data-game="${g}"><div class="gi">${ICON[g]}</div><div class="gt">${T(g === "bura" ? "bura_short" : "g_" + g)}</div><div class="gs">${T("gs_" + g)}</div>${g === "sea" ? `<div class="s-tile" aria-hidden="true"><img src="${seaImg(4, "color")}" alt=""><img src="${seaImg(2, "color")}" alt=""></div>` : ""}${n ? `<div class="pl" aria-label="${T("g_now", { n })}"><i></i>${n}</div>` : ""}</button>`;
+        return `<button class="game g-${g}" data-game="${g}"><div class="gi">${ICON[g]}</div><div class="gt">${T(g === "bura" ? "bura_short" : "g_" + g)}</div><div class="gs">${T("gs_" + g)}</div>${n ? `<div class="pl" aria-label="${T("g_now", { n })}"><i></i>${n}</div>` : ""}</button>`;
       }).join("")}</div>`).join("")}`;
     bindCodeJoin();
     $("#home-me").onclick = () => setTab("account");
@@ -1647,7 +1668,7 @@
     }, 550);
   }
 
-  const FORMATS = { shashka: ["1v1"], chess: ["1v1"], pool: ["1v1"], bura: ["1v1"], k108: ["1v1"], durak: ["1v1"], domino: ["1v1", "2v2"], sea: ["1v1"] };
+  const FORMATS = { shashka: ["1v1"], chess: ["1v1"], pool: ["1v1"], bura: ["1v1"], k108: ["1v1"], durak: ["1v1"], domino: ["1v1", "2v2"], sea: ["1v1"], narda: ["1v1"] };
   const FLEX = ["bura", "k108", "durak", "domino"]; // do'st bilan: bitta havola, 2-4 kishi, soni oldindan tanlanmaydi
   const OPEN_ON = false; // ochiq xonalar yashirilgan: hamma xona faqat havola/kod bilan
   const CARD_GAMES = [{ id: "bura", ready: true, sample: ["KD", "7S"] }, { id: "k108", ready: true, sample: ["QS", "AH"] }, { id: "durak", ready: true, sample: ["AS", "KH"] }];
@@ -1680,8 +1701,8 @@
     const isPl = c.game === "pool";
     const isCard = isBura || isK || isD || isDm || isPl;
     const isSh = c.game === "shashka"; // shashka: ixcham ekran, tushuntirish matnlarisiz
-    const isSea = c.game === "sea";
-    const compact = isSh || isPl || isSea || c.game === "chess"; // bilyard va shaxmat ham shashka kabi ixcham
+    const isSea = c.game === "sea", isNd = c.game === "narda";
+    const compact = isSh || isPl || isSea || isNd || c.game === "chess"; // bilyard va shaxmat ham shashka kabi ixcham
     const isFlex = FLEX.includes(c.game);
     // stol rasmi oldindan yuklanadi: o'yin ochilganda fon rangi sakramasin
     if (isFlex && !isDm && S.tblPre !== S.tbl) { // stol rasmi oldindan yuklanadi: o'yin ochilganda fon kech chiqmasin
@@ -1747,7 +1768,7 @@
         </div>` : ""}
 `;
     // bilyardda tanlanadigan qoida yo'q: "Sozlash" o'rniga qoidaning o'zi yoziladi
-    const rulesBlock = isPl ? `<div class="hint" id="pl-rules" style="margin:12px 2px 0">${T("pl_rus_rules")}</div>` : isSea ? `<div class="hint" style="margin:12px 2px 0">${T("se_rules")}</div>` : !isCard ? "" : `
+    const rulesBlock = isPl ? `<div class="hint" id="pl-rules" style="margin:12px 2px 0">${T("pl_rus_rules")}</div>` : isSea || isNd ? `<div class="hint" style="margin:12px 2px 0">${T(isNd ? "nd_rules" : "se_rules")}</div>` : !isCard ? "" : `
       <div class="card rules-sum">
         <div class="grow"><div class="rt">${T(changed ? "rules_changed" : "rules_std", { n: changed })}</div>
           ${compact ? "" : `<div class="hint" style="margin-top:2px">${T(changed ? "rules_changed_d" : "rules_std_d")}</div>`}</div>
@@ -1788,15 +1809,15 @@
           <button class="shs-pick" id="sh-style-c"><i class="bmini bm-${S.boardStyle}"><b class="l"></b><b class="d"></b><b class="d"></b><b class="l"></b></i>
             ${pcMini(S.pcStyle)}
             <span class="grow">${T("b_" + S.boardStyle)} · ${T("pc_" + S.pcStyle)}</span><span class="shs-ch">${T("change")}</span></button></div>` : ""}
-      ${isSea ? `
+      ${isSea || isNd ? `
         <div class="who-slot">
         <div class="field fr ${c.vs_bot ? "" : "off"}"><div class="label">${T("sh_time")}</div><div class="hint">${T("sh_notime")}</div></div>
         <div class="field ${c.vs_bot ? "off" : ""}"><div class="label">${T("sh_time")}</div>
           <div class="seg sh-times" data-sel="time">${SH_TIMES.map((v) => `<button data-v="${v}" class="${String(rl.time) === v ? "on" : ""}">${T("sh_min", { n: v })}</button>`).join("")}</div></div>
         </div>
-        <div class="field"><div class="label">${T("lk_sea")}</div>
+        ${isNd ? `<div class="field"><div class="label">${T("lk_narda")}</div><div class="nd-prev" data-look="narda">${ndPrev()}</div>${lkRow("narda")}</div>` : `<div class="field"><div class="label">${T("lk_sea")}</div>
           <div class="s-prev" data-look="sea">${[4, 3, 2, 2, 1, 1, 1].map((n) => `<img style="--n:${n}" data-n="${n}" src="${seaImg(n)}" alt="">`).join("")}</div>
-          ${lkRow("sea")}</div>` : ""}
+          ${lkRow("sea")}</div>`}` : ""}
       ${c.game === "pool" ? `
         <div class="field"><div class="label">${T("pl_style")}</div>
           <canvas id="pl-prev" class="pl-prev" aria-hidden="true"></canvas>
@@ -1816,6 +1837,7 @@
     $("#sh-style-c") && ($("#sh-style-c").onclick = () => openShStyle(() => renderCreate()));
     if (c.game === "shashka") setTimeout(shPreload, 600);
     if (isSea) { seaThumbs(); seaPreload(); }
+    if (isNd) ndPreload();
     $("#back").onclick = goBack;
     const rt = $("#rules-toggle");
     if (rt) rt.onclick = () => { S.rulesOpen[c.game] = !open; render(); };
@@ -1827,7 +1849,7 @@
     view.querySelectorAll("#seg-level button").forEach((b) => (b.onclick = () => { c.level = b.dataset.v; render(); }));
     view.querySelectorAll("[data-rule]").forEach((b) => (b.onclick = () => { rl[b.dataset.rule] = !rl[b.dataset.rule]; render(); }));
     view.querySelectorAll("[data-sel]").forEach((g) => g.querySelectorAll("button").forEach((b) => (b.onclick = () => {
-      const v = b.dataset.v; rl[g.dataset.sel] = v === "true" ? true : v === "false" ? false : (isNaN(+v) || c.game === "chess" || c.game === "shashka" || isSea) ? v : +v; render();
+      const v = b.dataset.v; rl[g.dataset.sel] = v === "true" ? true : v === "false" ? false : (isNaN(+v) || c.game === "chess" || c.game === "shashka" || isSea || isNd) ? v : +v; render();
     })));
     const lim = $("#limit");
     if (lim) lim.onchange = () => { rl.limit = Math.max(1, Math.min(99, parseInt(lim.value, 10) || 12)); lim.value = rl.limit; };
@@ -1835,7 +1857,7 @@
       e.target.disabled = true;
       try {
         const body = { game: c.game, vs_bot: c.vs_bot, level: c.level, visibility: "private", fmt: c.vs_bot ? "1v1" : isFlex ? "friends" : "1v1" };
-        if (isCard || isSea || c.game === "chess") body.rules = rl;
+        if (isCard || isSea || isNd || c.game === "chess") body.rules = rl;
         if (c.game === "shashka") body.rules = { time: String(rl.time || "10"), board: S.boardStyle, pcs: S.pcStyle };
         if (c.game === "pool") body.rules = { ...rl, table: S.plTablePref };
         await Ads.show("before_game");
@@ -2176,6 +2198,7 @@
     if (room.game === "pool") return onPoolUpdate(room);
     if (room.game === "chess") return onChessUpdate(room);
     if (room.game === "sea") return onSeaUpdate(room);
+    if (room.game === "narda") return onNardaUpdate(room);
     const prev = S.room;
     const prevMoves = prev && prev.state ? prev.state.last_move : null;
     S.room = room;
@@ -2263,11 +2286,17 @@
       if (S.room) { if (S.room.game === "sea") renderSea(); return; }
       view.querySelectorAll(".s-prev [data-n]").forEach((e) => { e.src = seaImg(e.dataset.n); });
     } },
+    narda: { title: "lk_narda", a: "nbd", b: "npc", la: "lk_board", lb: "lk_tiles", live: () => { ndPreload(); if (S.room && S.room.game === "narda") renderNarda(); } },
   };
-  const lkMini = (k, x) => (k === "wtr" ? `<i class="tbmini s" style="--i:${LOOK_SETS.wtr[1].indexOf(x)}"></i>` : k === "shp" ? `<span class="shmini"><i style="--i:${LOOK_SETS.shp[1].indexOf(x)}"></i></span>` : k === "tbl" ? `<i class="tbmini tbl-${x}"></i>` : k === "dtbl" ? `<i class="tbmini b dtbl-${x}"></i>`
+  const lkMini = (k, x) => (k === "nbd" ? `<i class="tbmini nd nbd-${x}">${ND_TRI}</i>` : k === "npc" ? `<span class="ndmini"><img src="${ndImg(0, x)}" alt=""><img src="${ndImg(1, x)}" alt=""></span>` : k === "wtr" ? `<i class="tbmini s" style="--i:${LOOK_SETS.wtr[1].indexOf(x)}"></i>` : k === "shp" ? `<span class="shmini"><i style="--i:${LOOK_SETS.shp[1].indexOf(x)}"></i></span>` : k === "tbl" ? `<i class="tbmini tbl-${x}"></i>` : k === "dtbl" ? `<i class="tbmini b dtbl-${x}"></i>`
     : k === "deck" ? `<span class="dkmini cards-${x}">${cardHtml("XX")}${cardHtml("AH")}</span>` : `<span class="dkmini tile dom-${x}">${tileHtml(6, 3, false)}</span>`);
   const lkRow = (g) => { const L = LOOKS[g]; return `<button class="shs-pick" data-look="${g}">${lkMini(L.a, S[L.a])}${lkMini(L.b, S[L.b])}<span class="grow">${T("lk_" + S[L.a])} · ${T("lk_" + S[L.b])}</span><span class="shs-ch">${T("change")}</span></button>`; };
   const bindLooks = (root, after) => root.querySelectorAll("[data-look]").forEach((b) => (b.onclick = () => openLooks(b.dataset.look, after)));
+  // yaratish sahifasidagi namuna: haqiqiy taxta, boshlang'ich holat yaqinidagi toshlar
+  function ndPrev() {
+    const put = [[0, 5, 1], [2, 1, 1], [5, 2, 1], [8, 1, 1], [12, 5, 0], [15, 2, 0], [17, 1, 0], [20, 1, 0]];
+    return `<span class="nd-field l"></span><span class="nd-field r"></span>${ND_TRI}${put.map(([p, n, s]) => Array.from({ length: n }, (_, i) => { const c = p < 12 ? 11 - p : p - 12, x = c * 10 + (c > 5 ? 5 : 0); return `<span class="nd-pc s${1 - s}" style="left:${x / 1.25}%;${p < 12 ? "top" : "bottom"}:${.6 + i * 13.4}%"><i></i></span>`; }).join("")).join("")}`;
+  }
   function openLooks(g, onClose) {
     const old = document.getElementById("sh-style-sheet"); if (old) old.remove();
     const L = LOOKS[g];
@@ -2507,6 +2536,7 @@
     if (S.room.game === "pool") return renderPool();
     if (S.room.game === "chess") return renderChess();
     if (S.room.game === "sea") return renderSea();
+    if (S.room.game === "narda") return renderNarda();
     const r = S.room;
     const me = r.players.find((p) => p.color === r.you);
     const opp = r.players.find((p) => p.color !== r.you);
@@ -5793,7 +5823,7 @@
     if (r) {
       document.querySelectorAll("[data-away]").forEach((el) => { el.textContent = T("sh_opp_left", { s: Math.max(0, Math.ceil((+el.dataset.away - Date.now()) / 1000)) }); });
     }
-    if (!r || (r.game !== "chess" && r.game !== "shashka" && r.game !== "sea") || !r.state || !r.state.clock) return;
+    if (!r || (r.game !== "chess" && r.game !== "shashka" && r.game !== "sea" && r.game !== "narda") || !r.state || !r.state.clock) return;
     document.querySelectorAll("[data-clock]").forEach((el) => {
       const col = el.dataset.clock, left = clockLeft(r.state, col);
       el.textContent = fmtClock(left);
@@ -6541,6 +6571,324 @@
       else if (b.id === "rm-no") send({ type: "rematch", action: "decline" });
       else if (b.id === "sea-view") { z.hideRes = true; renderSea(); }
       else if (b.id === "sea-res") { z.hideRes = false; renderSea(); }
+      else if (b.id === "to-home") setTab("home");
+    };
+  }
+
+  // ---------------- Uzun narda ----------------
+  // S.nd: ekran holati. Server holati (S.room.state) darrov keladi, ekran esa hodisalar navbati orqali (zar, yurish, o'tkazish) unga yetib oladi.
+  const ND_FILE = { classic: "p1_#.webp?v=3", wood: "wood_#.webp?v=1", marble: "p2_#.webp?v=2", metal: "p3_#.webp?v=1", rishton: "uz_#.webp?v=1", plain: "std_#.webp?v=1" };
+  const ND_BG = { walnut: ["wood_d", "wood_l"], emerald: ["wood_d"], marble: ["marble_d"], ivory: ["wood_l", "marble_l"], ruby: ["ruby_d", "wood_d"], navy: ["blue_d", "wood_d"] };
+  const ND_SND = { roll: "nd_dice", put: "nd_put", off: "nd_off" };
+  const ndImg = (seat, x = S.npc) => "/static/checkers/" + ND_FILE[x].replace("#", seat ? "b" : "w");
+  let ndPre = {};
+  function ndPreload() {
+    [ndImg(0), ndImg(1), ...ND_BG[S.nbd].map((n) => `/static/board/${n}.jpg?v=1`)].forEach((u) => { if (!ndPre[u]) { const im = ndPre[u] = new Image(); im.onerror = () => { delete ndPre[u]; }; im.src = u; } });
+    if (S.sound && audioCtx) Object.values(ND_SND).forEach((n) => { if (!sampleSt[n]) fetchSample(audioCtx, n); });
+  }
+  function ndSfx(k) {
+    if (!S.sound || document.hidden) return;
+    try { const a = actx(); ndPreload(); play(a, ND_SND[k], a.currentTime + 0.005, k === "roll" ? 0.7 : 0.8); } catch (e) { dwarn("ndSfx", e); }
+  }
+  // 24 uchburchak: tekis (yassi) naqsh, ranglari ko'rinish uslubidan olinadi
+  const ND_TRI = (() => {
+    let s = "";
+    for (let i = 0; i < 24; i++) {
+      const top = i < 12, c = i % 12, x = c * 10 + (c > 5 ? 5 : 0), k = (c + (top ? 0 : 1)) % 2 ? "b" : "a";
+      s += top ? `<path class="t${k}" d="M${x + .5} 0H${x + 9.5}L${x + 5} 51Z"/><path class="tl" d="M${x + 2.6} 1L${x + 5} 43L${x + 7.4} 1"/>` : `<path class="t${k}" d="M${x + .5} 142H${x + 9.5}L${x + 5} 91Z"/><path class="tl" d="M${x + 2.6} 141L${x + 5} 99L${x + 7.4} 141"/>`;
+    }
+    return `<svg class="nd-tri" viewBox="0 0 125 142" preserveAspectRatio="none" aria-hidden="true">${s}</svg>`;
+  })();
+  // mening yo'limdagi p xona -> ekrandagi ustun va qator: bosh o'ng tepada, uy o'ng pastda
+  const ndCol = (p) => (p < 12 ? 11 - p : p - 12);
+  const ndMine = (seat, p) => (seat === S.room.seat ? p : (p + 12) % 24); // istalgan o'yinchi xonasi -> mening xonam
+  // o'lchov birligi: taxta eni 125 (12 ta 10 lik ustun + 5 lik o'rta), bo'yi 142
+  function ndXY(p, i, n) {
+    const c = ndCol(p), x = c * 10 + (c > 5 ? 5 : 0), step = n <= 5 ? 9.7 : Math.min(9.7, 44 / (n - 1));
+    return [x, p < 12 ? .4 + i * step : 142 - 10.4 - i * step];
+  }
+  function ndState(room) {
+    if (!S.nd || S.nd.code !== room.code) S.nd = { code: room.code, q: [], busy: false, pcs: null, pos: null, off: [0, 0], tn: -1, sn: 0, dice: [], left: [], who: 0, sel: null, pend: null, skip: "", hideRes: false, resAt: 0, gen: 0 };
+    return S.nd;
+  }
+  const ndClone = (st) => ({ pos: st.pos.map((a) => a.slice()), off: st.off.slice() });
+  // ekranni server holatiga birdan tenglash
+  function ndSync(st) {
+    const z = S.nd, c = ndClone(st);
+    z.gen++; z.q = []; z.busy = false; z.pos = c.pos; z.off = c.off; z.tn = st.turn_no; z.sn = st.steps.length;
+    z.dice = st.dice; z.left = st.left; z.who = st.turn; z.sel = null; z.skip = "";
+  }
+  const ndSame = (z, st) => z.tn === st.turn_no && z.sn === st.steps.length && z.off.join() === st.off.join() && z.pos.join() === st.pos.join();
+  function onNardaUpdate(room) {
+    const prev = S.room && S.room.code === room.code ? S.room : null;
+    const z = ndState(room), st = room.state;
+    S.room = room; S.clockAt = performance.now();
+    if (prev) {
+      const meP = room.players.find((p) => p.color === room.you);
+      if ((room.rematch || []).some((u) => !(prev.rematch || []).includes(u) && (!meP || u !== meP.user_id))) { sfx("notify"); Hap.note("warning"); }
+    }
+    if (room.next_code && S.rmGo !== room.next_code) {
+      S.rmGo = room.next_code;
+      api("/rooms/" + room.next_code + "/join", { method: "POST" }).then((nr) => { if (S.room && S.room.code === room.code) { closeRoom(); toast(T("rm_start")); openRoom(nr); } }).catch((e) => toast(e.message));
+    }
+    if (!st) return render();
+    if (z.pend !== null && st.move_count !== z.pend) z.pend = null;
+    if (prev && prev.status === "playing" && room.status === "finished") { z.resAt = Infinity; z.ended = true; }
+    const fresh = prev && !prev.state; // o'yin endi boshlandi
+    if (!prev || !z.pos || document.hidden) {
+      ndSync(st);
+      if (fresh) { z.dice = []; z.left = []; z.q.push({ k: "roll", who: st.turn, dice: st.dice }); sfx("notify"); }
+    } else {
+      // navbatdagi hodisalar tugagach ko'rinadigan holat (tn, sn) dan keyingi yangiliklar
+      let tn = z.qtn ?? z.tn, sn = z.qsn ?? z.sn; const ev = [];
+      const old = st.hist.filter((h) => h.n >= tn), cur = st.turn_no === tn;
+      if ((!cur && (!old.length || old[0].n !== tn)) || (cur && st.steps.length < sn)) { ndSync(st); }
+      else {
+        for (const h of old) {
+          if (h.n > tn) { ev.push({ k: "roll", who: h.seat, dice: h.dice[0] === h.dice[1] ? [...h.dice, ...h.dice] : h.dice }); sn = 0; }
+          h.steps.slice(sn).forEach((s) => ev.push({ k: "step", who: h.seat, s }));
+          if (!h.steps.length) ev.push({ k: "skip", who: h.seat });
+          tn = h.n; sn = h.steps.length;
+        }
+        if (st.turn_no > tn) { ev.push({ k: "roll", who: st.turn, dice: st.dice }); sn = 0; }
+        st.steps.slice(sn).forEach((s) => ev.push({ k: "step", who: st.turn, s }));
+        z.q.push(...ev);
+      }
+    }
+    if (z.q.length) { z.qtn = st.turn_no; z.qsn = st.steps.length; }
+    render();
+    ndRun();
+  }
+  function ndRun() {
+    const z = S.nd, r = S.room;
+    if (!z || !r || r.code !== z.code || z.busy) return;
+    const e = z.q.shift();
+    if (!e) {
+      z.qtn = z.qsn = undefined;
+      if (r.state && z.pend === null && !ndSame(z, r.state)) { ndSync(r.state); renderNarda(); }
+      if (z.ended) { z.ended = false; ndEnd(r.state.reason === "off" ? 1100 : 350); }
+      return;
+    }
+    const gen = z.gen; z.busy = true;
+    const next = (ms) => setTimeout(() => { if (S.nd !== z || z.gen !== gen) return; z.busy = false; ndRun(); if (!z.busy) renderNarda(); }, REDUCED.matches ? Math.min(ms, 350) : ms);
+    if (e.k === "roll") {
+      if (z.tn >= 0 && z.dice.length) { z.tn++; } else z.tn = r.state.turn_no - z.q.filter((q) => q.k === "roll").length;
+      z.sn = 0; z.who = e.who; z.dice = e.dice; z.left = e.dice.slice(); z.sel = null; z.skip = ""; z.rolling = true;
+      renderNarda(); ndDiceFx(); ndSfx("roll"); if (e.who === r.seat) Hap.impact("medium");
+      setTimeout(() => { if (S.nd === z) z.rolling = false; }, 850);
+      next(950);
+    } else if (e.k === "skip") {
+      z.skip = e.who === r.seat ? "you" : "opp"; renderNarda();
+      if (e.who === r.seat) Hap.note("warning");
+      next(1500);
+    } else {
+      ndMove(e.who, e.s); renderNarda(); next(420);
+    }
+  }
+  function ndMove(who, [frm, to, die]) {
+    const z = S.nd;
+    z.pos[who][frm]--;
+    if (to < 24) z.pos[who][to]++; else z.off[who]++;
+    const i = z.left.indexOf(die); if (i >= 0) z.left = z.left.filter((_, k) => k !== i);
+    z.sn++; z.sel = null; z.moved = { who, to };
+    const st = z.pcs && z.pcs[who], el = st && st.at[frm] && st.at[frm].pop();
+    if (el) {
+      (st.at[to] = st.at[to] || []).push(el);
+      if (!REDUCED.matches) {
+        el.style.zIndex = 60;
+        el.firstChild.animate([{ transform: "scale(1)" }, { transform: "translateY(-5%) scale(1.22)", offset: .45 }, { transform: "scale(1)" }], { duration: 360, easing: "ease-in-out" });
+      }
+    }
+    setTimeout(() => { ndSfx(to < 24 ? "put" : "off"); Hap.impact(to < 24 ? "light" : "medium"); }, 290);
+    if (to >= 24) setTimeout(() => NYFx.at("narda", () => $(who === S.room.seat ? "#nd-tray-me" : "#nd-tray-op")), 300);
+  }
+  function ndEnd(ms) {
+    const z = S.nd, code = z.code; z.resAt = Date.now() + ms;
+    setTimeout(() => {
+      if (!S.room || S.room.code !== code) return;
+      const res = S.room.result || {}, k = res.seat == null ? "draw" : res.seat === S.room.seat ? "win" : "lose";
+      shSfx(k); Hap.note(k === "win" ? "success" : k === "draw" ? "warning" : "error");
+      renderNarda();
+    }, ms + 20);
+  }
+  // hozir men yura oladigan yurishlar (animatsiya tugagan va server javob bergan bo'lsa)
+  function ndLegal() {
+    const z = S.nd, r = S.room;
+    if (!z || r.status !== "playing" || z.busy || z.q.length || z.pend !== null || r.state.turn !== r.seat || !ndSame(z, r.state)) return [];
+    return r.state.legal;
+  }
+  function ndSend(act, step) {
+    const r = S.room, z = S.nd;
+    if (!S.ws || S.ws.readyState !== 1 || z.pend !== null) return false;
+    const mc = z.pend = r.state.move_count;
+    S.ws.send(JSON.stringify({ type: "narda", act, step, mc }));
+    setTimeout(() => { if (S.nd === z && z.pend === mc) { z.pend = null; if (S.room && S.room.code === z.code && !z.busy) { ndSync(S.room.state); renderNarda(); } } }, 5000);
+    return true;
+  }
+  function ndTap(p) { // p: mening xonam yoki 24 (chiqarish)
+    const z = S.nd, legal = ndLegal();
+    if (!legal.length) return;
+    const mv = z.sel !== null && legal.find((m) => m[0] === z.sel && m[1] === p);
+    if (mv) {
+      if (!ndSend("step", [mv[0], mv[1]])) return;
+      ndMove(S.room.seat, mv); renderNarda();
+      return;
+    }
+    const can = p < 24 && legal.some((m) => m[0] === p);
+    if (!can && p < 24 && z.pos[S.room.seat][p]) { Hap.impact("rigid"); if (p === 0 && z.sel === null) toast(T("nd_head")); }
+    z.sel = can && z.sel !== p ? p : null;
+    if (can) Hap.sel();
+    renderNarda();
+  }
+
+  const ND_PIPS = { 1: [4], 2: [2, 6], 3: [2, 4, 6], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
+  const ndFace = (n) => `<b class="f${n}">${Array.from({ length: 9 }, (_, i) => `<i${ND_PIPS[n].includes(i) ? ' class="o"' : ""}></i>`).join("")}</b>`;
+  const ND_ROT = { 1: [0, 0], 2: [0, -90], 3: [-90, 0], 4: [90, 0], 5: [0, 90], 6: [0, 180] };
+  const ndDie = (n, used, i) => `<span class="nd-die ${used ? "used" : ""}" data-n="${n}" data-i="${i}"><span class="cube" style="transform:rotateX(${ND_ROT[n][0]}deg) rotateY(${ND_ROT[n][1]}deg)">${[1, 2, 3, 4, 5, 6].map(ndFace).join("")}</span></span>`;
+  function ndDiceFx() {
+    if (REDUCED.matches) return;
+    view.querySelectorAll(".nd-dice .nd-die").forEach((d, i) => {
+      const [x, y] = ND_ROT[+d.dataset.n], dx = (S.nd.who === S.room.seat ? 1 : -1) * (70 + i * 18), dur = 760 + i * 60;
+      d.animate([{ transform: `translate(${dx}px,-34px)`, opacity: 0 }, { transform: `translate(${dx * .55}px,10px)`, opacity: 1, offset: .35 }, { transform: `translate(${dx * .25}px,-9px)`, offset: .6 }, { transform: `translate(${dx * .08}px,3px)`, offset: .82 }, { transform: "none" }], { duration: dur, easing: "ease-out" });
+      d.firstChild.animate([{ transform: `rotateX(${x + 720 + i * 90}deg) rotateY(${y - 540}deg) rotateZ(${200 + i * 70}deg)` }, { transform: `rotateX(${x}deg) rotateY(${y}deg) rotateZ(0deg)` }], { duration: dur, easing: "cubic-bezier(.15,.7,.3,1)" });
+    });
+  }
+
+  // toshlar doimiy elementlar: faqat joyi o'zgaradi, shuning uchun siljish silliq va rasm jimirlamaydi
+  function ndPieces() {
+    const z = S.nd, box = $("#nd-pcs");
+    if (!box) return;
+    if (!z.pcs || z.pcs.box !== box) {
+      box.innerHTML = "";
+      z.pcs = [0, 1].map(() => ({ at: {} })); z.pcs.box = box;
+      [0, 1].forEach((s) => { z.pcs[s].at[24] = Array.from({ length: 15 }, () => { const e = document.createElement("span"); e.className = "nd-pc s" + s; e.innerHTML = "<i></i>"; box.appendChild(e); return e; }); });
+      box.classList.add("still"); requestAnimationFrame(() => requestAnimationFrame(() => box.classList.remove("still")));
+    }
+    const legal = ndLegal(), movable = new Set(legal.map((m) => m[0]));
+    [0, 1].forEach((s) => {
+      const at = z.pcs[s].at, want = {}, spare = [];
+      z.pos[s].forEach((n, p) => { want[p] = n; }); want[24] = z.off[s];
+      for (let p = 0; p <= 24; p++) { at[p] = at[p] || []; while (at[p].length > want[p]) spare.push(at[p].pop()); }
+      for (let p = 0; p <= 24; p++) while (at[p].length < want[p]) at[p].push(spare.pop());
+      for (let p = 0; p <= 24; p++) at[p].forEach((e, i) => {
+        const n = at[p].length;
+        let x, y;
+        if (p === 24) { x = 115; y = s === S.room.seat ? 142 : -10; } else [x, y] = ndXY(ndMine(s, p), i, n);
+        e.style.transform = `translate(${x * 10}%,${y * 10}%)`;
+        e.style.zIndex = z.moved && z.moved.who === s && z.moved.to === p && i === n - 1 ? 60 : i + 1;
+        const mine = s === S.room.seat && p < 24 && i === n - 1;
+        e.className = `nd-pc s${s}${p === 24 ? " gone" : ""}${mine && movable.has(p) ? " can" : ""}${mine && z.sel === p ? " sel" : ""}`;
+        const cnt = p < 24 && n > 5 && i === n - 1 ? n : "";
+        if (e.dataset.c !== String(cnt)) { e.dataset.c = cnt; e.firstChild.textContent = cnt; }
+      });
+    });
+    // boradigan joylar
+    const to = z.sel === null ? [] : legal.filter((m) => m[0] === z.sel);
+    $("#nd-hint").innerHTML = to.filter((m) => m[1] < 24).map((m) => { const n = z.pos[S.room.seat][m[1]], [x, y] = ndXY(m[1], n, n + 1); return `<i style="transform:translate(${x * 10}%,${y * 10}%)"></i>`; }).join("");
+    $("#nd-tray-me").classList.toggle("go", to.some((m) => m[1] === 24));
+  }
+  const ndTray = (s) => `${Array.from({ length: 15 }, (_, i) => `<i class="s${s} ${i < S.nd.off[s] ? "on" : ""}"></i>`).join("")}<b>${S.nd.off[s]}/15</b>`;
+
+  function nardaResult(r) {
+    const res = r.result || {}, st = r.state, seat = r.seat, foe = 1 - seat;
+    const kind = res.seat == null ? "draw" : res.seat === seat ? "win" : "lose";
+    const title = T({ draw: "draw_res", win: "you_won", lose: "you_lost" }[kind]);
+    let sub = kind === "draw" ? T("nd_stuck") : kind === "win" ? T(st.mars ? "nd_mars_win" : "nd_win", { n: 15 - st.off[foe] }) : T(st.mars ? "nd_mars_lose" : "nd_lose", { n: 15 - st.off[seat] });
+    if (res.reason === "abandon") sub = T("sh_abandon");
+    else if (res.reason === "timeout") sub = T(kind === "win" ? "sh_to_opp" : "sh_to_you");
+    else if (res.reason === "resign") sub = res.left ? T(kind === "win" ? "sh_left_opp" : "sh_left_you") : T(kind === "win" ? "opp_resigned" : "you_resigned");
+    const mine = (res.players || []).find((p) => S.me && p.user_id === S.me.id), d = mine && !r.vs_bot ? mine.rating_delta : 0;
+    const delta = d ? `<div class="sh-delta ${d > 0 ? "up" : "down"}">${T("rating_delta", { d: (d > 0 ? "+" : "") + d })}</div>` : "";
+    const stats = `<div class="vic-stats">
+      <div class="vs green"><div class="vs-ico"><img class="nd-vs" src="${ndImg(seat)}" alt=""></div><b>${st.off[seat]}/15</b><span>${T("nd_st_me")}</span></div>
+      <div class="vs red"><div class="vs-ico"><img class="nd-vs" src="${ndImg(foe)}" alt=""></div><b>${st.off[foe]}/15</b><span>${T("nd_st_opp")}</span></div>
+      <div class="vs blue"><div class="vs-ico">${ICO_SWORDS}</div><b>${Math.ceil(st.turn_no / 2)}</b><span>${T("nd_st_turns")}</span></div></div>`;
+    const btns = `<div class="stack vic-btns">${rematchHtml(r)}<button class="btn secondary" id="nd-view">${T("c_view")}</button>
+      <button class="btn secondary" id="to-home">${T("home")}</button></div>`;
+    if (kind === "win") return `<div class="overlay vic"><div class="vic-bg"></div><div class="vic-in"><div class="vic-brand">DAVRA <span>${T("g_narda").toUpperCase()}</span></div>
+      ${shLaurel()}<div class="vic-banner"><span>${T("sh_victory")}</span></div><div class="vic-title">${title}</div><div class="vic-sub">${sub}</div>${delta}${stats}${btns}</div></div>`;
+    return `<div class="overlay sh-res ${kind}"><div class="card"><div class="sh-medal">${SH_ICO[kind]}</div><h2>${title}</h2><div class="muted">${sub}</div>${delta}${stats}${btns}</div></div>`;
+  }
+
+  function renderNarda() {
+    const r = S.room, z = ndState(r);
+    ndPreload();
+    const head = `<div class="room-top"><button class="icon-btn" id="back">‹</button>
+      <div class="grow"><div class="title">${T("g_narda")}</div><div class="small muted">${r.vs_bot ? T("vs_bot_short") + " · " + T(r.level) : T("sh_min", { n: r.rules.time }) + " · " + r.code}</div></div>
+      ${!r.vs_bot && r.status === "waiting" ? `<button class="icon-btn" id="share">📨</button>` : ""}<button class="icon-btn shs-btn" id="nd-look" aria-label="${T("lk_narda")}">${SET_ICO.board}</button>${soundBtn()}</div>`;
+    clearInterval(S.clockTimer); S.clockTimer = null;
+    if (r.status === "waiting" || !r.state) {
+      view.innerHTML = head + `<div class="card waiting-box"><div class="nd-wait"><img src="${ndImg(0)}" alt=""><img src="${ndImg(1)}" alt=""></div><h2 style="margin:6px 0">${T("wait_opponent")}</h2>
+        <div class="muted">${T("share_code")}</div><div class="big-code">${r.code}</div>
+        <div class="muted small" style="margin:-6px 0 14px">${T("sh_min", { n: r.rules.time })}</div>
+        <div class="stack"><button class="btn" id="invite">${T("invite")}</button><button class="btn secondary" id="copy">${T("copy")}</button></div></div>
+        <div style="height:14px"></div><button class="btn danger" id="close-room">${T("del_room")}</button>`;
+      $("#nd-look").onclick = () => openLooks("narda"); $("#back").onclick = goBack; $("#invite").onclick = shareRoom; $("#share") && ($("#share").onclick = shareRoom);
+      $("#copy").onclick = () => { navigator.clipboard && navigator.clipboard.writeText(r.code); toast(T("copied")); };
+      $("#close-room").onclick = async () => { try { await api("/rooms/" + r.code, { method: "DELETE" }); goBack(); } catch (e) { toast(e.message); } };
+      return;
+    }
+    if (!z.pos) ndSync(r.state);
+    try { tg && tg.disableVerticalSwipes && tg.disableVerticalSwipes(); } catch (e) {}
+    const st = r.state, seat = r.seat, foe = 1 - seat, playing = r.status === "playing";
+    const me = seatPlayer(r, seat), opp = seatPlayer(r, foe), online = new Set(r.online || []);
+    const clk = st.clock, clock = (s) => clk ? `<span class="sh-clock ${clk.running === String(s) ? "run" : ""}" data-clock="${s}">${fmtClock(clockLeft(st, String(s)))}</span>` : "";
+    const myTurn = playing && z.who === seat, live = playing && !z.busy && !z.q.length && z.pend === null && ndSame(z, st) && st.turn === seat;
+    const pip = (s) => z.pos[s].reduce((a, n, p) => a + n * (24 - p), 0);
+    const bar = (p, s, cls) => `<div class="player-bar sh-pbar nd-bar ${cls} ${playing && z.who === s ? "turn" : ""}">${avatarHtml(p.name, p.photo_url, "", p.is_bot)}
+      <div class="grow"><div class="pname"><img class="nd-ic" src="${ndImg(s)}" alt=""><span class="pn">${s === seat ? T("you") : esc(p.name)}</span>${s !== seat && !p.is_bot && online.has(p.user_id) ? '<span class="dot-online"></span>' : ""}</div><div class="small muted">${T("nd_pips", { n: pip(s) })}</div></div>${clock(s)}</div>`;
+    const away = playing ? awayPill(r, opp) : "";
+    let status, cls = myTurn ? "me" : "opp";
+    if (!playing) status = `<span class="sh-pill"><b>${T(r.result && r.result.seat == null ? "draw_res" : r.result && r.result.seat === seat ? "you_won" : "you_lost")}</b></span>`;
+    else if (z.skip) status = `<span class="sh-pill must">${T(z.skip === "you" ? "nd_skip_you" : "nd_skip_opp")}</span>`;
+    else if (away) status = away;
+    else {
+      const op = st.turn_no === 0 && !z.sn && z.tn <= 0;
+      const tx = op ? T(st.turn === seat ? "nd_open_you" : "nd_open_opp", { a: st.opening[seat], b: st.opening[foe] }) : !myTurn ? T("nd_theirs", { name: esc(opp.name) })
+        : live && st.ready ? T("nd_ready") : z.sel !== null ? T("nd_pick_to") : live && st.legal.length && st.legal.every((m) => m[1] === 24) ? T("nd_bear") : T("nd_yours");
+      status = `<span class="sh-pill ${cls}"><i></i>${tx}</span>`;
+    }
+    const left = z.left.slice(), dice = z.dice.map((n, i) => { const k = left.indexOf(n); if (k >= 0) left.splice(k, 1); return ndDie(n, k < 0, i); }).join("");
+    const acts = live && st.steps.length ? `<button class="btn secondary small" id="nd-undo">↩ ${T("nd_undo")}</button>${st.ready ? `<button class="btn small" id="nd-done">${T("nd_done")}</button>` : ""}` : "";
+    const foot = playing ? `<button class="btn danger small" id="resign">🏳 ${T("resign")}</button>` : `<button class="btn small" id="nd-res">${T("se_result")}</button>`;
+    const showRes = r.status === "finished" && !z.hideRes && !z.busy && !z.q.length && !z.ended && Date.now() >= z.resAt;
+
+    if (!$("#nd-board") || S._ndKey !== r.code) {
+      S._ndKey = r.code; S._ndP = {}; z.pcs = null;
+      view.innerHTML = `<div class="ndroom"><div id="nd-head"></div><div id="nd-opp"></div><div class="status-line s-status" id="nd-st"></div>
+        <div class="nd-frame"><div class="nd-tray" id="nd-tray-op"></div><div class="nd-board" id="nd-board"><span class="nd-field l"></span><span class="nd-field r"></span>${ND_TRI}<div id="nd-hint"></div><div id="nd-pcs"></div>
+        <div class="nd-mid"><div class="nd-acts" id="nd-acts"></div><div class="nd-dice" id="nd-dice"></div></div></div><button class="nd-tray" id="nd-tray-me"></button></div>
+        <div id="nd-me"></div><div id="nd-foot"></div><div id="nd-res-w"></div></div>`;
+    }
+    const P = S._ndP, set = (k, el, html) => { if (P[k] !== html && el) { P[k] = html; el.innerHTML = html; } };
+    set("head", $("#nd-head"), head); set("opp", $("#nd-opp"), bar(opp, foe, "")); set("me", $("#nd-me"), bar(me, seat, "me")); set("st", $("#nd-st"), status);
+    set("dice", $("#nd-dice"), dice); set("acts", $("#nd-acts"), acts); set("foot", $("#nd-foot"), foot);
+    ndPieces();
+    set("to", $("#nd-tray-op"), ndTray(foe)); set("tm", $("#nd-tray-me"), ndTray(seat));
+    $("#nd-board").classList.toggle("theirs", !myTurn && playing); $("#nd-dice").className = `nd-dice ${z.who === seat ? "my" : "their"} n${z.dice.length}`;
+    set("res", $("#nd-res-w"), showRes ? nardaResult(r) : "");
+    if (playing) { S.clockTimer = setInterval(tickClocks, 250); tickClocks(); }
+
+    $("#nd-board").onclick = (e) => {
+      if (e.target.closest("button")) return;
+      const b = $("#nd-board").getBoundingClientRect(), x = (e.clientX - b.left) / b.width * 125, y = (e.clientY - b.top) / b.height;
+      const c = Math.max(0, Math.min(11, Math.floor((x > 62.5 ? x - 5 : x) / 10)));
+      ndTap(y < .5 ? 11 - c : 12 + c);
+    };
+    $("#nd-tray-me").onclick = () => ndTap(24);
+    $("#back").onclick = goBack;
+    $("#nd-look").onclick = (e) => { e.stopPropagation(); openLooks("narda"); };
+    const send = (o) => S.ws && S.ws.readyState === 1 && S.ws.send(JSON.stringify(o));
+    view.querySelector(".ndroom").onclick = async (e) => {
+      const b = e.target.closest("button"); if (!b || b.disabled) return;
+      if (b.id === "nd-undo") { if (ndSend("undo")) { sfx("tap"); Hap.impact("light"); } }
+      else if (b.id === "nd-done") { if (ndSend("done")) { Hap.impact("medium"); renderNarda(); } }
+      else if (b.id === "resign") { const go = (ok) => ok && send({ type: "resign" }); if (tg && tg.showConfirm) tg.showConfirm(T("resign_q"), go); else go(confirm(T("resign_q"))); }
+      else if (b.id === "again") { b.disabled = true; try { openRoom(await api("/rooms", { method: "POST", body: { game: "narda", vs_bot: true, level: r.level, rules: r.rules } })); } catch (err) { b.disabled = false; toast(err.message); } }
+      else if (b.id === "rm-offer" || b.id === "rm-yes") { send({ type: "rematch", action: "offer" }); haptic("light"); }
+      else if (b.id === "rm-no") send({ type: "rematch", action: "decline" });
+      else if (b.id === "nd-view") { z.hideRes = true; renderNarda(); }
+      else if (b.id === "nd-res") { z.hideRes = false; renderNarda(); }
       else if (b.id === "to-home") setTab("home");
     };
   }

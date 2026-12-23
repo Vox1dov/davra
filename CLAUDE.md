@@ -124,3 +124,10 @@ Bosh sahifada beshinchi stol o'yini butun qatorni egallaydi (yolg'iz katak qolma
 
 Shaxmatda motdan keyin natija oynasi 4,2 soniya kutadi (`chessEnd`): qizil o'q - shoh bergan dona, X - yopiq kataklar,
 sariq chiziq - hujumchini himoya qilgan dona. Natijada "Qanday mot bo'ldi?" qayta ko'rsatadi. Shashkada sababi yoziladi, taxta ~2 soniya ochiq turadi.
+
+## Narda (uzun narda, `app/narda.py`)
+
+Faqat uzun narda qoidalari, qisqa narda aralashmaydi. Zarni server tashlaydi; mijoz `step`/`undo`/`done` yuboradi, `mc` (move_count)
+mos kelmasa xabar bajarilmaydi (takroriy bosish). Tanlangan qaror: durang va "oxirgi zar" huquqi yo'q, "mars" faqat yoziladi.
+Bot: Qiyin raqib javobini ham hisoblaydi (ko'pi bilan ~1,2 s, HEAVY navbati). Ekran: `S.nd` hodisalar navbati (zar, yurish, o'tkazish).
+Ko'rinish: 6 taxta (`nbd`) va 6 tosh (`npc`), rasmlar shashka va doska papkalaridan.

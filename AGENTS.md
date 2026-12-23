@@ -41,7 +41,7 @@ Topilma bo'lmasa — "jiddiy muammo topilmadi" deb yoz, soxta topilma o'ylab top
 - `app/matchmaking.py` — tezkor raqib topish
 - `app/db.py` — SQLite (aiosqlite)
 - O'yin dvigatellari: `chess.py`, `checkers.py` (shashka), `durak.py`, `bura.py`, `k108.py`,
-  `domino.py`, `pool.py` + `pool_physics.py` (bilyard, server hisoblaydi), `sea.py` (dengiz jangi)
+  `domino.py`, `pool.py` + `pool_physics.py` (bilyard, server hisoblaydi), `sea.py` (dengiz jangi), `narda.py` (uzun narda)
 - `app/tournament.py` — turnir setkasi (UI hali yo'q)
 - `webapp/` — Mini App frontend (`app.js` vanilla JS, `style.css`, `index.html`)
 - `webapp/ads.js` — reklama moduli, **ataylab o'chirilgan**
