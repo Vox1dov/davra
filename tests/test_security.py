@@ -125,3 +125,17 @@ def test_ws_hello_timeout(monkeypatch):
         await api.room_socket(ws, "ABCD")
         assert ws.closed == 4400
     run(go())
+
+
+def test_repeated_create_opens_one_room():
+    """Javob yo'lda yo'qolib, ilova qayta so'rasa, ikkinchi xona ochilmaydi."""
+    async def go():
+        user = {"id": 7788, "first_name": "A"}
+        body = api.RoomIn(game="shashka", vs_bot=True, rid="abc")
+        a, b = await asyncio.gather(api.create_room(body, user), api.create_room(body, user))
+        c = await api.create_room(body, user)
+        d = await api.create_room(api.RoomIn(game="shashka", vs_bot=True, rid="xyz"), user)
+        other = await api.create_room(body, {"id": 7789, "first_name": "B"})
+        assert a["code"] == b["code"] == c["code"]
+        assert len({a["code"], d["code"], other["code"]}) == 3
+    run(go())

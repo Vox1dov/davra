@@ -7,7 +7,7 @@ import time
 from collections import defaultdict, deque
 
 from fastapi import APIRouter, Depends, Header, HTTPException, WebSocket, WebSocketDisconnect
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from starlette.websockets import WebSocketDisconnected
 
 from . import bot as botmod
@@ -88,6 +88,10 @@ class RoomIn(BaseModel):
     visibility: str = "private"
     fmt: str = "1v1"
     rules: dict | None = None
+    rid: str = Field(default="", max_length=40)  # takror so'rov belgisi: javob yo'lda yo'qolsa, ikkinchi xona ochilmaydi
+
+
+_made: dict[tuple[int, str], tuple[float, asyncio.Task]] = {}
 
 
 @router.get("/me")
@@ -151,13 +155,20 @@ async def daily_quest(quest_id: str, user: dict = Depends(current_user)):
 
 @router.post("/rooms")
 async def create_room(body: RoomIn, user: dict = Depends(current_user)):
-    if not rate_ok(f"create{user['id']}", 12, 60):
+    key, now = (user["id"], body.rid), time.monotonic()
+    for k in [k for k, v in _made.items() if now - v[0] > 120]:
+        del _made[k]
+    old = _made.get(key) if body.rid else None
+    if not old and not rate_ok(f"create{user['id']}", 12, 60):
         raise HTTPException(429, "Juda ko'p xona yaratildi. Bir daqiqa kuting")
     try:
         # ko'pi bilan 4 kishi: eski ilovadan kelgan 5-6 kishilik so'rov ham do'stlar xonasi bo'ladi
         fmt = FRIENDS if body.fmt in ("222", "5p", "6p") else body.fmt
-        room = await manager.create(user, body.game, body.vs_bot, body.level, body.visibility,
-                                    fmt, body.rules)
+        task = old[1] if old else asyncio.ensure_future(
+            manager.create(user, body.game, body.vs_bot, body.level, body.visibility, fmt, body.rules))
+        if body.rid:
+            _made[key] = (now, task)
+        room = await asyncio.shield(task)
     except RoomError as e:
         room_error(e)
     return room.to_json(user["id"])
