@@ -1522,3 +1522,5 @@ html.ny:has(.overlay) #ny *, html.ny:has(.overlay) .ny-lights { animation-play-s
 .ny-sky { position: absolute; inset: 0; pointer-events: auto; background: radial-gradient(120% 80% at 50% 100%, #1c2a57, #0a0d1f 60%, #05060f); animation: skyIn .3s ease-out; transition: opacity .55s; }
 .ny-sky.off { opacity: 0; pointer-events: none; }
 @keyframes skyIn { from { opacity: 0; } }
+/* domino: "Bozordan olish" / yurish tugmalari ekran pastida doim ko'rinadi */
+.domino .dacts { position: sticky; bottom: calc(10px + var(--sb, 0px)); z-index: 20; }
