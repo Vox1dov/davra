@@ -3,11 +3,11 @@
 TEXTS = {
     "uz": {
         "welcome": "<b>Salom, {name}!</b>\n<b>DAVRA</b> — do'stlar bilan o'yin davrasi.\n"
-                   "Bilyard, shaxmat, shashka, durak, domino, bura va 108 — bepul.\n\nBoshlash uchun pastdagi tugmani bosing 👇",
+                   "Bilyard, shaxmat, shashka, durak, domino, dengiz jangi, bura va 108 — bepul.\n\nBoshlash uchun pastdagi tugmani bosing 👇",
         "menu_play": "O'ynash",
-        "bot_desc": "DAVRA — Telegram'dagi o'yinlar davrasi. Bilyard, shaxmat, shashka, durak, domino, bura va 108: "
+        "bot_desc": "DAVRA — Telegram'dagi o'yinlar davrasi. Bilyard, shaxmat, shashka, durak, domino, dengiz jangi, bura va 108: "
                     "do'stlar bilan yoki tezkor raqib bilan. Bepul.",
-        "bot_short": "Do'stlar bilan bilyard, shaxmat, shashka, durak, domino, bura va 108. Bepul.",
+        "bot_short": "Do'stlar bilan bilyard, shaxmat, shashka, durak, domino, dengiz jangi, bura va 108. Bepul.",
         "help": "<b>DAVRA</b> — Telegram'dagi o'yinlar davrasi.\n\n"
                 "O'ynash uchun \"O'ynash\" tugmasini bosing yoki guruhda /start_game yozing. "
                 "Do'stlaringizga havolani yuboring, ular bosib kiradi.\n"
@@ -55,16 +55,17 @@ TEXTS = {
         "game_k108": "108",
         "game_domino": "Domino",
         "game_pool": "Bilyard (8 Ball)",
+        "game_sea": "Dengiz jangi",
         "game_chess": "Shaxmat",
         "game_durak": "Durak",
     },
     "ru": {
         "welcome": "<b>Привет, {name}!</b>\n<b>DAVRA</b> — игровой круг для друзей.\n"
-                   "Бильярд, шахматы, шашки, дурак, домино, бура и 108 — бесплатно.\n\nЧтобы начать, нажмите кнопку ниже 👇",
+                   "Бильярд, шахматы, шашки, дурак, домино, морской бой, бура и 108 — бесплатно.\n\nЧтобы начать, нажмите кнопку ниже 👇",
         "menu_play": "Играть",
-        "bot_desc": "DAVRA — игровой круг в Telegram. Бильярд, шахматы, шашки, дурак, домино, бура и 108: "
+        "bot_desc": "DAVRA — игровой круг в Telegram. Бильярд, шахматы, шашки, дурак, домино, морской бой, бура и 108: "
                     "с друзьями или с быстрым соперником. Бесплатно.",
-        "bot_short": "Бильярд, шахматы, шашки, дурак, домино, бура и 108 с друзьями. Бесплатно.",
+        "bot_short": "Бильярд, шахматы, шашки, дурак, домино, морской бой, бура и 108 с друзьями. Бесплатно.",
         "help": "<b>DAVRA</b> — игровой круг в Telegram.\n\n"
                 "Чтобы играть, нажмите «Играть» или напишите /start_game в группе. "
                 "Отправьте друзьям ссылку, они войдут по ней.\n"
@@ -112,6 +113,7 @@ TEXTS = {
         "game_k108": "108",
         "game_domino": "Домино",
         "game_pool": "Бильярд (8 Ball)",
+        "game_sea": "Морской бой",
         "game_chess": "Шахматы",
         "game_durak": "Дурак",
     },

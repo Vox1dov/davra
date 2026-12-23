@@ -108,3 +108,14 @@ Loyiha tuzilishi va auditor (ChatGPT) qoidalari: `AGENTS.md`. Bu fayl — asosiy
 - O'yin ichida har o'yinning o'z qisqa uchquni bor (`NYFx`): shashka/shaxmat urishda, domino toshida, bilyard cho'ntagida, 108/Bura/Durak kartasida. Butun o'yin yutilganda mushak (`NYFx.win`, bayram kunlari; raund yutug'ida yo'q), har o'yinning o'z belgisi bilan (`SIGN`: toj, yulduz, domino toshi, sharlar, 108, qor parchasi, yurak).
 - Bezak mazmun orqasida (`z-index: -1`): karta, tosh va yozuvlarni to'smasin. Sinash: `?dev=...&ny=2027-01-05` yoki `&ny=off`.
 - Yangi yil kuyi (`music/newyear.mp3`): foydalanuvchi tanlagan "Kino uslubi" (ElevenLabs, 48 s halqa), faqat bayram kunlari menyuda, bosh sahifadagi ♪ bilan o'chadi (`NY_MUSIC`). Juda past (`gain` 0.09) va asta (~8 s) kiradi: telefon ovozi baland bo'lsa ham bezovta qilmasin (foydalanuvchi talabi), balandlatma. Qo'ng'iroqchali, multfilmdagidek quvnoq kuylar unga yoqmagan.
+
+## Dengiz jangi (`app/sea.py`, `webapp/sea/`)
+
+Foydalanuvchi tanlagan qoidalar (so'ramasdan o'zgartirilmaydi):
+- maydon 8x8, 7 ta kema: 4, 3, 2, 2, 1, 1, 1; kemalar tegmaydi (burchagi bilan ham);
+- tegsa yana otadi; kema cho'ksa atrofi o'zi belgilanadi;
+- bot (3 daraja) va do'st bilan; do'st bilan umumiy soat 5/10/30 daqiqa (standart 10), bot bilan vaqtsiz;
+- ko'rinishi "Yorqin dengiz". Kema va suv rasmlari OpenAI, `sounds/sea_*.wav` ElevenLabs.
+Texnik: joylash uchun do'st bilan 90 soniya (`PLACE_LIMIT`), keyin server o'zi joylaydi; chiqib ketish qoidasi
+shaxmatdagidek (`LEAVE_LIMIT`). Raqib kemalari `to_json(seat)` da faqat o'yin tugagach ochiladi. Bot yashirin kemalarni ko'rmaydi.
+Bosh sahifada beshinchi stol o'yini butun qatorni egallaydi (yolg'iz katak qolmasin).

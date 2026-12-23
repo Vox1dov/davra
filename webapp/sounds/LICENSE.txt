@@ -16,3 +16,6 @@ sstart.wav — "Board start"; ssel.wav — "Chisper UI click wooden" (Pixabay, 6
 
 lose.wav: Pixabay — "Violin lose 4", muallif "floraphonic". Pixabay Content License (tijoratda bepul).
 Oxirgi jimlik kesilgan, so'nish qo'shilgan, g'alaba ovoziga moslab pasaytirilgan.
+
+Dengiz jangi (sea_fire, sea_miss, sea_hit, sea_sunk): ElevenLabs Sound Effects bilan yaratilgan (pullik tarif).
+Qirqilgan, so'nish qo'shilgan, balandligi tenglashtirilgan.

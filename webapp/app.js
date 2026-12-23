@@ -96,6 +96,11 @@
       dm_fish: "Baliq: yo'l yopildi, kam ochko yutdi", dm_domino_by: "{name} toshlarini tugatdi", dm_win: "G'alaba! 🎉", dm_lose: "Mag'lubiyat", dm_draw_res: "Durang",
       dm_share: "Natijani ulashish", dm_look: "Taxtani ko'rish", dm_exit_q: "O'yindan chiqasizmi? Siz (va jamoangiz) mag'lub hisoblanasiz.",
       dm_share_win: "DAVRA'da {g} o'yinida {a}:{b} hisobida yutdim! 🏆 Sen ham kuchingni sinab ko'r:", dm_share_lose: "DAVRA'da {g} o'ynadim, hisob {a}:{b}. Qasos olishga yordam ber:", dm_share_draw: "DAVRA'da {g}: {a}:{b} durang! Sen ham qo'shil:",
+      g_sea: "Dengiz jangi", g_sea_d: "8×8 dengiz, 7 ta kema. Raqib kemalarini topib cho'ktiring.", gs_sea: "2 kishi",
+      se_rules: "Raqibning 7 ta kemasini birinchi bo'lib cho'ktirgan yutadi. Tegsa — yana otasiz.", se_place: "Kemalarni joylang", se_place_hint: "Kemani suring — joyi o'zgaradi. Bosing — buriladi.",
+      se_mix: "Aralashtirish", se_ready: "Tayyor", se_wait_place: "Raqib kemalarini joylayapti…", se_ready_hint: "Kemalaringiz tayyor. Raqib tayyor bo'lsa, jang boshlanadi.", se_opp_ready: "Tayyor", se_opp_placing: "Kemalarini joylayapti…",
+      se_fire: "Navbat sizda — oting!", se_again: "Tegdi! Yana oting", se_theirs: "{name} otyapti…", se_result: "Natija", se_view: "Dengizni ko'rish",
+      se_all_win: "Raqibning hamma kemasi cho'kdi", se_all_lose: "Hamma kemangiz cho'kdi", se_st_sunk: "Cho'ktirdingiz", se_st_acc: "Aniqlik", se_st_shots: "O'q uzdingiz",
       g_pool: "Bilyard", g_pool_d: "Rus bilyardi (Amerikanka): 15 ta shar, istalgan sharni istalgan cho'ntakka tushiring. 8 ta shar tushirgan yutadi.", gs_pool: "2 kishi",
       pl_rus_rules: "Amerikanka: istalgan shar istalgan cho'ntakka. 8 ta shar tushirgan yutadi. Foul bo'lsa, raqib oq sharni xohlagan joyga qo'yadi.", pl_r_rus8_you: "8 ta shar tushirdingiz", pl_r_rus8_opp: "Raqib 8 ta shar tushirdi",
       pl_call8: "8-shar uchun cho'ntak e'lon qilinsin", pl_call8_d: "8-shar e'lon qilinmagan cho'ntakka tushsa — mag'lubiyat.",
@@ -266,6 +271,11 @@
       dm_fish: "Рыба: ходов нет, победили меньшие очки", dm_domino_by: "{name} выложил все кости", dm_win: "Победа! 🎉", dm_lose: "Поражение", dm_draw_res: "Ничья",
       dm_share: "Поделиться результатом", dm_look: "Посмотреть стол", dm_exit_q: "Выйти из игры? Вам (и команде) засчитается поражение.",
       dm_share_win: "Выиграл в {g} в DAVRA со счётом {a}:{b}! 🏆 Попробуй и ты:", dm_share_lose: "Сыграл в {g} в DAVRA, счёт {a}:{b}. Помоги отыграться:", dm_share_draw: "{g} в DAVRA: ничья {a}:{b}! Присоединяйся:",
+      g_sea: "Морской бой", g_sea_d: "Море 8×8, 7 кораблей. Найдите и потопите корабли соперника.", gs_sea: "2 игрока",
+      se_rules: "Побеждает тот, кто первым потопит все 7 кораблей. Попали — стреляете ещё раз.", se_place: "Расставьте корабли", se_place_hint: "Перетащите корабль, чтобы переставить. Нажмите, чтобы повернуть.",
+      se_mix: "Перемешать", se_ready: "Готово", se_wait_place: "Соперник расставляет корабли…", se_ready_hint: "Ваши корабли готовы. Бой начнётся, когда соперник будет готов.", se_opp_ready: "Готов", se_opp_placing: "Расставляет корабли…",
+      se_fire: "Ваш ход — стреляйте!", se_again: "Попадание! Ещё выстрел", se_theirs: "{name} стреляет…", se_result: "Результат", se_view: "Посмотреть море",
+      se_all_win: "Все корабли соперника потоплены", se_all_lose: "Все ваши корабли потоплены", se_st_sunk: "Потоплено", se_st_acc: "Точность", se_st_shots: "Выстрелов",
       g_pool: "Бильярд", g_pool_d: "Русский бильярд (Американка): 15 шаров, любой шар в любую лузу. Кто забил 8 шаров — выиграл.", gs_pool: "2 игрока",
       pl_rus_rules: "Американка: любой шар в любую лузу. Кто забил 8 шаров — выиграл. После фола соперник ставит биток куда угодно.", pl_r_rus8_you: "Вы забили 8 шаров", pl_r_rus8_opp: "Соперник забил 8 шаров",
       pl_call8: "Заказывать лузу для шара 8", pl_call8_d: "Если 8 упадёт не в заказанную лузу — поражение.",
@@ -417,6 +427,7 @@
       durak: { perevod: false },
       domino: { variant: "draw", target: 0 },
       pool: { kind: "rus", call8: false },
+      sea: { time: "10" },
     },
     seenRound: null,
     lbPeriod: "today",
@@ -443,6 +454,11 @@
   };
   // Serverdan keladigan ogohlantirishlar o'zbekcha: rus tilida shu yerda tarjima qilinadi (tests/test_i18n.py to'liqligini tekshiradi)
   const ERR_RU = {
+    "Kemalar noto'g'ri joylashgan": "Корабли расставлены неправильно",
+    "Kemalar allaqachon joylangan": "Корабли уже расставлены",
+    "Hozir otib bo'lmaydi": "Сейчас нельзя стрелять",
+    "Bunday katak yo'q": "Такой клетки нет",
+    "Bu katakka otib bo'lingan": "В эту клетку уже стреляли",
     "Avval jarimani oling yoki qaytaring": "Сначала возьмите штраф или ответьте на него",
     "Avval karta oling": "Сначала возьмите карту",
     "Avval o'yinni tugating": "Сначала завершите игру",
@@ -1101,7 +1117,7 @@
 
   function goBack() {
     const lr = S.room;
-    if (lr && (lr.game === "shashka" || lr.game === "chess") && lr.status === "playing" && lr.leave_limit && !goBack._ok) {
+    if (lr && (lr.game === "shashka" || lr.game === "chess" || lr.game === "sea") && lr.status === "playing" && lr.leave_limit && !goBack._ok) {
       const go = (ok) => { if (ok) { goBack._ok = true; try { goBack(); } finally { goBack._ok = false; } } };
       if (tg && tg.showConfirm) tg.showConfirm(T("sh_leave_q"), go); else go(confirm(T("sh_leave_q")));
       return;
@@ -1124,6 +1140,7 @@
   // ---------------- bosh sahifa ----------------
   const ICON = {
     durak: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c3 4 7 6.5 7 10a4 4 0 0 1-6.2 3.3L14 21h-4l1.2-5.7A4 4 0 0 1 5 12c0-3.5 4-6 7-10z"/></svg>`,
+    sea: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.4"/><path d="M12 7.400V21M8 11h8M4 13.500c.4 4.400 3.700 7.200 8 7.500 4.300-.3 7.600-3.100 8-7.500M2.600 15.600 4 13.400l2.200 1.300M21.400 15.600 20 13.400l-2.200 1.300"/></svg>`,
     domino: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M7 12h10"/><circle cx="12" cy="7.2" r="1.3" fill="currentColor" stroke="none"/><circle cx="10" cy="15.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="14" cy="18" r="1.2" fill="currentColor" stroke="none"/></svg>`,
     chess: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 3h6l-1 3 3 2-1 4h2v3H6v-3h2L7 8l3-2z"/><rect x="5" y="17" width="14" height="4" rx="1"/></svg>`,
     shashka: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/></svg>`,
@@ -1135,7 +1152,7 @@
     chev: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>`,
   };
   // bosh sahifada ikki guruh: stol o'yinlari 2 tadan, karta o'yinlari 3 ta bir qatorda
-  const HOME_GROUPS = [["gr_board", ["shashka", "chess", "domino", "pool"]], ["gr_cards", ["k108", "bura", "durak"]]];
+  const HOME_GROUPS = [["gr_board", ["shashka", "chess", "domino", "pool", "sea"]], ["gr_cards", ["k108", "bura", "durak"]]];
   const GAMES = HOME_GROUPS.flatMap((x) => x[1]);
   const QUICK = [{ game: "shashka" }, { game: "chess", time: "10+0" }, { game: "k108" }, { game: "bura" }, { game: "pool" }, { game: "domino" }, { game: "durak" }];
   const CARD_SET = new Set(["bura", "k108", "durak", "domino"]);
@@ -1212,6 +1229,7 @@
       chess: { c: ["#cfe4ff", "#8fb8ff", "#ffffff"], k: ["f", "", ""], n: 15, d: 66 },
       check: { c: ["#ff6a5a", "#ffd56b"], k: ["s", "", ""], n: 16, d: 74 },
       domino: { c: ["#5fe0a4", "#ffd56b", "#ffffff"], k: ["s", "", ""], n: 12, d: 52 },
+      sea: { c: ["#7fe3ff", "#ffd56b", "#ffffff"], k: ["s", "", "f"], n: 14, d: 60 },
       pool: { c: ["#ffd56b", "#ff6a5a", "#7aa8ff", "#5fe0a4"], k: ["s", "", ""], n: 16, d: 58 },
       k108: { c: ["#c98bff", "#ffd56b", "#ff8fc0"], k: ["s", "", ""], n: 14, d: 84 },
       bura: { c: ["#ffffff", "#bfeaf2", "#7fd6e2"], k: ["f", "", "f"], n: 14, d: 84 },
@@ -1263,6 +1281,7 @@
     // har o'yinning o'z belgisi (chiziqlar -1..1 oralig'ida) va ranglari
     const circ = (x, y, q, n = 14) => Array.from({ length: n + 1 }, (_, i) => [x + Math.cos(i / n * Math.PI * 2) * q, y + Math.sin(i / n * Math.PI * 2) * q]);
     const SIGN = {
+      sea: { pal: [3, 6, 0], n: 104, lines: [circ(0, -.74, .2, 10), [[0, -.54], [0, .9]], [[-.4, -.24], [.4, -.24]], Array.from({ length: 13 }, (_, i) => { const a = Math.PI * i / 12; return [Math.cos(a) * .85, .1 + Math.sin(a) * .8]; }), [[-1, .36], [-.85, .08], [-.6, .28]], [[1, .36], [.85, .08], [.6, .28]]] }, // langar
       shashka: { pal: [0, 5, 1], n: 84, lines: [[[-.9, .6], [-1, -.5], [-.45, .05], [0, -.8], [.45, .05], [1, -.5], [.9, .6], [-.9, .6]]] }, // toj
       chess: { pal: [3, 4, 0], n: 80, lines: [Array.from({ length: 11 }, (_, i) => { const q = i % 2 ? .42 : 1, a = i / 10 * Math.PI * 2 - Math.PI / 2; return [Math.cos(a) * q, Math.sin(a) * q]; })] }, // yulduz
       domino: { pal: [2, 0, 3], n: 104, lines: [[[-1, -.52], [1, -.52], [1, .52], [-1, .52], [-1, -.52]], [[0, -.52], [0, .52]], circ(-.5, 0, .1, 6), circ(.28, -.25, .1, 6), circ(.72, .25, .1, 6)] }, // tosh 1|2
@@ -1416,7 +1435,7 @@
       ${gi ? "" : `<div class="codebox" id="codebox" hidden>${codeJoinHtml()}<div style="height:12px"></div></div>`}
       <div class="games ${title}">${list.map((g) => {
         const n = (lobby.playing || {})[g] || 0;
-        return `<button class="game g-${g}" data-game="${g}"><div class="gi">${ICON[g]}</div><div class="gt">${T(g === "bura" ? "bura_short" : "g_" + g)}</div><div class="gs">${T("gs_" + g)}</div>${n ? `<div class="pl" aria-label="${T("g_now", { n })}"><i></i>${n}</div>` : ""}</button>`;
+        return `<button class="game g-${g}" data-game="${g}"><div class="gi">${ICON[g]}</div><div class="gt">${T(g === "bura" ? "bura_short" : "g_" + g)}</div><div class="gs">${T("gs_" + g)}</div>${g === "sea" ? `<div class="s-tile" aria-hidden="true"><img src="${seaImg(4)}" alt=""><img src="${seaImg(2)}" alt=""></div>` : ""}${n ? `<div class="pl" aria-label="${T("g_now", { n })}"><i></i>${n}</div>` : ""}</button>`;
       }).join("")}</div>`).join("")}`;
     bindCodeJoin();
     $("#home-me").onclick = () => setTab("account");
@@ -1621,7 +1640,7 @@
     }, 550);
   }
 
-  const FORMATS = { shashka: ["1v1"], chess: ["1v1"], pool: ["1v1"], bura: ["1v1"], k108: ["1v1"], durak: ["1v1"], domino: ["1v1", "2v2"] };
+  const FORMATS = { shashka: ["1v1"], chess: ["1v1"], pool: ["1v1"], bura: ["1v1"], k108: ["1v1"], durak: ["1v1"], domino: ["1v1", "2v2"], sea: ["1v1"] };
   const FLEX = ["bura", "k108", "durak", "domino"]; // do'st bilan: bitta havola, 2-4 kishi, soni oldindan tanlanmaydi
   const OPEN_ON = false; // ochiq xonalar yashirilgan: hamma xona faqat havola/kod bilan
   const CARD_GAMES = [{ id: "bura", ready: true, sample: ["KD", "7S"] }, { id: "k108", ready: true, sample: ["QS", "AH"] }, { id: "durak", ready: true, sample: ["AS", "KH"] }];
@@ -1654,7 +1673,8 @@
     const isPl = c.game === "pool";
     const isCard = isBura || isK || isD || isDm || isPl;
     const isSh = c.game === "shashka"; // shashka: ixcham ekran, tushuntirish matnlarisiz
-    const compact = isSh || isPl || c.game === "chess"; // bilyard va shaxmat ham shashka kabi ixcham
+    const isSea = c.game === "sea";
+    const compact = isSh || isPl || isSea || c.game === "chess"; // bilyard va shaxmat ham shashka kabi ixcham
     const isFlex = FLEX.includes(c.game);
     // stol rasmi oldindan yuklanadi: o'yin ochilganda fon rangi sakramasin
     if (isFlex && !isDm && S.tblPre !== S.tbl) { // stol rasmi oldindan yuklanadi: o'yin ochilganda fon kech chiqmasin
@@ -1720,7 +1740,7 @@
         </div>` : ""}
 `;
     // bilyardda tanlanadigan qoida yo'q: "Sozlash" o'rniga qoidaning o'zi yoziladi
-    const rulesBlock = isPl ? `<div class="hint" id="pl-rules" style="margin:12px 2px 0">${T("pl_rus_rules")}</div>` : !isCard ? "" : `
+    const rulesBlock = isPl ? `<div class="hint" id="pl-rules" style="margin:12px 2px 0">${T("pl_rus_rules")}</div>` : isSea ? `<div class="hint" style="margin:12px 2px 0">${T("se_rules")}</div>` : !isCard ? "" : `
       <div class="card rules-sum">
         <div class="grow"><div class="rt">${T(changed ? "rules_changed" : "rules_std", { n: changed })}</div>
           ${compact ? "" : `<div class="hint" style="margin-top:2px">${T(changed ? "rules_changed_d" : "rules_std_d")}</div>`}</div>
@@ -1761,6 +1781,13 @@
           <button class="shs-pick" id="sh-style-c"><i class="bmini bm-${S.boardStyle}"><b class="l"></b><b class="d"></b><b class="d"></b><b class="l"></b></i>
             ${pcMini(S.pcStyle)}
             <span class="grow">${T("b_" + S.boardStyle)} · ${T("pc_" + S.pcStyle)}</span><span class="shs-ch">${T("change")}</span></button></div>` : ""}
+      ${isSea ? `
+        <div class="who-slot">
+        <div class="field fr ${c.vs_bot ? "" : "off"}"><div class="label">${T("sh_time")}</div><div class="hint">${T("sh_notime")}</div></div>
+        <div class="field ${c.vs_bot ? "off" : ""}"><div class="label">${T("sh_time")}</div>
+          <div class="seg sh-times" data-sel="time">${SH_TIMES.map((v) => `<button data-v="${v}" class="${String(rl.time) === v ? "on" : ""}">${T("sh_min", { n: v })}</button>`).join("")}</div></div>
+        </div>
+        <div class="s-prev"><img style="--n:4" src="${seaImg(4)}" alt=""><img style="--n:3" src="${seaImg(3)}" alt=""><img style="--n:2" src="${seaImg(2)}" alt=""><img style="--n:2" src="${seaImg(2)}" alt=""><img style="--n:1" src="${seaImg(1)}" alt=""><img style="--n:1" src="${seaImg(1)}" alt=""><img style="--n:1" src="${seaImg(1)}" alt=""></div>` : ""}
       ${c.game === "pool" ? `
         <div class="field"><div class="label">${T("pl_style")}</div>
           <canvas id="pl-prev" class="pl-prev" aria-hidden="true"></canvas>
@@ -1779,6 +1806,7 @@
     }
     $("#sh-style-c") && ($("#sh-style-c").onclick = () => openShStyle(() => renderCreate()));
     if (c.game === "shashka") setTimeout(shPreload, 600);
+    if (isSea) seaPreload();
     $("#back").onclick = goBack;
     const rt = $("#rules-toggle");
     if (rt) rt.onclick = () => { S.rulesOpen[c.game] = !open; render(); };
@@ -1790,7 +1818,7 @@
     view.querySelectorAll("#seg-level button").forEach((b) => (b.onclick = () => { c.level = b.dataset.v; render(); }));
     view.querySelectorAll("[data-rule]").forEach((b) => (b.onclick = () => { rl[b.dataset.rule] = !rl[b.dataset.rule]; render(); }));
     view.querySelectorAll("[data-sel]").forEach((g) => g.querySelectorAll("button").forEach((b) => (b.onclick = () => {
-      const v = b.dataset.v; rl[g.dataset.sel] = v === "true" ? true : v === "false" ? false : (isNaN(+v) || c.game === "chess" || c.game === "shashka") ? v : +v; render();
+      const v = b.dataset.v; rl[g.dataset.sel] = v === "true" ? true : v === "false" ? false : (isNaN(+v) || c.game === "chess" || c.game === "shashka" || isSea) ? v : +v; render();
     })));
     const lim = $("#limit");
     if (lim) lim.onchange = () => { rl.limit = Math.max(1, Math.min(99, parseInt(lim.value, 10) || 12)); lim.value = rl.limit; };
@@ -1798,7 +1826,7 @@
       e.target.disabled = true;
       try {
         const body = { game: c.game, vs_bot: c.vs_bot, level: c.level, visibility: "private", fmt: c.vs_bot ? "1v1" : isFlex ? "friends" : "1v1" };
-        if (isCard || c.game === "chess") body.rules = rl;
+        if (isCard || isSea || c.game === "chess") body.rules = rl;
         if (c.game === "shashka") body.rules = { time: String(rl.time || "10"), board: S.boardStyle, pcs: S.pcStyle };
         if (c.game === "pool") body.rules = { ...rl, table: S.plTablePref };
         await Ads.show("before_game");
@@ -2138,6 +2166,7 @@
     if (room.game === "domino") return onDominoUpdate(room);
     if (room.game === "pool") return onPoolUpdate(room);
     if (room.game === "chess") return onChessUpdate(room);
+    if (room.game === "sea") return onSeaUpdate(room);
     const prev = S.room;
     const prevMoves = prev && prev.state ? prev.state.last_move : null;
     S.room = room;
@@ -2462,6 +2491,7 @@
     if (S.room.game === "domino") return renderDomino();
     if (S.room.game === "pool") return renderPool();
     if (S.room.game === "chess") return renderChess();
+    if (S.room.game === "sea") return renderSea();
     const r = S.room;
     const me = r.players.find((p) => p.color === r.you);
     const opp = r.players.find((p) => p.color !== r.you);
@@ -5740,7 +5770,7 @@
     if (r) {
       document.querySelectorAll("[data-away]").forEach((el) => { el.textContent = T("sh_opp_left", { s: Math.max(0, Math.ceil((+el.dataset.away - Date.now()) / 1000)) }); });
     }
-    if (!r || (r.game !== "chess" && r.game !== "shashka") || !r.state || !r.state.clock) return;
+    if (!r || (r.game !== "chess" && r.game !== "shashka" && r.game !== "sea") || !r.state || !r.state.clock) return;
     document.querySelectorAll("[data-clock]").forEach((el) => {
       const col = el.dataset.clock, left = clockLeft(r.state, col);
       el.textContent = fmtClock(left);
@@ -6031,6 +6061,368 @@
     const home = $("#to-home"); if (home) home.onclick = () => setTab("home");
 
     bindChessBoard(board, moves, you);
+  }
+
+  // ---------------- Dengiz jangi (8x8) ----------------
+  // S.sea: shu xonaning ekran holati. view - ekrandagi holat (o'q uchib borguncha server holatidan bir qadam orqada turadi).
+  const SEA_N = 8, SEA_FLY = 460;
+  const seaImg = (n) => `/static/sea/ship${n}.webp?v=1`;
+  const SEA_SND = { fire: "sea_fire", miss: "sea_miss", hit: "sea_hit", sunk: "sea_sunk" };
+  let seaPre = null; // havola saqlanadi (iOS yuklashni bekor qilmasin)
+  function seaPreload() {
+    if (!seaPre) seaPre = ["water.jpg?v=1", ...[1, 2, 3, 4].map((n) => `ship${n}.webp?v=1`)].map((u) => { const im = new Image(); im.src = "/static/sea/" + u; im.decode && im.decode().catch(() => {}); return im; });
+    if (S.sound && audioCtx) Object.values(SEA_SND).forEach((n) => { if (!sampleSt[n]) fetchSample(audioCtx, n); });
+  }
+  function seaSfx(k) {
+    if (!S.sound || document.hidden) return;
+    try { const a = actx(); seaPreload(); play(a, SEA_SND[k], a.currentTime + 0.005, k === "fire" ? 0.4 : 0.6); } catch (e) { dwarn("seaSfx", e); }
+  }
+  // kema: {n, r, c, v} - uzunligi, yuqori-chap katagi, tik turganmi
+  const seaCells = (s) => Array.from({ length: s.n }, (_, i) => (s.r + (s.v ? i : 0)) * SEA_N + s.c + (s.v ? 0 : i));
+  const seaShip = (cells) => ({ n: cells.length, r: Math.floor(cells[0] / SEA_N), c: cells[0] % SEA_N, v: cells.length > 1 && cells[1] - cells[0] === SEA_N });
+  function seaFits(fleet, s, skip) {
+    if (s.r < 0 || s.c < 0 || s.r + (s.v ? s.n : 1) > SEA_N || s.c + (s.v ? 1 : s.n) > SEA_N) return false;
+    return fleet.every((o, i) => i === skip || s.r > o.r + (o.v ? o.n : 1) || o.r > s.r + (s.v ? s.n : 1) || s.c > o.c + (o.v ? 1 : o.n) || o.c > s.c + (s.v ? 1 : s.n));
+  }
+  function seaRandom(sizes) {
+    for (;;) {
+      const out = [];
+      for (const n of sizes) {
+        const free = [];
+        for (let r = 0; r < SEA_N; r++) for (let c = 0; c < SEA_N; c++) for (const v of n > 1 ? [false, true] : [false]) { const s = { n, r, c, v }; if (seaFits(out, s, -1)) free.push(s); }
+        if (!free.length) break;
+        out.push(free[Math.floor(Math.random() * free.length)]);
+      }
+      if (out.length === sizes.length) return out;
+    }
+  }
+  // eng yaqin bo'sh joy (d katakdan uzoq bo'lmagan)
+  function seaNear(fleet, s, skip, d) {
+    let best = null, bd = d + 1e-6;
+    for (let r = 0; r < SEA_N; r++) for (let c = 0; c < SEA_N; c++) {
+      const q = Math.hypot(r - s.r, c - s.c);
+      if (q < bd && seaFits(fleet, { ...s, r, c }, skip)) { bd = q; best = { ...s, r, c }; }
+    }
+    return best;
+  }
+  const seaShipHtml = (s, i, cls = "") => `<div class="s-ship ${s.v ? "v" : ""} ${cls}" data-s="${i}" style="--n:${s.n};left:${s.c * 12.5}%;top:${s.r * 12.5}%"><img src="${seaImg(s.n)}" alt="" draggable="false"></div>`;
+  const SEA_FIRE = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff4a2e" d="M12 1.6c1.2 3.2 5.9 5 6.6 10.6.5 5-2.7 9.4-6.8 9.6-4.3.2-7.6-3.600-7.2-8.400.3-3 2-4.600 3-6.800.9 1 1.300 2 1.400 3C10.900 7.600 12 5 12 1.600z"/><path fill="#ffb32e" d="M12.300 8.600c.7 2.200 3.400 3.500 3.500 7 .1 2.700-1.700 4.700-3.900 4.700-2.300 0-4-1.900-3.800-4.300.1-1.700 1.100-2.600 1.700-3.800.5.5.8 1.100.9 1.700.9-1.300 1.500-3 1.600-5.300z"/><path fill="#fff3c4" d="M12.100 14.200c.4 1.200 1.700 1.900 1.700 3.500 0 1.300-.8 2.200-1.800 2.200s-1.900-.9-1.800-2.100c.1-1.300 1.300-1.900 1.900-3.600z"/></svg>`;
+  // bitta dengiz ichi: kemalar va belgilar. foe - raqib dengizi
+  function seaLayers(st, seat, foe) {
+    const sunk = st.sunk[seat], sunkKey = new Set(sunk.map((c) => c[0]));
+    const alive = (st.ships[seat] || []).filter((c) => !sunkKey.has(c[0]));
+    const ships = sunk.map((c, i) => seaShipHtml(seaShip(c), i, "sunk")).join("") + alive.map((c, i) => seaShipHtml(seaShip(c), i, foe ? "found" : "")).join("");
+    const last = st.last && st.last.seat !== seat ? st.last.cell : -1;
+    let marks = "";
+    [...st.grid[seat]].forEach((ch, i) => {
+      if (ch === ".") return;
+      const k = { o: "miss", x: "hit", "#": "dead", "~": "auto" }[ch];
+      marks += `<i class="s-m ${k}${i === last ? " last" : ""}" style="left:${(i % SEA_N) * 12.5}%;top:${Math.floor(i / SEA_N) * 12.5}%">${ch === "x" || ch === "#" ? SEA_FIRE : ""}</i>`;
+    });
+    return { ships, marks };
+  }
+  // qolgan kemalar qatori
+  function seaFleetHtml(st, seat) {
+    const left = st.fleet.slice();
+    st.sunk[seat].forEach((c) => left.splice(left.indexOf(c.length), 1));
+    return `<div class="s-fleet">${[...new Set(st.fleet)].map((n) => {
+      const all = st.fleet.filter((x) => x === n).length, ok = left.filter((x) => x === n).length;
+      return Array.from({ length: all }, (_, i) => `<img class="${i < ok ? "" : "x"}" style="--n:${n}" src="${seaImg(n)}" alt="">`).join("");
+    }).join("")}</div>`;
+  }
+
+  function seaState(room) {
+    if (!S.sea || S.sea.code !== room.code) S.sea = { code: room.code, view: room.state, fleet: null, sent: false, mine: null, fly: null, hideRes: false, resAt: 0 };
+    return S.sea;
+  }
+  function onSeaUpdate(room) {
+    const prev = S.room && S.room.code === room.code ? S.room : null;
+    const z = seaState(room), st = room.state;
+    if (z.fly) seaLand(true); // oldingi o'q hali uchayotgan bo'lsa, darrov yakunlanadi
+    S.room = room; S.clockAt = performance.now();
+    if (prev) {
+      const meP = room.players.find((p) => p.color === room.you);
+      if ((room.rematch || []).some((u) => !(prev.rematch || []).includes(u) && (!meP || u !== meP.user_id))) { sfx("notify"); Hap.note("warning"); }
+    }
+    if (room.next_code && S.rmGo !== room.next_code) {
+      S.rmGo = room.next_code;
+      api("/rooms/" + room.next_code + "/join", { method: "POST" }).then((nr) => { if (S.room && S.room.code === room.code) { closeRoom(); toast(T("rm_start")); openRoom(nr); } }).catch((e) => toast(e.message));
+    }
+    const old = z.view;
+    const ended = prev && prev.status === "playing" && room.status === "finished";
+    if (ended) z.resAt = Infinity; // natija oynasi oxirgi portlashdan keyin chiqadi
+    if (prev && st && old && st.last && st.move_count === old.move_count + 1) {
+      const own = st.last.seat === room.seat;
+      const wait = own && z.mine && z.mine.cell === st.last.cell ? Math.max(0, z.mine.at + SEA_FLY - Date.now()) : SEA_FLY;
+      if (!(own && z.mine)) seaMissile(st.last.cell, own);
+      z.fly = { ended, t: setTimeout(() => seaLand(), wait) };
+      return render();
+    }
+    z.mine = null; z.view = st;
+    if (old && st && old.phase === "place" && st.phase === "play") { sfx("notify"); Hap.impact("medium"); }
+    if (ended) seaEnd(350);
+    render();
+  }
+  function seaLand(quick) {
+    const z = S.sea, r = S.room;
+    if (!z || !z.fly || !r || r.code !== z.code) return;
+    const { ended, t } = z.fly; clearTimeout(t);
+    z.fly = null; z.mine = null; z.view = r.state;
+    const l = r.state.last;
+    if (r.game !== "sea") return;
+    if (!quick) { renderSea(); seaFx(l, l.seat === r.seat); }
+    seaSfx(l.res);
+    Hap.impact(l.res === "miss" ? "light" : l.res === "hit" ? "medium" : "heavy");
+    if (ended) seaEnd(l.res === "sunk" ? 1500 : 500);
+  }
+  function seaEnd(ms) {
+    const z = S.sea, code = z.code; z.resAt = Date.now() + ms;
+    setTimeout(() => {
+      if (!S.room || S.room.code !== code) return;
+      const res = S.room.result || {}, k = res.seat == null ? "draw" : res.seat === S.room.seat ? "win" : "lose";
+      shSfx(k); Hap.note(k === "win" ? "success" : k === "draw" ? "warning" : "error");
+      renderSea();
+    }, ms + 20);
+  }
+
+  // o'q: mening otishim pastdan katta dengizga, raqibniki tepadan kichik dengizga uchadi
+  const seaBoard = (own) => $(own ? "#sea-big" : "#sea-mini");
+  function seaPoint(bd, cell) {
+    const b = bd.getBoundingClientRect(), q = b.width / SEA_N;
+    return [b.left + (cell % SEA_N + 0.5) * q, b.top + (Math.floor(cell / SEA_N) + 0.5) * q, q];
+  }
+  function seaMissile(cell, own) {
+    seaSfx("fire");
+    const bd = seaBoard(own);
+    if (!bd || REDUCED.matches) return;
+    const [x, y, q] = seaPoint(bd, cell);
+    const from = own ? $("#sea-mini") : $("#sea-big"), fb = from ? from.getBoundingClientRect() : { left: innerWidth / 2, width: 0, top: innerHeight, height: 0 };
+    const x0 = fb.left + fb.width / 2, y0 = fb.top + fb.height / 2, up = -Math.max(50, Math.abs(y - y0) * 0.3);
+    const sz = Math.max(12, q * 0.42), m = document.createElement("i");
+    m.className = "s-shell"; m.style.cssText = `width:${sz}px;height:${sz}px;margin:${-sz / 2}px`;
+    document.body.appendChild(m);
+    const fr = Array.from({ length: 9 }, (_, i) => { const t = i / 8, h = Math.sin(t * Math.PI); return { transform: `translate(${x0 + (x - x0) * t}px,${y0 + (y - y0) * t + up * h}px) scale(${0.6 + h * 0.9 + t * 0.15})` }; });
+    const a = m.animate(fr, { duration: SEA_FLY, easing: "linear", fill: "both" });
+    a.onfinish = a.oncancel = () => m.remove();
+    setTimeout(() => m.remove(), SEA_FLY + 300);
+  }
+  function seaFx(l, own) {
+    const bd = seaBoard(own);
+    if (!bd || REDUCED.matches) return;
+    const cells = l.res === "sunk" ? l.ship : [l.cell], q = bd.clientWidth / SEA_N;
+    cells.forEach((cell, k) => {
+      const box = document.createElement("div"); box.className = "s-fx";
+      box.style.left = (cell % SEA_N) * 12.5 + "%"; box.style.top = Math.floor(cell / SEA_N) * 12.5 + "%";
+      const delay = l.res === "sunk" ? k * 110 : 0, add = (cls, css, frames, dur, d = 0) => {
+        const e = document.createElement("b"); e.className = cls; e.style.cssText = css; box.appendChild(e);
+        e.animate(frames, { duration: dur, delay: delay + d, easing: "cubic-bezier(.1,.7,.3,1)", fill: "both" });
+      };
+      if (l.res === "miss") {
+        [0, 130].forEach((d) => add("ring", "", [{ transform: "scale(.2)", opacity: .95 }, { transform: "scale(1.5)", opacity: 0 }], 620, d));
+        for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI * 2, d = q * (.4 + Math.random() * .35); add("drop", "", [{ transform: "translate(0,0) scale(1)", opacity: 1 }, { transform: `translate(${Math.cos(a) * d * .7}px,${Math.sin(a) * d * .5 - q * .45}px) scale(.9)`, opacity: 1, offset: .5 }, { transform: `translate(${Math.cos(a) * d}px,${Math.sin(a) * d}px) scale(.3)`, opacity: 0 }], 520); }
+      } else {
+        add("boom", "", [{ transform: "scale(.2)", opacity: 1 }, { transform: "scale(1.7)", opacity: 0 }], 520);
+        for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2 + Math.random() * .4, d = q * (.6 + Math.random() * .6); add("spark", `background:${["#ffd34d", "#ff7a2e", "#fff"][i % 3]}`, [{ transform: "translate(0,0) scale(1.2)", opacity: 1 }, { transform: `translate(${Math.cos(a) * d}px,${Math.sin(a) * d}px) scale(.2)`, opacity: 0 }], 460 + Math.random() * 220); }
+      }
+      bd.appendChild(box); setTimeout(() => box.remove(), delay + 1000);
+    });
+    if (l.res !== "miss") {
+      const p = l.res === "sunk" ? 4 : 2;
+      bd.animate([{ transform: "none" }, { transform: `translate(${-p}px,1px)` }, { transform: `translate(${p}px,-1px)` }, { transform: `translate(${-p / 2}px,0)` }, { transform: "none" }], { duration: l.res === "sunk" ? 360 : 220 });
+      NYFx.at("sea", () => { const b = seaBoard(own); return b && b.querySelector(`.s-m[style^="left:${(l.cell % SEA_N) * 12.5}%;top:${Math.floor(l.cell / SEA_N) * 12.5}%"]`); }, 60);
+    }
+  }
+
+  function seaTick() {
+    tickClocks();
+    const r = S.room, z = S.sea;
+    if (!r || r.game !== "sea" || !r.state || !z) return;
+    if (r.state.phase === "place" && r.state.place_left != null) {
+      const left = r.state.place_left - (performance.now() - S.clockAt), el = $("#sea-pt");
+      if (el) { el.textContent = fmtClock(Math.ceil(Math.max(0, left) / 1000) * 1000 || 0).replace(/\.\d$/, ""); el.classList.toggle("low", left < 15000); }
+      if (left < 1500) seaReady(); // vaqt tugayapti: o'yinchining o'z joylashuvi yuboriladi
+    }
+  }
+  function seaReady() {
+    const r = S.room, z = S.sea;
+    if (z.sent || !z.fleet || !S.ws || S.ws.readyState !== 1 || r.state.ready[r.seat]) return;
+    z.sent = true; setTimeout(() => { if (S.sea === z && z.sent && !S.room?.state?.ready[S.room.seat]) { z.sent = false; renderSea(); } }, 4000);
+    S.ws.send(JSON.stringify({ type: "sea", act: "place", ships: z.fleet.map(seaCells) }));
+  }
+  function seaShoot(cell) {
+    const r = S.room, z = S.sea, st = z.view;
+    if (r.status !== "playing" || st.phase !== "play" || z.fly || z.mine || st.turn !== r.seat) return;
+    if (st.grid[1 - r.seat][cell] !== ".") { Hap.impact("rigid"); return; }
+    if (!S.ws || S.ws.readyState !== 1) return;
+    S.ws.send(JSON.stringify({ type: "sea", act: "shoot", cell }));
+    const m = z.mine = { cell, at: Date.now() };
+    setTimeout(() => { if (S.sea === z && z.mine === m && !z.fly) { z.mine = null; if (S.room && S.room.code === z.code) renderSea(); } }, 4000);
+    Hap.sel(); seaMissile(cell, true); renderSea();
+  }
+
+  // kemani surish (joyi o'zgaradi) yoki bosish (buriladi)
+  function seaBindPlace(bd) {
+    let d = null;
+    const z = S.sea;
+    const at = (e) => { const b = bd.getBoundingClientRect(), q = b.width / SEA_N; return [(e.clientX - b.left) / q, (e.clientY - b.top) / q, q]; };
+    const shake = (el) => { Hap.impact("rigid"); el && !REDUCED.matches && el.animate([{ marginLeft: 0 }, { marginLeft: "-5px" }, { marginLeft: "5px" }, { marginLeft: "-3px" }, { marginLeft: 0 }], { duration: 260 }); };
+    bd.onpointerdown = (e) => {
+      if (z.sent || d) return;
+      const [x, y] = at(e);
+      let i = z.fleet.findIndex((s) => seaCells(s).includes(Math.floor(y) * SEA_N + Math.floor(x)));
+      if (i < 0) i = z.fleet.findIndex((s) => x > s.c - .4 && y > s.r - .4 && x < s.c + (s.v ? 1 : s.n) + .4 && y < s.r + (s.v ? s.n : 1) + .4); // barmoq chetiga tushsa ham
+      if (i < 0) return;
+      e.preventDefault(); try { bd.setPointerCapture(e.pointerId); } catch (x) {}
+      d = { i, x, y, id: e.pointerId, el: bd.querySelector(`.s-ship[data-s="${i}"]`), move: false, to: null };
+    };
+    bd.onpointermove = (e) => {
+      if (!d || e.pointerId !== d.id) return;
+      const [x, y, q] = at(e), s = z.fleet[d.i];
+      if (!d.move && Math.hypot(x - d.x, y - d.y) * q < 7) return;
+      if (!d.move) { d.move = true; d.el.classList.add("drag"); Hap.sel(); }
+      d.el.style.transform = `translate(${(x - d.x) * q}px,${(y - d.y) * q}px)`;
+      const want = { ...s, r: s.r + (y - d.y), c: s.c + (x - d.x) }, to = seaNear(z.fleet, want, d.i, 1.1);
+      const key = to ? to.r + "," + to.c : "";
+      if (key !== d.key) {
+        d.key = key; d.to = to; d.el.classList.toggle("bad", !to);
+        let g = bd.querySelector(".s-ghost");
+        if (!g) { g = document.createElement("div"); g.className = "s-ghost"; bd.appendChild(g); }
+        g.hidden = !to;
+        if (to) g.style.cssText = `left:${to.c * 12.5}%;top:${to.r * 12.5}%;width:${(to.v ? 1 : to.n) * 12.5}%;height:${(to.v ? to.n : 1) * 12.5}%`;
+      }
+    };
+    const end = (e, cancel) => {
+      if (!d || e.pointerId !== d.id) return;
+      const g = bd.querySelector(".s-ghost"); g && g.remove();
+      const cur = d, s = z.fleet[d.i]; d = null;
+      if (cancel) return renderSea(true);
+      if (cur.move) {
+        if (cur.to) { z.fleet[cur.i] = cur.to; sfx("tap"); Hap.impact("light"); }
+        renderSea(true);
+        if (!cur.to) shake(bd.querySelector(`.s-ship[data-s="${cur.i}"]`));
+        return;
+      }
+      if (s.n === 1) return shake(cur.el);
+      const k = Math.max(0, Math.min(s.n - 1, Math.floor(s.v ? cur.y - s.r : cur.x - s.c))); // bosilgan katak atrofida buriladi
+      const want = s.v ? { n: s.n, v: false, r: s.r + k, c: s.c - k } : { n: s.n, v: true, r: s.r - k, c: s.c + k };
+      const to = seaNear(z.fleet, want, cur.i, 3.2);
+      if (!to) return shake(cur.el);
+      z.fleet[cur.i] = to; sfx("tap"); Hap.impact("light"); renderSea(true);
+    };
+    bd.onpointerup = (e) => end(e, false);
+    bd.onpointercancel = (e) => end(e, true);
+  }
+
+  function seaResult(r) {
+    const res = r.result || {}, st = r.state;
+    const kind = res.seat == null ? "draw" : res.seat === r.seat ? "win" : "lose";
+    const title = T({ draw: "draw_res", win: "you_won", lose: "you_lost" }[kind]);
+    let sub = T(kind === "win" ? "se_all_win" : "se_all_lose");
+    if (res.reason === "abandon") sub = T("sh_abandon");
+    else if (res.reason === "timeout") sub = T(kind === "win" ? "sh_to_opp" : "sh_to_you");
+    else if (res.reason === "resign") sub = res.left ? T(kind === "win" ? "sh_left_opp" : "sh_left_you") : T(kind === "win" ? "opp_resigned" : "you_resigned");
+    const mine = (res.players || []).find((p) => S.me && p.user_id === S.me.id), d = mine && !r.vs_bot ? mine.rating_delta : 0;
+    const delta = d ? `<div class="sh-delta ${d > 0 ? "up" : "down"}">${T("rating_delta", { d: (d > 0 ? "+" : "") + d })}</div>` : "";
+    const sh = st.shots[r.seat], acc = sh ? Math.round(st.hits[r.seat] / sh * 100) : 0;
+    const stats = `<div class="vic-stats">
+      <div class="vs green"><div class="vs-ico"><img class="s-vs" src="${seaImg(1)}" alt=""></div><b>${st.sunk[1 - r.seat].length}/${st.fleet.length}</b><span>${T("se_st_sunk")}</span></div>
+      <div class="vs red"><div class="vs-ico">${SEA_FIRE}</div><b>${acc}%</b><span>${T("se_st_acc")}</span></div>
+      <div class="vs blue"><div class="vs-ico">${ICO_SWORDS}</div><b>${sh}</b><span>${T("se_st_shots")}</span></div></div>`;
+    const btns = `<div class="stack vic-btns">${rematchHtml(r)}<button class="btn secondary" id="sea-view">${T("se_view")}</button>
+      <button class="btn secondary" id="to-home">${T("home")}</button></div>`;
+    if (kind === "win") return `<div class="overlay vic"><div class="vic-bg"></div><div class="vic-in"><div class="vic-brand">DAVRA <span>${T("g_sea").toUpperCase()}</span></div>
+      ${shLaurel()}<div class="vic-banner"><span>${T("sh_victory")}</span></div><div class="vic-title">${title}</div><div class="vic-sub">${sub}</div>${delta}${stats}${btns}</div></div>`;
+    return `<div class="overlay sh-res ${kind}"><div class="card"><div class="sh-medal">${SH_ICO[kind]}</div><h2>${title}</h2><div class="muted">${sub}</div>${delta}${stats}${btns}</div></div>`;
+  }
+
+  function renderSea(force) {
+    const r = S.room, z = seaState(r);
+    seaPreload();
+    const head = `<div class="room-top"><button class="icon-btn" id="back">‹</button>
+      <div class="grow"><div class="title">${T("g_sea")}</div><div class="small muted">${r.vs_bot ? T("vs_bot_short") + " · " + T(r.level) : T("sh_min", { n: r.rules.time }) + " · " + r.code}</div></div>
+      ${!r.vs_bot && r.status === "waiting" ? `<button class="icon-btn" id="share">📨</button>` : ""}${soundBtn()}</div>`;
+    clearInterval(S.clockTimer); S.clockTimer = null;
+    if (r.status === "waiting" || !r.state) {
+      view.innerHTML = head + `<div class="card waiting-box"><img class="s-wait" src="${seaImg(4)}" alt=""><h2 style="margin:6px 0">${T("wait_opponent")}</h2>
+        <div class="muted">${T("share_code")}</div><div class="big-code">${r.code}</div>
+        <div class="muted small" style="margin:-6px 0 14px">${T("sh_min", { n: r.rules.time })}</div>
+        <div class="stack"><button class="btn" id="invite">${T("invite")}</button><button class="btn secondary" id="copy">${T("copy")}</button></div></div>
+        <div style="height:14px"></div><button class="btn danger" id="close-room">${T("del_room")}</button>`;
+      $("#back").onclick = goBack; $("#invite").onclick = shareRoom; $("#share") && ($("#share").onclick = shareRoom);
+      $("#copy").onclick = () => { navigator.clipboard && navigator.clipboard.writeText(r.code); toast(T("copied")); };
+      $("#close-room").onclick = async () => { try { await api("/rooms/" + r.code, { method: "DELETE" }); goBack(); } catch (e) { toast(e.message); } };
+      return;
+    }
+    if (!z.view) z.view = r.state;
+    try { tg && tg.disableVerticalSwipes && tg.disableVerticalSwipes(); } catch (e) {}
+    const st = z.view, seat = r.seat, foe = 1 - seat;
+    const me = seatPlayer(r, seat), opp = seatPlayer(r, foe), online = new Set(r.online || []);
+    const clk = r.state.clock, clock = (s) => clk ? `<span class="sh-clock ${clk.running === String(s) ? "run" : ""}" data-clock="${s}">${fmtClock(clockLeft(r.state, String(s)))}</span>` : "";
+    const placing = st.phase === "place", ready = st.ready[seat];
+    if (placing && !z.fleet) z.fleet = seaRandom(st.fleet);
+    if (placing && ready) z.sent = false;
+    const myTurn = st.phase === "play" && r.status === "playing" && st.turn === seat;
+    const again = myTurn && st.last && st.last.seat === seat;
+    const away = r.status === "playing" ? awayPill(r, opp) : "";
+    let status = "";
+    if (placing) status = `<span class="sh-pill ${ready ? "opp" : "me"}"><i></i>${T(ready ? "se_wait_place" : "se_place")}</span>${st.place_left != null ? `<span class="sh-clock" id="sea-pt"></span>` : ""}`;
+    else if (r.status === "playing") status = away || `<span class="sh-pill ${myTurn ? "me" : "opp"}"><i></i>${myTurn ? T(again ? "se_again" : "se_fire") : T("se_theirs", { name: esc(opp.name) })}</span>`;
+    else status = `<span class="sh-pill"><b>${T(r.result && r.result.seat == null ? "draw_res" : r.result && r.result.seat === seat ? "you_won" : "you_lost")}</b></span>`;
+    if (placing && away) status += away;
+    const oppBar = `<div class="player-bar sh-pbar s-opp ${!placing && !myTurn && r.status === "playing" ? "turn" : ""}">${avatarHtml(opp.name, opp.photo_url, "", opp.is_bot)}
+      <div class="grow"><div class="pname"><span class="pn">${esc(opp.name)}</span>${!opp.is_bot && online.has(opp.user_id) ? '<span class="dot-online"></span>' : ""}</div>${placing ? `<div class="small muted">${T(st.ready[foe] ? "se_opp_ready" : "se_opp_placing")}</div>` : seaFleetHtml(st, foe)}</div>${placing ? "" : clock(foe)}</div>`;
+    let big, mini = null, foot;
+    if (placing) {
+      const fl = ready ? st.ships[seat].map(seaShip) : z.fleet;
+      big = { ships: fl.map((s, i) => seaShipHtml(s, i)).join(""), marks: "" };
+      foot = ready ? `<div class="hint s-hint">${T("se_ready_hint")}</div>` : `<div class="hint s-hint">${T("se_place_hint")}</div>
+        <div class="row s-acts"><button class="btn secondary" id="sea-mix">🔀 ${T("se_mix")}</button><button class="btn" id="sea-go" ${z.sent ? "disabled" : ""}>${T("se_ready")}</button></div>`;
+    } else {
+      big = seaLayers(st, foe, true); mini = seaLayers(st, seat, false);
+      if (z.mine) big.marks += `<i class="s-m aim" style="left:${(z.mine.cell % SEA_N) * 12.5}%;top:${Math.floor(z.mine.cell / SEA_N) * 12.5}%"></i>`;
+      foot = "";
+    }
+    const side = placing ? "" : `<div class="row s-mehead"><b class="grow">${T("you")}</b>${clock(seat)}</div>${seaFleetHtml(st, seat)}` +
+      (r.status === "playing" ? `<button class="btn danger small" id="resign">🏳 ${T("resign")}</button>` : `<button class="btn small" id="sea-res">${T("se_result")}</button>`);
+    const showRes = r.status === "finished" && !z.hideRes && !z.fly && Date.now() >= z.resAt;
+
+    if (!$("#sea-big") || S._seaKey !== r.code) {
+      S._seaKey = r.code; S._seaP = {};
+      const board = (id) => `<div class="s-board" id="${id}"><div class="s-ships"></div><div class="s-marks"></div></div>`;
+      view.innerHTML = `<div class="searoom"><div id="sea-head"></div><div id="sea-opp"></div><div class="status-line s-status" id="sea-st"></div>${board("sea-big")}
+        <div class="s-low" id="sea-low">${board("sea-mini")}<div class="s-side" id="sea-side"></div></div><div id="sea-foot"></div><div id="sea-res-w"></div></div>`;
+    }
+    // faqat o'zgargan qismlar yangilanadi (rasmlar jimirlamasin)
+    const P = S._seaP, set = (k, el, html) => { if ((P[k] !== html || force) && el) { P[k] = html; el.innerHTML = html; } };
+    set("head", $("#sea-head"), head); set("opp", $("#sea-opp"), oppBar); set("st", $("#sea-st"), status);
+    const B = $("#sea-big"), M = $("#sea-mini");
+    set("bs", B.children[0], big.ships); set("bm", B.children[1], big.marks);
+    B.className = "s-board " + (placing ? "place" + (ready ? " done" : "") : r.status !== "playing" ? "" : myTurn ? "on" : "off");
+    $("#sea-low").hidden = placing;
+    if (mini) { set("ms", M.children[0], mini.ships); set("mm", M.children[1], mini.marks); M.classList.toggle("on", !myTurn && r.status === "playing"); }
+    set("side", $("#sea-side"), side); set("foot", $("#sea-foot"), foot); set("res", $("#sea-res-w"), showRes ? seaResult(r) : "");
+    if (r.status === "playing") { S.clockTimer = setInterval(seaTick, 250); seaTick(); }
+
+    B.onpointerdown = B.onpointermove = B.onpointerup = B.onpointercancel = null; B.onclick = null;
+    if (placing && !ready) seaBindPlace(B);
+    else if (!placing) B.onclick = (e) => {
+      const b = B.getBoundingClientRect(), q = b.width / SEA_N, x = Math.floor((e.clientX - b.left) / q), y = Math.floor((e.clientY - b.top) / q);
+      if (x >= 0 && y >= 0 && x < SEA_N && y < SEA_N) seaShoot(y * SEA_N + x);
+    };
+    $("#back").onclick = goBack;
+    const send = (o) => S.ws && S.ws.readyState === 1 && S.ws.send(JSON.stringify(o));
+    view.querySelector(".searoom").onclick = async (e) => {
+      const b = e.target.closest("button"); if (!b || b.disabled) return;
+      if (b.id === "sea-mix") { z.fleet = seaRandom(st.fleet); sfx("tap"); Hap.impact("light"); renderSea(); }
+      else if (b.id === "sea-go") { seaReady(); Hap.impact("medium"); renderSea(); }
+      else if (b.id === "resign") { const go = (ok) => ok && send({ type: "resign" }); if (tg && tg.showConfirm) tg.showConfirm(T("resign_q"), go); else go(confirm(T("resign_q"))); }
+      else if (b.id === "again") { b.disabled = true; try { openRoom(await api("/rooms", { method: "POST", body: { game: "sea", vs_bot: true, level: r.level, rules: r.rules } })); } catch (err) { b.disabled = false; toast(err.message); } }
+      else if (b.id === "rm-offer" || b.id === "rm-yes") { send({ type: "rematch", action: "offer" }); haptic("light"); }
+      else if (b.id === "rm-no") send({ type: "rematch", action: "decline" });
+      else if (b.id === "sea-view") { z.hideRes = true; renderSea(); }
+      else if (b.id === "sea-res") { z.hideRes = false; renderSea(); }
+      else if (b.id === "to-home") setTab("home");
+    };
   }
 
   // ---- shaxmat effektlari ----

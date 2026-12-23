@@ -16,9 +16,9 @@ from typing import Awaitable, Callable
 
 from fastapi import WebSocket
 
-from . import bura, checkers, chess, db, domino, durak, k108, pool
+from . import bura, checkers, chess, db, domino, durak, k108, pool, sea
 
-CARD_GAMES = {"bura": bura, "k108": k108, "durak": durak, "domino": domino, "pool": pool}
+CARD_GAMES = {"bura": bura, "k108": k108, "durak": durak, "domino": domino, "pool": pool, "sea": sea}
 
 log = logging.getLogger("davra.rooms")
 
@@ -155,7 +155,7 @@ class Room:
             return False
         if self.game_type == "shashka":
             return bool(getattr(self.game, "clock", None))
-        return self.game_type == "chess" and not self.vs_bot and not self.tournament
+        return self.game_type in ("chess", "sea") and not self.vs_bot and not self.tournament
 
     def rejoinable(self) -> bool:
         """Tugagan do'st xonasi: o'yinchilar qaytib kelib, yangi o'yin boshlashi mumkin."""
@@ -204,7 +204,7 @@ class Room:
             return durak.FORMATS[self.fmt]
         if self.game_type == "domino":
             return domino.FORMATS[self.fmt]
-        return 2  # pool, shaxmat, shashka
+        return 2  # pool, dengiz jangi, shaxmat, shashka
 
     def turn_player(self) -> Player | None:
         if not self.game or self.status != "playing":
@@ -227,7 +227,7 @@ class Room:
             "players_count": len(self.players) + len(self.watchers),
             "capacity": self.capacity(),
             "fmt": self.fmt,
-            "time": self.rules.get("time") if self.game_type == "chess" else None,
+            "time": self.rules.get("time") if self.game_type in ("chess", "sea") else None,
             "your_turn": bool(me and tp and tp is me and me.user_id not in self.subs),
             "flex": self.flex,
             "watching": bool(for_user and self.watcher(for_user)),
@@ -268,7 +268,7 @@ class Room:
     def turn_limit(self) -> int | None:
         if self.vs_bot or self.status != "playing" or not self.game:
             return None
-        if self.game_type in ("chess", "shashka") and getattr(self.game, "clock", None) is not None:
+        if self.game_type in ("chess", "shashka", "sea") and getattr(self.game, "clock", None) is not None:
             return None  # soat bor
         if self.autosub():
             return SUB_LIMIT
@@ -315,7 +315,7 @@ class RoomManager:
     async def create(self, user: dict, game_type: str = "shashka", vs_bot: bool = False,
                      level: str = "medium", visibility: str = "private",
                      fmt: str = "1v1", rules: dict | None = None) -> Room:
-        if game_type not in ("shashka", "chess", "bura", "k108", "durak", "domino", "pool"):
+        if game_type not in ("shashka", "chess", "bura", "k108", "durak", "domino", "pool", "sea"):
             raise RoomError("Bu o'yin hali tayyor emas")
         mod = CARD_GAMES.get(game_type)
         flex = fmt == FRIENDS and game_type in FLEX_FMT and not vs_bot
@@ -415,6 +415,11 @@ class RoomManager:
         if room.game_type in CARD_GAMES:
             room.players.sort(key=lambda p: p.seat)
             room.game = CARD_GAMES[room.game_type].Game(room.fmt, room.rules)
+            if room.game_type == "sea":
+                if room.vs_bot:
+                    room.game.place(next(p.seat for p in room.players if p.is_bot))
+                else:
+                    room.game.start_clock(sea.TIME_CONTROLS[room.rules["time"]])
         elif room.game_type == "chess":
             room.game = chess.Game(room.rules)
             self._note_colors(room)
@@ -712,7 +717,7 @@ class RoomManager:
             me = room.player(user_id)
             if me:
                 room.afk.pop(user_id, None)
-            if not me or room.status != "playing" or room.game_type not in CARD_GAMES or room.game_type == "pool":
+            if not me or room.status != "playing" or room.game_type not in CARD_GAMES or room.game_type in ("pool", "sea"):
                 raise RoomError("Hozir yurish mumkin emas")
             room.subs.pop(user_id, None)  # o'zi yurdi: o'rindiqni botdan qaytarib oladi
             try:
@@ -756,6 +761,32 @@ class RoomManager:
         await self._maybe_notify(room)
         if self._bot_to_move(room):
             asyncio.create_task(self._safe(self._bot_turn(room)))
+
+    async def sea_action(self, code: str, user_id: int, kind: str, data) -> None:
+        """Dengiz jangi: kemalarni joylash ("place") yoki o'q uzish ("shoot")."""
+        room = self.get(code)
+        async with room.lock:
+            me = room.player(user_id)
+            if not me or room.status != "playing" or room.game_type != "sea":
+                raise RoomError("Hozir yurish mumkin emas")
+            try:
+                room.game.action(me.seat, kind, data)
+            except ValueError as e:
+                raise RoomError(str(e))
+            await self._after_move(room, timeout=room.game.reason == "timeout")
+        await self.broadcast(room)
+        await self._maybe_notify(room)
+        if self._bot_to_move(room):
+            asyncio.create_task(self._safe(self._bot_turn(room)))
+
+    async def _sea_auto_place(self, room: Room):
+        """Joylash vaqti tugadi: tayyor bo'lmaganlarning kemalarini server joylaydi."""
+        async with room.lock:
+            if room.status != "playing" or not room.game.place_due():
+                return
+            room.game.auto_place()
+        await self.broadcast(room)
+        await self._maybe_notify(room)
 
     async def _send_aim(self, room: Room, msg: dict, exclude: int | None = None):
         for uid, socks in list(room.sockets.items()):
@@ -904,7 +935,7 @@ class RoomManager:
         async with room.lock:
             me = room.player(user_id)
             if (not me or room.status != "finished" or room.vs_bot or room.tournament
-                    or room.game_type not in ("shashka", "chess")):
+                    or room.game_type not in ("shashka", "chess", "sea")):
                 raise RoomError("Revanch mumkin emas")
             if room.next_code:
                 return
@@ -967,7 +998,10 @@ class RoomManager:
         new_room = Room(code=self._new_code(), game_type=room.game_type, owner_id=room.owner_id,
                         owner_name=room.owner_name, vs_bot=False, level=room.level,
                         visibility="private", fmt=room.fmt, rules=dict(room.rules))
-        for p in room.players:  # ranglar almashadi
+        for p in room.players:  # ranglar almashadi (dengiz jangida rang yo'q)
+            if room.game_type in CARD_GAMES:
+                new_room.players.append(Player(p.user_id, p.name, p.color, p.photo_url, seat=p.seat))
+                continue
             new_room.players.append(Player(p.user_id, p.name, "b" if p.color == "w" else "w", p.photo_url))
         self._start(new_room)
         self.rooms[new_room.code] = new_room
@@ -1074,6 +1108,8 @@ class RoomManager:
             if room.game_type == "pool" and room.game:
                 # zarba animatsiyasi tugashini kutamiz, keyin bot "nishonga oladi"
                 delay = max(1.0, room.game.anim_until - time.time() + 1.2)
+            if room.game_type == "sea":
+                delay = random.uniform(1.4, 2.0)  # o'q uchib borib, natijasi ko'rinib bo'lsin
             await asyncio.sleep(delay)
             async with room.lock:
                 tp = room.turn_player()
@@ -1127,6 +1163,8 @@ class RoomManager:
             return await self._after_domino(room, resigned)
         if room.game_type == "pool":
             return await self._after_pool(room, resigned)
+        if room.game_type == "sea":
+            return await self._after_sea(room, resigned)
         room.status = "finished"
         room.finished_at = time.time()
         players_out = []
@@ -1270,6 +1308,25 @@ class RoomManager:
         except Exception:
             log.exception("O'yin natijasini saqlab bo'lmadi")
 
+    async def _after_sea(self, room: Room, resigned: str | None):
+        game: sea.Game = room.game
+        room.status = "finished"
+        room.finished_at = time.time()
+        win = game.win_seat
+        deltas = {}
+        if not room.vs_bot and win is not None:
+            deltas = await self._elo(list(room.players), 1.0 if win == 0 else 0.0)
+        players_out = [{"user_id": p.user_id, "name": p.name, "is_bot": p.is_bot,
+                        "score": len(game.sunk(1 - p.seat)),
+                        "result": "draw" if win is None else "win" if p.seat == win else "loss",
+                        "rating_delta": deltas.get(p.user_id, 0)} for p in room.players]
+        room.result = {"winner": "done", "seat": win, "reason": game.reason, "resigned": resigned,
+                       "players": players_out}
+        try:
+            await db.save_game(room.game_type, room.code, room.vs_bot, game.move_count, self._records(room, players_out))
+        except Exception:
+            log.exception("O'yin natijasini saqlab bo'lmadi")
+
     async def _elo(self, pair: list[Player], score_a: float) -> dict[int, int]:
         a, b = pair
         ua, ub = await db.get_user(a.user_id), await db.get_user(b.user_id)
@@ -1370,6 +1427,8 @@ class RoomManager:
                 asyncio.create_task(self._safe(self._turn_timeout(room)))
             if room.leave_loses():
                 self._shashka_watch(room, now)
+            if room.game_type == "sea" and room.status == "playing" and room.game.place_due():
+                asyncio.create_task(self._safe(self._sea_auto_place(room)))
             if room.flex:
                 self._flex_watch(room, now)
             if room.tournament:
@@ -1402,7 +1461,7 @@ class RoomManager:
     def _shashka_watch(self, room: Room, now: float):
         """Shashka soati tugadimi, o'yinchi o'yindan chiqib 1 daqiqada qaytmadimi (shaxmat soatini _clock_watch kuzatadi)."""
         g = room.game
-        if room.game_type == "shashka" and g.clock_running() and g.remaining(g.turn) <= 0:
+        if room.game_type in ("shashka", "sea") and g.clock_running() and g.remaining(g.turn) <= 0:
             asyncio.create_task(self._safe(self._shashka_end(room, None)))
             return
         gone = []
@@ -1607,6 +1666,9 @@ class RoomManager:
         if room.status != "playing" or not room.game or not self.notifier:
             return
         p = room.turn_player()
+        if room.game_type == "sea" and room.game.phase == "place":  # kemalarini joylamagan, ilovada bo'lmagan o'yinchi
+            p = next((q for q in room.players if not q.is_bot and not room.game.fleets[q.seat]
+                      and not room.sockets.get(q.user_id)), None)
         key = p.user_id if p and not p.is_bot and p.user_id not in room.subs else None
         if getattr(room, "notified", None) != key:
             room.notified = None  # navbat boshqaga o'tdi

@@ -1524,3 +1524,77 @@ html.ny:has(.overlay) #ny *, html.ny:has(.overlay) .ny-lights { animation-play-s
 @keyframes skyIn { from { opacity: 0; } }
 /* domino: "Bozordan olish" / yurish tugmalari ekran pastida doim ko'rinadi */
 .domino .dacts { position: sticky; bottom: calc(10px + var(--sb, 0px)); z-index: 20; }
+
+/* ---------- Dengiz jangi ---------- */
+.searoom { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; --b: min(100vw - 28px, 532px, 100dvh - var(--st, 0px) - var(--sb, 0px) - 338px); }
+.searoom .room-top { margin-bottom: 8px; }
+.s-status { display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap; margin: 8px 0; min-height: 31px; }
+.s-status .sh-pill { flex: none; }
+.s-opp { padding: 7px 12px; }
+#app.in-room #view:has(.searoom) { padding-bottom: calc(16px + var(--sb, 0px)); }
+.s-board { position: relative; aspect-ratio: 1; border-radius: 14px; overflow: hidden; touch-action: manipulation; flex: none;
+  background: linear-gradient(rgba(9,96,178,.16), rgba(9,96,178,.3)), #35c9ee url("/static/sea/water.jpg?v=1") center / cover; box-shadow: 0 0 0 2px #bff1ff, 0 8px 22px rgba(0,60,120,.45); }
+.s-board::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(90deg, rgba(255,255,255,.6) 1px, transparent 1px), linear-gradient(rgba(255,255,255,.6) 1px, transparent 1px); background-size: 12.5% 12.5%; background-size: calc(100% / 8) calc(100% / 8); background-position: -.5px -.5px; }
+.s-ships, .s-marks { position: absolute; inset: 0; }
+.s-marks { pointer-events: none; }
+#sea-big { width: max(228px, var(--b)); margin: 0 auto; transition: filter .25s; }
+#sea-big.on { box-shadow: 0 0 0 3px #ffd56b, 0 8px 26px rgba(255,190,60,.35); cursor: crosshair; }
+#sea-big.off { filter: saturate(.75) brightness(.82); }
+#sea-big.place { touch-action: none; }
+.s-ship { position: absolute; width: calc(12.5% * var(--n)); height: 12.5%; filter: drop-shadow(0 2px 2px rgba(0,50,100,.5)); }
+.s-ship.v { width: 12.5%; height: calc(12.5% * var(--n)); }
+.s-ship img { position: absolute; left: 3%; top: 6%; width: 94%; height: 88%; object-fit: contain; pointer-events: none; }
+.s-ship.v img { left: 50%; top: 50%; width: calc(94% * var(--n)); height: calc(88% / var(--n)); transform: translate(-50%, -50%) rotate(-90deg); }
+.place:not(.done) .s-ship { cursor: grab; }
+.s-ship.drag { z-index: 5; filter: drop-shadow(0 8px 8px rgba(0,40,90,.55)); }
+.s-ship.drag img { scale: 1.06; }
+.s-ship.bad img { filter: sepia(1) saturate(6) hue-rotate(-50deg); opacity: .8; }
+.s-ghost { position: absolute; border-radius: 10px; background: rgba(255,255,255,.4); box-shadow: inset 0 0 0 2px #fff; pointer-events: none; }
+.s-ship.sunk img { filter: grayscale(.75) brightness(.6); }
+.s-ship.found { opacity: .92; }
+.s-m { position: absolute; width: 12.5%; height: 12.5%; display: grid; place-items: center; pointer-events: none; }
+.s-m.miss::after { content: ""; width: 34%; height: 34%; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px rgba(6,82,150,.55); }
+.s-m.auto::after { content: ""; width: 20%; height: 20%; border-radius: 50%; background: rgba(255,255,255,.9); box-shadow: 0 0 0 1px rgba(6,82,150,.4); }
+.s-m.hit { background: rgba(255,132,92,.88); }
+#sea-mini .s-m.hit { background: rgba(255,90,50,.55); }
+.s-m svg { width: 82%; height: 82%; filter: drop-shadow(0 1px 1px rgba(90,10,0,.6)); }
+.s-m.dead svg { width: 58%; height: 58%; }
+.s-m.last { box-shadow: inset 0 0 0 2px #ffe27a; border-radius: 4px; }
+.s-m.aim::after { content: ""; width: 62%; height: 62%; border-radius: 50%; border: 2.5px solid #ff3d2e; box-shadow: 0 0 0 2px rgba(255,255,255,.75); animation: sAim .45s ease-in-out infinite alternate; }
+@keyframes sAim { to { transform: scale(.72); } }
+.s-low { display: flex; gap: 12px; margin-top: 12px; align-items: stretch; }
+#sea-mini { width: 43%; max-width: 200px; border-radius: 10px; }
+#sea-mini.on { box-shadow: 0 0 0 3px #ff7a5c, 0 6px 18px rgba(255,90,60,.35); }
+#sea-mini .s-m.last { box-shadow: inset 0 0 0 1.5px #ffe27a; }
+.s-side { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; padding: 10px 12px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); }
+.s-mehead { gap: 6px; font-size: 13.5px; }
+.s-side .btn { width: 100%; }
+.s-fleet { display: flex; flex-wrap: wrap; gap: 4px 5px; margin-top: 4px; align-items: center; }
+.s-fleet img { height: 11px; width: calc(3px + 10px * var(--n)); object-fit: contain; }
+.s-fleet img.x { filter: grayscale(1) brightness(.55); opacity: .45; }
+.s-side .s-fleet { margin: 0; }
+.s-hint { text-align: center; margin: 12px 0; font-size: 14px; }
+.s-acts .btn { flex: 1; }
+.s-shell { position: fixed; left: 0; top: 0; z-index: 60; border-radius: 50%; pointer-events: none; background: radial-gradient(circle at 34% 30%, #8b95a5, #2a303a 60%, #11151b); box-shadow: 0 0 8px 2px rgba(255,170,60,.55); }
+.s-fx { position: absolute; width: 12.5%; height: 12.5%; display: grid; place-items: center; pointer-events: none; z-index: 4; }
+.s-fx b { grid-area: 1 / 1; border-radius: 50%; }
+.s-fx .ring { width: 100%; height: 100%; border: 2.5px solid #fff; }
+.s-fx .drop { width: 5px; height: 5px; background: #fff; }
+.s-fx .boom { width: 130%; height: 130%; background: radial-gradient(circle, #fff 0, #ffe07a 25%, #ff7a2e 55%, transparent 72%); }
+.s-fx .spark { width: 6px; height: 6px; }
+.s-wait { width: 210px; max-width: 70%; margin: 6px 0; }
+.s-prev { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 14px; padding: 16px 12px; border-radius: 16px; margin-top: 14px;
+  background: linear-gradient(rgba(9,96,178,.16), rgba(9,96,178,.3)), #35c9ee url("/static/sea/water.jpg?v=1") center / cover; }
+.s-prev img { height: 26px; width: calc(26px * var(--n) + 6px); object-fit: contain; filter: drop-shadow(0 2px 2px rgba(0,50,100,.5)); }
+.vs-ico .s-vs { width: 30px; height: 24px; object-fit: contain; }
+.vs-ico svg { max-width: 26px; }
+/* bosh sahifa: beshinchi stol o'yini butun qatorni egallaydi */
+.games.gr_board .g-sea { grid-column: 1 / -1; }
+.g-sea .s-tile { position: absolute; right: 0; top: 0; bottom: 0; width: 56%; border-radius: 0 19px 19px 0; overflow: hidden; pointer-events: none;
+  background: #35c9ee url("/static/sea/water.jpg?v=1") center / cover; -webkit-mask-image: linear-gradient(90deg, transparent, #000 42%); mask-image: linear-gradient(90deg, transparent, #000 42%); }
+.g-sea .s-tile img { position: absolute; object-fit: contain; filter: drop-shadow(0 3px 3px rgba(0,50,100,.5)); }
+.g-sea .s-tile img:first-child { width: 72%; right: 5%; top: 24%; }
+.g-sea .s-tile img:last-child { width: 32%; right: 30%; bottom: 14%; }
+.games .g-sea .pl { background: rgba(8,40,70,.72); color: #fff; padding: 3px 8px; border-radius: 99px; right: 10px; }
+.ny .g-sea { --g1: #0d6f9c; --g2: #0b2c4c; --gi: #a8ecff; }
+@media (prefers-reduced-motion: reduce) { .s-m.aim::after { animation: none; } }
