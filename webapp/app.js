@@ -44,7 +44,7 @@
       with_you: "Siz", vs_friends: "Do'st bilan yoki bot bilan",
       s_effects: "Ovoz effektlari", s_music: "Fon musiqasi", s_music_d: "Menyuda yengil musiqa, o'yin paytida o'chadi", s_vibe: "Vibratsiya",
       s_board: "Taxta rangi", s_pcs: "Shashka toshlari", sh_style: "Doska va toshlar", pl_style: "Stol va kiy", pl_table: "Stol", pl_cue: "Kiy", pl_table_owner: "Stolni xona egasi tanlaydi", pl_table_locked: "Stol o'yin tugagach almashtiriladi", t_green: "Yashil", t_blue: "Ko'k", t_bordo: "Bordo", t_black: "Qora-oltin", t_grey: "Kulrang", t_uz: "O'zbekona", cue_classic: "Klassik", cue_blackgold: "Qora-oltin", cue_silver: "Oq-kumush", cue_maple: "Zarang", cue_carbon: "Karbon", cue_uz: "O'zbekona", bot_closed: "O'yin faolsizlik sababli yopildi", sh_turn: "Navbat", sh_st_you: "Siz urgan", sh_st_opp: "Raqib urgan", sh_st_moves: "Yurishlar", s_gmusic: "O'yin musiqasi", s_gmusic_d: "Shashka o'yini paytidagi sokin musiqa", rm_btn: "Revansh", rm_new: "Yangi o'yin", rm_wait: "Raqib javobini kutyapmiz…", rm_got: "Raqib revansh so'ramoqda", rm_declined: "Raqib revanshdan voz kechdi", rm_start: "Revansh boshlandi! Ranglar almashdi", sh_victory: "G'ALABA", sh_quiet: "durangga {n} yurish", sh_draw_agree: "Kelishuv bo'yicha durang", sh_draw_quiet: "Ko'p yurishdan beri urish bo'lmadi — durang", sh_draw_lone: "Yolg'iz damkani yuta olmadi — durang", sh_draw_kings1: "Bittadan damka qoldi — durang", sh_draw_repeat: "Bir xil holat 5 marta takrorlandi — durang", sh_time: "Vaqt", lk_cards: "Stol va kartalar", lk_domino: "Taxta va toshlar", lk_deck: "Kartalar", lk_board: "Taxta", lk_tiles: "Toshlar", lk_classic: "Klassik", lk_wood: "Yog'och", lk_emerald: "Zumrad", lk_navy: "To'q ko'k", lk_burgundy: "Bordo", lk_graphite: "Qora marmar", lk_marble: "Marmar", lk_black: "Qora-oltin", lk_ruby: "Yoqut", lk_rishton: "Rishton",
-      sh_notime: "Vaqtsiz: shoshmasdan o'ylang", sh_time_hint: "Har bir o'yinchiga shuncha daqiqa beriladi. Vaqti tugagan yutqazadi. O'yin paytida o'yindan chiqib, 1 daqiqada qaytmagan o'yinchi ham yutqazadi.", sh_min: "{n} daq", sh_leave_q: "O'yindan chiqasizmi? 1 daqiqa ichida qaytmasangiz, mag'lub hisoblanasiz.", sh_opp_left: "Raqib chiqib ketdi: {s} soniya", sh_left_you: "Siz o'yindan chiqib ketdingiz", sh_left_opp: "Raqib o'yindan chiqib ketdi", sh_to_you: "Vaqtingiz tugadi", sh_to_opp: "Raqibning vaqti tugadi", sh_settings: "Sozlamalar", rejoin: "Qaytish mumkin", with_friend: "Do'st bilan", sh_abandon: "Ikkala o'yinchi ham o'yindan chiqib ketdi — durang", sh_settings_d: "Keyingi o'yin uchun", save: "Saqlash", sh_owner_style: "Doska va toshlarni xona egasi tanlaydi", change: "O'zgartirish", pc_std: "Oddiy", pc_p1: "Klassik", pc_uz: "O'zbek", pc_wood: "Yog'och", pc_p2: "Marmar", pc_p3: "Oltin", s_lang: "Til", wins: "G'alaba", draws: "Durang", losses: "Mag'lubiyat", history: "O'yinlar tarixi",
+      sh_notime: "Vaqtsiz: shoshmasdan o'ylang", sh_time_hint: "Har bir o'yinchiga shuncha daqiqa beriladi. Vaqti tugagan yutqazadi. O'yin paytida o'yindan chiqib, 1 daqiqada qaytmagan o'yinchi ham yutqazadi.", sh_min: "{n} daq", sh_leave_q: "O'yindan chiqasizmi? 1 daqiqa ichida qaytmasangiz, mag'lub hisoblanasiz.", sh_opp_left: "Raqib chiqib ketdi: {s} soniya", sh_left_you: "Siz o'yindan chiqib ketdingiz", sh_left_opp: "Raqib o'yindan chiqib ketdi", sh_to_you: "Vaqtingiz tugadi", sh_to_opp: "Raqibning vaqti tugadi", sh_settings: "Sozlamalar", rejoin: "Qaytish mumkin", with_friend: "Do'st bilan", sh_abandon: "Ikkala o'yinchi ham o'yindan chiqib ketdi — durang", sh_settings_d: "Keyingi o'yin uchun", save: "Saqlash", sh_owner_style: "Doska va toshlarni xona egasi tanlaydi", change: "O'zgartirish", pc_std: "Oddiy", pc_p1: "Klassik", pc_uz: "O'zbek", pc_wood: "Yog'och", pc_p2: "Marmar", pc_p3: "Oltin", s_lang: "Til", wins: "G'alaba", draws: "Durang", losses: "Mag'lubiyat",
       net_lost: "Internet uzildi. Qayta ulanmoqda…", net_retry: "Qayta ulanish", net_back: "Aloqa tiklandi", net_offline: "Internet yo'q. Ulanishni tekshiring",
       load_err: "Ulanib bo'lmadi. Internetni tekshirib, ilovani qayta oching.",
       tagline: "Online telegram o'yinlari", hero_sub: "Do'stlar bilan qiziqarli o'yinlar. Pul yo'q, faqat o'yin va kulgi.",
@@ -68,8 +68,8 @@
       rating: "Reyting", today: "Bugun", overall: "Umumiy", best: "Eng yaxshilar",
       rating_note: "Reyting odamlar bilan o'yinlardan hisoblanadi. Birinchi o'yindan keyin o'rin chiqadi.",
       record: "Yutuq {w} · Durang {d} · Mag'lubiyat {l}", place: "{n}-o'rin", no_leaders: "Bugun hali hech kim o'ynamadi",
-      played: "O'ynalgan", won: "Yutilgan", winrate: "Yutish foizi", by_game: "O'yinlar bo'yicha", bot_games: "Bot bilan o'yinlar",
-      games_wins: "{p} ta o'yin, {w} ta yutuq · {r}%", recent: "So'nggi o'yinlar", no_games: "Hali o'yin o'ynamadingiz",
+      played: "O'ynalgan", won: "Yutilgan", winrate: "Yutish foizi", by_game: "O'yinlar bo'yicha",
+      games_wins: "{p} ta o'yin, {w} ta yutuq · {r}%", recent: "So'nggi o'yinlar",
       win: "Yutdi", loss: "Yutqazdi", draw: "Durang", you: "Siz", moves: "{n} yurish", since: "{d} dan beri o'ynaydi",
       settings: "Sozlamalar", language: "Til", theme: "Mavzu", light: "Yorug'", dark: "Qorong'i", board: "Taxta rangi",
       b_green: "Yashil", b_wood: "Yog'och", b_blue: "Ko'k", b_marble: "Marmar", b_rishton: "Rishton", b_ruby: "Yoqut", c_pieces: "Shaxmat donalari", cp_cburnett: "Klassik", cp_fantasy: "Fantaziya", cp_celtic: "Kelt", cp_spatial: "Fazoviy", cp_chessnut: "Yumshoq", cp_rhosgfx: "Mis", sound: "Ovoz effektlari", on: "Yoqilgan", off: "O'chirilgan",
@@ -214,7 +214,7 @@
       with_you: "Вы", vs_friends: "С другом или с ботом",
       s_effects: "Звуковые эффекты", s_music: "Фоновая музыка", s_music_d: "Лёгкая музыка в меню, в игре выключается", s_vibe: "Вибрация",
       s_board: "Цвет доски", s_pcs: "Шашки", sh_style: "Доска и шашки", pl_style: "Стол и кий", pl_table: "Стол", pl_cue: "Кий", pl_table_owner: "Стол выбирает владелец комнаты", pl_table_locked: "Стол меняется после партии", t_green: "Зелёный", t_blue: "Синий", t_bordo: "Бордо", t_black: "Чёрно-золотой", t_grey: "Серый", t_uz: "Узбекский", cue_classic: "Классика", cue_blackgold: "Чёрно-золотой", cue_silver: "Бело-серебряный", cue_maple: "Клён", cue_carbon: "Карбон", cue_uz: "Узбекский", bot_closed: "Игра закрыта из-за неактивности", sh_turn: "Ход", sh_st_you: "Вы взяли", sh_st_opp: "Взял соперник", sh_st_moves: "Ходы", s_gmusic: "Музыка в игре", s_gmusic_d: "Спокойная музыка во время партии в шашки", sh_victory: "ПОБЕДА", rm_btn: "Реванш", rm_new: "Новая игра", rm_wait: "Ждём ответа соперника…", rm_got: "Соперник просит реванш", rm_declined: "Соперник отказался от реванша", rm_start: "Реванш начался! Цвета поменялись", sh_quiet: "до ничьей {n} ходов", sh_draw_agree: "Ничья по соглашению", sh_draw_quiet: "Долго не было взятий — ничья", sh_draw_lone: "Одинокую дамку не поймали — ничья", sh_draw_kings1: "Осталось по одной дамке — ничья", sh_draw_repeat: "Позиция повторилась 5 раз — ничья", sh_time: "Время", lk_cards: "Стол и карты", lk_domino: "Доска и кости", lk_deck: "Карты", lk_board: "Доска", lk_tiles: "Кости", lk_classic: "Классика", lk_wood: "Дерево", lk_emerald: "Изумруд", lk_navy: "Тёмно-синий", lk_burgundy: "Бордо", lk_graphite: "Чёрный мрамор", lk_marble: "Мрамор", lk_black: "Чёрное золото", lk_ruby: "Рубин", lk_rishton: "Риштан",
-      sh_notime: "Без времени: думайте спокойно", sh_time_hint: "Каждому игроку даётся столько минут. У кого время кончилось — проиграл. Кто вышел из партии и не вернулся за 1 минуту — тоже проиграл.", sh_min: "{n} мин", sh_leave_q: "Выйти из партии? Если не вернётесь за 1 минуту, вам засчитают поражение.", sh_opp_left: "Соперник вышел: {s} сек", sh_left_you: "Вы вышли из партии", sh_left_opp: "Соперник вышел из партии", sh_to_you: "Ваше время вышло", sh_to_opp: "У соперника кончилось время", sh_settings: "Настройки", rejoin: "Можно вернуться", with_friend: "С другом", sh_abandon: "Оба игрока вышли из партии — ничья", sh_settings_d: "Для следующей партии", save: "Сохранить", sh_owner_style: "Доску и шашки выбирает владелец комнаты", change: "Изменить", pc_std: "Обычные", pc_p1: "Классика", pc_uz: "Узбек.", pc_wood: "Дерево", pc_p2: "Мрамор", pc_p3: "Золото", s_lang: "Язык", wins: "Победы", draws: "Ничьи", losses: "Поражения", history: "История игр",
+      sh_notime: "Без времени: думайте спокойно", sh_time_hint: "Каждому игроку даётся столько минут. У кого время кончилось — проиграл. Кто вышел из партии и не вернулся за 1 минуту — тоже проиграл.", sh_min: "{n} мин", sh_leave_q: "Выйти из партии? Если не вернётесь за 1 минуту, вам засчитают поражение.", sh_opp_left: "Соперник вышел: {s} сек", sh_left_you: "Вы вышли из партии", sh_left_opp: "Соперник вышел из партии", sh_to_you: "Ваше время вышло", sh_to_opp: "У соперника кончилось время", sh_settings: "Настройки", rejoin: "Можно вернуться", with_friend: "С другом", sh_abandon: "Оба игрока вышли из партии — ничья", sh_settings_d: "Для следующей партии", save: "Сохранить", sh_owner_style: "Доску и шашки выбирает владелец комнаты", change: "Изменить", pc_std: "Обычные", pc_p1: "Классика", pc_uz: "Узбек.", pc_wood: "Дерево", pc_p2: "Мрамор", pc_p3: "Золото", s_lang: "Язык", wins: "Победы", draws: "Ничьи", losses: "Поражения",
       net_lost: "Нет связи. Переподключаемся…", net_retry: "Повторить", net_back: "Связь восстановлена", net_offline: "Нет интернета. Проверьте подключение",
       load_err: "Не удалось подключиться. Проверьте интернет и откройте приложение заново.",
       tagline: "Онлайн-игры в Telegram", hero_sub: "Интересные игры с друзьями. Без денег, только игра и веселье.",
@@ -238,8 +238,8 @@
       rating: "Рейтинг", today: "Сегодня", overall: "Общий", best: "Лучшие",
       rating_note: "Рейтинг считается по играм с людьми. Место появится после первой игры.",
       record: "Победы {w} · Ничьи {d} · Поражения {l}", place: "{n} место", no_leaders: "Сегодня ещё никто не играл",
-      played: "Сыграно", won: "Побед", winrate: "Процент побед", by_game: "По играм", bot_games: "Игры с ботом",
-      games_wins: "{p} игр, {w} побед · {r}%", recent: "Последние игры", no_games: "Вы ещё не играли",
+      played: "Сыграно", won: "Побед", winrate: "Процент побед", by_game: "По играм",
+      games_wins: "{p} игр, {w} побед · {r}%", recent: "Последние игры",
       win: "Победа", loss: "Поражение", draw: "Ничья", you: "Вы", moves: "{n} ходов", since: "играет с {d}",
       settings: "Настройки", language: "Язык", theme: "Тема", light: "Светлая", dark: "Тёмная", board: "Цвет доски",
       b_green: "Зелёная", b_wood: "Дерево", b_blue: "Синяя", b_marble: "Мрамор", b_rishton: "Риштан", b_ruby: "Рубин", c_pieces: "Шахматные фигуры", cp_cburnett: "Классика", cp_fantasy: "Фэнтези", cp_celtic: "Кельтские", cp_spatial: "Объёмные", cp_chessnut: "Мягкие", cp_rhosgfx: "Медные", sound: "Звуки", on: "Вкл", off: "Выкл",
@@ -1917,11 +1917,6 @@
     const p = (n) => String(n).padStart(2, "0");
     return `${p(d.getDate())}.${p(d.getMonth() + 1)}.${d.getFullYear()}`;
   }
-  function fmtDateTime(ts) {
-    const d = new Date(ts * 1000);
-    const p = (n) => String(n).padStart(2, "0");
-    return `${fmtDate(ts)}, ${p(d.getHours())}:${p(d.getMinutes())}`;
-  }
 
   const SET_ICO = {
     snd: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4z"/></svg>`,
@@ -1950,7 +1945,7 @@
     const rate = stats.played ? Math.round((stats.won / stats.played) * 100) : 0;
     const bars = (list) => list.map((st) => {
       const r = st.played ? Math.round((st.won / st.played) * 100) : 0;
-      return `<div style="margin-top:12px"><b>${st.vs_bot ? '<img class="boti" src="/static/brand/bot.jpg?v=1" alt=""> ' : ""}${T("g_" + st.game)}</b>
+      return `<div style="margin-top:12px"><b>${T("g_" + st.game)}</b>
         <div class="small muted">${T("games_wins", { p: st.played, w: st.won, r })}</div><div class="bar"><i style="width:${r}%"></i></div></div>`;
     }).join("");
     const sw = (id, on) => `<button class="switch ${on ? "on" : ""}" id="${id}" aria-pressed="${on}"></button>`;
@@ -1971,17 +1966,6 @@
         </div>
       </div>
       ${stats.people.length ? `<h2>${T("by_game")}</h2><div class="card">${bars(stats.people)}</div>` : ""}
-      ${stats.bots.length ? `<h2>${T("bot_games")}</h2><div class="card">${bars(stats.bots)}</div>` : ""}
-      <h2>${T("history")}</h2>
-      <div class="card" style="padding:4px 16px">
-        ${stats.recent.length ? stats.recent.map((g) => `
-          <div class="hist">
-            <div class="row"><span class="res-${g.result}">${T(g.result)}</span><b class="grow">${T("g_" + g.game)}</b>
-              <span class="small muted">${T("moves", { n: g.moves })} · ${fmtDateTime(g.finished_at)}</span></div>
-            ${g.players.map((p) => `<div class="row small" style="margin-top:6px">${p.is_bot ? '<img class="boti" src="/static/brand/bot.jpg?v=1" alt="">' : ""}
-              <span class="grow">${p.user_id === u.id ? `<b>${T("you")}</b>` : esc(p.name)}</span><b>${p.score}</b></div>`).join("")}
-          </div>`).join("") : `<div class="empty">${T("no_games")}</div>`}
-      </div>
       <h2>${T("settings")}</h2>
       <div class="list">
         <div class="li" style="flex-wrap:wrap"><span class="ico">${SET_ICO.snd}</span><span class="t grow">${T("s_effects")}</span>${sw("set-sound", S.sound)}

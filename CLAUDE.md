@@ -92,6 +92,10 @@ Loyiha tuzilishi va auditor (ChatGPT) qoidalari: `AGENTS.md`. Bu fayl — asosiy
 
 - O'yinlar ikki guruhda (`HOME_GROUPS`): Stol o'yinlari (Shashka, Shaxmat, Domino, Bilyard) 2 tadan, Karta o'yinlari (108, Bura, Durak) 3 tasi bir qatorda. Yolg'iz qolgan katak bo'lmasin.
 
+## Profil
+
+- Foydalanuvchi qarori: Profilda "Bot bilan o'yinlar" statistikasi va "O'yinlar tarixi" ko'rsatilmaydi (natijalar bazada saqlanaveradi). Umumiy hisob va sozlamalar qoladi.
+
 ## Til (o'zbek / rus)
 
 - Tanlangan til serverda (`users.lang`) - bot va ilova uchun bitta. Telefondagi nusxa faqat tez ochilish uchun; farq qilsa, server ustun (`syncLang`).
