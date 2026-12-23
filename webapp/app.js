@@ -1976,12 +1976,6 @@
         <div class="li"><span class="ico">${SET_ICO.bell}</span><span class="t grow">${T("notify")}</span>${sw("set-notify", !!u.notify)}</div>
         <div class="li" style="flex-wrap:wrap"><span class="ico">${SET_ICO.lang}</span><span class="t grow">${T("s_lang")}</span>
           <div class="seg" id="set-lang"><button data-v="uz" class="${S.lang === "uz" ? "on" : ""}">O'zbekcha</button><button data-v="ru" class="${S.lang === "ru" ? "on" : ""}">Русский</button></div></div>
-        <div class="li" style="flex-wrap:wrap"><span class="ico">${SET_ICO.board}</span><span class="t grow">${T("s_board")}</span>
-          ${boardPicks()}</div>
-        <div class="li" style="flex-wrap:wrap"><span class="ico">${SET_ICO.board}</span><span class="t grow">${T("s_pcs")}</span>
-          ${pcsPicks()}</div>
-        <div class="li" style="flex-wrap:wrap"><span class="ico">${SET_ICO.board}</span><span class="t grow">${T("lk_cards")}</span>${lkRow("cards")}</div>
-        <div class="li" style="flex-wrap:wrap"><span class="ico">${SET_ICO.board}</span><span class="t grow">${T("lk_domino")}</span>${lkRow("domino")}</div>
         ${S.botUsername ? `<div class="li" data-act id="write-admin" style="cursor:pointer"><span class="ico">${SET_ICO.msg}</span><span class="t grow">${T("write_admin")}</span>${ICON.chev}</div>` : ""}
       </div>`;
 
@@ -1990,7 +1984,6 @@
       sendLang();
       applyTheme(); drawAccount();
     }));
-    bindPicks(view, drawAccount); bindLooks(view, drawAccount);
     $("#set-sound").onclick = () => { S.sound = !S.sound; localStorage.setItem("sound", S.sound ? "1" : "0"); drawAccount(); Music.update(); if (S.sound) sfx("notify"); };
     $("#set-vol").oninput = (e) => { S.vol = e.target.value / 100; localStorage.setItem("vol", S.vol); rampGain(master, S.vol); rampGain(shBus, S.vol); };
     if (GAME_MUSIC) $("#set-gmus").onclick = () => { S.gMusic = !S.gMusic; localStorage.setItem("gmus", S.gMusic ? "1" : "0"); drawAccount(); Music.update(); };
