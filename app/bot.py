@@ -13,7 +13,7 @@ from aiogram.fsm.context import FSMContext
 from aiogram.fsm.state import State, StatesGroup
 from aiogram.types import (BotCommand, BotCommandScopeAllGroupChats, BotCommandScopeAllPrivateChats, BotCommandScopeChat,
                            CallbackQuery, InlineKeyboardButton, InlineKeyboardMarkup, KeyboardButton,
-                           FSInputFile, MenuButtonCommands, MenuButtonWebApp, Message, ReplyKeyboardMarkup, ReplyKeyboardRemove,
+                           FSInputFile, MenuButtonCommands, MenuButtonWebApp, Message, ReplyKeyboardMarkup,
                            WebAppInfo)
 
 from . import config, db
@@ -118,18 +118,8 @@ async def cmd_start(message: Message, command: CommandObject, state: FSMContext)
     kb = play_keyboard(lang)
     if kb and is_admin(message):  # admin uchun panelga tezkor kirish
         kb.inline_keyboard.append([InlineKeyboardButton(text="🛠 Admin paneli", callback_data="adm:open")])
-    await drop_old_keyboard(message)
     await set_menu_button(message.bot, message.chat.id, lang, admin=is_admin(message))
     await send_welcome(message, t(lang, "welcome", name=name), kb)
-
-
-async def drop_old_keyboard(message: Message):
-    """Eski versiyadagi pastki tugmalar panelini olib tashlash (xabar darhol o'chiriladi)."""
-    try:
-        m = await message.answer("DAVRA", reply_markup=ReplyKeyboardRemove())
-        await m.delete()
-    except Exception:
-        pass
 
 
 async def set_menu_button(bot: Bot, chat_id: int, lang: str, admin: bool = False):
