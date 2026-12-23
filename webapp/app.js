@@ -1455,6 +1455,7 @@
       S.tab = "create"; render();
     }));
     bindDaily();
+    seaThumbs();
     loadHomeData();
     loadDaily();
   }
@@ -1814,7 +1815,7 @@
     }
     $("#sh-style-c") && ($("#sh-style-c").onclick = () => openShStyle(() => renderCreate()));
     if (c.game === "shashka") setTimeout(shPreload, 600);
-    if (isSea) seaPreload();
+    if (isSea) { seaThumbs(); seaPreload(); }
     $("#back").onclick = goBack;
     const rt = $("#rules-toggle");
     if (rt) rt.onclick = () => { S.rulesOpen[c.game] = !open; render(); };
@@ -2263,7 +2264,7 @@
       view.querySelectorAll(".s-prev [data-n]").forEach((e) => { e.src = seaImg(e.dataset.n); });
     } },
   };
-  const lkMini = (k, x) => (k === "wtr" ? `<i class="tbmini s wtr-${x}"></i>` : k === "shp" ? `<span class="shmini"><img src="${seaImg(3, x)}" alt=""></span>` : k === "tbl" ? `<i class="tbmini tbl-${x}"></i>` : k === "dtbl" ? `<i class="tbmini b dtbl-${x}"></i>`
+  const lkMini = (k, x) => (k === "wtr" ? `<i class="tbmini s" style="--i:${LOOK_SETS.wtr[1].indexOf(x)}"></i>` : k === "shp" ? `<span class="shmini"><i style="--i:${LOOK_SETS.shp[1].indexOf(x)}"></i></span>` : k === "tbl" ? `<i class="tbmini tbl-${x}"></i>` : k === "dtbl" ? `<i class="tbmini b dtbl-${x}"></i>`
     : k === "deck" ? `<span class="dkmini cards-${x}">${cardHtml("XX")}${cardHtml("AH")}</span>` : `<span class="dkmini tile dom-${x}">${tileHtml(6, 3, false)}</span>`);
   const lkRow = (g) => { const L = LOOKS[g]; return `<button class="shs-pick" data-look="${g}">${lkMini(L.a, S[L.a])}${lkMini(L.b, S[L.b])}<span class="grow">${T("lk_" + S[L.a])} · ${T("lk_" + S[L.b])}</span><span class="shs-ch">${T("change")}</span></button>`; };
   const bindLooks = (root, after) => root.querySelectorAll("[data-look]").forEach((b) => (b.onclick = () => openLooks(b.dataset.look, after)));
@@ -2281,7 +2282,7 @@
     const close = () => { el.remove(); onClose && onClose(); };
     el.querySelectorAll("[data-v]").forEach((b) => (b.onclick = () => {
       const k = b.dataset.k;
-      S[k] = b.dataset.v; localStorage.setItem("lk_" + k, S[k]); applyTheme(); haptic(); L.live && L.live();
+      S[k] = b.dataset.v; localStorage.setItem("lk_" + k, S[k]); applyTheme(); haptic(); if (g === "sea") seaPreload(); L.live && L.live();
       el.querySelectorAll(`[data-k="${k}"]`).forEach((y) => y.classList.toggle("on", y === b));
     }));
     el.querySelector("#shs-done").onclick = close;
@@ -6177,11 +6178,18 @@
   const seaImg = (n, x = S.shp) => `/static/sea/${x === "color" ? "ship" : x}${n}.webp?v=1`;
   const SEA_SND = { fire: "sea_fire", miss: "sea_miss", hit: "sea_hit", sunk: "sea_sunk" };
   let seaPre = {}; // havola saqlanadi (iOS yuklashni bekor qilmasin)
+  // yuklanmay qolsa 3 martagacha qayta so'raladi, ekrandagi bo'sh rasm ham yangilanadi
+  function seaLoad(u, n = 0) {
+    if (seaPre[u] && !n) return;
+    const im = seaPre[u] = new Image();
+    im.onerror = () => { if (n < 3) setTimeout(() => seaLoad(u, n + 1), 1200 * (n + 1)); };
+    if (n) im.onload = () => document.querySelectorAll(`img[src="${u}"]`).forEach((e) => { if (!e.naturalWidth) e.src = u; });
+    im.src = u;
+  }
+  // tanlash oynasidagi namunalar bitta kichik faylda: bosh sahifada yuklanadi, oyna ochilganda tayyor turadi
+  const seaThumbs = () => seaLoad("/static/sea/thumbs.webp?v=1");
   function seaPreload() {
-    [S.wtr === "bright" ? "water.jpg" : `w_${S.wtr}.jpg`].map((u) => `/static/sea/${u}?v=1`).concat([1, 2, 3, 4].map((n) => seaImg(n))).forEach((u) => {
-      if (seaPre[u]) return;
-      const im = seaPre[u] = new Image(); im.src = u; im.decode && im.decode().catch(() => {});
-    });
+    [S.wtr === "bright" ? "water.jpg" : `w_${S.wtr}.jpg`].map((u) => `/static/sea/${u}?v=1`).concat([1, 2, 3, 4].map((n) => seaImg(n))).forEach((u) => seaLoad(u));
     if (S.sound && audioCtx) Object.values(SEA_SND).forEach((n) => { if (!sampleSt[n]) fetchSample(audioCtx, n); });
   }
   function seaSfx(k) {

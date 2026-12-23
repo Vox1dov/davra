@@ -1533,9 +1533,9 @@ html.ny:has(.overlay) #ny *, html.ny:has(.overlay) .ny-lights { animation-play-s
 .wtr-sunset { --wi: linear-gradient(rgba(110,30,70,.1), rgba(90,20,70,.26)), #ee8a72 url("/static/sea/w_sunset.jpg?v=1") center / cover; --wf: #ffdcc0; --wh: drop-shadow(0 2px 2px rgba(80,10,40,.6)); --wx: rgba(118,16,44,.72); }
 .wtr-ice { --wi: linear-gradient(rgba(40,90,130,.1), rgba(40,90,130,.24)), #a6c3d4 url("/static/sea/w_ice.jpg?v=1") center / cover; --wf: #f2faff; --wh: drop-shadow(0 2px 2px rgba(10,40,70,.65)); --wx: rgba(255,112,80,.9); }
 .wtr-night { --wi: #2a2462 url("/static/sea/w_night.jpg?v=1") center / cover; --wf: #8f88d8; --wh: drop-shadow(0 0 1.5px rgba(214,210,255,.95)); --wx: rgba(226,84,70,.8); }
-.tbmini.s { background: var(--wi); }
-.shmini { flex: none; display: grid; place-items: center; width: 74px; height: 34px; border-radius: 8px; background: var(--wi); }
-.shmini img { width: 90%; height: 74%; object-fit: contain; filter: var(--wh); }
+.tbmini.s, .shmini i { background: url("/static/sea/thumbs.webp?v=1") calc(var(--i) * 20%) 0 / 600% 200% no-repeat; }
+.shmini { flex: none; overflow: hidden; display: grid; place-items: center; width: 74px; height: 34px; border-radius: 8px; background: var(--wi); }
+.shmini i { width: 94%; aspect-ratio: 210 / 96; background-position-y: 100%; filter: var(--wh); }
 .looks .shmini { width: 100%; height: 40px; }
 .searoom { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; --b: min(100vw - 28px, 532px, 100dvh - var(--st, 0px) - var(--sb, 0px) - 338px); }
 .searoom .room-top { margin-bottom: 8px; }
