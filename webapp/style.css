@@ -1685,3 +1685,15 @@ html.ny:has(.overlay) #ny *, html.ny:has(.overlay) .ny-lights { animation-play-s
 .npc-metal { --nw: url("/static/checkers/p3_w.webp?v=1"); --nb: url("/static/checkers/p3_b.webp?v=1"); --ndc: #c4921f; }
 .npc-rishton { --nw: url("/static/checkers/uz_w.webp?v=1"); --nb: url("/static/checkers/uz_b.webp?v=1"); --ndc: #0f8791; }
 .npc-plain { --nw: url("/static/checkers/std_w.webp?v=1"); --nb: url("/static/checkers/std_b.webp?v=1"); --ndc: #232326; }
+
+/* yangi odam uchun birinchi o'yin taklifi */
+.hero.first { padding: 18px; }
+.hero.first h1 { max-width: 64%; font-size: 20px; line-height: 1.2; }
+.hero.first .sub { max-width: 62%; margin-top: 5px; line-height: 1.35; }
+.hero.first .btn { width: 100%; margin-top: 16px; }
+.fst-o { text-align: center; color: var(--muted); font-size: 13px; margin-top: 10px; }
+.fst-p { position: absolute; right: 8px; top: 10px; width: 112px; height: 100px; pointer-events: none; }
+.fst-p img { position: absolute; width: 60px; filter: drop-shadow(0 6px 8px rgba(0,0,0,.5)); }
+.fst-p img:nth-child(1) { left: 26px; top: 0; z-index: 1; }
+.fst-p img:nth-child(2) { left: 0; top: 40px; }
+.fst-p img:nth-child(3) { left: 52px; top: 42px; }

@@ -97,6 +97,7 @@ async def me(user: dict = Depends(current_user)):
         "user": row,
         "record": await db.user_record(user["id"]),
         "bot_username": botmod.BOT_USERNAME,
+        "fresh": not await db.has_played(user["id"]),  # birorta o'yinni tugatmagan: bosh sahifada "birinchi o'yin" taklifi
     }
 
 

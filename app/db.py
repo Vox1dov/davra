@@ -319,6 +319,12 @@ async def play_level(user_id: int, game: str) -> str:
     return "medium"
 
 
+async def has_played(user_id: int) -> bool:
+    async with _connect() as db:
+        cur = await db.execute("SELECT 1 FROM game_players WHERE user_id = ? LIMIT 1", (user_id,))
+        return await cur.fetchone() is not None
+
+
 async def user_record(user_id: int) -> dict:
     """Odamlar bilan o'yinlar: yutuq / durang / mag'lubiyat."""
     async with _connect() as db:

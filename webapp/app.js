@@ -37,6 +37,7 @@
       quick_wait: "O'rtacha kutish: {s} soniya", quick_online: "Hozir onlayn: {n}", quick_first: "Birinchi bo'lib navbatga turing",
       continue: "Davom ettirish", ny_soon: "{y}-yil ostonada!", ny_now: "{y}-yil muborak!", ny_wish: "Davra ahliga omad va shodlik", ny_left: "{n} kun qoldi",
       gr_board: "Stol o'yinlari", gr_cards: "Karta o'yinlari", bura_short: "Bura", g_now: "{n} kishi o'ynayapti", dl_title: "Kunlik bonus", dl_streak: "{n} kunlik seriya", dl_sub: "Har kuni kiring: seriya o'sgani sari bonus kattalashadi", dl_back: "Bugungi bonus olindi. Ertaga qaytib keling!", dl_day: "{n}-kun", dl_claim: "Bonusni olish +{n} 🪙", dl_quests: "Bugungi vazifalar", q_play: "{n} ta o'yin o'ynang", q_win: "1 marta g'alaba qozoning", q_human: "Odam bilan 1 ta o'yin o'ynang", q_game: "{g} o'ynang", dl_note: "Tangalar tez orada do'konda bezaklarga almashtiriladi. Seriya uzilsa ham tangalar saqlanadi.", rules_std: "Qoidalar: standart", rules_std_d: "Ko'pchilik o'ynaydigan qoidalar. O'zgartirish shart emas.", rules_changed: "Qoidalar: {n} ta o'zgartirilgan", rules_changed_d: "Siz tanlagan qoidalar bilan o'ynaladi.", rules_setup: "Sozlash", rules_hide: "Yopish", rules_reset: "Standart qoidalarga qaytarish", ws_other: "Bu o'yin boshqa oynada ochildi", st_your_turn: "SIZNING NAVBATINGIZ", st_opp_turn: "RAQIB NAVBATI", st_waiting: "RAQIB KUTILMOQDA",
+      fst_t: "Birinchi o'yiningizni boshlang", fst_s: "Oson bot bilan, vaqt cheklovisiz", fst_b: "Shashka o'ynash", fst_o: "Yoki pastdan boshqa o'yinni tanlang",
       gs_durak: "2–4 kishi", gs_chess: "2 kishi", gs_shashka: "2 kishi", gs_bura: "2–4 kishi", gs_k108: "2–4 kishi",
       q_chess: "Shaxmat · 10 daq", searching: "Raqib qidirilmoqda…", search_note: "Raqib topilishi bilan o'yin o'zi boshlanadi",
       search_long: "Hozir bu o'yinda navbat bo'sh. Bot bilan o'ynab turishingiz mumkin — qidiruv to'xtaydi.",
@@ -220,6 +221,7 @@
       quick_wait: "Среднее ожидание: {s} сек", quick_online: "Сейчас онлайн: {n}", quick_first: "Встаньте в очередь первым",
       continue: "Продолжить", ny_soon: "Скоро {y} год!", ny_now: "С Новым {y} годом!", ny_wish: "Удачи и радости всем в DAVRA", ny_left: "{n} дней",
       gr_board: "Настольные игры", gr_cards: "Карточные игры", bura_short: "Бура", g_now: "Играют: {n}", dl_title: "Ежедневный бонус", dl_streak: "Серия {n} дн.", dl_sub: "Заходите каждый день: чем длиннее серия, тем больше бонус", dl_back: "Бонус получен. Возвращайтесь завтра!", dl_day: "{n} день", dl_claim: "Забрать бонус +{n} 🪙", dl_quests: "Задания на сегодня", q_play: "Сыграйте {n} игры", q_win: "Победите 1 раз", q_human: "Сыграйте 1 игру с человеком", q_game: "Сыграйте в {g}", dl_note: "Скоро монеты можно будет обменять на украшения в магазине. Монеты сохраняются, даже если серия прервётся.", rules_std: "Правила: стандартные", rules_std_d: "Самые популярные правила. Менять не обязательно.", rules_changed: "Правила: изменено {n}", rules_changed_d: "Игра пойдёт по выбранным вами правилам.", rules_setup: "Настроить", rules_hide: "Скрыть", rules_reset: "Вернуть стандартные правила", ws_other: "Эта игра открыта в другом окне", st_your_turn: "ВАШ ХОД", st_opp_turn: "ХОД СОПЕРНИКА", st_waiting: "ЖДЁМ СОПЕРНИКА",
+      fst_t: "Начните первую игру", fst_s: "С лёгким ботом, без ограничения времени", fst_b: "Играть в шашки", fst_o: "Или выберите другую игру ниже",
       gs_durak: "2–4 игрока", gs_chess: "2 игрока", gs_shashka: "2 игрока", gs_bura: "2–4 игрока", gs_k108: "2–4 игрока",
       q_chess: "Шахматы · 10 мин", searching: "Ищем соперника…", search_note: "Игра начнётся, как только найдётся соперник",
       search_long: "Сейчас в этой игре никого нет. Можно сыграть с ботом — поиск остановится.",
@@ -1433,6 +1435,17 @@
     shashka: `<g transform="translate(-8 14) scale(.92)"><ellipse cx="78" cy="104" rx="40" ry="12" fill="#000" opacity=".35"/><g transform="translate(0 0)"><ellipse cx="74" cy="92" rx="38" ry="13" fill="#b5ad98"/><rect x="36" y="78" width="76" height="14" fill="#cfc8b6"/><ellipse cx="74" cy="78" rx="38" ry="13" fill="#f4f1e8"/><ellipse cx="74" cy="78" rx="24" ry="8" fill="none" stroke="#c9c1ad" stroke-width="2"/></g><g transform="translate(18 -34)"><ellipse cx="74" cy="92" rx="38" ry="13" fill="#000"/><rect x="36" y="78" width="76" height="14" fill="#151618"/><ellipse cx="74" cy="78" rx="38" ry="13" fill="#2f3136"/><ellipse cx="74" cy="78" rx="24" ry="8" fill="none" stroke="#d6a84e" stroke-width="2"/></g></g>`,
   };
 
+  // Hali birorta o'yinni tugatmagan odamga: bitta katta tugma bilan darrov o'yin
+  const firstHtml = () => `<div class="hero first"><div class="fst-p" aria-hidden="true">${["wood_kw", "wood_b", "wood_w"].map((f) => `<img src="/static/checkers/${f}.webp" alt="">`).join("")}</div>
+      <h1>${T("fst_t")}</h1><div class="sub">${T("fst_s")}</div>
+      <button class="btn" id="first-play">${ICON.play}${T("fst_b")}</button><div class="fst-o">${T("fst_o")}</div></div>`;
+  async function firstPlay(e) {
+    const b = e.currentTarget;
+    b.disabled = true; haptic();
+    try { openRoom(await api("/rooms", { method: "POST", body: { game: "shashka", vs_bot: true, level: "easy", visibility: "private", fmt: "1v1", rules: { time: "10", board: S.boardStyle, pcs: S.pcStyle } } })); }
+    catch (err) { toast(err.message); b.disabled = false; }
+  }
+
   function renderHome() {
     const u = S.me || {};
     const name = userName(u) || "…";
@@ -1455,6 +1468,7 @@
         <div class="qsel">${QUICK.map((x) => `<button data-q="${x.game}" class="${x.game === q ? "on" : ""}">${x.game === "chess" ? T("q_chess") : T("g_" + x.game)}</button>`).join("")}</div>
         <button class="btn" id="quick-play">${ICON.play}${T("play")}</button>
       </div>`: ""}
+      ${S.fresh ? firstHtml() : ""}
       ${NY.banner()}
       <div id="daily">${dailyHtml()}</div>
       <div id="resume"></div>
@@ -1468,6 +1482,7 @@
     $("#home-me").onclick = () => setTab("account");
     const ct = $("#code-toggle"); if (ct) ct.onclick = () => { const b = $("#codebox"); b.hidden = !b.hidden; if (!b.hidden) $("#code-input").focus(); };
     view.querySelectorAll("[data-q]").forEach((b) => (b.onclick = () => { S.quick.game = b.dataset.q; localStorage.setItem("quickGame", S.quick.game); haptic(); renderHome(); }));
+    const fp = $("#first-play"); if (fp) fp.onclick = firstPlay;
     const qp = $("#quick-play"); if (qp) qp.onclick = () => startSearch();
     view.querySelectorAll("[data-game]").forEach((b) => (b.onclick = () => {
       const g = b.dataset.game;
@@ -2086,6 +2101,7 @@
   window.addEventListener("error", (e) => showErr("JS: " + e.message + " (" + String(e.filename || "").split("/").pop() + ":" + e.lineno + ")"));
   window.addEventListener("unhandledrejection", (e) => showErr("JS: " + (e.reason && e.reason.message || e.reason)));
   function openRoom(room) {
+    S.fresh = false; // taklif faqat birinchi o'yingacha
     S.dmHideResult = false; S.dmRoundShow = null; S.dmSel = null; S.room = S.flexPrev = room; S.selected = []; S.roundModal = null; S.buraQ = null; S.buraSyn = null; S.buraSent = null;
     try { if (room.game === "chess") chPreload(S.cPcs); connectWs(room.code); render(); }
     catch (e) { showErr("openRoom: " + (e && e.message) + " | " + String((e && e.stack) || "").split("\n").slice(0, 2).join(" ; ")); throw e; }
@@ -7083,7 +7099,7 @@
     }
     if (!me) { splashErr(T("load_err")); return; }
     try {
-      S.me = me.user; S.record = me.record; S.botUsername = me.bot_username;
+      S.me = me.user; S.record = me.record; S.botUsername = me.bot_username; S.fresh = !!me.fresh;
       syncLang(me.user.lang);
       const av = $("#tab-avatar");
       if (S.me.photo_url) av.innerHTML = `<img src="${esc(S.me.photo_url)}" alt="">`;

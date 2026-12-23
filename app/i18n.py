@@ -5,8 +5,10 @@ TEXTS = {
         "welcome": "<b>Salom, {name}!</b>\n<b>DAVRA</b> — do'stlar bilan o'yin davrasi.\n"
                    "Bilyard, shaxmat, shashka, durak, domino, narda, dengiz jangi, bura va 108 — bepul.\n\nBoshlash uchun pastdagi tugmani bosing 👇",
         "menu_play": "O'ynash",
-        "bot_desc": "DAVRA — Telegram'dagi o'yinlar davrasi. Bilyard, shaxmat, shashka, durak, domino, narda, dengiz jangi, bura va 108: "
-                    "do'stlar bilan yoki tezkor raqib bilan. Bepul.",
+        "bot_desc": "🎲 Zerikdingizmi? Bitta o'yin o'ynaymiz!\n\n"
+                    "Shashka, shaxmat, narda, domino, bilyard va yana 4 ta o'yin.\n\n"
+                    "✅ Bepul\n✅ Hech narsa yuklamaysiz\n✅ Bot yoki do'stingiz bilan\n\n"
+                    "👇 START ni bosing",
         "bot_short": "Do'stlar bilan bilyard, shaxmat, shashka, durak, domino, narda, dengiz jangi, bura va 108. Bepul.",
         "help": "<b>DAVRA</b> — Telegram'dagi o'yinlar davrasi.\n\n"
                 "O'ynash uchun \"O'ynash\" tugmasini bosing yoki guruhda /start_game yozing. "
@@ -64,8 +66,10 @@ TEXTS = {
         "welcome": "<b>Привет, {name}!</b>\n<b>DAVRA</b> — игровой круг для друзей.\n"
                    "Бильярд, шахматы, шашки, дурак, домино, нарды, морской бой, бура и 108 — бесплатно.\n\nЧтобы начать, нажмите кнопку ниже 👇",
         "menu_play": "Играть",
-        "bot_desc": "DAVRA — игровой круг в Telegram. Бильярд, шахматы, шашки, дурак, домино, нарды, морской бой, бура и 108: "
-                    "с друзьями или с быстрым соперником. Бесплатно.",
+        "bot_desc": "🎲 Скучно? Сыграем партию!\n\n"
+                    "Шашки, шахматы, нарды, домино, бильярд и ещё 4 игры.\n\n"
+                    "✅ Бесплатно\n✅ Ничего не нужно скачивать\n✅ С ботом или с другом\n\n"
+                    "👇 Нажмите СТАРТ",
         "bot_short": "Бильярд, шахматы, шашки, дурак, домино, нарды, морской бой, бура и 108 с друзьями. Бесплатно.",
         "help": "<b>DAVRA</b> — игровой круг в Telegram.\n\n"
                 "Чтобы играть, нажмите «Играть» или напишите /start_game в группе. "

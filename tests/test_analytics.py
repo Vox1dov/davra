@@ -93,3 +93,22 @@ def test_admin_texts_render(tmpdb):
     text = asyncio.run(bot.admin_stats_text())
     assert "DAU" in text and "D1" in text
     assert "src_kanal1" in bot.admin_links_text()
+
+
+def test_fresh_until_first_finished_game(tmpdb):
+    """"Birinchi o'yin" taklifi faqat birorta o'yinni tugatmagan odamga chiqadi."""
+    async def go():
+        await db.upsert_user(1, "A")
+        a = (await api.me({"id": 1}))["fresh"]
+        async with aiosqlite.connect(config.DB_PATH) as c:
+            await c.execute("INSERT INTO game_players (game_id, user_id, name, result) VALUES (1, 1, 'A', 'loss')")
+            await c.commit()
+        return a, (await api.me({"id": 1}))["fresh"]
+    assert asyncio.run(go()) == (True, False)
+
+
+def test_bot_description_fits_telegram_limit():
+    from app.i18n import t
+    for lang in ("uz", "ru"):
+        assert len(t(lang, "bot_desc")) <= 512
+        assert len(t(lang, "bot_short")) <= 120
