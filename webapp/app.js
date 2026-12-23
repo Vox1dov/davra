@@ -1054,7 +1054,7 @@
   }
 
   function avatarHtml(name, photo, cls = "", isBot = false) {
-    if (isBot) return `<span class="avatar bot ${cls}"><img src="/static/brand/bot.jpg?v=1" alt="🤖"></span>`;
+    if (isBot) { const bk = ["botir", "jasur", "sardor", "malika"].includes(String(name || "").toLowerCase()) ? "bots/" + String(name).toLowerCase() : "bot"; return `<span class="avatar bot ${cls}"><img src="/static/brand/${bk}.jpg?v=1" alt="🤖"></span>`; }
     if (photo) return `<span class="avatar ${cls}"><img src="${esc(photo)}" alt=""></span>`;
     const initials = String(name || "?").split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
     return `<span class="avatar ${cls}">${esc(initials || "?")}</span>`;
@@ -4003,7 +4003,7 @@
     const W = Math.min(window.innerWidth - 32, 528) - 16;
     // do'stlar xonasidagi qo'shimcha qatorlar (kutayotganlar, "Chiqarish" tugmasi) uchun taxta kichrayadi
     const extra = !r.flex ? 0 : (n === 4 ? 20 : 0) + ((r.watchers || []).length ? 26 : 0) + (r.players.some((p) => p.sub) ? 62 : 0) + (r.watching || (seatPlayer(r, me) || {}).sub ? 60 : 0);
-    const H = Math.max(extra ? 140 : 200, Math.min(330, window.innerHeight - 470 - extra));
+    const H = Math.max(extra ? 140 : 200, Math.min(330, window.innerHeight - 530 - extra));
     const ghosts = myTurn && sel ? selEnds : [];
     const board = `<div class="dmboard" id="dm-board" style="height:${H + 16}px">
       <div class="dmboard-in" style="width:${W}px;height:${H}px">${st.chain.length || ghosts.length ? dmBoardHtml(st, ghosts, W, H) : `<div class="dmempty">${st.opening ? T("dm_opening_hint", { t: st.opening.replace("-", "|") }) : T("dm_empty")}</div>`}</div>

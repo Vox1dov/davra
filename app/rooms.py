@@ -23,7 +23,7 @@ CARD_GAMES = {"bura": bura, "k108": k108, "durak": durak, "domino": domino, "poo
 log = logging.getLogger("davra.rooms")
 
 CODE_ALPHABET = "".join(ch for ch in string.ascii_uppercase + string.digits if ch not in "O0I1")
-BOT_NAMES = ["Botir", "Malika", "Bekzod", "Iroda", "Sardor", "Nodira", "Jasur", "Dilnoza", "Otabek", "Shahlo"]
+BOT_NAMES = ["Botir", "Jasur", "Sardor", "Malika"]  # webapp/brand/bots/<ism>.jpg bilan bir xil
 LEVELS = ("easy", "medium", "hard")
 ELO_K = 32
 REACTIONS = ("👍", "😂", "😮", "😡", "🔥", "👏", "🤝", "😢")
