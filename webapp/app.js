@@ -1467,7 +1467,7 @@
       <h1>${T("fst_t")}</h1><div class="sub">${T("fst_s")}</div>
       <button class="btn" id="first-play">${ICON.play}${T("fst_b")}</button><div class="fst-o">${T("fst_o")}</div></div>`;
   const mkFirst = (level) => mkRoom({ game: "shashka", vs_bot: true, level, visibility: "private", fmt: "1v1",
-    rules: { time: "10", board: localStorage.getItem("board") || "wood", pcs: localStorage.getItem("pcs") || "wood" } }); // o'zi tanlamagan bo'lsa: yog'och
+    rules: { time: "10", board: localStorage.getItem("board") || "wood", pcs: localStorage.getItem("pcs") || "uz" } }); // o'zi tanlamagan bo'lsa: yog'och doska, o'zbek toshlar
   // Botdagi "Shashka o'ynash" tugmasi (?play=shashka): menyusiz darrov o'yin. Tugallanmagan bot o'yini bo'lsa, o'sha davom etadi
   async function startPlay() {
     try {
