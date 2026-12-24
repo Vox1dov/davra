@@ -1476,7 +1476,7 @@
         got: ["Iya… ko'rmay qolibman 🤨", "To'xta, ko'zoynagim qani?", "Hech qisi yo'q, ataylab berdim 😅"],
         king: ["Damka! Yoshligim esimga tushdi 💪"], kinged: ["Voy, damkasi bor-ku! 😱"],
         idle: ["Choy sovib qolmasin…", "O'yla, o'yla, shoshma 🍵"],
-        win: ["Aytdim-ku, qirq yil yutilmaganman! 😎"], lose: ["Voy! Yutqazdimmi?! 😱", "Yana bitta! Oxirgisi! 😤"], draw: ["Durang… choy ichamizmi? 🍵"] },
+        win: ["Aytdim-ku, meni hech kim yutolmaydi! 😎"], lose: ["Voy! Yutqazdimmi?! 😱", "Yana bitta! Oxirgisi! 😤"], draw: ["Durang… choy ichamizmi? 🍵"] },
       nevara: {
         start: ["Bobomni har kuni yutaman, endi sizni! 😁", "Tayyormisiz? Boshladik!"],
         hit: ["Ha-ha, oldim! 😆", "Bobom ham shu yerda adashadi 😁"],
