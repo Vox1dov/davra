@@ -63,6 +63,15 @@ CREATE TABLE IF NOT EXISTS quest_claims (
     reward  INTEGER NOT NULL,
     PRIMARY KEY (user_id, day, quest)
 ) WITHOUT ROWID;
+-- Minora (yakka o'yin): har kimning eng baland minorasi
+CREATE TABLE IF NOT EXISTS minora (
+    user_id INTEGER PRIMARY KEY,
+    best    INTEGER NOT NULL DEFAULT 0,
+    score   INTEGER NOT NULL DEFAULT 0,
+    games   INTEGER NOT NULL DEFAULT 0,
+    best_at INTEGER NOT NULL DEFAULT 0
+);
+CREATE INDEX IF NOT EXISTS idx_minora_best ON minora(best DESC, score DESC);
 -- kunlik bonus va vazifalar (app/daily.py)
 CREATE TABLE IF NOT EXISTS feedback (
     id         INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -337,6 +346,38 @@ async def user_record(user_id: int) -> dict:
     return {"win": counts.get("win", 0), "draw": counts.get("draw", 0), "loss": counts.get("loss", 0)}
 
 
+async def minora_save(user_id: int, floors: int, score: int):
+    """Tugagan o'yin: rekord faqat oshadi (qavat, teng bo'lsa ball bo'yicha)."""
+    async with _connect() as db:
+        await db.execute("INSERT OR IGNORE INTO minora (user_id) VALUES (?)", (user_id,))
+        await db.execute("UPDATE minora SET games = games + 1 WHERE user_id = ?", (user_id,))
+        await db.execute(
+            """UPDATE minora SET best = ?, score = ?, best_at = ?
+               WHERE user_id = ? AND (best < ? OR (best = ? AND score < ?))""",
+            (floors, score, int(time.time()), user_id, floors, floors, score))
+        await db.commit()
+
+
+async def minora_top(user_id: int, limit: int = 5) -> dict:
+    async with _connect() as db:
+        db.row_factory = aiosqlite.Row
+        cur = await db.execute("SELECT best, score, best_at FROM minora WHERE user_id = ?", (user_id,))
+        my = await cur.fetchone()
+        place = None
+        if my and my["best"]:
+            cur = await db.execute(
+                """SELECT COUNT(*) FROM minora WHERE best > ? OR (best = ? AND (score > ?
+                   OR (score = ? AND (best_at < ? OR (best_at = ? AND user_id < ?)))))""",
+                (my["best"], my["best"], my["score"], my["score"], my["best_at"], my["best_at"], user_id))
+            place = (await cur.fetchone())[0] + 1
+        cur = await db.execute(
+            """SELECT u.id, u.first_name, u.last_name, m.best FROM minora m JOIN users u ON u.id = m.user_id
+               WHERE m.best > 0 ORDER BY m.best DESC, m.score DESC, m.best_at, m.user_id LIMIT ?""", (limit,))
+        rows = [{"name": " ".join(x for x in (r["first_name"], r["last_name"]) if x) or "O'yinchi",
+                 "best": r["best"], "me": r["id"] == user_id} for r in await cur.fetchall()]
+        return {"best": my["best"] if my else 0, "place": place, "rows": rows}
+
+
 async def admin_stats() -> dict:
     """Admin paneli uchun umumiy raqamlar."""
     today = _today_start()
@@ -355,6 +396,7 @@ async def admin_stats() -> dict:
                 """SELECT COUNT(DISTINCT gp.user_id) FROM game_players gp JOIN games g ON g.id = gp.game_id
                    WHERE g.finished_at >= ? AND gp.user_id IS NOT NULL""", today),
             "feedback": await one("SELECT COUNT(*) FROM feedback"),
+            "minora": (await one("SELECT SUM(games) FROM minora"), await one("SELECT COUNT(*) FROM minora")),
         }
         cur = await db.execute(
             "SELECT game, COUNT(*) FROM games WHERE finished_at >= ? GROUP BY game ORDER BY 2 DESC", (week,))

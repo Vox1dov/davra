@@ -233,6 +233,7 @@ async def admin_home_text() -> str:
         f"👥 Foydalanuvchilar: <b>{s['users']}</b>\n"
         f"   bugun yangi: {s['users_today']} · 7 kunda: {s['users_week']}\n"
         f"🎲 O'ynalgan o'yinlar: <b>{s['games']}</b> (bugun {s['games_today']})\n"
+        f"🏗 Minora: {s['minora'][0]} marta, {s['minora'][1]} kishi\n"
         f"🙋 Bugun o'ynaganlar: {s['active_today']}\n"
         f"🟢 Hozir ilovada: {online}\n"
         f"🎮 Xonalar: {playing} ta o'yinda, {waiting} ta kutmoqda\n"

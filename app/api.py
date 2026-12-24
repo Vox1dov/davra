@@ -130,6 +130,34 @@ async def leaderboard(period: str = "today", game: str = "", user: dict = Depend
     return {"rows": rows, "my_place": my_place}
 
 
+# ---------- Minora (yakka o'yin) ----------
+_minora: dict[int, float] = {}  # o'yinchi -> o'yin boshlangan vaqt (soxta natijaga qarshi)
+MINORA_FLOOR_SEC = 0.45  # qavat tushishining o'zi shuncha vaqt oladi, bundan tez qurib bo'lmaydi
+
+
+class MinoraIn(BaseModel):
+    floors: int = Field(ge=0, le=2000)
+    score: int = Field(ge=0, le=10_000_000)
+    people: int = Field(default=0, ge=0, le=100_000)
+
+
+@router.post("/minora/start")
+async def minora_start(user: dict = Depends(current_user)):
+    now = time.monotonic()
+    for k in [k for k, v in _minora.items() if now - v > 7200]:
+        del _minora[k]
+    _minora[user["id"]] = now
+    return await db.minora_top(user["id"])
+
+
+@router.post("/minora/finish")
+async def minora_finish(body: MinoraIn, user: dict = Depends(current_user)):
+    began = _minora.pop(user["id"], None)
+    if began is not None and time.monotonic() - began >= body.floors * MINORA_FLOOR_SEC:
+        await db.minora_save(user["id"], body.floors, body.score)
+    return await db.minora_top(user["id"])
+
+
 @router.get("/daily")
 async def daily_state(user: dict = Depends(current_user)):
     return await daily.state(user["id"])
