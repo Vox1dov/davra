@@ -1466,10 +1466,21 @@
   const firstHtml = () => `<div class="hero first"><div class="fst-p" aria-hidden="true">${["wood_kw", "wood_b", "wood_w"].map((f) => `<img src="/static/checkers/${f}.webp" alt="">`).join("")}</div>
       <h1>${T("fst_t")}</h1><div class="sub">${T("fst_s")}</div>
       <button class="btn" id="first-play">${ICON.play}${T("fst_b")}</button><div class="fst-o">${T("fst_o")}</div></div>`;
+  const mkFirst = (level) => mkRoom({ game: "shashka", vs_bot: true, level, visibility: "private", fmt: "1v1", rules: { time: "10", board: S.boardStyle, pcs: S.pcStyle } });
+  // Botdagi "Shashka o'ynash" tugmasi (?play=shashka): menyusiz darrov o'yin. Tugallanmagan bot o'yini bo'lsa, o'sha davom etadi
+  async function startPlay() {
+    try {
+      const mine = await api("/rooms/mine").catch(() => []);
+      if (S.room || S.tab !== "home") return;
+      const old = mine.find((r) => r.game === "shashka" && r.vs_bot && r.status === "playing");
+      if (old) return joinRoom(old.code);
+      openRoom(await mkFirst(S.fresh ? "easy" : "medium"));
+    } catch (err) { toast(err.message); }
+  }
   async function firstPlay(e) {
     const b = e.currentTarget;
     b.disabled = true; haptic();
-    try { openRoom(await mkRoom({ game: "shashka", vs_bot: true, level: "easy", visibility: "private", fmt: "1v1", rules: { time: "10", board: S.boardStyle, pcs: S.pcStyle } })); }
+    try { openRoom(await mkFirst("easy")); }
     catch (err) { toast(err.message); b.disabled = false; }
   }
 
@@ -7141,6 +7152,11 @@
     setTab("home");
     refreshBadge();
     if (code) joinRoom(code);
+    else if (params.get("play") === "shashka") {
+      params.delete("play");
+      try { history.replaceState(history.state, "", location.pathname + (String(params) ? "?" + params : "") + location.hash); } catch (e) {} // qayta yuklansa yana o'yin ochilmasin
+      startPlay();
+    }
   }
   setInterval(() => { if (S.tab === "home" && !S.room && !document.hidden) loadHomeData(); }, 15000);
   // "Ilovadaman" signali: ilova ochiq turganda xonalar avtomatik yopilmaydi

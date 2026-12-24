@@ -115,7 +115,10 @@ async def cmd_start(message: Message, command: CommandObject, state: FSMContext)
         await message.answer(text if kb else t(lang, "no_webapp"), reply_markup=kb)
         return
     name = html.escape(message.from_user.first_name or "")
-    kb = play_keyboard(lang)
+    kb = play_keyboard(lang, label_key="btn_other_games")
+    if kb:  # eng tepada: bir bosishda bot bilan shashka
+        kb.inline_keyboard.insert(0, [InlineKeyboardButton(
+            text=t(lang, "btn_start_game"), web_app=WebAppInfo(url=webapp_url() + "?play=shashka"))])
     if kb and is_admin(message):  # admin uchun panelga tezkor kirish
         kb.inline_keyboard.append([InlineKeyboardButton(text="🛠 Admin paneli", callback_data="adm:open")])
     await set_menu_button(message.bot, message.chat.id, lang, admin=is_admin(message))

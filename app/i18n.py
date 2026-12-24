@@ -17,6 +17,8 @@ TEXTS = {
                 "Navbat haqidagi xabarlarni sozlamalarda o'chirish mumkin.\n\n"
                 "Pul yo'q, faqat o'yin va kulgi.\nIzoh yoki taklif bo'lsa: /izoh",
         "btn_play": "▶ O'ynash",
+        "btn_start_game": "♟ Shashka o'ynash",
+        "btn_other_games": "🎮 Boshqa o'yinlar",
         "btn_group": "👥 Rasmiy guruh",
         "btn_channel": "📢 Kanal",
         "btn_feedback": "✏️ Izoh yoki taklif yozish",
@@ -78,6 +80,8 @@ TEXTS = {
                 "Уведомления о ходе можно отключить в настройках.\n\n"
                 "Без денег, только игра и веселье.\nОтзыв или предложение: /izoh",
         "btn_play": "▶ Играть",
+        "btn_start_game": "♟ Играть в шашки",
+        "btn_other_games": "🎮 Другие игры",
         "btn_group": "👥 Официальная группа",
         "btn_channel": "📢 Канал",
         "admin_reply": "✉️ <b>Ответ администратора:</b>\n\n{text}\n\n<i>Написать ещё: /izoh</i>",

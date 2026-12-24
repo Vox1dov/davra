@@ -25,6 +25,7 @@ class Msg:
         return NS(delete=delete)
 
     async def answer_photo(self, photo, **k):
+        self.kb = k["reply_markup"].inline_keyboard
         self.out.append("photo")
         return NS(photo=[NS(file_id="f")])
 
@@ -44,3 +45,6 @@ def test_start_sends_one_message(monkeypatch, uid, arg):
         for _ in range(2):  # qayta bosilganda ham
             asyncio.run(bot.cmd_start(m, NS(args=arg), NS(clear=clear)))
         assert m.out == ["photo", "photo"]
+        # birinchi tugma darrov shashkani, ikkinchisi hamma o'yinni ochadi
+        assert m.kb[0][0].web_app.url == "https://x.uz/?play=shashka"
+        assert m.kb[1][0].web_app.url == "https://x.uz/"
