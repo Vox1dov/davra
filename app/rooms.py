@@ -24,6 +24,7 @@ log = logging.getLogger("davra.rooms")
 
 CODE_ALPHABET = "".join(ch for ch in string.ascii_uppercase + string.digits if ch not in "O0I1")
 BOT_NAMES = ["Botir", "Jasur", "Sardor", "Malika"]  # webapp/brand/bots/<ism>.jpg bilan bir xil
+SH_RIVALS = {"easy": "Nevara", "medium": "Bobo", "hard": "Qora Burgut"}  # shashka: daraja = videodagi qahramon (app.js: RIVALS)
 LEVELS = ("easy", "medium", "hard")
 ELO_K = 32
 REACTIONS = ("👍", "😂", "😮", "😡", "🔥", "👏", "🤝", "😢")
@@ -348,7 +349,8 @@ class RoomManager:
             # shashkada foydalanuvchi oq bilan boshlaydi, shaxmatda ranglar almashib turadi
             color = await self._chess_color(user["id"]) if game_type == "chess" else "w"
             room.players.append(Player(user["id"], name, color, user.get("photo_url", "")))
-            room.players.append(Player(None, random.choice(BOT_NAMES), "b" if color == "w" else "w", is_bot=True))
+            bot_name = SH_RIVALS[level] if game_type == "shashka" else random.choice(BOT_NAMES)
+            room.players.append(Player(None, bot_name, "b" if color == "w" else "w", is_bot=True))
             self._start(room)
         else:
             color = await self._chess_color(user["id"]) if game_type == "chess" else random.choice("wb")

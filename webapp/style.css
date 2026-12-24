@@ -1697,3 +1697,19 @@ html.ny:has(.overlay) #ny *, html.ny:has(.overlay) .ny-lights { animation-play-s
 .fst-p img:nth-child(1) { left: 26px; top: 0; z-index: 1; }
 .fst-p img:nth-child(2) { left: 0; top: 40px; }
 .fst-p img:nth-child(3) { left: 52px; top: 42px; }
+
+/* shashka: videodagi qahramonlar (Bobo, Nevara, Qora Burgut) */
+.rv-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.rv { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 10px 4px; border: 1px solid var(--line2); border-radius: 16px; background: var(--card); color: var(--text); font: inherit; min-width: 0; }
+.rv img { width: 62px; height: 62px; border-radius: 50%; object-fit: cover; margin-bottom: 3px; }
+.rv b { font-size: 14px; white-space: nowrap; }
+.rv span { font-size: 12px; color: var(--muted); }
+.rv.on { border-color: rgba(214,168,78,.75); background: rgba(214,168,78,.1); box-shadow: 0 0 0 1px rgba(214,168,78,.35); }
+.rv.on b { color: var(--accent); }
+.sh-oppw { position: relative; }
+.sh-say { position: absolute; left: 66px; right: 62px; top: 50%; transform: translate(-6px, -50%) scale(.96); transform-origin: left center; z-index: 5; padding: 8px 12px; border-radius: 14px; background: #f6efe0; color: #22190c; font-size: 13.5px; font-weight: 700; line-height: 1.25; box-shadow: 0 6px 18px rgba(0,0,0,.45); opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
+.sh-say::before { content: ""; position: absolute; left: -6px; top: 50%; margin-top: -6px; border: 6px solid transparent; border-left: 0; border-right-color: #f6efe0; }
+.sh-say.on { opacity: 1; transform: translate(0, -50%) scale(1); }
+.rv-end { display: inline-flex; align-items: center; gap: 10px; margin-top: 10px; text-align: left; }
+.rv-end img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; flex: none; }
+.rv-end i { font-style: normal; font-weight: 700; }

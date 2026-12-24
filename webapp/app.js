@@ -61,6 +61,7 @@
       g_party: "Davra o'yinlari", g_party_d: "Mafia: katta davra uchun.",
       g_eco: "Iqtisodiy o'yinlar", g_eco_d: "Boyvachcha: shaharlarni sotib oling, boyib boring.",
       format: "Format", one_v_one: "1 ga 1", with_bot: "<img class=\"boti\" src=\"/static/brand/bot.jpg?v=1\" alt=\"\"> Bot bilan", level: "Bot darajasi",
+      rv_bobo: "Bobo", rv_nevara: "Nevara", rv_burgut: "Qora Burgut", rv_pick: "Kim bilan o'ynaysiz?",
       easy: "Oson", medium: "O'rta", hard: "Qiyin", room_type: "Xona turi", private: "Xususiy", open: "Ochiq",
       private_hint: "Faqat xona kodi yoki taklif havolasi bilan kiriladi: tanishlar bilan o'ynash uchun.",
       open_hint: "Xona \"Ochiq xonalar\" ro'yxatida ko'rinadi, istalgan o'yinchi qo'shila oladi.",
@@ -246,6 +247,7 @@
       g_party: "Игры для компании", g_party_d: "Мафия: для большой компании.",
       g_eco: "Экономические игры", g_eco_d: "Богач: покупайте города и богатейте.",
       format: "Формат", one_v_one: "1 на 1", with_bot: "<img class=\"boti\" src=\"/static/brand/bot.jpg?v=1\" alt=\"\"> С ботом", level: "Уровень бота",
+      rv_bobo: "Дедушка", rv_nevara: "Внук", rv_burgut: "Чёрный Орёл", rv_pick: "С кем сыграем?",
       easy: "Лёгкий", medium: "Средний", hard: "Сложный", room_type: "Тип комнаты", private: "Закрытая", open: "Открытая",
       private_hint: "Вход только по коду или ссылке: для игры со знакомыми.",
       open_hint: "Комната видна в списке «Открытые комнаты», войти может любой.",
@@ -1123,7 +1125,7 @@
   }
 
   function avatarHtml(name, photo, cls = "", isBot = false) {
-    if (isBot) { const bk = ["botir", "jasur", "sardor", "malika"].includes(String(name || "").toLowerCase()) ? "bots/" + String(name).toLowerCase() : "bot"; return `<span class="avatar bot ${cls}"><img src="/static/brand/${bk}.jpg?v=1" alt="🤖"></span>`; }
+    if (isBot) { const bk = RIVALS[name] ? "bots/" + RIVALS[name] : ["botir", "jasur", "sardor", "malika"].includes(String(name || "").toLowerCase()) ? "bots/" + String(name).toLowerCase() : "bot"; return `<span class="avatar bot ${cls}"><img src="/static/brand/${bk}.jpg?v=1" alt="🤖"></span>`; }
     if (photo) return `<span class="avatar ${cls}"><img src="${esc(photo)}" alt=""></span>`;
     const initials = String(name || "?").split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
     return `<span class="avatar ${cls}">${esc(initials || "?")}</span>`;
@@ -1462,6 +1464,91 @@
     shashka: `<g transform="translate(-8 14) scale(.92)"><ellipse cx="78" cy="104" rx="40" ry="12" fill="#000" opacity=".35"/><g transform="translate(0 0)"><ellipse cx="74" cy="92" rx="38" ry="13" fill="#b5ad98"/><rect x="36" y="78" width="76" height="14" fill="#cfc8b6"/><ellipse cx="74" cy="78" rx="38" ry="13" fill="#f4f1e8"/><ellipse cx="74" cy="78" rx="24" ry="8" fill="none" stroke="#c9c1ad" stroke-width="2"/></g><g transform="translate(18 -34)"><ellipse cx="74" cy="92" rx="38" ry="13" fill="#000"/><rect x="36" y="78" width="76" height="14" fill="#151618"/><ellipse cx="74" cy="78" rx="38" ry="13" fill="#2f3136"/><ellipse cx="74" cy="78" rx="24" ry="8" fill="none" stroke="#d6a84e" stroke-width="2"/></g></g>`,
   };
 
+  // ---------------- shashka: videodagi qahramonlar bilan o'yin (app/rooms.py: SH_RIVALS) ----------------
+  // hit - bot urdi, got - o'yinchi urdi, win - bot yutdi, lose - bot yutqazdi
+  const RIVALS = { "Bobo": "bobo", "Nevara": "nevara", "Qora Burgut": "burgut" };
+  const RV_LEVELS = { easy: "nevara", medium: "bobo", hard: "burgut" };
+  const RV_SAY = {
+    uz: {
+      bobo: {
+        start: ["Qirq yildan beri meni hech kim yutolmagan! 😎", "Kel, bolam, shashkani o'rgataman 😏"],
+        hit: ["Mana senga! 😄", "Ko'rdingmi? Tajriba!", "Bu bolalar o'yini-ku! 😏"],
+        got: ["Iya… ko'rmay qolibman 🤨", "To'xta, ko'zoynagim qani?", "Hech qisi yo'q, ataylab berdim 😅"],
+        king: ["Damka! Yoshligim esimga tushdi 💪"], kinged: ["Voy, damkasi bor-ku! 😱"],
+        idle: ["Choy sovib qolmasin…", "O'yla, o'yla, shoshma 🍵"],
+        win: ["Aytdim-ku, qirq yil yutilmaganman! 😎"], lose: ["Voy! Yutqazdimmi?! 😱", "Yana bitta! Oxirgisi! 😤"], draw: ["Durang… choy ichamizmi? 🍵"] },
+      nevara: {
+        start: ["Bobomni har kuni yutaman, endi sizni! 😁", "Tayyormisiz? Boshladik!"],
+        hit: ["Ha-ha, oldim! 😆", "Bobom ham shu yerda adashadi 😁"],
+        got: ["E, bunisini o'ylamabman 😅", "Zo'r yurish-ku!"],
+        king: ["Damka! Bobo, qarang! 🤩"], kinged: ["Uf, damka chiqardingiz…"],
+        idle: ["Men kutyapman 😄", "Shoshilmang, o'ylab oling"],
+        win: ["Yutdim! Bobomga aytib beraman 😁"], lose: ["Zo'r o'ynadingiz! Bobomni ham yuting 👏"], draw: ["Durang! Yana o'ynaymizmi? 😄"] },
+      burgut: {
+        start: ["Yutqazsangiz, idish yuvasiz 😏", "Bobo sizni ogohlantirmadimi? 🦅"],
+        hit: ["Shoshildingiz 😏", "Buni kutmagandingiz-a?", "Yana bitta 🦅"],
+        got: ["Qiziq… 🤨", "Bittasini berdim, xolos 😏"],
+        king: ["Endi qochib ko'ring 🦅"], kinged: ["Yomon emassiz…"],
+        idle: ["Choyingiz sovib qoldi 😏", "Men sizni ko'ryapman 👀"],
+        win: ["Idishlar sizni kutyapti 😏"], lose: ["Kimligimni baribir bilolmaysiz 🦅", "Bu safar sizniki. Yana uchrashamiz 😈"], draw: ["Durang. Hozircha 😏"] },
+    },
+    ru: {
+      bobo: {
+        start: ["Сорок лет меня никто не обыгрывал! 😎", "Садись, научу играть в шашки 😏"],
+        hit: ["Вот тебе! 😄", "Видел? Это опыт!", "Да это детская игра! 😏"],
+        got: ["Ой… не заметил 🤨", "Постой, где мои очки?", "Ничего, я нарочно отдал 😅"],
+        king: ["Дамка! Молодость вспомнил 💪"], kinged: ["Ой, у него дамка! 😱"],
+        idle: ["Чай остынет…", "Думай, думай, не спеши 🍵"],
+        win: ["Я же говорил: сорок лет без поражений! 😎"], lose: ["Ой! Я проиграл?! 😱", "Ещё одну! Последнюю! 😤"], draw: ["Ничья… чаю? 🍵"] },
+      nevara: {
+        start: ["Дедушку я каждый день обыгрываю, теперь вас! 😁", "Готовы? Начали!"],
+        hit: ["Ха-ха, забрал! 😆", "Дедушка тут тоже ошибается 😁"],
+        got: ["Эх, об этом я не подумал 😅", "Классный ход!"],
+        king: ["Дамка! Деда, смотри! 🤩"], kinged: ["Уф, у вас дамка…"],
+        idle: ["Я жду 😄", "Не спешите, подумайте"],
+        win: ["Я выиграл! Расскажу дедушке 😁"], lose: ["Здорово играете! Обыграйте и дедушку 👏"], draw: ["Ничья! Сыграем ещё? 😄"] },
+      burgut: {
+        start: ["Проиграете — будете мыть посуду 😏", "Дедушка вас не предупреждал? 🦅"],
+        hit: ["Поспешили 😏", "Не ожидали, да?", "Ещё одна 🦅"],
+        got: ["Интересно… 🤨", "Одну я просто отдал 😏"],
+        king: ["А теперь попробуйте убежать 🦅"], kinged: ["Неплохо…"],
+        idle: ["Ваш чай остыл 😏", "Я вас вижу 👀"],
+        win: ["Посуда вас ждёт 😏"], lose: ["Всё равно не узнаете, кто я 🦅", "В этот раз ваша взяла. Ещё встретимся 😈"], draw: ["Ничья. Пока что 😏"] },
+    },
+  };
+  const rvOf = (r) => { const b = r && r.game === "shashka" && r.vs_bot && r.players.find((p) => p.is_bot); return (b && RIVALS[b.name]) || null; };
+  const rvLine = (rv, ev, n) => { const L = (RV_SAY[S.lang] || RV_SAY.uz)[rv][ev]; return L[Math.abs(n) % L.length]; };
+  const rvNum = (r) => [...r.code].reduce((a, c) => a + c.charCodeAt(0), 0); // xona bo'yicha doimiy son: qayta chizilganda gap almashmaydi
+  function rvHide() { clearTimeout(S.rvT); const el = $("#sh-say"); if (el) el.classList.remove("on"); const im = $("#sh-opp .avatar.bot img"); if (im && im.dataset.rv) im.src = im.dataset.rv; }
+  // qahramon gapi: raqib paneli ustida 3 soniya ko'rinadi, doska siljimaydi
+  function rvSay(ev, delay = 0) {
+    const r = S.room, rv = rvOf(r);
+    if (!rv) return;
+    const code = r.code, n = (S.rvN = (S.rvN || 0) + 1);
+    clearTimeout(S.rvW);
+    S.rvW = setTimeout(() => {
+      const el = $("#sh-say");
+      if (!el || !S.room || S.room.code !== code || (S.room.status !== "playing")) return;
+      el.textContent = rvLine(rv, ev, n + rvNum(r)); el.classList.add("on");
+      const im = $("#sh-opp .avatar.bot img");
+      if (im && rv === "bobo" && (ev === "got" || ev === "kinged")) { if (!im.dataset.rv) im.dataset.rv = im.src; im.src = "/static/brand/bots/bobo_voy.jpg?v=1"; }
+      clearTimeout(S.rvT); S.rvT = setTimeout(rvHide, 3200);
+      clearTimeout(S.rvI); S.rvI = setTimeout(() => S.room && S.room.code === code && S.room.status === "playing" && S.room.state.turn === S.room.you && rvSay("idle"), 25000);
+    }, delay);
+  }
+  // yangi yurishdan keyin: qahramon nima deydi (har yurishda emas)
+  function rvReact(room, pst, lm, own) {
+    if (!rvOf(room) || room.status !== "playing") return;
+    const kings = (b, c) => b.reduce((n, row) => n + [...row].filter((x) => x === c.toUpperCase()).length, 0);
+    const bot = room.you === "w" ? "b" : "w", ply = room.state.ply || 0, wait = shAnimDur({ path: lm.path, captured: lm.captured }) + 150;
+    const say = (ev, must) => { if (must || ply - (S.rvPly || 0) >= 4 || ply < (S.rvPly || 0)) { S.rvPly = ply; rvSay(ev, wait); } };
+    if (own && kings(room.state.board, room.you) > kings(pst.board, room.you)) say("kinged", true);
+    else if (!own && kings(room.state.board, bot) > kings(pst.board, bot)) say("king", true);
+    else if (lm.captured.length) say(own ? "got" : "hit", lm.captured.length > 1);
+  }
+  const rvCards = (lv) => `<div class="rv-row" id="seg-level">${["easy", "medium", "hard"].map((l) => `<button data-v="${l}" class="rv ${lv === l ? "on" : ""}">
+      <img src="/static/brand/bots/${RV_LEVELS[l]}.jpg?v=1" alt=""><b>${T("rv_" + RV_LEVELS[l])}</b><span>${T(l)}</span></button>`).join("")}</div>`;
+
   // Hali birorta o'yinni tugatmagan odamga: bitta katta tugma bilan darrov o'yin
   const firstHtml = () => `<div class="hero first"><div class="fst-p" aria-hidden="true">${["wood_kw", "wood_b", "wood_w"].map((f) => `<img src="/static/checkers/${f}.webp" alt="">`).join("")}</div>
       <h1>${T("fst_t")}</h1><div class="sub">${T("fst_s")}</div>
@@ -1475,7 +1562,7 @@
       if (S.room || S.tab !== "home") return;
       const old = mine.find((r) => r.game === "shashka" && r.vs_bot && r.status === "playing");
       if (old) return joinRoom(old.code);
-      openRoom(await mkFirst(S.fresh ? "easy" : "medium"));
+      openRoom(await mkFirst(S.fresh ? "easy" : localStorage.getItem("shLevel") || "medium")); // oxirgi tanlangan raqib yoki Bobo
     } catch (err) { toast(err.message); }
   }
   async function firstPlay(e) {
@@ -1837,10 +1924,10 @@
           <button data-v="bot" class="${c.vs_bot ? "on" : ""}">${T("with_bot")}</button><button data-v="friend" class="${c.vs_bot ? "" : "on"}">👥 ${T("with_friend")}</button>
         </div></div>
       <div class="who-slot">
-        <div class="field ${c.vs_bot ? "" : "off"}"><div class="label">${T("level")}</div>
-          <div class="seg" id="seg-level">
+        <div class="field ${c.vs_bot ? "" : "off"}"><div class="label">${T(c.game === "shashka" ? "rv_pick" : "level")}</div>
+          ${c.game === "shashka" ? rvCards(c.level) : `<div class="seg" id="seg-level">
             ${["easy", "medium", "hard"].map((l) => `<button data-v="${l}" class="${c.level === l ? "on" : ""}">${T(l)}</button>`).join("")}
-          </div>${isD ? `<div class="hint">${T("d_bot_hint")}</div>` : ""}</div>
+          </div>`}${isD ? `<div class="hint">${T("d_bot_hint")}</div>` : ""}</div>
         <div class="field fr ${c.vs_bot ? "off" : ""}"><div class="hint">${T(isFlex ? "fx_hint" : "fx_hint2")}</div></div>
       </div>
       ${c.game === "chess" ? `
@@ -1900,7 +1987,7 @@
     view.querySelectorAll("#seg-format button").forEach((b) => (b.onclick = () => {
       c.vs_bot = b.dataset.v === "bot"; haptic("light"); render();
     }));
-    view.querySelectorAll("#seg-level button").forEach((b) => (b.onclick = () => { c.level = b.dataset.v; render(); }));
+    view.querySelectorAll("#seg-level button").forEach((b) => (b.onclick = () => { c.level = b.dataset.v; if (c.game === "shashka") localStorage.setItem("shLevel", c.level); render(); }));
     view.querySelectorAll("[data-rule]").forEach((b) => (b.onclick = () => { rl[b.dataset.rule] = !rl[b.dataset.rule]; render(); }));
     view.querySelectorAll("[data-sel]").forEach((g) => g.querySelectorAll("button").forEach((b) => (b.onclick = () => {
       const v = b.dataset.v; rl[g.dataset.sel] = v === "true" ? true : v === "false" ? false : (isNaN(+v) || c.game === "chess" || c.game === "shashka" || isSea || isNd) ? v : +v; render();
@@ -2151,6 +2238,7 @@
     if (S.ws) { S.wsCode = null; try { S.ws.close(); } catch (e) {} }
     S.ws = null; S.room = null; S.selected = []; S.buraQ = null; S.buraSyn = null;
     clearTimeout(S.reconnectTimer); S.wsFails = 0; netbar(false);
+    clearTimeout(S.rvW); clearTimeout(S.rvT); clearTimeout(S.rvI);
     clearInterval(S.clockTimer); S.clockTimer = null;
     S.cSel = null; S.cView = null; S.cPending = null; S.promo = null; S.cHideResult = false; S.cEnd = null; S.cMateAt = 0;
     S.dBubbles = {}; S.dGhost = null; S.dNew = null; S.dHandNew = null; S.dHideResult = false;
@@ -2262,7 +2350,7 @@
     clearInterval(S.clockTimer); S.clockTimer = null;
     if (room.status === "playing" && room.state && (room.state.clock || room.leave_limit)) S.clockTimer = setInterval(tickClocks, 250);
     // o'yin boshlanishi: doskaga toshlar terilgan ovoz (xona uchun bir marta)
-    if (room.status === "playing" && room.state && !room.state.last_move && S.shStart !== room.code) { S.shStart = room.code; shLater(() => shSfx("start"), 150); }
+    if (room.status === "playing" && room.state && !room.state.last_move && S.shStart !== room.code) { S.shStart = room.code; shLater(() => shSfx("start"), 150); S.rvPly = 0; setTimeout(() => rvSay("start"), 700); }
     const st0 = room.state, pst0 = prev && prev.code === room.code ? prev.state : null;
     if (st0 && pst0 && st0.draw_note && JSON.stringify(pst0.draw_note) !== JSON.stringify(st0.draw_note) && st0.draw_note.declined_by !== room.you) toast(T("c_draw_declined"));
     if (st0 && pst0 && st0.draw_offer && st0.draw_offer !== room.you && pst0.draw_offer !== st0.draw_offer) { sfx("notify"); Hap.note("warning"); }
@@ -2290,6 +2378,7 @@
       const [fr, fc] = lm.path[0];
       const mover = (pst0.board[fr][fc] || ".").toLowerCase();
       S.shAnim = { path: lm.path, captured: lm.captured, prev: pst0.board, own: mover === room.you };
+      rvReact(room, pst0, lm, mover === room.you);
     }
     if (prev && prev.code === room.code && prev.status !== "finished" && room.status === "finished") {
       const won = room.state && room.state.winner === room.you;
@@ -2606,7 +2695,7 @@
       const isMe = p.color === r.you;
       const left = st ? st.board.reduce((n, row) => n + [...row].filter((ch) => ch.toLowerCase() === p.color).length, 0) : 12;
       return `<div class="player-bar sh-pbar ${turn ? "turn" : r.status === "playing" ? "idle" : ""}">${avatarHtml(p.name, p.photo_url, "", p.is_bot)}
-        <div class="grow"><div class="pname"><span class="pn">${isMe ? T("you") : esc(p.name)}</span>${!p.is_bot && !isMe && online.has(p.user_id) ? '<span class="dot-online"></span>' : ""}${turn ? `<span class="sh-turn">${T("sh_turn")}</span>` : ""}</div>
+        <div class="grow"><div class="pname"><span class="pn">${isMe ? T("you") : p.is_bot && RIVALS[p.name] ? T("rv_" + RIVALS[p.name]) : esc(p.name)}</span>${!p.is_bot && !isMe && online.has(p.user_id) ? '<span class="dot-online"></span>' : ""}${turn ? `<span class="sh-turn">${T("sh_turn")}</span>` : ""}</div>
           <div class="small muted">${st ? shCaps(st.captured[p.color], p.color === "w" ? "b" : "w") : ""}</div></div>
         ${st && st.clock ? `<span class="sh-clock ${st.clock.running === p.color ? "run" : ""}" data-clock="${p.color}">${fmtClock(st.clock[p.color])}</span>` : ""}
         <span class="sh-left"><span class="chip pc ${color}"></span><b>${left}</b></span></div>`;
@@ -2715,7 +2804,7 @@
       });
     } else {
       const cellsHtml = cells.map((c) => `<div class="${c.cls}" style="${c.style}" data-r="${c.rr}" data-c="${c.cc}">${c.piece ? `<span class="${c.piece}"></span>` : ""}</div>`).join("");
-      view.innerHTML = `<div class="shroom"><div id="sh-head">${parts.head}</div><div id="sh-opp">${parts.opp}</div><div class="status-line sh-status" id="sh-st">${parts.st}</div>
+      view.innerHTML = `<div class="shroom"><div id="sh-head">${parts.head}</div><div class="sh-oppw"><div id="sh-opp">${parts.opp}</div><div class="sh-say" id="sh-say"></div></div><div class="status-line sh-status" id="sh-st">${parts.st}</div>
         <div class="board" id="board">${cellsHtml}</div><div id="sh-me">${parts.me}</div><div id="sh-act">${parts.act}</div><div id="sh-res">${parts.res}</div></div>`;
       const rb = $("#sh-resb"); if (rb) rb.innerHTML = parts.resb;
     }
@@ -2864,6 +2953,8 @@
     const mine = (res.players || []).find((p) => p.user_id && S.me && p.user_id === S.me.id) || (res.players || []).find((p) => !p.is_bot && r.players.find((x) => x.user_id === p.user_id && x.color === r.you));
     const d = mine && !r.vs_bot ? mine.rating_delta : 0;
     const delta = d ? `<div class="sh-delta ${d > 0 ? "up" : "down"}">${T("rating_delta", { d: (d > 0 ? "+" : "") + d })}</div>` : "";
+    const rv = rvOf(r);
+    if (rv) sub += `${sub ? "<br>" : ""}<span class="rv-end"><img src="/static/brand/bots/${rv === "bobo" && kind === "win" ? "bobo_voy" : rv}.jpg?v=1" alt=""><i>«${rvLine(rv, kind === "win" ? "lose" : kind === "lose" ? "win" : "draw", rvNum(r))}»</i></span>`;
     const btns = `<div class="stack vic-btns" id="sh-resb"></div>`; // ichi resultBtns() bilan alohida to'ldiriladi
     if (kind === "win") {
       return `<div class="overlay vic"><div class="vic-bg"></div><div class="vic-in">
