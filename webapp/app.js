@@ -987,7 +987,7 @@
   const AMB_TRACKS = {
     shashka: { url: "/static/music/shashka.mp3?v=1", gain: 0.1, on: () => GAME_MUSIC && S.gMusic && S.room.status === "playing" }, // faqat o'yin ketayotganda
     // yangi yil kuyi: faqat bayram kunlari va faqat menyuda (xonaga kirilsa to'xtaydi).
-    newyear: { url: "/static/music/newyear.mp3?v=1", gain: 0.09, fade: 2.6, loop: [0.2, 48.2], on: () => NY_MUSIC && S.nyMusic && !S.room && !!NY.info() },
+    newyear: { url: "/static/music/newyear.mp3?v=1", gain: 0.09, fade: 2.6, loop: [0.2, 48.2], on: () => NY_MUSIC && S.nyMusic && !S.room && !isSolo() && !!NY.info() },
   };
   const Amb = (() => {
     const bufs = {}, loading = {};
@@ -1585,7 +1585,7 @@
   });
   const SOLO = {
     minora: { files: ["/static/minora.js?v=1"], game: () => window.Minora },
-    qochdi: { files: ["/static/lib/three.min.js?v=128", "/static/qochdi.js?v=3"], game: () => window.Qochdi },
+    qochdi: { files: ["/static/lib/three.min.js?v=128", "/static/qochdi.js?v=4"], game: () => window.Qochdi },
   };
   const isSolo = () => !!SOLO[S.tab];
   function openSolo(k) {
@@ -1593,7 +1593,7 @@
     if (k === "qochdi" && !SOLO[k].game()) toast(T("qd_load"));
     SOLO[k].files.reduce((p, f) => p.then(() => loadJs(f)), Promise.resolve()).then(() => {
       if (S.room || S.tab !== "home") return; // yuklanguncha boshqa sahifaga o'tib ketgan
-      S.tab = k; render();
+      S.tab = k; render(); Amb.update(); // bosh sahifa kuyi o'yin ichida chalinmaydi
       try {
         SOLO[k].game().open({
           lang: S.lang, api, toast, close: closeSolo, sound: () => S.sound,
@@ -1608,7 +1608,7 @@
       } catch (e) { closeSolo(); toast(T("mn_err")); } // masalan, telefon 3D ni qo'llamaydi
     }, () => toast(T("mn_err")));
   }
-  function closeSolo() { const k = S.tab; if (!SOLO[k]) return; if (SOLO[k].game()) SOLO[k].game().close(); setTab("home"); }
+  function closeSolo() { const k = S.tab; if (!SOLO[k]) return; if (SOLO[k].game()) SOLO[k].game().close(); setTab("home"); Amb.update(); }
 
   function renderHome() {
     const u = S.me || {};

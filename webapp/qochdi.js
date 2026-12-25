@@ -244,8 +244,7 @@ ru:{t:"Догонялки",s:"Внук стащил у дедушки тюбет
 const V="?v=1",PIC={bobo:"/static/brand/bots/bobo.jpg"+V,nevara:"/static/brand/bots/nevara.jpg"+V},pic=k=>`/static/brand/qochdi/${k}.jpg${V}`;
 // daraja: tezlik, to'siqlar orasi va zichligi, botning adashishi, masofaning o'zgarishi, tanga foydasi
 const CF=[{sp:11.5,gap:17,fill:.5,yuk:.25,err:.08,drift:.008,near:.02,up:.011},{sp:13.5,gap:16,fill:.62,yuk:.35,err:.03,drift:.012,near:.034,up:.01},{sp:16,gap:16,fill:.78,yuk:.42,err:.01,drift:.02,near:.046,up:.0105}];
-const FILES=Object.fromEntries("coin jump duck side hit win lose take go power bump mus".split(" ").map(k=>[k,`/static/sounds/qd_${k}.mp3${V}`]));
-const MUS=26.24499;
+const FILES=Object.fromEntries("coin jump duck side hit win lose take go power bump".split(" ").map(k=>[k,`/static/sounds/qd_${k}.mp3?v=3`]));
 const OBS=["arava","tandir","arqon","eshak","yuk"],PK=["mag","fly","shoe"],KIND=["nev","bob","catch","time"];
 const HTML=t=>`<div id="qd-set"><div class="row"><button class="icon-btn" id="qd-back" aria-label="${t.close}">‹</button><h1 class="grow">${t.t}</h1></div>
 <div id="qd-stage"><canvas id="qd-c"></canvas></div>
@@ -257,7 +256,7 @@ const HTML=t=>`<div id="qd-set"><div class="row"><button class="icon-btn" id="qd
 <div class="label">${t.ft}</div><div class="qd-g" id="qd-f">${Object.keys(Quvla.FITS).map((k,i)=>`<button data-v="${k}"><img src="${pic("f_"+k)}" alt="">${t.f[i]}</button>`).join("")}</div><button class="btn" id="qd-ok">${t.ok}</button></div></div>
 <div id="qd-full"><div id="qd-hud"><div class="r"><div><b id="qd-rn"></b><span id="qd-cn"></span></div><span id="qd-tm">45</span></div><div id="qd-bar"><i id="qd-bf"></i><img id="qd-bb" src="${PIC.bobo}" alt=""><img id="qd-bn" src="${PIC.nevara}" alt=""></div>
 <div id="qd-pw">${["🧲","🧞","👟"].map(x=>`<div hidden><span>${x}</span><i><b></b></i></div>`).join("")}</div>
-<button id="qd-mu" aria-label="sound"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="#fff"/><path class="w1" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="w0" d="M17 9l5 6M22 9l-5 6"/></svg></button><button id="qd-mz" aria-label="music">♪</button></div>
+<button id="qd-mu" aria-label="sound"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="#fff"/><path class="w1" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="w0" d="M17 9l5 6M22 9l-5 6"/></svg></button></div>
 <div id="qd-tip"></div><div id="qd-say"></div><button id="qd-sk">${t.skip}</button>
 <div id="qd-cd"><div><img id="qd-ci" alt=""><div id="qd-ck"></div><h3 id="qd-ch"></h3><p id="qd-cp"></p><ul id="qd-cr"></ul><p id="qd-cw"></p><button id="qd-cb"></button><button id="qd-cf" class="alt">${t.shareb}</button><button id="qd-cs" class="alt">${t.set}</button></div></div></div>`;
 function start(o){
@@ -268,9 +267,6 @@ if(!Quvla.WORLDS[st.w])st.w="mahalla";if(!Quvla.FITS[st.f])st.f="ton";if(!CF[st.
 let ct=0,cs=0,alive=true,full=false,coin=0,rd=1,sc=[0,0],next=null,sayAt=3,sh=0,th=0,E=null,ac=null;const buf={};
 function audio(){if(ac){if(ac.state=="suspended")ac.resume();return}const C=window.AudioContext||window.webkitAudioContext;if(!C||!o.sound())return;ac=new C();ac.resume();const A=ac;for(const k in FILES)fetch(FILES[k]).then(x=>x.arrayBuffer()).then(x=>A.decodeAudioData(x,y=>{buf[k]=y},()=>{})).catch(()=>{})}
 function snd(k,v=1,rate=1){if(!ac||!buf[k]||!alive||!o.sound())return;const n=ac.createBufferSource(),q=ac.createGain();n.buffer=buf[k];n.playbackRate.value=rate;q.gain.value=v;n.connect(q).connect(ac.destination);n.start();return n}
-// o'yin musiqasi: faqat raund ketayotganda, alohida ♪ tugmasi bor (davra uzunligi fayl bilan birga)
-let mus=null;function music(on){on=on&&st.mus!==0&&o.sound()&&ac&&buf.mus;if(on&&!mus){const n=ac.createBufferSource(),g=ac.createGain();n.buffer=buf.mus;n.loop=true;n.loopStart=.1;n.loopEnd=.1+MUS;g.gain.value=.34;n.connect(g).connect(ac.destination);n.start(0,.1);mus={n,g}}
- else if(!on&&mus){const{n,g}=mus,c=ac.currentTime;mus=null;try{g.gain.setValueAtTime(.34,c);g.gain.linearRampToValueAtTime(0,c+.25);n.stop(c+.3)}catch(e){}}}
 const role=()=>rd==1?"run":"chase",coins=()=>$("cn").textContent=coin+" "+t.coins;
 try{E=Quvla.create(cv,{coin:()=>{if(!full)return;coin++;E.boost();coins();const n=performance.now();cs=n-ct<700?Math.min(8,cs+1):0;ct=n;snd("coin",.3,1+cs*.06)},
  say:k=>{const i=["snore","take","where","stop"].indexOf(k);say(t.sc[i],1500);if(i==1)snd("take",.7)},introEnd:()=>card(1),
@@ -296,9 +292,9 @@ function done(r){sc[r.win?0:1]++;const i=KIND.indexOf(r.k),run=rd==1,why=(run?t.
  const w=sc[0];box({i:r.win?"bobo":"nevara",k:t.score.replace("{a}",sc[0]).replace("{b}",sc[1]),h:t.fin[w],p:why,b:t.again,f:()=>{sc=[0,0];card(1)},s:1,sh:w==2});
  o.api("/qochdi/finish",{method:"POST",body:{level:st.lv,wins:w}}).then(x=>{if(alive&&x&&x.wins&&rd==2)$("cw").textContent=t.wins.replace("{n}",x.wins)}).catch(()=>{})}
 function begin(){audio();sheet(false);full=true;sc=[0,0];rd=1;root.classList.add("play","scene");$("cd").classList.remove("on");fullEl.prepend(cv);E.setRole("run");fit();E.intro()}
-function leave(){full=false;music(false);root.classList.remove("play","scene");$("cd").classList.remove("on");$("say").classList.remove("on");stage.prepend(cv);E.setRole("run");E.demo();fit()}
+function leave(){full=false;root.classList.remove("play","scene");$("cd").classList.remove("on");$("say").classList.remove("on");stage.prepend(cv);E.setRole("run");E.demo();fit()}
 $("play").onclick=begin;$("cs").onclick=leave;$("sk").onclick=()=>E.skip();$("cb").onclick=()=>{audio();$("cd").classList.remove("on");next&&next()};$("back").onclick=()=>back();$("cf").onclick=()=>o.share(t.share);
-const mu=()=>$("mu").classList.toggle("off",!o.sound());mu();$("mu").onclick=()=>{o.toggleSound();mu();audio()};const mz=()=>$("mz").classList.toggle("off",st.mus===0);mz();$("mz").onclick=()=>{st.mus=st.mus===0?1:0;store();mz();audio()};const hid=()=>{if(document.hidden)music(false)};document.addEventListener("visibilitychange",hid);
+const mu=()=>$("mu").classList.toggle("off",!o.sound());mu();$("mu").onclick=()=>{o.toggleSound();mu();audio()};
 let sx=0,sy=0,dn=false;const inp=k=>{E.input(k);if(E.s.mode=="play")snd({u:"jump",d:"duck"}[k]||"side",{u:.4,d:.35}[k]||.18)};
 fullEl.addEventListener("pointerdown",e=>{if(e.target.closest("button,#qd-cd"))return;sx=e.clientX;sy=e.clientY;dn=true});
 fullEl.addEventListener("pointermove",e=>{if(!dn)return;const x=e.clientX-sx,y=e.clientY-sy;if(Math.max(Math.abs(x),Math.abs(y))<24)return;dn=false;inp(Math.abs(x)>Math.abs(y)?(x<0?"l":"r"):(y<0?"u":"d"))});
@@ -309,12 +305,12 @@ function hud(d){const s=E.s;$("tm").textContent=Math.ceil(s.left);$("bn").style.
 E.setWorld(st.w);E.setFit(st.f);E.seed();fit();paint();
 const still=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;let last=0,raf=0,slow=0,cnt=0;
 function loop(n){if(!alive)return;raf=requestAnimationFrame(loop);const ms=n-last,d=Math.min(.05,ms/1000||0);last=n;if(document.hidden||(!full&&(still||$("set").scrollTop>stage.offsetHeight)))return;
- E.step(d);if(full)hud(d);const s=E.s;music(full&&s.mode=="play");E.render();
+ E.step(d);if(full)hud(d);const s=E.s;E.render();
  // sekin telefonda rasm aniqligi kamayadi, o'yin qotmaydi
  if(ms<250){cnt++;if(ms>27)slow++;if(cnt>=90){if(slow>45&&dp>1){dp=Math.max(1,dp-.4);fit()}cnt=slow=0}}}
 raf=requestAnimationFrame(loop);
 function back(){if($("sheet").classList.contains("on")){sheet(false);return}if(full){leave();return}o.close()}
-const stop=()=>{music(false);alive=false;cancelAnimationFrame(raf);ro.disconnect();removeEventListener("pointerup",off);removeEventListener("pointercancel",off);removeEventListener("keydown",key);document.removeEventListener("visibilitychange",hid);clearTimeout(sh);clearTimeout(th);if(ac)ac.close().catch(()=>{});E.dispose();root.remove()};
+const stop=()=>{alive=false;cancelAnimationFrame(raf);ro.disconnect();removeEventListener("pointerup",off);removeEventListener("pointercancel",off);removeEventListener("keydown",key);clearTimeout(sh);clearTimeout(th);if(ac)ac.close().catch(()=>{});E.dispose();root.remove()};
 return{stop,back,E,get s(){return{...E.s,full,rd,sc,coin,dp,snd:Object.keys(buf).length}}}}
 window.Quvla2=Quvla;let cur=null;
 window.Qochdi={open(o){if(cur)cur.stop();cur=null;cur=start(o)},close(){if(cur)cur.stop();cur=null},back(){cur&&cur.back()},get state(){return cur&&cur.s},get engine(){return cur&&cur.E},CF};
