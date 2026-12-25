@@ -159,7 +159,7 @@ function create(canvas,opt){
  function cams(d){const r=role=='run';cam.position.x+=(me().x*.45-cam.position.x)*Math.min(1,d*5);cam.position.y=r?6.6:4.5;cam.position.z=r?9.6:7.4;cam.lookAt(cam.position.x*.75,r?.9:1.5,-5)}
  const me=()=>act[role=='run'?0:1];
  function size(W,H,dp){R.setPixelRatio(Math.min(dp||devicePixelRatio||1,2));R.setSize(W,H,false);cam.aspect=W/H;cam.fov=W/H<.75?64:W/H>1.3?42:52;cam.updateProjectionMatrix()}
- return{setWorld,setFit,seed,step,size,render:()=>R.render(S,cam),setRole(r){role=r;place()},input(k){if(mode!='play')return;const a=me();a.act=null;if(k=='l')a.l=Math.max(0,a.l-1);if(k=='r')a.l=Math.min(2,a.l+1);if(k=='u')jump(a);if(k=='d'){duck(a);if(a.y>.05)a.v=-12}},boost(){gap=Math.max(0,Math.min(1,gap+(role=='run'?cfg.up:-cfg.up)))},get s(){return{mode,gap,left:Math.max(0,45-T0),role,sp}},
+ return{setWorld,setFit,seed,step,size,render:()=>R.render(S,cam),setRole(r){role=r;place()},input(k){if(mode!='play')return;const a=me();a.act=null;if(k=='l')a.l=Math.max(0,a.l-1);if(k=='r')a.l=Math.min(2,a.l+1);if(k=='u')jump(a);if(k=='d'){duck(a);if(a.y>.05)a.v=-12}},boost(){gap=Math.max(0,Math.min(1,gap+(role=='run'?cfg.up:-cfg.up)))},get s(){return{mode,gap,air:me().y>.02,left:Math.max(0,45-T0),role,sp}},
   demo(){mode='demo';sp=13;place();seed()},intro(){place();obs.concat(coins).forEach(o=>S.remove(o));obs=[];coins=[];mode='intro';it=0;seat.visible=true;intro(0)},skip(){if(mode=='intro'){it=7.4;intro(0)}},
   ready(r,c){role=r;cfg=c;mode='play';sp=c.sp;gap=r=='run'?.55:.6;T0=0;place();lastFr=1;seed();act[0].z=r=='run'?-1.2:-.6-gap*12;act[1].z=r=='run'?1.4+gap*5:1.4;act.forEach((a,i)=>{pose(a.p,1);put(a,i)});cam.position.x=0;cams(1);mode='idle'},play(){mode='play'},
   auto(on){this._a=on},pilot(e,g){const a=me(),x=cfg.err;if(g){const c=coins.filter(c=>c.position.z<a.z&&c.position.z>a.z-9)[0];if(c){const l=LN.indexOf(c.position.x);if(l!=a.l&&Math.random()<g&&!obs.some(o=>o.userData.l==l&&o.position.z<a.z+1.5&&o.position.z>a.z-9))a.l=l}}cfg.err=e;brain(a);cfg.err=x},get info(){return R.info},
@@ -191,7 +191,7 @@ ru:{t:"Догонялки",s:"Внук стащил у дедушки тюбет
 const V="?v=1",PIC={bobo:"/static/brand/bots/bobo.jpg"+V,nevara:"/static/brand/bots/nevara.jpg"+V},pic=k=>`/static/brand/qochdi/${k}.jpg${V}`;
 // daraja: tezlik, to'siqlar orasi va zichligi, botning adashishi, masofaning o'zgarishi, tanga foydasi
 const CF=[{sp:11.5,gap:17,fill:.5,err:.08,drift:.008,near:.024,up:.014},{sp:13.5,gap:16,fill:.62,err:.03,drift:.012,near:.034,up:.013},{sp:16,gap:16,fill:.78,err:.01,drift:.017,near:.042,up:.012}];
-const FILES={coin:"bell.wav",jump:"slide.wav",duck:"cslide1.wav",hit:"crash.mp3",win:"swin.wav",lose:"slose.wav",take:"take.wav",go:"sstart.wav"};
+const FILES=Object.fromEntries("coin jump duck side hit steps win lose take go".split(" ").map(k=>[k,`/static/sounds/qd_${k}.mp3${V}`]));
 const OBS=["arava","tandir","arqon","eshak"],KIND=["nev","bob","catch","time"];
 const HTML=t=>`<div id="qd-set"><div id="qd-stage"><canvas id="qd-c"></canvas></div><div id="qd-in">
 <h1>${t.t}</h1><p>${t.s}</p><h2>${t.lvl}</h2><div class="qd-seg" id="qd-lv">${t.lv.map((x,i)=>`<button data-v="${i}">${x}</button>`).join("")}</div><p id="qd-lh"></p>
@@ -208,13 +208,15 @@ const t=TXT[o.lang]||TXT.uz,root=document.createElement("div");root.id="qochdi";
 const $=i=>root.querySelector("#qd-"+i),cv=$("c"),stage=$("stage"),fullEl=$("full");
 let st={lv:1,w:"mahalla",f:"ton"};try{Object.assign(st,JSON.parse(localStorage.getItem("qochdi")||"{}"))}catch(e){}
 if(!Quvla.WORLDS[st.w])st.w="mahalla";if(!Quvla.FITS[st.f])st.f="ton";if(!CF[st.lv])st.lv=1;
-let alive=true,full=false,coin=0,rd=1,sc=[0,0],next=null,sayAt=3,sh=0,th=0,E=null,ac=null;const buf={};
-function audio(){if(ac){if(ac.state=="suspended")ac.resume();return}const C=window.AudioContext||window.webkitAudioContext;if(!C||!o.sound())return;ac=new C();ac.resume();const A=ac;for(const k in FILES)fetch("/static/sounds/"+FILES[k]+V).then(x=>x.arrayBuffer()).then(x=>A.decodeAudioData(x,y=>{buf[k]=y},()=>{})).catch(()=>{})}
-function snd(k,v=1,rate=1){if(!ac||!buf[k]||!alive||!o.sound())return;const n=ac.createBufferSource(),q=ac.createGain();n.buffer=buf[k];n.playbackRate.value=rate;q.gain.value=v;n.connect(q).connect(ac.destination);n.start()}
+let ct=0,cs=0,alive=true,full=false,coin=0,rd=1,sc=[0,0],next=null,sayAt=3,sh=0,th=0,E=null,ac=null;const buf={};
+function audio(){if(ac){if(ac.state=="suspended")ac.resume();return}const C=window.AudioContext||window.webkitAudioContext;if(!C||!o.sound())return;ac=new C();ac.resume();const A=ac;for(const k in FILES)fetch(FILES[k]).then(x=>x.arrayBuffer()).then(x=>A.decodeAudioData(x,y=>{buf[k]=y},()=>{})).catch(()=>{})}
+function snd(k,v=1,rate=1){if(!ac||!buf[k]||!alive||!o.sound())return;const n=ac.createBufferSource(),q=ac.createGain();n.buffer=buf[k];n.playbackRate.value=rate;q.gain.value=v;n.connect(q).connect(ac.destination);n.start();return n}
+// yugurish tovushi: faqat o'yin ketayotganda va oyoq yerda bo'lganda
+let run=null;function steps(on,rate){on=on&&o.sound()&&ac&&buf.steps;if(on&&!run){run=snd("steps",.3,rate);if(run)run.loop=true}else if(!on&&run){try{run.stop()}catch(e){}run=null}else if(run)run.playbackRate.value=rate}
 const role=()=>rd==1?"run":"chase",coins=()=>$("cn").textContent=coin+" "+t.coins;
-try{E=Quvla.create(cv,{coin:()=>{if(!full)return;coin++;E.boost();coins();snd("coin",.1,1.5+Math.min(.5,coin*.01))},
- say:k=>{const i=["snore","take","where","stop"].indexOf(k);say(t.sc[i],1500);if(i==1)snd("take",.8)},introEnd:()=>card(1),
- hit:r=>{const i=KIND.indexOf(r.k);say(t.hit[i],1800);if(i<2)snd("hit",.6);o.buzz(r.win?"medium":"error")},end:done})}catch(e){root.remove();throw e}
+try{E=Quvla.create(cv,{coin:()=>{if(!full)return;coin++;E.boost();coins();const n=performance.now();cs=n-ct<700?Math.min(8,cs+1):0;ct=n;snd("coin",.32,1+cs*.06)},
+ say:k=>{const i=["snore","take","where","stop"].indexOf(k);say(t.sc[i],1500);if(i==1)snd("take",.75)},introEnd:()=>card(1),
+ hit:r=>{const i=KIND.indexOf(r.k);say(t.hit[i],1800);if(i<2)snd("hit",.9);o.buzz(r.win?"medium":"error")},end:done})}catch(e){root.remove();throw e}
 const store=()=>{try{localStorage.setItem("qochdi",JSON.stringify(st))}catch(e){}};
 const mark=(id,v)=>$(id).querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.v==v));
 const pick=(id,f)=>$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;f(b.dataset.v);mark(id,b.dataset.v);store();o.buzz("light")});
@@ -228,16 +230,16 @@ function say(s,ms){const el=$("say");el.textContent=s;el.classList.add("on");cle
 function tip(s){const el=$("tip");el.textContent=s;el.classList.add("on");clearTimeout(th);th=setTimeout(()=>el.classList.remove("on"),2600)}
 function box(b){root.classList.remove("scene");$("say").classList.remove("on");$("tip").classList.remove("on");$("ci").src=PIC[b.i];$("ck").textContent=b.k;$("ch").textContent=b.h;$("cp").textContent=b.p;$("cr").innerHTML=(b.r||[]).map(x=>`<li>${x}</li>`).join("");$("cr").hidden=!b.r;$("cw").textContent="";$("cb").textContent=b.b;$("cs").hidden=!b.s;$("cf").hidden=!b.sh;next=b.f;$("cd").classList.add("on")}
 function card(n){rd=n;coin=0;coins();const i=n-1;E.ready(role(),CF[st.lv]);E.render();hud(0);$("rn").textContent=t.aim[i];
- box({i:i?"bobo":"nevara",k:i?t.r2:t.r1,h:t.h[i],p:t.p[i],r:[t.r[0],t.r[1],t.r[2+i]],b:t.b[i],f:()=>{E.play();sayAt=2;tip(t.tip);snd("go",.6)}})}
-function done(r){sc[r.win?0:1]++;const i=KIND.indexOf(r.k),run=rd==1,why=(run?t.yrun:t.ychase)[i].replace("{o}",t.ob[OBS.indexOf(r.ob)]);snd(r.win?"win":"lose",.7);
+ box({i:i?"bobo":"nevara",k:i?t.r2:t.r1,h:t.h[i],p:t.p[i],r:[t.r[0],t.r[1],t.r[2+i]],b:t.b[i],f:()=>{E.play();sayAt=2;tip(t.tip);snd("go",.7)}})}
+function done(r){sc[r.win?0:1]++;const i=KIND.indexOf(r.k),run=rd==1,why=(run?t.yrun:t.ychase)[i].replace("{o}",t.ob[OBS.indexOf(r.ob)]);snd(r.win?"win":"lose",.75);
  if(run)return box({i:r.win?"nevara":"bobo",k:t.over,h:r.win?t.win:t.lose,p:why,b:t.next,f:()=>card(2),s:1});
  const w=sc[0];box({i:r.win?"bobo":"nevara",k:t.score.replace("{a}",sc[0]).replace("{b}",sc[1]),h:t.fin[w],p:why,b:t.again,f:()=>{sc=[0,0];card(1)},s:1,sh:w==2});
  o.api("/qochdi/finish",{method:"POST",body:{level:st.lv,wins:w}}).then(x=>{if(alive&&x&&x.wins&&rd==2)$("cw").textContent=t.wins.replace("{n}",x.wins)}).catch(()=>{})}
 function begin(){audio();full=true;sc=[0,0];rd=1;root.classList.add("play","scene");$("cd").classList.remove("on");fullEl.prepend(cv);E.setRole("run");fit();E.intro()}
-function leave(){full=false;root.classList.remove("play","scene");$("cd").classList.remove("on");$("say").classList.remove("on");stage.prepend(cv);E.setRole("run");E.demo();fit()}
+function leave(){full=false;steps(false);root.classList.remove("play","scene");$("cd").classList.remove("on");$("say").classList.remove("on");stage.prepend(cv);E.setRole("run");E.demo();fit()}
 $("play").onclick=begin;$("cs").onclick=leave;$("sk").onclick=()=>E.skip();$("cb").onclick=()=>{audio();$("cd").classList.remove("on");next&&next()};$("back").onclick=()=>back();$("cf").onclick=()=>o.share(t.share);
-const mu=()=>$("mu").classList.toggle("off",!o.sound());mu();$("mu").onclick=()=>{o.toggleSound();mu();audio()};
-let sx=0,sy=0,dn=false;const inp=k=>{E.input(k);if(k=="u")snd("jump",.4);if(k=="d")snd("duck",.35)};
+const mu=()=>$("mu").classList.toggle("off",!o.sound());mu();$("mu").onclick=()=>{o.toggleSound();mu();audio()};const hid=()=>{if(document.hidden)steps(false)};document.addEventListener("visibilitychange",hid);
+let sx=0,sy=0,dn=false;const inp=k=>{E.input(k);if(E.s.mode=="play")snd({u:"jump",d:"duck"}[k]||"side",{u:.4,d:.38}[k]||.22)};
 fullEl.addEventListener("pointerdown",e=>{if(e.target.closest("button,#qd-cd"))return;sx=e.clientX;sy=e.clientY;dn=true});
 fullEl.addEventListener("pointermove",e=>{if(!dn)return;const x=e.clientX-sx,y=e.clientY-sy;if(Math.max(Math.abs(x),Math.abs(y))<24)return;dn=false;inp(Math.abs(x)>Math.abs(y)?(x<0?"l":"r"):(y<0?"u":"d"))});
 const off=()=>dn=false;addEventListener("pointerup",off);addEventListener("pointercancel",off);
@@ -247,12 +249,12 @@ function hud(d){const s=E.s;$("tm").textContent=Math.ceil(s.left);$("bn").style.
 E.setWorld(st.w);E.setFit(st.f);E.seed();fit();paint();
 const still=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;let last=0,raf=0,slow=0,cnt=0;
 function loop(n){if(!alive)return;raf=requestAnimationFrame(loop);const ms=n-last,d=Math.min(.05,ms/1000||0);last=n;if(document.hidden||(!full&&(still||$("set").scrollTop>stage.offsetHeight)))return;
- E.step(d);if(full)hud(d);E.render();
+ E.step(d);if(full)hud(d);const s=E.s;steps(full&&s.mode=="play"&&!s.air,Math.max(.9,Math.min(1.5,s.sp/13)));E.render();
  // sekin telefonda rasm aniqligi kamayadi, o'yin qotmaydi
  if(ms<250){cnt++;if(ms>27)slow++;if(cnt>=90){if(slow>45&&dp>1){dp=Math.max(1,dp-.4);fit()}cnt=slow=0}}}
 raf=requestAnimationFrame(loop);
 function back(){if(full){leave();return}o.close()}
-const stop=()=>{alive=false;cancelAnimationFrame(raf);ro.disconnect();removeEventListener("pointerup",off);removeEventListener("pointercancel",off);removeEventListener("keydown",key);clearTimeout(sh);clearTimeout(th);if(ac)ac.close().catch(()=>{});E.dispose();root.remove()};
+const stop=()=>{steps(false);alive=false;cancelAnimationFrame(raf);ro.disconnect();removeEventListener("pointerup",off);removeEventListener("pointercancel",off);removeEventListener("keydown",key);document.removeEventListener("visibilitychange",hid);clearTimeout(sh);clearTimeout(th);if(ac)ac.close().catch(()=>{});E.dispose();root.remove()};
 return{stop,back,E,get s(){return{...E.s,full,rd,sc,coin,dp,snd:Object.keys(buf).length}}}}
 let cur=null;
 window.Qochdi={open(o){if(cur)cur.stop();cur=null;cur=start(o)},close(){if(cur)cur.stop();cur=null},back(){cur&&cur.back()},get state(){return cur&&cur.s},get engine(){return cur&&cur.E}};
