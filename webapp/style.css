@@ -1826,3 +1826,7 @@ html.ny:has(.overlay) #ny *, html.ny:has(.overlay) .ny-lights { animation-play-s
 #qd-cr li { background: #222831; border-radius: 12px; padding: 10px 12px; font-size: 15px; }
 #qochdi #qd-cb { margin-top: 16px; min-height: 54px; }
 #qochdi #qd-cd .alt { display: block; width: 100%; margin-top: 9px; min-height: 48px; border-radius: 16px; background: #262d37; font-weight: 700; }
+#qd-pw { position: absolute; left: 0; top: 96px; display: grid; gap: 7px; }
+#qd-pw div { display: flex; align-items: center; gap: 7px; padding: 4px 9px 4px 6px; border-radius: 99px; background: rgba(15,18,22,.55); font-size: 20px; line-height: 1; }
+#qd-pw i { display: block; width: 74px; height: 8px; border-radius: 9px; background: rgba(255,255,255,.25); overflow: hidden; }
+#qd-pw b { display: block; height: 100%; background: #ffd24a; }
