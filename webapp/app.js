@@ -36,7 +36,7 @@
       hello: "Xush kelibsiz", quick_lbl: "Tezkor o'yin", quick_title: "Raqib topib beramiz", play: "O'ynash",
       quick_wait: "O'rtacha kutish: {s} soniya", quick_online: "Hozir onlayn: {n}", quick_first: "Birinchi bo'lib navbatga turing",
       continue: "Davom ettirish", ny_soon: "{y}-yil ostonada!", ny_now: "{y}-yil muborak!", ny_wish: "Davra ahliga omad va shodlik", ny_left: "{n} kun qoldi",
-      mn_t: "Minora", mn_s: "Kran bilan uy qur, eng baland minora kimniki?", mn_new: "Yangi o'yin", qd_t: "Qochdi-quvdi", qd_s: "Do'ppini olib qoch, Bobo tutib olmasin!", qd_load: "O'yin yuklanmoqda…", mn_err: "O'yin yuklanmadi, internetni tekshiring",
+      mn_t: "Minora", mn_s: "Kran bilan uy qur, eng baland minora kimniki?", mn_new: "Yangi o'yin", qd_t: "Quvlashmachoq", qd_s: "Do'ppini olib qoch, Bobo tutib olmasin!", qd_load: "O'yin yuklanmoqda…", mn_err: "O'yin yuklanmadi, internetni tekshiring",
       gr_board: "Stol o'yinlari", gr_cards: "Karta o'yinlari", bura_short: "Bura", g_now: "{n} kishi o'ynayapti", dl_title: "Kunlik bonus", dl_streak: "{n} kunlik seriya", dl_sub: "Har kuni kiring: seriya o'sgani sari bonus kattalashadi", dl_back: "Bugungi bonus olindi. Ertaga qaytib keling!", dl_day: "{n}-kun", dl_claim: "Bonusni olish +{n} 🪙", dl_quests: "Bugungi vazifalar", q_play: "{n} ta o'yin o'ynang", q_win: "1 marta g'alaba qozoning", q_human: "Odam bilan 1 ta o'yin o'ynang", q_game: "{g} o'ynang", dl_note: "Tangalar tez orada do'konda bezaklarga almashtiriladi. Seriya uzilsa ham tangalar saqlanadi.", rules_std: "Qoidalar: standart", rules_std_d: "Ko'pchilik o'ynaydigan qoidalar. O'zgartirish shart emas.", rules_changed: "Qoidalar: {n} ta o'zgartirilgan", rules_changed_d: "Siz tanlagan qoidalar bilan o'ynaladi.", rules_setup: "Sozlash", rules_hide: "Yopish", rules_reset: "Standart qoidalarga qaytarish", ws_other: "Bu o'yin boshqa oynada ochildi", st_your_turn: "SIZNING NAVBATINGIZ", st_opp_turn: "RAQIB NAVBATI", st_waiting: "RAQIB KUTILMOQDA",
       fst_t: "Birinchi o'yiningizni boshlang", fst_s: "Oson bot bilan, vaqt cheklovisiz", fst_b: "Shashka o'ynash", fst_o: "Yoki pastdan boshqa o'yinni tanlang",
       gs_durak: "2–4 kishi", gs_chess: "2 kishi", gs_shashka: "2 kishi", gs_bura: "2–4 kishi", gs_k108: "2–4 kishi",
@@ -1576,7 +1576,7 @@
     catch (err) { toast(err.message); b.disabled = false; }
   }
 
-  // ---------------- Yakka o'yinlar: Minora (webapp/minora.js) va Qochdi-quvdi (webapp/qochdi.js) ----------------
+  // ---------------- Yakka o'yinlar: Minora (webapp/minora.js) va Quvlashmachoq (webapp/qochdi.js) ----------------
   const soloJs = {};
   const loadJs = (src) => soloJs[src] = soloJs[src] || new Promise((ok, no) => {
     const s = document.createElement("script");

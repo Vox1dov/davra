@@ -130,7 +130,7 @@ async def leaderboard(period: str = "today", game: str = "", user: dict = Depend
     return {"rows": rows, "my_place": my_place}
 
 
-# ---------- Qochdi-quvdi (bot bilan) ----------
+# ---------- Quvlashmachoq (bot bilan) ----------
 class QochdiIn(BaseModel):
     level: int = Field(ge=0, le=2)
     wins: int = Field(ge=0, le=2)  # yutilgan raundlar

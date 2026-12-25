@@ -1,4 +1,4 @@
-"""Qochdi-quvdi: natija saqlanishi, uz/ru matnlar va fayllar joyidami."""
+"""Quvlashmachoq: natija saqlanishi, uz/ru matnlar va fayllar joyidami."""
 import asyncio
 import re
 from pathlib import Path

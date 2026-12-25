@@ -72,7 +72,7 @@ CREATE TABLE IF NOT EXISTS minora (
     best_at INTEGER NOT NULL DEFAULT 0
 );
 CREATE INDEX IF NOT EXISTS idx_minora_best ON minora(best DESC, score DESC);
--- Qochdi-quvdi (bot bilan, 2 raund): o'ynalgan va yutilgan o'yinlar
+-- Quvlashmachoq (bot bilan, 2 raund): o'ynalgan va yutilgan o'yinlar
 CREATE TABLE IF NOT EXISTS qochdi (
     user_id INTEGER PRIMARY KEY,
     games   INTEGER NOT NULL DEFAULT 0,

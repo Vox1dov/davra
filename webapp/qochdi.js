@@ -1,4 +1,4 @@
-// Qochdi-quvdi: Nevara do'ppini olib qochadi, Bobo quvlaydi (bot bilan, 2 raund). Ilova uni kerak bo'lganda yuklaydi (app.js: openQochdi).
+// Quvlashmachoq: Nevara do'ppini olib qochadi, Bobo quvlaydi (bot bilan, 2 raund). Ilova uni kerak bo'lganda yuklaydi (app.js: openQochdi).
 // Sahna three.js r128 da (webapp/lib/three.min.js) kod bilan chiziladi; gaplar faqat yozuv, ovozi yo'q.
 (() => {
 "use strict";
@@ -128,7 +128,7 @@ function create(canvas,opt){
   const F=[0,1,2].map(i=>TM(tex(W,H,c=>w.f(c,i)))),side=M(w.wall),h0=w.h||4.2;
   [-1,1].forEach(s=>{for(let i=0;i<NS;i++){const j=(i*2+(s>0?1:0))%3,h=h0+((i*5+(s>0?2:0))%3)*.45,g=new T.Group();const ms=[side,side,side,side,side,side];ms[s<0?0:1]=F[j];g.add(m(G.box,ms,[s*6.3,h/2,0],[2.6,h,SEG-(w.grass?2.2:.25)]));g.add(m(G.box,M(w.snow?'#ffffff':w.night?'#5a4668':'#9a6433'),[s*6.2,h+.1,0],[3.1,w.snow?.42:.2,SEG-(w.grass?1.9:.05)]));const e=w.x(i+(s>0?1:0),s);e.position.set(s*4.55,.12,(i%2?1.2:-.8));g.add(e);g.position.z=-i*SEG+6;world.add(g);houses.push(g)}})}
  function setFit(k){key.f=k;[bob,nev].forEach(p=>{if(p){S.remove(p.g);free(p.g);drop(p.g)}});bob=bobo(k);nev=nevara(FITS[k].hat);S.add(bob.g,nev.g);act=[{p:nev,l:1,x:0,v:0,y:0,duck:0,s:act[0]?act[0].s:sh(1.5)},{p:bob,l:1,x:0,v:0,y:0,duck:0,s:act[1]?act[1].s:sh(1.8)}];place()}
- function place(){const run=role=='run';stars.visible=seat.visible=false;act.forEach(a=>{a.x=0;a.l=1;a.y=0;a.v=0;a.duck=0;a.act=a.seen=a.from=null;a.pl=1;a.g=a.air=a.fly=a.mag=a.shoe=a.im=a.st=0;a.p.g.rotation.y=0});act[1].p.kal.visible=true;act[1].p.lid.visible=false;hats(false);carpet.visible=false;cy=0;act[0].z=run?-3.4:-6.5;act[1].z=run?0:1.4;act[0].s0=act[1].s0=1}
+ function place(){const run=role=='run';stars.visible=seat.visible=false;act.forEach(a=>{a.x=0;a.l=1;a.y=0;a.v=0;a.duck=0;a.act=a.seen=a.from=null;a.pl=1;a.g=a.air=a.fly=a.mag=a.shoe=a.im=a.st=0;a.p.g.rotation.y=0});act[1].p.kal.visible=true;act[1].p.lid.visible=false;hats(false);carpet.visible=false;cy=0;act[0].z=run?-3.4:-6.5;act[1].z=run?0:1.4;if(mode=='demo'){act[1].l=act[1].pl=2;act[1].x=2}act[0].s0=act[1].s0=1}
  const coin=(l,y,z)=>{const c=grp(m(G.cyl,M('#ffcf3f',{emissive:C('#8a5600')}),[0,0,0],[.36,.1,.36],[Math.PI/2,0,0]),m(G.cyl,M('#e09a1a',{emissive:C('#5a3000')}),[0,0,0],[.23,.12,.23],[Math.PI/2,0,0]));c.position.set(LN[l],y,z);c.rotation.y=z*.4;S.add(c);coins.push(c)};
  const place1=(kk,l,z)=>{const o=spawn(kk),yuk=kk.startsWith('yuk');o.position.set(LN[l],0,z);const q=m(new T.PlaneGeometry(1,1),shadowM,[0,.03,yuk?-YL/2:0],yuk?[2.9,YL+2.4,1]:[2.3,2.6,1],[-Math.PI/2,0,0]);o.add(q);o.userData={low:o.userData.low,l,k:yuk?'yuk':kk,ramp:yuk&&kk[4]=='1',len:yuk?YL:0};S.add(o);obs.push(o)};
  const SM=['arava','tandir','arqon','eshak'],rn=n=>Math.random()*n|0;let pk=60,lastP='';
@@ -219,7 +219,7 @@ function create(canvas,opt){
  dispose(){obs.concat(coins).forEach(free);drop(S);S.background&&S.background.dispose();R.dispose();R.forceContextLoss&&R.forceContextLoss()}}}
 return{create,WORLDS,FITS}})();
 const TXT={
-uz:{t:"Qochdi-quvdi",s:"Nevara Boboning do'ppisini olib qochdi!",lvl:"Bot darajasi",lv:["Oson","O'rta","Qiyin"],lh:["Yo'l sekin, bot tez-tez to'siqqa urilib ketadi","Yo'l tezroq, bot kamroq adashadi","Yo'l juda tez, bot deyarli adashmaydi"],r1:"1-raund",r1s:"Siz qochasiz",r2:"2-raund",r2s:"Siz quvlaysiz",wt:"Mahalla ko'rinishi",ft:"Bobo kiyimi",go:"Boshlash",skip:"O'tkazib yuborish",set:"Sozlamalar",close:"Yopish",coins:"tanga",
+uz:{t:"Quvlashmachoq",s:"Nevara Boboning do'ppisini olib qochdi!",lvl:"Bot darajasi",lv:["Oson","O'rta","Qiyin"],lh:["Yo'l sekin, bot tez-tez to'siqqa urilib ketadi","Yo'l tezroq, bot kamroq adashadi","Yo'l juda tez, bot deyarli adashmaydi"],r1:"1-raund",r1s:"Siz qochasiz",r2:"2-raund",r2s:"Siz quvlaysiz",wt:"Mahalla ko'rinishi",ft:"Bobo kiyimi",go:"Boshlash",skip:"O'tkazib yuborish",set:"Sozlamalar",close:"Yopish",coins:"tanga",
  w:["Eski mahalla","Bozor","Registon","Qishki mahalla","Tungi shahar","Tog' qishlog'i"],f:["Yo'l-yo'l to'n","Zarchopon","Adras","Qorbobo","Sportchi","Pahlavon"],
  sc:["Xrrr… xrrr… 😴","Hehe, do'ppi endi meniki! 😄","Iya! Do'ppim qani?!","To'xta, shumtaka! Qaytar do'ppimni! 😤"],
  srun:["To'xta, shumtaka!","Do'ppimni ber!","Ushlasam, idish yuvasan!","Voy, belim!"],schase:["Bobo, yetolmaysiz!","Do'ppi menga yarashdi-ku!","Tezroq, Bobojon!"],
@@ -244,7 +244,8 @@ ru:{t:"Догонялки",s:"Внук стащил у дедушки тюбет
 const V="?v=1",PIC={bobo:"/static/brand/bots/bobo.jpg"+V,nevara:"/static/brand/bots/nevara.jpg"+V},pic=k=>`/static/brand/qochdi/${k}.jpg${V}`;
 // daraja: tezlik, to'siqlar orasi va zichligi, botning adashishi, masofaning o'zgarishi, tanga foydasi
 const CF=[{sp:11.5,gap:17,fill:.5,yuk:.25,err:.08,drift:.008,near:.02,up:.011},{sp:13.5,gap:16,fill:.62,yuk:.35,err:.03,drift:.012,near:.034,up:.01},{sp:16,gap:16,fill:.78,yuk:.42,err:.01,drift:.02,near:.046,up:.0105}];
-const FILES=Object.fromEntries("coin jump duck side hit steps win lose take go power bump".split(" ").map(k=>[k,`/static/sounds/qd_${k}.mp3${V}`]));
+const FILES=Object.fromEntries("coin jump duck side hit win lose take go power bump mus".split(" ").map(k=>[k,`/static/sounds/qd_${k}.mp3${V}`]));
+const MUS=14.54474;
 const OBS=["arava","tandir","arqon","eshak","yuk"],PK=["mag","fly","shoe"],KIND=["nev","bob","catch","time"];
 const HTML=t=>`<div id="qd-set"><div id="qd-stage"><canvas id="qd-c"></canvas></div><div id="qd-in">
 <h1>${t.t}</h1><p>${t.s}</p><h2>${t.lvl}</h2><div class="qd-seg" id="qd-lv">${t.lv.map((x,i)=>`<button data-v="${i}">${x}</button>`).join("")}</div><p id="qd-lh"></p>
@@ -254,7 +255,7 @@ const HTML=t=>`<div id="qd-set"><div id="qd-stage"><canvas id="qd-c"></canvas></
 <button id="qd-back" aria-label="${t.close}">‹</button><div id="qd-go"><button id="qd-play">${t.go}</button></div>
 <div id="qd-full"><div id="qd-hud"><div class="r"><div><b id="qd-rn"></b><span id="qd-cn"></span></div><span id="qd-tm">45</span></div><div id="qd-bar"><i id="qd-bf"></i><img id="qd-bb" src="${PIC.bobo}" alt=""><img id="qd-bn" src="${PIC.nevara}" alt=""></div>
 <div id="qd-pw">${["🧲","🧞","👟"].map(x=>`<div hidden><span>${x}</span><i><b></b></i></div>`).join("")}</div>
-<button id="qd-mu" aria-label="sound"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="#fff"/><path class="w1" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="w0" d="M17 9l5 6M22 9l-5 6"/></svg></button></div>
+<button id="qd-mu" aria-label="sound"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="#fff"/><path class="w1" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="w0" d="M17 9l5 6M22 9l-5 6"/></svg></button><button id="qd-mz" aria-label="music">♪</button></div>
 <div id="qd-tip"></div><div id="qd-say"></div><button id="qd-sk">${t.skip}</button>
 <div id="qd-cd"><div><img id="qd-ci" alt=""><div id="qd-ck"></div><h3 id="qd-ch"></h3><p id="qd-cp"></p><ul id="qd-cr"></ul><p id="qd-cw"></p><button id="qd-cb"></button><button id="qd-cf" class="alt">${t.shareb}</button><button id="qd-cs" class="alt">${t.set}</button></div></div></div>`;
 function start(o){
@@ -265,13 +266,14 @@ if(!Quvla.WORLDS[st.w])st.w="mahalla";if(!Quvla.FITS[st.f])st.f="ton";if(!CF[st.
 let ct=0,cs=0,alive=true,full=false,coin=0,rd=1,sc=[0,0],next=null,sayAt=3,sh=0,th=0,E=null,ac=null;const buf={};
 function audio(){if(ac){if(ac.state=="suspended")ac.resume();return}const C=window.AudioContext||window.webkitAudioContext;if(!C||!o.sound())return;ac=new C();ac.resume();const A=ac;for(const k in FILES)fetch(FILES[k]).then(x=>x.arrayBuffer()).then(x=>A.decodeAudioData(x,y=>{buf[k]=y},()=>{})).catch(()=>{})}
 function snd(k,v=1,rate=1){if(!ac||!buf[k]||!alive||!o.sound())return;const n=ac.createBufferSource(),q=ac.createGain();n.buffer=buf[k];n.playbackRate.value=rate;q.gain.value=v;n.connect(q).connect(ac.destination);n.start();return n}
-// yugurish tovushi: faqat o'yin ketayotganda va oyoq yerda bo'lganda
-let run=null;function steps(on,rate){on=on&&o.sound()&&ac&&buf.steps;if(on&&!run){run=snd("steps",.3,rate);if(run)run.loop=true}else if(!on&&run){try{run.stop()}catch(e){}run=null}else if(run)run.playbackRate.value=rate}
+// o'yin musiqasi: faqat raund ketayotganda, alohida ♪ tugmasi bor (davra uzunligi fayl bilan birga)
+let mus=null;function music(on){on=on&&st.mus!==0&&o.sound()&&ac&&buf.mus;if(on&&!mus){const n=ac.createBufferSource(),g=ac.createGain();n.buffer=buf.mus;n.loop=true;n.loopStart=.1;n.loopEnd=.1+MUS;g.gain.value=.34;n.connect(g).connect(ac.destination);n.start(0,.1);mus={n,g}}
+ else if(!on&&mus){const{n,g}=mus,c=ac.currentTime;mus=null;try{g.gain.setValueAtTime(.34,c);g.gain.linearRampToValueAtTime(0,c+.25);n.stop(c+.3)}catch(e){}}}
 const role=()=>rd==1?"run":"chase",coins=()=>$("cn").textContent=coin+" "+t.coins;
-try{E=Quvla.create(cv,{coin:()=>{if(!full)return;coin++;E.boost();coins();const n=performance.now();cs=n-ct<700?Math.min(8,cs+1):0;ct=n;snd("coin",.32,1+cs*.06)},
- say:k=>{const i=["snore","take","where","stop"].indexOf(k);say(t.sc[i],1500);if(i==1)snd("take",.75)},introEnd:()=>card(1),
+try{E=Quvla.create(cv,{coin:()=>{if(!full)return;coin++;E.boost();coins();const n=performance.now();cs=n-ct<700?Math.min(8,cs+1):0;ct=n;snd("coin",.3,1+cs*.06)},
+ say:k=>{const i=["snore","take","where","stop"].indexOf(k);say(t.sc[i],1500);if(i==1)snd("take",.7)},introEnd:()=>card(1),
  pick:k=>{snd("power",.6);tip(t.pw[PK.indexOf(k)]);o.buzz("medium")},bump:()=>{snd("bump",.7);o.buzz("heavy")},
- hit:r=>{const i=KIND.indexOf(r.k);say(t.hit[i],1800);if(i<2)snd("hit",.9);o.buzz(r.win?"medium":"error")},end:done})}catch(e){root.remove();throw e}
+ hit:r=>{const i=KIND.indexOf(r.k);say(t.hit[i],1800);if(i<2)snd("hit",.85);o.buzz(r.win?"medium":"error")},end:done})}catch(e){root.remove();throw e}
 const store=()=>{try{localStorage.setItem("qochdi",JSON.stringify(st))}catch(e){}};
 const mark=(id,v)=>$(id).querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.v==v));
 const pick=(id,f)=>$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;f(b.dataset.v);mark(id,b.dataset.v);store();o.buzz("light")});
@@ -285,16 +287,16 @@ function say(s,ms){const el=$("say");el.textContent=s;el.classList.add("on");cle
 function tip(s){const el=$("tip");el.textContent=s;el.classList.add("on");clearTimeout(th);th=setTimeout(()=>el.classList.remove("on"),2600)}
 function box(b){root.classList.remove("scene");$("say").classList.remove("on");$("tip").classList.remove("on");$("ci").src=PIC[b.i];$("ck").textContent=b.k;$("ch").textContent=b.h;$("cp").textContent=b.p;$("cr").innerHTML=(b.r||[]).map(x=>`<li>${x}</li>`).join("");$("cr").hidden=!b.r;$("cw").textContent="";$("cb").textContent=b.b;$("cs").hidden=!b.s;$("cf").hidden=!b.sh;next=b.f;$("cd").classList.add("on")}
 function card(n){rd=n;coin=0;coins();const i=n-1;E.ready(role(),CF[st.lv]);E.render();hud(0);$("rn").textContent=t.aim[i];
- box({i:i?"bobo":"nevara",k:i?t.r2:t.r1,h:t.h[i],p:t.p[i],r:[t.r[0],t.r[1],t.r[2+i]],b:t.b[i],f:()=>{E.play();sayAt=2;tip(t.tip);snd("go",.7)}})}
+ box({i:i?"bobo":"nevara",k:i?t.r2:t.r1,h:t.h[i],p:t.p[i],r:[t.r[0],t.r[1],t.r[2+i]],b:t.b[i],f:()=>{E.play();sayAt=2;tip(t.tip);snd("go",.55)}})}
 function done(r){sc[r.win?0:1]++;const i=KIND.indexOf(r.k),run=rd==1,why=(run?t.yrun:t.ychase)[i].replace("{o}",t.ob[OBS.indexOf(r.ob)]);snd(r.win?"win":"lose",.75);
  if(run)return box({i:r.win?"nevara":"bobo",k:t.over,h:r.win?t.win:t.lose,p:why,b:t.next,f:()=>card(2),s:1});
  const w=sc[0];box({i:r.win?"bobo":"nevara",k:t.score.replace("{a}",sc[0]).replace("{b}",sc[1]),h:t.fin[w],p:why,b:t.again,f:()=>{sc=[0,0];card(1)},s:1,sh:w==2});
  o.api("/qochdi/finish",{method:"POST",body:{level:st.lv,wins:w}}).then(x=>{if(alive&&x&&x.wins&&rd==2)$("cw").textContent=t.wins.replace("{n}",x.wins)}).catch(()=>{})}
 function begin(){audio();full=true;sc=[0,0];rd=1;root.classList.add("play","scene");$("cd").classList.remove("on");fullEl.prepend(cv);E.setRole("run");fit();E.intro()}
-function leave(){full=false;steps(false);root.classList.remove("play","scene");$("cd").classList.remove("on");$("say").classList.remove("on");stage.prepend(cv);E.setRole("run");E.demo();fit()}
+function leave(){full=false;music(false);root.classList.remove("play","scene");$("cd").classList.remove("on");$("say").classList.remove("on");stage.prepend(cv);E.setRole("run");E.demo();fit()}
 $("play").onclick=begin;$("cs").onclick=leave;$("sk").onclick=()=>E.skip();$("cb").onclick=()=>{audio();$("cd").classList.remove("on");next&&next()};$("back").onclick=()=>back();$("cf").onclick=()=>o.share(t.share);
-const mu=()=>$("mu").classList.toggle("off",!o.sound());mu();$("mu").onclick=()=>{o.toggleSound();mu();audio()};const hid=()=>{if(document.hidden)steps(false)};document.addEventListener("visibilitychange",hid);
-let sx=0,sy=0,dn=false;const inp=k=>{E.input(k);if(E.s.mode=="play")snd({u:"jump",d:"duck"}[k]||"side",{u:.4,d:.38}[k]||.22)};
+const mu=()=>$("mu").classList.toggle("off",!o.sound());mu();$("mu").onclick=()=>{o.toggleSound();mu();audio()};const mz=()=>$("mz").classList.toggle("off",st.mus===0);mz();$("mz").onclick=()=>{st.mus=st.mus===0?1:0;store();mz();audio()};const hid=()=>{if(document.hidden)music(false)};document.addEventListener("visibilitychange",hid);
+let sx=0,sy=0,dn=false;const inp=k=>{E.input(k);if(E.s.mode=="play")snd({u:"jump",d:"duck"}[k]||"side",{u:.4,d:.35}[k]||.18)};
 fullEl.addEventListener("pointerdown",e=>{if(e.target.closest("button,#qd-cd"))return;sx=e.clientX;sy=e.clientY;dn=true});
 fullEl.addEventListener("pointermove",e=>{if(!dn)return;const x=e.clientX-sx,y=e.clientY-sy;if(Math.max(Math.abs(x),Math.abs(y))<24)return;dn=false;inp(Math.abs(x)>Math.abs(y)?(x<0?"l":"r"):(y<0?"u":"d"))});
 const off=()=>dn=false;addEventListener("pointerup",off);addEventListener("pointercancel",off);
@@ -304,12 +306,12 @@ function hud(d){const s=E.s;$("tm").textContent=Math.ceil(s.left);$("bn").style.
 E.setWorld(st.w);E.setFit(st.f);E.seed();fit();paint();
 const still=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;let last=0,raf=0,slow=0,cnt=0;
 function loop(n){if(!alive)return;raf=requestAnimationFrame(loop);const ms=n-last,d=Math.min(.05,ms/1000||0);last=n;if(document.hidden||(!full&&(still||$("set").scrollTop>stage.offsetHeight)))return;
- E.step(d);if(full)hud(d);const s=E.s;steps(full&&s.mode=="play"&&!s.air,Math.max(.9,Math.min(1.5,s.sp/13)));E.render();
+ E.step(d);if(full)hud(d);const s=E.s;music(full&&s.mode=="play");E.render();
  // sekin telefonda rasm aniqligi kamayadi, o'yin qotmaydi
  if(ms<250){cnt++;if(ms>27)slow++;if(cnt>=90){if(slow>45&&dp>1){dp=Math.max(1,dp-.4);fit()}cnt=slow=0}}}
 raf=requestAnimationFrame(loop);
 function back(){if(full){leave();return}o.close()}
-const stop=()=>{steps(false);alive=false;cancelAnimationFrame(raf);ro.disconnect();removeEventListener("pointerup",off);removeEventListener("pointercancel",off);removeEventListener("keydown",key);document.removeEventListener("visibilitychange",hid);clearTimeout(sh);clearTimeout(th);if(ac)ac.close().catch(()=>{});E.dispose();root.remove()};
+const stop=()=>{music(false);alive=false;cancelAnimationFrame(raf);ro.disconnect();removeEventListener("pointerup",off);removeEventListener("pointercancel",off);removeEventListener("keydown",key);document.removeEventListener("visibilitychange",hid);clearTimeout(sh);clearTimeout(th);if(ac)ac.close().catch(()=>{});E.dispose();root.remove()};
 return{stop,back,E,get s(){return{...E.s,full,rd,sc,coin,dp,snd:Object.keys(buf).length}}}}
 window.Quvla2=Quvla;let cur=null;
 window.Qochdi={open(o){if(cur)cur.stop();cur=null;cur=start(o)},close(){if(cur)cur.stop();cur=null},back(){cur&&cur.back()},get state(){return cur&&cur.s},get engine(){return cur&&cur.E},CF};

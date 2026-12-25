@@ -22,6 +22,6 @@ Qirqilgan, so'nish qo'shilgan, balandligi tenglashtirilgan.
 
 Narda (nd_dice, nd_put, nd_off): ElevenLabs Sound Effects bilan yaratilgan (pullik tarif), balandligi tenglashtirilgan.
 
-Minora va Qochdi-quvdi (crash.mp3): ElevenLabs Sound Effects bilan yaratilgan (pullik tarif). Qolgan tovushlari yuqoridagi fayllardan.
+Minora va Quvlashmachoq (crash.mp3): ElevenLabs Sound Effects bilan yaratilgan (pullik tarif). Qolgan tovushlari yuqoridagi fayllardan.
 
-Qochdi-quvdi (qd_*.mp3): ElevenLabs Sound Effects bilan yaratilgan (pullik tarif).
+Quvlashmachoq (qd_*.mp3): ElevenLabs Sound Effects bilan yaratilgan (pullik tarif).
