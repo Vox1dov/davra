@@ -204,7 +204,10 @@ def test_colors_alternate():
             r = await m.create(U[50], "chess")
             await m.join(r.code, U[51])
             assert {p.color for p in r.players} == {"w", "b"}
-            await asyncio.sleep(0.2)
+            for _ in range(100):  # bazaga orqa fonda yoziladi: band kompyuterda ko'proq vaqt oladi
+                if all([await db.chess_color(i) == m.last_color[i] for i in (2, 3, 6, 7, 8, 9)]):
+                    break
+                await asyncio.sleep(0.05)
             for i in (2, 3, 6, 7, 8, 9):
                 assert await db.chess_color(i) == m.last_color[i]
         asyncio.run(run())
