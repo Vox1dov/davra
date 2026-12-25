@@ -130,6 +130,17 @@ async def leaderboard(period: str = "today", game: str = "", user: dict = Depend
     return {"rows": rows, "my_place": my_place}
 
 
+# ---------- Qochdi-quvdi (bot bilan) ----------
+class QochdiIn(BaseModel):
+    level: int = Field(ge=0, le=2)
+    wins: int = Field(ge=0, le=2)  # yutilgan raundlar
+
+
+@router.post("/qochdi/finish")
+async def qochdi_finish(body: QochdiIn, user: dict = Depends(current_user)):
+    return await db.qochdi_save(user["id"], body.wins == 2)
+
+
 # ---------- Minora (yakka o'yin) ----------
 _minora: dict[int, float] = {}  # o'yinchi -> o'yin boshlangan vaqt (soxta natijaga qarshi)
 MINORA_FLOOR_SEC = 0.45  # qavat tushishining o'zi shuncha vaqt oladi, bundan tez qurib bo'lmaydi

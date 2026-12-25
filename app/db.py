@@ -72,6 +72,12 @@ CREATE TABLE IF NOT EXISTS minora (
     best_at INTEGER NOT NULL DEFAULT 0
 );
 CREATE INDEX IF NOT EXISTS idx_minora_best ON minora(best DESC, score DESC);
+-- Qochdi-quvdi (bot bilan, 2 raund): o'ynalgan va yutilgan o'yinlar
+CREATE TABLE IF NOT EXISTS qochdi (
+    user_id INTEGER PRIMARY KEY,
+    games   INTEGER NOT NULL DEFAULT 0,
+    wins    INTEGER NOT NULL DEFAULT 0
+);
 -- kunlik bonus va vazifalar (app/daily.py)
 CREATE TABLE IF NOT EXISTS feedback (
     id         INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -346,6 +352,16 @@ async def user_record(user_id: int) -> dict:
     return {"win": counts.get("win", 0), "draw": counts.get("draw", 0), "loss": counts.get("loss", 0)}
 
 
+async def qochdi_save(user_id: int, won: bool) -> dict:
+    async with _connect() as db:
+        await db.execute("INSERT OR IGNORE INTO qochdi (user_id) VALUES (?)", (user_id,))
+        await db.execute("UPDATE qochdi SET games = games + 1, wins = wins + ? WHERE user_id = ?", (int(won), user_id))
+        await db.commit()
+        cur = await db.execute("SELECT games, wins FROM qochdi WHERE user_id = ?", (user_id,))
+        games, wins = await cur.fetchone()
+        return {"games": games, "wins": wins}
+
+
 async def minora_save(user_id: int, floors: int, score: int):
     """Tugagan o'yin: rekord faqat oshadi (qavat, teng bo'lsa ball bo'yicha)."""
     async with _connect() as db:
@@ -396,6 +412,7 @@ async def admin_stats() -> dict:
                 """SELECT COUNT(DISTINCT gp.user_id) FROM game_players gp JOIN games g ON g.id = gp.game_id
                    WHERE g.finished_at >= ? AND gp.user_id IS NOT NULL""", today),
             "feedback": await one("SELECT COUNT(*) FROM feedback"),
+            "qochdi": (await one("SELECT SUM(games) FROM qochdi"), await one("SELECT COUNT(*) FROM qochdi")),
             "minora": (await one("SELECT SUM(games) FROM minora"), await one("SELECT COUNT(*) FROM minora")),
         }
         cur = await db.execute(
