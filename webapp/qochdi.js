@@ -219,7 +219,7 @@ function create(canvas,opt){
  dispose(){obs.concat(coins).forEach(free);drop(S);S.background&&S.background.dispose();R.dispose();R.forceContextLoss&&R.forceContextLoss()}}}
 return{create,WORLDS,FITS}})();
 const TXT={
-uz:{t:"Quvlashmachoq",s:"Nevara Boboning do'ppisini olib qochdi!",lvl:"Bot darajasi",lv:["Oson","O'rta","Qiyin"],lh:["Yo'l sekin, bot tez-tez to'siqqa urilib ketadi","Yo'l tezroq, bot kamroq adashadi","Yo'l juda tez, bot deyarli adashmaydi"],r1:"1-raund",r1s:"Siz qochasiz",r2:"2-raund",r2s:"Siz quvlaysiz",wt:"Mahalla ko'rinishi",ft:"Bobo kiyimi",go:"Boshlash",skip:"O'tkazib yuborish",set:"Sozlamalar",close:"Yopish",coins:"tanga",
+uz:{t:"Quvlashmachoq",s:"Nevara Boboning do'ppisini olib qochdi!",lvl:"Bot darajasi",lv:["Oson","O'rta","Qiyin"],r1:"1-raund",r2:"2-raund",bot:"Bot bilan",friend:"Do'st bilan",soon:"Tez kunda",fsoon:"Do'st bilan o'ynash tez kunda qo'shiladi",look:"Mahalla va kiyim",change:"O'zgartirish",ok:"Tayyor",wt:"Mahalla ko'rinishi",ft:"Bobo kiyimi",go:"Boshlash",skip:"O'tkazib yuborish",set:"Sozlamalar",close:"Yopish",coins:"tanga",
  w:["Eski mahalla","Bozor","Registon","Qishki mahalla","Tungi shahar","Tog' qishlog'i"],f:["Yo'l-yo'l to'n","Zarchopon","Adras","Qorbobo","Sportchi","Pahlavon"],
  sc:["Xrrr… xrrr… 😴","Hehe, do'ppi endi meniki! 😄","Iya! Do'ppim qani?!","To'xta, shumtaka! Qaytar do'ppimni! 😤"],
  srun:["To'xta, shumtaka!","Do'ppimni ber!","Ushlasam, idish yuvasan!","Voy, belim!"],schase:["Bobo, yetolmaysiz!","Do'ppi menga yarashdi-ku!","Tezroq, Bobojon!"],
@@ -230,7 +230,7 @@ uz:{t:"Quvlashmachoq",s:"Nevara Boboning do'ppisini olib qochdi!",lvl:"Bot daraj
  yrun:["Siz {o} urildingiz. Bobo do'ppisini qaytarib oldi.","Bobo {o} urildi. Do'ppi sizda qoldi!","Bobo sizga yetib oldi va do'ppisini qaytarib oldi.","Bobo charchab qoldi. Do'ppi sizda!"],
  ychase:["Nevara {o} urildi. Do'ppi yana boshingizda!","Siz {o} urildingiz. Nevara do'ppi bilan qochib ketdi.","Nevarani tutdingiz. Do'ppi yana boshingizda!","Vaqt tugadi. Nevara do'ppi bilan qochib ketdi."],
  over:"1-raund tugadi",win:"Yutdingiz! 🎉",lose:"Yutqazdingiz 😅",next:"2-raund: endi siz quvlaysiz",score:"Hisob: siz {a}, bot {b}",fin:["Bot yutdi 😅","Durang 🤝","Siz g'olibsiz! 🏆"],again:"Yana o'ynash",shareb:"Do'stimga ko'rsataman",share:"Men DAVRA'da Boboning do'ppisini olib qochdim, tutolmadi! Sen-chi? 🏃",wins:"G'alabalaringiz: {n}"},
-ru:{t:"Догонялки",s:"Внук стащил у дедушки тюбетейку!",lvl:"Уровень бота",lv:["Легко","Средне","Сложно"],lh:["Дорога медленная, бот часто спотыкается","Дорога быстрее, бот ошибается реже","Очень быстро, бот почти не ошибается"],r1:"1-й раунд",r1s:"Вы убегаете",r2:"2-й раунд",r2s:"Вы догоняете",wt:"Вид махалли",ft:"Наряд дедушки",go:"Начать",skip:"Пропустить",set:"Настройки",close:"Закрыть",coins:"монет",
+ru:{t:"Догонялки",s:"Внук стащил у дедушки тюбетейку!",lvl:"Уровень бота",lv:["Легко","Средне","Сложно"],r1:"1-й раунд",r2:"2-й раунд",bot:"С ботом",friend:"С другом",soon:"Скоро",fsoon:"Игра с другом скоро появится",look:"Махалля и наряд",change:"Изменить",ok:"Готово",wt:"Вид махалли",ft:"Наряд дедушки",go:"Начать",skip:"Пропустить",set:"Настройки",close:"Закрыть",coins:"монет",
  w:["Старая махалля","Базар","Регистан","Зимняя махалля","Ночной город","Горный кишлак"],f:["Полосатый чапан","Золотой чапан","Адрас","Дед Мороз","Спортсмен","Богатырь"],
  sc:["Хррр… хррр… 😴","Хе-хе, тюбетейка теперь моя! 😄","Ой! Где моя тюбетейка?!","Стой, проказник! Верни тюбетейку! 😤"],
  srun:["Стой, проказник!","Отдай тюбетейку!","Поймаю — будешь мыть посуду!","Ой, спина!"],schase:["Дедушка, не догоните!","А мне тюбетейка идёт!","Быстрее, дедушка!"],
@@ -247,12 +247,14 @@ const CF=[{sp:11.5,gap:17,fill:.5,yuk:.25,err:.08,drift:.008,near:.02,up:.011},{
 const FILES=Object.fromEntries("coin jump duck side hit win lose take go power bump mus".split(" ").map(k=>[k,`/static/sounds/qd_${k}.mp3${V}`]));
 const MUS=26.24499;
 const OBS=["arava","tandir","arqon","eshak","yuk"],PK=["mag","fly","shoe"],KIND=["nev","bob","catch","time"];
-const HTML=t=>`<div id="qd-set"><div id="qd-stage"><canvas id="qd-c"></canvas></div><div id="qd-in">
-<h1>${t.t}</h1><p>${t.s}</p><h2>${t.lvl}</h2><div class="qd-seg" id="qd-lv">${t.lv.map((x,i)=>`<button data-v="${i}">${x}</button>`).join("")}</div><p id="qd-lh"></p>
-<div id="qd-rd"><div><b>${t.r1}</b><span>${t.r1s}</span></div><div><b>${t.r2}</b><span>${t.r2s}</span></div></div>
-<h2>${t.wt}</h2><div class="qd-g" id="qd-w">${Object.keys(Quvla.WORLDS).map((k,i)=>`<button data-v="${k}"><img src="${pic("w_"+k)}" alt="">${t.w[i]}</button>`).join("")}</div>
-<h2>${t.ft}</h2><div class="qd-g" id="qd-f">${Object.keys(Quvla.FITS).map((k,i)=>`<button data-v="${k}"><img src="${pic("f_"+k)}" alt="">${t.f[i]}</button>`).join("")}</div></div></div>
-<button id="qd-back" aria-label="${t.close}">‹</button><div id="qd-go"><button id="qd-play">${t.go}</button></div>
+const HTML=t=>`<div id="qd-set"><div class="row"><button class="icon-btn" id="qd-back" aria-label="${t.close}">‹</button><h1 class="grow">${t.t}</h1></div>
+<div id="qd-stage"><canvas id="qd-c"></canvas></div>
+<div class="field"><div class="seg seg-who"><button class="on"><img class="boti" src="/static/brand/bot.jpg?v=1" alt=""> ${t.bot}</button><button id="qd-fr"><span>👥 ${t.friend}<small>${t.soon}</small></span></button></div></div>
+<div class="field"><div class="label">${t.lvl}</div><div class="seg qd-3" id="qd-lv">${t.lv.map((x,i)=>`<button data-v="${i}">${x}</button>`).join("")}</div></div>
+<div class="field"><div class="label">${t.look}</div><button class="shs-pick" id="qd-pick"><img id="qd-pw1" alt=""><img id="qd-pw2" alt=""><span class="grow" id="qd-pn"></span><span class="shs-ch">${t.change}</span></button></div>
+<button class="btn" id="qd-play">${t.go}</button></div>
+<div id="qd-sheet"><div class="card"><div class="label">${t.wt}</div><div class="qd-g" id="qd-w">${Object.keys(Quvla.WORLDS).map((k,i)=>`<button data-v="${k}"><img src="${pic("w_"+k)}" alt="">${t.w[i]}</button>`).join("")}</div>
+<div class="label">${t.ft}</div><div class="qd-g" id="qd-f">${Object.keys(Quvla.FITS).map((k,i)=>`<button data-v="${k}"><img src="${pic("f_"+k)}" alt="">${t.f[i]}</button>`).join("")}</div><button class="btn" id="qd-ok">${t.ok}</button></div></div>
 <div id="qd-full"><div id="qd-hud"><div class="r"><div><b id="qd-rn"></b><span id="qd-cn"></span></div><span id="qd-tm">45</span></div><div id="qd-bar"><i id="qd-bf"></i><img id="qd-bb" src="${PIC.bobo}" alt=""><img id="qd-bn" src="${PIC.nevara}" alt=""></div>
 <div id="qd-pw">${["🧲","🧞","👟"].map(x=>`<div hidden><span>${x}</span><i><b></b></i></div>`).join("")}</div>
 <button id="qd-mu" aria-label="sound"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="#fff"/><path class="w1" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="w0" d="M17 9l5 6M22 9l-5 6"/></svg></button><button id="qd-mz" aria-label="music">♪</button></div>
@@ -278,9 +280,10 @@ const store=()=>{try{localStorage.setItem("qochdi",JSON.stringify(st))}catch(e){
 const mark=(id,v)=>$(id).querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.v==v));
 const pick=(id,f)=>$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;f(b.dataset.v);mark(id,b.dataset.v);store();o.buzz("light")});
 const paint=()=>{E.step(1/60);E.render()},up=()=>$("set").scrollTo({top:0,behavior:"smooth"});
-const lh=()=>$("lh").textContent=t.lh[st.lv];
-pick("lv",v=>{st.lv=+v;lh()});pick("w",v=>{st.w=v;E.setWorld(v);E.setFit(st.f);paint();up()});pick("f",v=>{st.f=v;E.setFit(v);paint();up()});
-mark("lv",st.lv);mark("w",st.w);mark("f",st.f);lh();
+const look=()=>{const a=Object.keys(Quvla.WORLDS).indexOf(st.w),b=Object.keys(Quvla.FITS).indexOf(st.f);$("pw1").src=pic("w_"+st.w);$("pw2").src=pic("f_"+st.f);$("pn").textContent=t.w[a]+" · "+t.f[b]};
+const sheet=on=>$("sheet").classList.toggle("on",on);$("pick").onclick=()=>{up();sheet(true);o.buzz("light")};$("ok").onclick=()=>sheet(false);$("sheet").onclick=e=>{if(e.target==$("sheet"))sheet(false)};$("fr").onclick=()=>o.toast(t.fsoon);
+pick("lv",v=>{st.lv=+v});pick("w",v=>{st.w=v;E.setWorld(v);E.setFit(st.f);paint();look()});pick("f",v=>{st.f=v;E.setFit(v);paint();look()});
+mark("lv",st.lv);mark("w",st.w);mark("f",st.f);look();
 let dp=Math.min(2,window.devicePixelRatio||1);
 function fit(){const r=cv.parentElement.getBoundingClientRect();if(r.width&&r.height){E.size(r.width,r.height,dp);E.render()}}
 function say(s,ms){const el=$("say");el.textContent=s;el.classList.add("on");clearTimeout(sh);sh=setTimeout(()=>el.classList.remove("on"),ms||2300)}
@@ -292,7 +295,7 @@ function done(r){sc[r.win?0:1]++;const i=KIND.indexOf(r.k),run=rd==1,why=(run?t.
  if(run)return box({i:r.win?"nevara":"bobo",k:t.over,h:r.win?t.win:t.lose,p:why,b:t.next,f:()=>card(2),s:1});
  const w=sc[0];box({i:r.win?"bobo":"nevara",k:t.score.replace("{a}",sc[0]).replace("{b}",sc[1]),h:t.fin[w],p:why,b:t.again,f:()=>{sc=[0,0];card(1)},s:1,sh:w==2});
  o.api("/qochdi/finish",{method:"POST",body:{level:st.lv,wins:w}}).then(x=>{if(alive&&x&&x.wins&&rd==2)$("cw").textContent=t.wins.replace("{n}",x.wins)}).catch(()=>{})}
-function begin(){audio();full=true;sc=[0,0];rd=1;root.classList.add("play","scene");$("cd").classList.remove("on");fullEl.prepend(cv);E.setRole("run");fit();E.intro()}
+function begin(){audio();sheet(false);full=true;sc=[0,0];rd=1;root.classList.add("play","scene");$("cd").classList.remove("on");fullEl.prepend(cv);E.setRole("run");fit();E.intro()}
 function leave(){full=false;music(false);root.classList.remove("play","scene");$("cd").classList.remove("on");$("say").classList.remove("on");stage.prepend(cv);E.setRole("run");E.demo();fit()}
 $("play").onclick=begin;$("cs").onclick=leave;$("sk").onclick=()=>E.skip();$("cb").onclick=()=>{audio();$("cd").classList.remove("on");next&&next()};$("back").onclick=()=>back();$("cf").onclick=()=>o.share(t.share);
 const mu=()=>$("mu").classList.toggle("off",!o.sound());mu();$("mu").onclick=()=>{o.toggleSound();mu();audio()};const mz=()=>$("mz").classList.toggle("off",st.mus===0);mz();$("mz").onclick=()=>{st.mus=st.mus===0?1:0;store();mz();audio()};const hid=()=>{if(document.hidden)music(false)};document.addEventListener("visibilitychange",hid);
@@ -310,7 +313,7 @@ function loop(n){if(!alive)return;raf=requestAnimationFrame(loop);const ms=n-las
  // sekin telefonda rasm aniqligi kamayadi, o'yin qotmaydi
  if(ms<250){cnt++;if(ms>27)slow++;if(cnt>=90){if(slow>45&&dp>1){dp=Math.max(1,dp-.4);fit()}cnt=slow=0}}}
 raf=requestAnimationFrame(loop);
-function back(){if(full){leave();return}o.close()}
+function back(){if($("sheet").classList.contains("on")){sheet(false);return}if(full){leave();return}o.close()}
 const stop=()=>{music(false);alive=false;cancelAnimationFrame(raf);ro.disconnect();removeEventListener("pointerup",off);removeEventListener("pointercancel",off);removeEventListener("keydown",key);document.removeEventListener("visibilitychange",hid);clearTimeout(sh);clearTimeout(th);if(ac)ac.close().catch(()=>{});E.dispose();root.remove()};
 return{stop,back,E,get s(){return{...E.s,full,rd,sc,coin,dp,snd:Object.keys(buf).length}}}}
 window.Quvla2=Quvla;let cur=null;

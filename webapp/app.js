@@ -1585,7 +1585,7 @@
   });
   const SOLO = {
     minora: { files: ["/static/minora.js?v=1"], game: () => window.Minora },
-    qochdi: { files: ["/static/lib/three.min.js?v=128", "/static/qochdi.js?v=2"], game: () => window.Qochdi },
+    qochdi: { files: ["/static/lib/three.min.js?v=128", "/static/qochdi.js?v=3"], game: () => window.Qochdi },
   };
   const isSolo = () => !!SOLO[S.tab];
   function openSolo(k) {
@@ -1596,7 +1596,7 @@
       S.tab = k; render();
       try {
         SOLO[k].game().open({
-          lang: S.lang, api, close: closeSolo, sound: () => S.sound,
+          lang: S.lang, api, toast, close: closeSolo, sound: () => S.sound,
           toggleSound: () => { S.sound = !S.sound; localStorage.setItem("sound", S.sound ? "1" : "0"); },
           buzz: (b) => (b === "error" ? Hap.note("error") : Hap.impact(b)),
           share: (text) => {
