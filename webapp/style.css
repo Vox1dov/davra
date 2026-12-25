@@ -1804,10 +1804,17 @@ html.ny:has(.overlay) #ny *, html.ny:has(.overlay) .ny-lights { animation-play-s
 #qd-hud .r b { font-size: 17px; }
 #qd-hud .r div span { font-weight: 700; }
 #qd-tm { font-weight: 900; font-size: 38px; line-height: 1; }
+#qd-hud .tm { text-align: right; }
+#qd-pt { display: block; margin-top: 3px; font-size: 15px; font-weight: 800; color: #ffe08a; white-space: nowrap; }
+#qochdi #qd-ps { position: absolute; right: 14px; top: calc(168px + max(env(safe-area-inset-top), var(--st, 0px))); width: 44px; height: 44px; padding: 0; border-radius: 50%; background: rgba(15,18,22,.5); color: #fff; font-size: 14px; }
+#qochdi.scene #qd-ps { display: none; }
+#qd-big { position: absolute; left: 0; right: 0; top: 34%; text-align: center; font-size: 110px; font-weight: 900; line-height: 1; color: #fff; text-shadow: 0 5px 0 rgba(0,0,0,.35), 0 0 30px rgba(0,0,0,.4); opacity: 0; pointer-events: none; }
+#qd-big.on { animation: qdBig .62s ease-out; }
+@keyframes qdBig { 0% { opacity: 0; transform: scale(1.7); } 25%, 70% { opacity: 1; transform: none; } 100% { opacity: 0; transform: scale(.8); } }
 #qd-bar { position: relative; height: 12px; border-radius: 9px; margin: 20px 20px 0; background: rgba(15,18,22,.55); }
 #qd-bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 9px; background: linear-gradient(90deg, #ff5a4f, #ffd24a); }
 #qd-bar img { position: absolute; top: -14px; left: 6%; width: 40px; height: 40px; border-radius: 50%; border: 2.5px solid #fff3da; margin-left: -20px; }
-#qd-mu { position: absolute; right: 0; top: 92px; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border-radius: 50%; background: rgba(15,18,22,.5); pointer-events: auto; }
+#qd-mu { position: absolute; right: 0; top: 106px; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border-radius: 50%; background: rgba(15,18,22,.5); pointer-events: auto; }
 #qd-mu .w0, #qd-mu.off .w1 { display: none; }
 #qd-mu.off .w0 { display: inline; }
 #qd-say { position: absolute; left: 50%; bottom: calc(26px + max(env(safe-area-inset-bottom), var(--sb, 0px))); transform: translateX(-50%); width: max-content; max-width: 88%; background: #fff3da; color: #2a1c0c; font-weight: 800; font-size: 17px; padding: 11px 18px; border-radius: 17px; opacity: 0; transition: opacity .25s; pointer-events: none; text-align: center; }
@@ -1828,7 +1835,7 @@ html.ny:has(.overlay) #ny *, html.ny:has(.overlay) .ny-lights { animation-play-s
 #qd-cr li { background: #222831; border-radius: 12px; padding: 10px 12px; font-size: 15px; }
 #qochdi #qd-cb { margin-top: 16px; min-height: 54px; }
 #qochdi #qd-cd .alt { display: block; width: 100%; margin-top: 9px; min-height: 48px; border-radius: 16px; background: #262d37; font-weight: 700; }
-#qd-pw { position: absolute; left: 0; top: 96px; display: grid; gap: 7px; }
+#qd-pw { position: absolute; left: 0; top: 108px; display: grid; gap: 7px; }
 #qd-pw div { display: flex; align-items: center; gap: 7px; padding: 4px 9px 4px 6px; border-radius: 99px; background: rgba(15,18,22,.55); font-size: 20px; line-height: 1; }
 #qd-pw i { display: block; width: 74px; height: 8px; border-radius: 9px; background: rgba(255,255,255,.25); overflow: hidden; }
 #qd-pw b { display: block; height: 100%; background: #ffd24a; }

@@ -1585,7 +1585,7 @@
   });
   const SOLO = {
     minora: { files: ["/static/minora.js?v=1"], game: () => window.Minora },
-    qochdi: { files: ["/static/lib/three.min.js?v=128", "/static/qochdi.js?v=4"], game: () => window.Qochdi },
+    qochdi: { files: ["/static/lib/three.min.js?v=128", "/static/qochdi.js?v=5"], game: () => window.Qochdi },
   };
   const isSolo = () => !!SOLO[S.tab];
   function openSolo(k) {
