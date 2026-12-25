@@ -245,7 +245,7 @@ const V="?v=1",PIC={bobo:"/static/brand/bots/bobo.jpg"+V,nevara:"/static/brand/b
 // daraja: tezlik, to'siqlar orasi va zichligi, botning adashishi, masofaning o'zgarishi, tanga foydasi
 const CF=[{sp:11.5,gap:17,fill:.5,yuk:.25,err:.08,drift:.008,near:.02,up:.011},{sp:13.5,gap:16,fill:.62,yuk:.35,err:.03,drift:.012,near:.034,up:.01},{sp:16,gap:16,fill:.78,yuk:.42,err:.01,drift:.02,near:.046,up:.0105}];
 const FILES=Object.fromEntries("coin jump duck side hit win lose take go power bump mus".split(" ").map(k=>[k,`/static/sounds/qd_${k}.mp3${V}`]));
-const MUS=14.54474;
+const MUS=26.24499;
 const OBS=["arava","tandir","arqon","eshak","yuk"],PK=["mag","fly","shoe"],KIND=["nev","bob","catch","time"];
 const HTML=t=>`<div id="qd-set"><div id="qd-stage"><canvas id="qd-c"></canvas></div><div id="qd-in">
 <h1>${t.t}</h1><p>${t.s}</p><h2>${t.lvl}</h2><div class="qd-seg" id="qd-lv">${t.lv.map((x,i)=>`<button data-v="${i}">${x}</button>`).join("")}</div><p id="qd-lh"></p>
