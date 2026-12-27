@@ -57,6 +57,17 @@ Loyiha tuzilishi va auditor (ChatGPT) qoidalari: `AGENTS.md`. Bu fayl — asosiy
   holat 5 marta takrorlansa.
 - G'olibni hech qachon urilgan toshlar soni bilan aniqlama — faqat server natijasi.
 
+### Shashka bali (`app/bal.py`, foydalanuvchi qarori)
+
+- Shashkaning alohida reytingi, faqat shashka menyusida ("Boshlash" tagida): tepada o'zi, keyin eng kuchli 5 kishi, "Hammasi". "Tanga" emas, "bal" deyiladi. Bosh sahifadagi ⭐ va "Reyting" bo'limiga aloqasi yo'q.
+- Boshida 100, 0 dan pastga tushmaydi, kunlik cheklov yo'q. Yutsa +, yutqazsa −: Nevara 1, Bobo 2, Qora Burgut 3, do'st 7; durang 0. Jumboq qiyinligiga qarab 1-3 (1-55%, 56-80%, 81-100%), har biri bir marta.
+- Bot bilan o'yinni tashlab, 10 daqiqada qaytmasa, minus bal (o'yin natijasi baribir yozilmaydi). Har tomon 3 martadan kam yurgan bot o'yini hisoblanmaydi.
+- Keyinchalik: tasodifiy raqib ham do'st kabi; boshqa o'yinlarga reyting alohida kelishiladi.
+
+## "i" tugmasi
+
+- Foydalanuvchi qarori: har o'yin menyusida yuqorida o'ngda dumaloq "i": qoidalar va tushuntirishlar (`webapp/info.js`, uz va ru). Qoida o'zgarsa, shu yerda ham yangilanadi.
+
 ## Bura: foydalanuvchi tanlagan standart qoidalar
 
 - Urish majburiy emas (pastlasa bo'ladi). Navbatsiz faqat 4 ta kozer yuradi; Moskva va 4 konca o'chiq.
@@ -79,7 +90,7 @@ Loyiha tuzilishi va auditor (ChatGPT) qoidalari: `AGENTS.md`. Bu fayl — asosiy
 - Keyin kelgan tomoshabin bo'ladi (yopiq kartalarni ko'rmaydi). Raund tugagach (Durakda keyingi o'yinda) o'yinga qo'shiladi, hisob hammada noldan.
 - 3-4 kishi: chiqib ketgan, uzilgan yoki `SUB_LIMIT` (20 s) yurmagan o'yinchi o'rniga uning darajasidagi bot o'ynaydi; unga yutuq ham, mag'lubiyat ham yozilmaydi. Qaytsa, o'rnini darhol oladi. Egasi botni chiqarsa, o'yin noldan.
 - 2 kishi: bot almashtirmaydi. Chiqib, `LEAVE_LIMIT` (60 s) ichida qaytmagan yutqazadi.
-- Bot bilan xona: o'yinchi xonadan chiqib 10 daqiqa (`BOT_AWAY`) qaytmasa, ilova ochiq bo'lsa ham yopiladi, natija yozilmaydi (foydalanuvchi qarori). Do'st bilan xona: hamma ilovadan chiqqach 20 daqiqa.
+- Bot bilan xona: o'yinchi xonadan chiqib 10 daqiqa (`BOT_AWAY`) qaytmasa, ilova ochiq bo'lsa ham yopiladi, natija yozilmaydi (foydalanuvchi qarori; shashkada bal ayriladi, `app/bal.py`). Do'st bilan xona: hamma ilovadan chiqqach 20 daqiqa.
 - Hamma chiqib ketsa, botlar o'zaro o'ynamaydi: o'yin birinchi qaytgan odamni kutadi.
 
 ## Ko'rinishlar (karta, stol, domino)

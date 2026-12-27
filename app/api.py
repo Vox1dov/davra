@@ -130,6 +130,11 @@ async def leaderboard(period: str = "today", game: str = "", user: dict = Depend
     return {"rows": rows, "my_place": my_place}
 
 
+@router.get("/shashka/top")
+async def shashka_top(full: bool = False, user: dict = Depends(current_user)):
+    return await db.shashka_top(user["id"], 100 if full else 5)
+
+
 # ---------- Quvlashmachoq (bot bilan) ----------
 class QochdiIn(BaseModel):
     level: int = Field(ge=0, le=2)
@@ -160,9 +165,10 @@ async def jumboq_list(user: dict = Depends(current_user)):
 
 @router.post("/jumboq/mark")
 async def jumboq_mark(body: JumboqIn, user: dict = Depends(current_user)):
-    if not any(p["n"] == body.n for p in await _jumboqs()):
+    p = next((p for p in await _jumboqs() if p["n"] == body.n), None)
+    if not p:
         raise HTTPException(404, "Bunday jumboq yo'q")
-    await db.jumboq_mark(user["id"], body.n, body.solved)
+    await db.jumboq_mark(user["id"], body.n, body.solved, p.get("bal", 1))
     return {"solved": await db.jumboq_solved(user["id"])}
 
 

@@ -1488,7 +1488,11 @@ class RoomManager:
             elif room.away_since is None:
                 room.away_since = now
             elif now - room.away_since >= (BOT_AWAY if room.vs_bot else FRIEND_AWAY):
+                lost = room.game_type == "shashka" and room.vs_bot and room.status == "playing"
                 await self.close_room(room, "away")
+                if lost:  # tashlab ketgan yutqazgan hisoblanadi (shashka bali)
+                    await self._safe(db.shashka_abandoned(humans[0], room.game.move_count,
+                                                          next(p.name for p in room.players if p.is_bot)))
 
     def _shashka_watch(self, room: Room, now: float):
         """Shashka soati tugadimi, o'yinchi o'yindan chiqib 1 daqiqada qaytmadimi (shaxmat soatini _clock_watch kuzatadi)."""

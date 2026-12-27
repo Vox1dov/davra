@@ -23,6 +23,9 @@ BASE = {
     8: ("blue", "p1", 3, "......../..b.b.b./......../......b./......../b.w...w./.....w.w/......w."),
 }
 
+# Shashka bali: 1-55% qiyin - 1, 56-80% - 2, 81-100% - 3 (yozilmagani 1)
+BAL = {7: 3, 8: 2}
+
 # "Yangi" belgisi uchun yuklangan vaqti (Toshkentda 28-dekabr 00:00); admin qo'shganlarining vaqti bazada
 ADDED = dict.fromkeys((7, 8), datetime(2026, 12, 27, 19, tzinfo=timezone.utc).timestamp())
 DAY = 86400
@@ -54,12 +57,14 @@ def _wins(rows: str, k: int, memo: dict) -> list:
     return out
 
 
-def build(n: int, style: str, pieces: str, k: int, rows: str) -> dict:
+def build(n: int, style: str, pieces: str, k: int, rows: str, bal: int = 1) -> dict:
     """Jumboqni tekshiradi va ilovaga kerakli ma'lumotni tayyorlaydi (yechim va har yurishdagi mumkin yurishlar)."""
     if style not in STYLES or pieces not in PIECES:
         raise ValueError("doska yoki dona nomi noto'g'ri")
     if not (1 <= n <= 9999 and 1 <= k <= 5):
         raise ValueError("raqam yoki yurishlar soni noto'g'ri")
+    if bal not in (1, 2, 3):
+        raise ValueError("bal 1, 2 yoki 3 bo'lishi kerak")
     if not re.fullmatch(r"(?:[.wb]{8}/){7}[.wb]{8}", rows):
         raise ValueError("doskadagi holat noto'g'ri yozilgan")
     b = _board(rows)
@@ -86,15 +91,15 @@ def build(n: int, style: str, pieces: str, k: int, rows: str) -> dict:
             raise ValueError("qoralarning javobi bitta emas")
         line.append([_sq(p) for p in replies[0].path])
         now = _rows(apply_move(after, replies[0]))
-    return {"n": n, "style": style, "pieces": pieces, "k": k, "rows": rows, "line": line, "moves": moves}
+    return {"n": n, "style": style, "pieces": pieces, "k": k, "rows": rows, "line": line, "moves": moves, "bal": bal}
 
 
-def parse(text: str) -> tuple[int, str, str, int, str]:
-    """Admin yuboradigan qator: JUMBOQ 9 green p1 2 ......../..b.b.b./..."""
+def parse(text: str) -> tuple:
+    """Admin yuboradigan qator: JUMBOQ 9 green p1 2 ......../..b.b.b./... 3 (oxirgisi - bal, yozilmasa 1)"""
     p = text.split()
-    if len(p) != 6 or p[0].upper() != "JUMBOQ" or not p[1].isdigit() or not p[4].isdigit():
+    if len(p) not in (6, 7) or p[0].upper() != "JUMBOQ" or not p[1].isdigit() or not p[4].isdigit() or not p[-1].isdigit() and len(p) == 7:
         raise ValueError("qator to'liq emas")
-    return int(p[1]), p[2].lower(), p[3].lower(), int(p[4]), p[5].lower()
+    return int(p[1]), p[2].lower(), p[3].lower(), int(p[4]), p[5].lower(), int(p[6]) if len(p) == 7 else 1
 
 
 _base: list[dict] = []
@@ -102,7 +107,7 @@ _base: list[dict] = []
 
 def base() -> list[dict]:
     if not _base:
-        _base.extend({**build(n, *v), "at": ADDED.get(n, 0)} for n, v in BASE.items())
+        _base.extend({**build(n, *v, BAL.get(n, 1)), "at": ADDED.get(n, 0)} for n, v in BASE.items())
     return _base
 
 

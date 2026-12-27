@@ -1695,6 +1695,7 @@ html.ny:has(.overlay) #ny *, html.ny:has(.overlay) .ny-lights { animation-play-s
 #mn-mu { right: 12px; top: calc(88px + max(env(safe-area-inset-top), var(--st, 0px))); }
 #mn-back { left: 12px; top: calc(88px + max(env(safe-area-inset-top), var(--st, 0px))); font-size: 26px; line-height: 1; }
 .tg-back #mn-back { display: none; }
+#mn-i { position: absolute; right: 12px; top: calc(140px + max(env(safe-area-inset-top), var(--st, 0px))); width: 44px; height: 44px; border-radius: 50%; border: 0; padding: 0; color: #fff; background: rgba(10,50,80,.42); font: italic 700 22px Georgia, serif; }
 #mn-mu .w0, #mn-mu.off .w1 { display: none; }
 #mn-mu.off .w0 { display: inline; }
 #mn-bobo { position: absolute; left: 14px; right: 14px; bottom: calc(14px + max(env(safe-area-inset-bottom), var(--sb, 0px))); display: flex; align-items: center; gap: 12px; pointer-events: none; }
@@ -1868,3 +1869,35 @@ html.ny:has(.overlay) #ny *, html.ny:has(.overlay) .ny-lights { animation-play-s
 .t-qochdi img { object-position: 50% 32%; }
 @media (max-width: 370px) { .tile b { font-size: 16px; padding: 0 10px; } }
 @media (max-width: 345px) { .tiles:not(.three) b { font-size: 14.5px; } }
+
+/* "i" tugmasi, pastdan chiqadigan oyna (app.js: openSheet) va shashka reytingi */
+.info-btn, #qochdi .info-btn { flex: none; width: 38px; height: 38px; margin: 0; padding: 0; border-radius: 50%; border: 2px solid #ffd27a; color: #ffd27a; background: rgba(14,16,24,.6); font: italic 700 20px/1 Georgia, serif; }
+#sheet { position: fixed; inset: 0; z-index: 60; display: flex; align-items: flex-end; justify-content: center; padding-top: calc(56px + max(env(safe-area-inset-top), var(--st, 0px))); background: rgba(5,6,8,.66); animation: fadeIn .2s ease; }
+.sh-box { display: flex; flex-direction: column; width: 100%; max-width: 560px; max-height: 100%; border-radius: 24px 24px 0 0; border-top: 2px solid rgba(232,183,90,.6); background: #141722; color: #f4f0e6; animation: shUp .28s var(--ease); }
+@keyframes shUp { from { transform: translateY(40px); } }
+.sh-h { display: flex; align-items: center; justify-content: space-between; padding: 12px 8px 4px 18px; }
+.sh-h h2 { margin: 0; font-size: 21px; color: inherit; }
+.sh-x { width: 44px; height: 44px; border: 0; background: none; color: inherit; font-size: 20px; opacity: .7; }
+.sh-b { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 0 18px calc(22px + max(env(safe-area-inset-bottom), var(--sb, 0px))); font-size: 15.5px; line-height: 1.42; }
+.sh-b h3 { margin: 16px 0 7px; font-size: 17px; color: #ffd27a; }
+.sh-b ul { margin: 0; padding: 0 0 0 17px; }
+.sh-b li { margin: 0 0 6px; }
+.sh-b li::marker { color: #ffd27a; }
+.sh-b table { width: 100%; margin-bottom: 10px; border-collapse: collapse; border-radius: 12px; overflow: hidden; background: rgba(255,255,255,.05); }
+.sh-b th { padding: 8px 5px; font-size: 13px; font-weight: 600; opacity: .75; }
+.sh-b td { padding: 8px 5px; text-align: center; border-top: 1px solid rgba(255,255,255,.07); }
+.sh-b tr > :first-child { padding-left: 11px; text-align: left; }
+.sh-b td:first-child { font-weight: 700; }
+.sh-b td small { font-weight: 500; opacity: .7; }
+.sh-b .up { color: #7ee29a; font-weight: 800; }
+.sh-b .dn { color: #ff8d80; font-weight: 800; }
+#sh-top { margin-top: 20px; padding: 13px 13px 5px; border-radius: 20px; border: 1px solid rgba(214,168,78,.35); background: rgba(14,16,24,.82); color: #f4f0e6; }
+.sb-h { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; font-size: 17px; }
+.sb-h button { margin: -8px -6px -8px 0; padding: 10px 6px; border: 0; background: none; color: #ffd27a; font-family: inherit; font-size: 14px; font-weight: 700; }
+.sb-r { display: flex; align-items: center; gap: 11px; padding: 8px 4px; border-top: 1px solid rgba(255,255,255,.07); font-weight: 700; font-size: 15.5px; }
+.sb-r .grow { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sb-r.me { margin-bottom: 6px; padding: 9px 10px; border: 1px solid rgba(232,183,90,.5); border-radius: 14px; background: linear-gradient(120deg, rgba(232,183,90,.25), rgba(232,183,90,.08)); }
+.sb-r.me + .sb-r { border-top: 0; }
+.sb-r.mine { color: #ffd27a; }
+.sb-n { flex: none; min-width: 26px; text-align: center; font-weight: 800; }
+.sb-p { flex: none; color: #ffd27a; font-weight: 800; }

@@ -7,7 +7,7 @@ from datetime import datetime, timezone, timedelta
 
 import aiosqlite
 
-from . import config
+from . import bal, config
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users (
@@ -119,6 +119,7 @@ async def init():
         if "chess_color" not in cols:  # shaxmatda oxirgi o'ynagan rangi: ketma-ket ikki marta bir xil bo'lmasin
             await db.execute("ALTER TABLE users ADD COLUMN chess_color TEXT NOT NULL DEFAULT ''")
         await db.commit()
+        await bal.init(db)
 
 
 # ---------- davom etayotgan o'yinlar (server qayta yonganda tiklash uchun) ----------
@@ -224,8 +225,27 @@ async def save_game(game: str, room_code: str, vs_bot: bool, moves: int, players
             if p.get("rating_delta") and p.get("user_id"):
                 await db.execute("UPDATE users SET rating = rating + ? WHERE id = ?",
                                  (p["rating_delta"], p["user_id"]))
+            if game == "shashka" and p.get("user_id"):
+                d = bal.delta(vs_bot, moves, next((q["name"] for q in players if q.get("is_bot")), None), p["result"])
+                if d is not None:
+                    await bal.add(db, p["user_id"], d)
         await db.commit()
         return game_id
+
+
+async def shashka_abandoned(user_id: int, moves: int, bot_name: str):
+    """Bot bilan o'yinni tashlab ketdi: faqat shashka bali ayriladi, o'yin natijasi yozilmaydi."""
+    d = bal.delta(True, moves, bot_name, "loss")
+    if d is None:
+        return
+    async with _connect() as db:
+        await bal.add(db, user_id, d)
+        await db.commit()
+
+
+async def shashka_top(user_id: int, limit: int) -> dict:
+    async with _connect() as db:
+        return await bal.top(db, user_id, limit)
 
 
 async def user_stats(user_id: int) -> dict:
@@ -394,12 +414,14 @@ async def jumboq_delete(n: int) -> bool:
         return cur.rowcount > 0
 
 
-async def jumboq_mark(user_id: int, n: int, solved: bool):
-    """Ochgani yoki yechgani. Yechilgani qayta ochilganda o'chib ketmaydi."""
+async def jumboq_mark(user_id: int, n: int, solved: bool, points: int = 1):
+    """Ochgani yoki yechgani. Yechilgani qayta ochilganda o'chib ketmaydi, shashka bali faqat birinchi yechganda qo'shiladi."""
     async with _connect() as db:
-        await db.execute(
-            """INSERT INTO jumboq_users (user_id, n, solved) VALUES (?, ?, ?)
-               ON CONFLICT(user_id, n) DO UPDATE SET solved = MAX(solved, excluded.solved)""", (user_id, n, int(solved)))
+        await db.execute("INSERT OR IGNORE INTO jumboq_users (user_id, n, solved) VALUES (?, ?, 0)", (user_id, n))
+        if solved:
+            cur = await db.execute("UPDATE jumboq_users SET solved = 1 WHERE user_id = ? AND n = ? AND solved = 0", (user_id, n))
+            if cur.rowcount == 1:
+                await bal.add(db, user_id, points)
         await db.commit()
 
 

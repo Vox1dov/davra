@@ -16,6 +16,7 @@ const HTML=t=>`<canvas id="mn-c"></canvas>
 <button id="mn-back" aria-label="${t.home}">‹</button>
 <div id="mn-hud"><div><span id="mn-n">0</span><small id="mn-m"></small></div><div id="mn-r"><div id="mn-lv"></div><span id="mn-sc"></span><small id="mn-ah"></small></div></div>
 <button id="mn-mu" aria-label="sound"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="#fff"/><path class="w1" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="w0" d="M17 9l5 6M22 9l-5 6"/></svg></button>
+<button id="mn-i" aria-label="info">i</button>
 <div id="mn-pop"></div>
 <div id="mn-bobo"><img id="mn-bi" alt=""><div id="mn-say"></div></div>
 <div id="mn-end"><div id="mn-card"><img id="mn-ei" alt=""><h1 id="mn-et"></h1><p id="mn-ed"></p><p id="mn-eb"></p><div id="mn-top"></div><button id="mn-again">${t.again}</button><button id="mn-share" class="alt">${t.shareb}</button><button id="mn-home" class="lnk">${t.home}</button></div></div>`;
@@ -139,7 +140,7 @@ const press=e=>{if(!e.target.closest('#mn-end,button')){e.preventDefault();tap()
 root.addEventListener('pointerdown',press);
 const key=e=>{if(e.code=='Space'&&!over){e.preventDefault();tap()}};addEventListener('keydown',key);
 const mu=()=>$('mu').classList.toggle('off',!o.sound());mu();
-$('again').onclick=reset;$('home').onclick=$('back').onclick=()=>o.close();$('mu').onclick=()=>{o.toggleSound();mu();audio()};
+$('again').onclick=reset;$('home').onclick=$('back').onclick=()=>o.close();$('i').onclick=()=>o.info();$('mu').onclick=()=>{o.toggleSound();mu();audio()};
 $('share').onclick=()=>o.share(t_('share').replace('{n}',F.length));
 $('bi').src=IMG.ok;size();reset();pop(t_('tap'));ro.observe(root);
 let last=0,raf=0;function loop(n){if(!alive)return;let d=Math.min(.05,(n-last)/1000||0);last=n;while(d>0){step(Math.min(d,1/90));d-=1/90}draw();raf=requestAnimationFrame(loop)}raf=requestAnimationFrame(loop);

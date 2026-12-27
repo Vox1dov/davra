@@ -319,7 +319,7 @@ async def cb_admin(cb: CallbackQuery):
 
 @router.message(F.text.regexp(r"(?i)^jumboq\s"), F.chat.type == ChatType.PRIVATE, is_admin)
 async def admin_jumboq(message: Message, state: FSMContext):
-    """Videosi chiqqan jumboqni ro'yxatga qo'shish: JUMBOQ 9 green p1 2 <holat>. O'chirish: JUMBOQ 9 -"""
+    """Videosi chiqqan jumboqni ro'yxatga qo'shish: JUMBOQ 9 green p1 2 <holat> <bal 1-3>. O'chirish: JUMBOQ 9 -"""
     await state.clear()
     parts = message.text.split()
     if len(parts) == 3 and parts[1].isdigit() and parts[2] == "-":

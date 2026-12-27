@@ -272,7 +272,7 @@ const V="?v=1",PIC={bobo:"/static/brand/bots/bobo.jpg"+V,nevara:"/static/brand/b
 const CF=[{sp:11.5,gap:17,fill:.5,yuk:.25,van:0.12,err:.08,drift:.008,near:.02,up:.011},{sp:13.5,gap:16,fill:.62,yuk:.35,van:0.2,err:.03,drift:.012,near:.034,up:.01},{sp:16,gap:16,fill:.78,yuk:.42,van:0.28,err:.01,drift:.02,near:.046,up:.0105}];
 const FILES=Object.fromEntries("coin jump duck side hit win lose take go power bump horn".split(" ").map(k=>[k,`/static/sounds/qd_${k}.mp3?v=3`]));
 const OBS=["arava","tandir","arqon","eshak","yuk","dam"],PK=["mag","fly","shoe"],KIND=["nev","bob","catch","time"];
-const HTML=t=>`<div id="qd-set"><div class="row"><button class="icon-btn" id="qd-back" aria-label="${t.close}">‹</button><h1 class="grow">${t.t}</h1></div>
+const HTML=t=>`<div id="qd-set"><div class="row"><button class="icon-btn" id="qd-back" aria-label="${t.close}">‹</button><h1 class="grow">${t.t}</h1><button class="info-btn" id="qd-i" aria-label="info">i</button></div>
 <div id="qd-stage"><canvas id="qd-c"></canvas></div>
 <div class="field"><div class="seg seg-who"><button class="on"><img class="boti" src="/static/brand/bot.jpg?v=1" alt=""> ${t.bot}</button><button id="qd-fr"><span>👥 ${t.friend}<small>${t.soon}</small></span></button></div></div>
 <div class="field"><div class="label">${t.lvl}</div><div class="seg qd-3" id="qd-lv">${t.lv.map((x,i)=>`<button data-v="${i}">${x}</button>`).join("")}</div></div>
@@ -324,7 +324,7 @@ function done(r){sc[r.win?0:1]++;const i=KIND.indexOf(r.k),run=rd==1,why=(run?t.
  o.api("/qochdi/finish",{method:"POST",body:{level:st.lv,wins:w}}).then(x=>{if(alive&&x&&x.wins&&rd==2)$("cw").textContent+=" · "+t.wins.replace("{n}",x.wins)}).catch(()=>{})}
 function begin(){audio();sheet(false);full=true;sc=[0,0];rd=1;root.classList.add("play","scene");$("cd").classList.remove("on");fullEl.prepend(cv);E.setRole("run");fit();E.intro()}
 function leave(){clearInterval(cdt);big("");full=false;root.classList.remove("play","scene");$("cd").classList.remove("on");$("say").classList.remove("on");stage.prepend(cv);E.setRole("run");E.demo();fit()}
-$("play").onclick=begin;$("cs").onclick=leave;$("sk").onclick=()=>E.skip();$("cb").onclick=()=>{audio();$("cd").classList.remove("on");next&&next()};$("back").onclick=()=>back();$("ps").onclick=()=>{pause();o.buzz("light")};$("cf").onclick=()=>o.share(t.share);
+$("play").onclick=begin;$("i").onclick=()=>o.info();$("cs").onclick=leave;$("sk").onclick=()=>E.skip();$("cb").onclick=()=>{audio();$("cd").classList.remove("on");next&&next()};$("back").onclick=()=>back();$("ps").onclick=()=>{pause();o.buzz("light")};$("cf").onclick=()=>o.share(t.share);
 const mu=()=>$("mu").classList.toggle("off",!o.sound());mu();$("mu").onclick=()=>{o.toggleSound();mu();audio()};
 let sx=0,sy=0,dn=false;const inp=k=>{E.input(k);if(E.s.mode=="play")snd({u:"jump",d:"duck"}[k]||"side",{u:.4,d:.35}[k]||.18)};
 fullEl.addEventListener("pointerdown",e=>{if(e.target.closest("button,#qd-cd"))return;sx=e.clientX;sy=e.clientY;dn=true});
