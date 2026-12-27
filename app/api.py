@@ -11,7 +11,7 @@ from pydantic import BaseModel, Field
 from starlette.websockets import WebSocketDisconnected
 
 from . import bot as botmod
-from . import daily, db
+from . import daily, db, jumboq
 from .auth import validate_init_data
 from .matchmaking import Matchmaker
 from .rooms import FRIENDS, RoomError, manager
@@ -139,6 +139,30 @@ class QochdiIn(BaseModel):
 @router.post("/qochdi/finish")
 async def qochdi_finish(body: QochdiIn, user: dict = Depends(current_user)):
     return await db.qochdi_save(user["id"], body.wins == 2)
+
+
+# ---------- Shashka jumboqlari ----------
+class JumboqIn(BaseModel):
+    n: int = Field(ge=1, le=9999)
+    solved: bool = False
+
+
+async def _jumboqs() -> list[dict]:
+    """Eng yangisi (raqami kattasi) birinchi."""
+    return sorted(jumboq.base() + await db.jumboq_added(), key=lambda p: -p["n"])
+
+
+@router.get("/jumboq")
+async def jumboq_list(user: dict = Depends(current_user)):
+    return {"list": await _jumboqs(), "solved": await db.jumboq_solved(user["id"])}
+
+
+@router.post("/jumboq/mark")
+async def jumboq_mark(body: JumboqIn, user: dict = Depends(current_user)):
+    if not any(p["n"] == body.n for p in await _jumboqs()):
+        raise HTTPException(404, "Bunday jumboq yo'q")
+    await db.jumboq_mark(user["id"], body.n, body.solved)
+    return {"solved": await db.jumboq_solved(user["id"])}
 
 
 # ---------- Minora (yakka o'yin) ----------

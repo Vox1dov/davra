@@ -1,6 +1,7 @@
 """SQLite ma'lumotlar bazasi: foydalanuvchilar, o'yinlar, izohlar."""
 from __future__ import annotations
 
+import json
 import time
 from datetime import datetime, timezone, timedelta
 
@@ -78,6 +79,17 @@ CREATE TABLE IF NOT EXISTS qochdi (
     games   INTEGER NOT NULL DEFAULT 0,
     wins    INTEGER NOT NULL DEFAULT 0
 );
+-- Shashka jumboqlari (app/jumboq.py): admin qo'shganlari va kim qaysi birini ochgan / yechgan
+CREATE TABLE IF NOT EXISTS jumboqs (
+    n    INTEGER PRIMARY KEY,
+    data TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS jumboq_users (
+    user_id INTEGER NOT NULL,
+    n       INTEGER NOT NULL,
+    solved  INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (user_id, n)
+) WITHOUT ROWID;
 -- kunlik bonus va vazifalar (app/daily.py)
 CREATE TABLE IF NOT EXISTS feedback (
     id         INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -362,6 +374,41 @@ async def qochdi_save(user_id: int, won: bool) -> dict:
         return {"games": games, "wins": wins}
 
 
+async def jumboq_added() -> list[dict]:
+    async with _connect() as db:
+        cur = await db.execute("SELECT data FROM jumboqs ORDER BY n")
+        return [json.loads(r[0]) for r in await cur.fetchall()]
+
+
+async def jumboq_add(p: dict):
+    async with _connect() as db:
+        await db.execute("INSERT INTO jumboqs (n, data) VALUES (?, ?)", (p["n"], json.dumps(p)))
+        await db.commit()
+
+
+async def jumboq_delete(n: int) -> bool:
+    async with _connect() as db:
+        cur = await db.execute("DELETE FROM jumboqs WHERE n = ?", (n,))
+        await db.execute("DELETE FROM jumboq_users WHERE n = ?", (n,)) if cur.rowcount else None
+        await db.commit()
+        return cur.rowcount > 0
+
+
+async def jumboq_mark(user_id: int, n: int, solved: bool):
+    """Ochgani yoki yechgani. Yechilgani qayta ochilganda o'chib ketmaydi."""
+    async with _connect() as db:
+        await db.execute(
+            """INSERT INTO jumboq_users (user_id, n, solved) VALUES (?, ?, ?)
+               ON CONFLICT(user_id, n) DO UPDATE SET solved = MAX(solved, excluded.solved)""", (user_id, n, int(solved)))
+        await db.commit()
+
+
+async def jumboq_solved(user_id: int) -> list[int]:
+    async with _connect() as db:
+        cur = await db.execute("SELECT n FROM jumboq_users WHERE user_id = ? AND solved = 1 ORDER BY n", (user_id,))
+        return [r[0] for r in await cur.fetchall()]
+
+
 async def minora_save(user_id: int, floors: int, score: int):
     """Tugagan o'yin: rekord faqat oshadi (qavat, teng bo'lsa ball bo'yicha)."""
     async with _connect() as db:
@@ -414,6 +461,9 @@ async def admin_stats() -> dict:
             "feedback": await one("SELECT COUNT(*) FROM feedback"),
             "qochdi": (await one("SELECT SUM(games) FROM qochdi"), await one("SELECT COUNT(*) FROM qochdi")),
             "minora": (await one("SELECT SUM(games) FROM minora"), await one("SELECT COUNT(*) FROM minora")),
+            "jumboq": (await one("SELECT COUNT(DISTINCT user_id) FROM jumboq_users"),
+                       await one("SELECT COUNT(DISTINCT user_id) FROM jumboq_users WHERE solved = 1"),
+                       await one("SELECT SUM(solved) FROM jumboq_users")),
         }
         cur = await db.execute(
             "SELECT game, COUNT(*) FROM games WHERE finished_at >= ? GROUP BY game ORDER BY 2 DESC", (week,))

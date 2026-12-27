@@ -16,7 +16,7 @@ from aiogram.types import (BotCommand, BotCommandScopeAllGroupChats, BotCommandS
                            FSInputFile, MenuButtonCommands, MenuButtonWebApp, Message, ReplyKeyboardMarkup,
                            WebAppInfo)
 
-from . import config, db
+from . import config, db, jumboq
 from .i18n import TEXTS, t
 from .rooms import Room, RoomError, manager
 
@@ -92,6 +92,8 @@ def all_texts(key: str) -> set[str]:
 
 # ---------------- /start va /help ----------------
 
+PUZZLE_SOURCES = ("insta", "youtube", "tiktok")  # bu yerlarda jumboq videolari chiqadi
+
 @router.message(CommandStart(), F.chat.type == ChatType.PRIVATE)
 async def cmd_start(message: Message, command: CommandObject, state: FSMContext):
     await state.clear()
@@ -116,13 +118,17 @@ async def cmd_start(message: Message, command: CommandObject, state: FSMContext)
         return
     name = html.escape(message.from_user.first_name or "")
     kb = play_keyboard(lang, label_key="btn_other_games")
-    if kb:  # eng tepada: bir bosishda bot bilan shashka
+    puzzle = db.clean_source(arg) in PUZZLE_SOURCES
+    if kb and puzzle:  # videodagi jumboqni yechgani kelgan: birinchi tugma jumboqlar ro'yxatini ochadi
+        kb.inline_keyboard.insert(0, [InlineKeyboardButton(
+            text=t(lang, "btn_jumboq"), web_app=WebAppInfo(url=webapp_url() + "?play=jumboq"))])
+    elif kb:  # eng tepada: shashka menyusi (bot bilan, do'st bilan, jumboqlar)
         kb.inline_keyboard.insert(0, [InlineKeyboardButton(
             text=t(lang, "btn_start_game"), web_app=WebAppInfo(url=webapp_url() + "?play=shashka"))])
     if kb and is_admin(message):  # admin uchun panelga tezkor kirish
         kb.inline_keyboard.append([InlineKeyboardButton(text="🛠 Admin paneli", callback_data="adm:open")])
     await set_menu_button(message.bot, message.chat.id, lang, admin=is_admin(message))
-    await send_welcome(message, t(lang, "welcome", name=name), kb)
+    await send_welcome(message, t(lang, "welcome_jumboq" if puzzle else "welcome", name=name), kb)
 
 
 async def set_menu_button(bot: Bot, chat_id: int, lang: str, admin: bool = False):
@@ -235,6 +241,7 @@ async def admin_home_text() -> str:
         f"🎲 O'ynalgan o'yinlar: <b>{s['games']}</b> (bugun {s['games_today']})\n"
         f"🏃 Quvlashmachoq: {s['qochdi'][0]} marta, {s['qochdi'][1]} kishi\n"
         f"🏗 Minora: {s['minora'][0]} marta, {s['minora'][1]} kishi\n"
+        f"🧩 Jumboq: {s['jumboq'][0]} kishi ochdi, {s['jumboq'][1]} kishi yechdi (jami {s['jumboq'][2]} ta)\n"
         f"🙋 Bugun o'ynaganlar: {s['active_today']}\n"
         f"🟢 Hozir ilovada: {online}\n"
         f"🎮 Xonalar: {playing} ta o'yinda, {waiting} ta kutmoqda\n"
@@ -308,6 +315,29 @@ async def cb_admin(cb: CallbackQuery):
     except Exception as e:
         if "not modified" not in str(e):  # boshqa xatolar yashirilmaydi, logga yoziladi
             log.warning("admin panelni yangilab bo'lmadi: %s", e)
+
+
+@router.message(F.text.regexp(r"(?i)^jumboq\s"), F.chat.type == ChatType.PRIVATE, is_admin)
+async def admin_jumboq(message: Message, state: FSMContext):
+    """Videosi chiqqan jumboqni ro'yxatga qo'shish: JUMBOQ 9 green p1 2 <holat>. O'chirish: JUMBOQ 9 -"""
+    await state.clear()
+    parts = message.text.split()
+    if len(parts) == 3 and parts[1].isdigit() and parts[2] == "-":
+        ok = await db.jumboq_delete(int(parts[1]))
+        await message.answer(f"🗑 {parts[1]}-jumboq o'chirildi." if ok else "Bunday qo'shilgan jumboq yo'q (1–8 o'chmaydi).")
+        return
+    try:
+        n, *rest = jumboq.parse(message.text)
+        if n in jumboq.BASE or any(p["n"] == n for p in await db.jumboq_added()):
+            await message.answer(f"❌ {n}-jumboq allaqachon bor.")
+            return
+        await db.jumboq_add(await asyncio.to_thread(jumboq.build, n, *rest))
+    except ValueError as e:
+        await message.answer(f"❌ Qo'shilmadi: {html.escape(str(e))}.")
+        return
+    kb = InlineKeyboardMarkup(inline_keyboard=[[InlineKeyboardButton(
+        text="🧩 Ochib ko'rish", web_app=WebAppInfo(url=webapp_url() + f"?play=jumboq&n={n}"))]]) if webapp_url() else None
+    await message.answer(f"✅ {n}-jumboq qo'shildi va ro'yxatning boshida turibdi.", reply_markup=kb)
 
 
 @router.message(Command("xabar"), F.chat.type == ChatType.PRIVATE)

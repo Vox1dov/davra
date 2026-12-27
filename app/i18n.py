@@ -19,6 +19,9 @@ TEXTS = {
         "btn_play": "▶ O'ynash",
         "btn_start_game": "♟ Shashka o'ynash",
         "btn_other_games": "🎮 Boshqa o'yinlar",
+        "btn_jumboq": "🧩 Jumboqni yechish",
+        "welcome_jumboq": "<b>Salom, {name}!</b>\nVideodagi shashka jumbog'ini shu yerda <b>o'zingiz yurib</b> yechasiz.\n\n"
+                          "Tugmani bosing va jumboq raqamini tanlang 👇",
         "btn_group": "👥 Rasmiy guruh",
         "btn_channel": "📢 Kanal",
         "btn_feedback": "✏️ Izoh yoki taklif yozish",
@@ -82,6 +85,9 @@ TEXTS = {
         "btn_play": "▶ Играть",
         "btn_start_game": "♟ Играть в шашки",
         "btn_other_games": "🎮 Другие игры",
+        "btn_jumboq": "🧩 Решить задачу",
+        "welcome_jumboq": "<b>Привет, {name}!</b>\nШашечную задачу из видео можно решить здесь, <b>делая ходы самому</b>.\n\n"
+                          "Нажмите кнопку и выберите номер задачи 👇",
         "btn_group": "👥 Официальная группа",
         "btn_channel": "📢 Канал",
         "admin_reply": "✉️ <b>Ответ администратора:</b>\n\n{text}\n\n<i>Написать ещё: /izoh</i>",

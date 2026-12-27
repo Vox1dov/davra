@@ -36,7 +36,7 @@
       hello: "Xush kelibsiz", quick_lbl: "Tezkor o'yin", quick_title: "Raqib topib beramiz", play: "O'ynash",
       quick_wait: "O'rtacha kutish: {s} soniya", quick_online: "Hozir onlayn: {n}", quick_first: "Birinchi bo'lib navbatga turing",
       continue: "Davom ettirish", ny_soon: "{y}-yil ostonada!", ny_now: "{y}-yil muborak!", ny_wish: "Davra ahliga omad va shodlik", ny_left: "{n} kun qoldi",
-      mn_t: "Minora", mn_s: "Kran bilan uy qur, eng baland minora kimniki?", mn_new: "Yangi o'yin", qd_t: "Quvlashmachoq", qd_s: "Do'ppini olib qoch, Bobo tutib olmasin!", qd_load: "O'yin yuklanmoqda…", mn_err: "O'yin yuklanmadi, internetni tekshiring",
+      jq_t: "Jumboqlar", mn_t: "Minora", mn_s: "Kran bilan uy qur, eng baland minora kimniki?", mn_new: "Yangi o'yin", qd_t: "Quvlashmachoq", qd_s: "Do'ppini olib qoch, Bobo tutib olmasin!", qd_load: "O'yin yuklanmoqda…", mn_err: "O'yin yuklanmadi, internetni tekshiring",
       gr_board: "Stol o'yinlari", gr_cards: "Karta o'yinlari", bura_short: "Bura", g_now: "{n} kishi o'ynayapti", dl_title: "Kunlik bonus", dl_streak: "{n} kunlik seriya", dl_sub: "Har kuni kiring: seriya o'sgani sari bonus kattalashadi", dl_back: "Bugungi bonus olindi. Ertaga qaytib keling!", dl_day: "{n}-kun", dl_claim: "Bonusni olish +{n} 🪙", dl_quests: "Bugungi vazifalar", q_play: "{n} ta o'yin o'ynang", q_win: "1 marta g'alaba qozoning", q_human: "Odam bilan 1 ta o'yin o'ynang", q_game: "{g} o'ynang", dl_note: "Tangalar tez orada do'konda bezaklarga almashtiriladi. Seriya uzilsa ham tangalar saqlanadi.", rules_std: "Qoidalar: standart", rules_std_d: "Ko'pchilik o'ynaydigan qoidalar. O'zgartirish shart emas.", rules_changed: "Qoidalar: {n} ta o'zgartirilgan", rules_changed_d: "Siz tanlagan qoidalar bilan o'ynaladi.", rules_setup: "Sozlash", rules_hide: "Yopish", rules_reset: "Standart qoidalarga qaytarish", ws_other: "Bu o'yin boshqa oynada ochildi", st_your_turn: "SIZNING NAVBATINGIZ", st_opp_turn: "RAQIB NAVBATI", st_waiting: "RAQIB KUTILMOQDA",
       fst_t: "Birinchi o'yiningizni boshlang", fst_s: "Oson bot bilan, vaqt cheklovisiz", fst_b: "Shashka o'ynash", fst_o: "Yoki pastdan boshqa o'yinni tanlang",
       gs_durak: "2–4 kishi", gs_chess: "2 kishi", gs_shashka: "2 kishi", gs_bura: "2–4 kishi", gs_k108: "2–4 kishi",
@@ -223,7 +223,7 @@
       hello: "Добро пожаловать", quick_lbl: "Быстрая игра", quick_title: "Найдём соперника", play: "Играть",
       quick_wait: "Среднее ожидание: {s} сек", quick_online: "Сейчас онлайн: {n}", quick_first: "Встаньте в очередь первым",
       continue: "Продолжить", ny_soon: "Скоро {y} год!", ny_now: "С Новым {y} годом!", ny_wish: "Удачи и радости всем в DAVRA", ny_left: "{n} дней",
-      mn_t: "Башня", mn_s: "Строй краном: чья башня выше?", mn_new: "Новая игра", qd_t: "Догонялки", qd_s: "Унеси тюбетейку, пока дедушка не поймал!", qd_load: "Игра загружается…", mn_err: "Игра не загрузилась, проверьте интернет",
+      jq_t: "Задачи", mn_t: "Башня", mn_s: "Строй краном: чья башня выше?", mn_new: "Новая игра", qd_t: "Догонялки", qd_s: "Унеси тюбетейку, пока дедушка не поймал!", qd_load: "Игра загружается…", mn_err: "Игра не загрузилась, проверьте интернет",
       gr_board: "Настольные игры", gr_cards: "Карточные игры", bura_short: "Бура", g_now: "Играют: {n}", dl_title: "Ежедневный бонус", dl_streak: "Серия {n} дн.", dl_sub: "Заходите каждый день: чем длиннее серия, тем больше бонус", dl_back: "Бонус получен. Возвращайтесь завтра!", dl_day: "{n} день", dl_claim: "Забрать бонус +{n} 🪙", dl_quests: "Задания на сегодня", q_play: "Сыграйте {n} игры", q_win: "Победите 1 раз", q_human: "Сыграйте 1 игру с человеком", q_game: "Сыграйте в {g}", dl_note: "Скоро монеты можно будет обменять на украшения в магазине. Монеты сохраняются, даже если серия прервётся.", rules_std: "Правила: стандартные", rules_std_d: "Самые популярные правила. Менять не обязательно.", rules_changed: "Правила: изменено {n}", rules_changed_d: "Игра пойдёт по выбранным вами правилам.", rules_setup: "Настроить", rules_hide: "Скрыть", rules_reset: "Вернуть стандартные правила", ws_other: "Эта игра открыта в другом окне", st_your_turn: "ВАШ ХОД", st_opp_turn: "ХОД СОПЕРНИКА", st_waiting: "ЖДЁМ СОПЕРНИКА",
       fst_t: "Начните первую игру", fst_s: "С лёгким ботом, без ограничения времени", fst_b: "Играть в шашки", fst_o: "Или выберите другую игру ниже",
       gs_durak: "2–4 игрока", gs_chess: "2 игрока", gs_shashka: "2 игрока", gs_bura: "2–4 игрока", gs_k108: "2–4 игрока",
@@ -513,6 +513,7 @@
     "Bugungi bonus olingan": "Сегодняшний бонус уже получен",
     "Bundan ko'p tashlab bo'lmaydi": "Больше подкинуть нельзя",
     "Bunday kartalar qo'lingizda yo'q": "У вас нет таких карт",
+    "Bunday jumboq yo'q": "Такой задачи нет",
     "Bunday vazifa yo'q": "Такого задания нет",
     "Bunday yurish mumkin emas": "Так ходить нельзя",
     "Bunday yurish yo'q": "Такого хода нет",
@@ -1188,6 +1189,7 @@
     // bir qadam orqaga: tanlov ekranidan ochilgan o'yin o'sha ekranga, ro'yxatdan ochilgani ro'yxatga qaytadi
     if (S.room) { if (S.tab === "create") S.create.game = S.room.game; closeRoom(); render(); refreshBadge(); return; }
     if (S.tab === "search") { cancelSearch(); return; }
+    if (S.tab === "jumboq" && window.Jumboq) { window.Jumboq.back(); return; } // jumboqdan ro'yxatga, ro'yxatdan shashka menyusiga
     if (S.tab === "qochdi" && window.Qochdi) { window.Qochdi.back(); return; } // o'yindan sozlamaga, sozlamadan bosh sahifaga
     if (isSolo()) { closeSolo(); return; }
     if (S.tab === "create" || S.tab === "cards") { setTab("home"); }
@@ -1559,15 +1561,15 @@
       <button class="btn" id="first-play">${ICON.play}${T("fst_b")}</button><div class="fst-o">${T("fst_o")}</div></div>`;
   const mkFirst = (level) => mkRoom({ game: "shashka", vs_bot: true, level, visibility: "private", fmt: "1v1",
     rules: { time: "10", board: localStorage.getItem("board") || "wood", pcs: localStorage.getItem("pcs") || "uz" } }); // o'zi tanlamagan bo'lsa: yog'och doska, o'zbek toshlar
-  // Botdagi "Shashka o'ynash" tugmasi (?play=shashka): menyusiz darrov o'yin. Tugallanmagan bot o'yini bo'lsa, o'sha davom etadi
-  async function startPlay() {
-    try {
-      const mine = await api("/rooms/mine").catch(() => []);
-      if (S.room || S.tab !== "home") return;
-      const old = mine.find((r) => r.game === "shashka" && r.vs_bot && r.status === "playing");
-      if (old) return joinRoom(old.code);
-      openRoom(await mkFirst(S.fresh ? "easy" : localStorage.getItem("shLevel") || "medium")); // oxirgi tanlangan raqib yoki Bobo
-    } catch (err) { toast(err.message); }
+  // Jumboq yechilgach "Bobo bilan o'ynash": darrov yangi o'yin
+  async function playBobo() {
+    try { openRoom(await mkFirst("medium")); }
+    catch (err) { toast(err.message); }
+  }
+  function openShashka() { // shashka menyusi: bot bilan, do'st bilan, jumboqlar
+    S.create.game = "shashka";
+    if (!FORMATS.shashka.includes(S.create.fmt)) S.create.fmt = "1v1";
+    S.tab = "create"; render();
   }
   async function firstPlay(e) {
     const b = e.currentTarget;
@@ -1585,17 +1587,20 @@
   });
   const SOLO = {
     minora: { files: ["/static/minora.js?v=1"], game: () => window.Minora },
+    jumboq: { files: ["/static/jumboq.js?v=1"], game: () => window.Jumboq },
     qochdi: { files: ["/static/lib/three.min.js?v=128", "/static/qochdi.js?v=5"], game: () => window.Qochdi },
   };
   const isSolo = () => !!SOLO[S.tab];
-  function openSolo(k) {
+  function openSolo(k, n) {
     if (S.room || isSolo()) return;
+    const from = S.tab;
     if (k === "qochdi" && !SOLO[k].game()) toast(T("qd_load"));
     SOLO[k].files.reduce((p, f) => p.then(() => loadJs(f)), Promise.resolve()).then(() => {
-      if (S.room || S.tab !== "home") return; // yuklanguncha boshqa sahifaga o'tib ketgan
+      if (S.room || S.tab !== from) return; // yuklanguncha boshqa sahifaga o'tib ketgan
       S.tab = k; render(); Amb.update(); // bosh sahifa kuyi o'yin ichida chalinmaydi
       try {
         SOLO[k].game().open({
+          n, play: () => { closeSolo(); playBobo(); },
           lang: S.lang, api, toast, close: closeSolo, sound: () => S.sound,
           toggleSound: () => { S.sound = !S.sound; localStorage.setItem("sound", S.sound ? "1" : "0"); },
           buzz: (b) => (b === "error" ? Hap.note("error") : Hap.impact(b)),
@@ -1608,7 +1613,7 @@
       } catch (e) { closeSolo(); toast(T("mn_err")); } // masalan, telefon 3D ni qo'llamaydi
     }, () => toast(T("mn_err")));
   }
-  function closeSolo() { const k = S.tab; if (!SOLO[k]) return; if (SOLO[k].game()) SOLO[k].game().close(); setTab("home"); Amb.update(); }
+  function closeSolo() { const k = S.tab; if (!SOLO[k]) return; if (SOLO[k].game()) SOLO[k].game().close(); setTab("home"); if (k === "jumboq") openShashka(); Amb.update(); }
 
   function renderHome() {
     const u = S.me || {};
@@ -1964,8 +1969,8 @@
     view.innerHTML = `
       <div class="row"><button class="icon-btn" id="back">‹</button><h1 class="grow" style="margin:0">${T("g_" + c.game)}</h1></div>
       ${compact ? "" : `<p class="muted">${T("g_" + c.game + "_d")}</p>`}
-      <div class="field"><div class="seg seg-who" id="seg-format">
-          <button data-v="bot" class="${c.vs_bot ? "on" : ""}">${T("with_bot")}</button><button data-v="friend" class="${c.vs_bot ? "" : "on"}">👥 ${T("with_friend")}</button>
+      <div class="field"><div class="seg seg-who${isSh ? " three" : ""}" id="seg-format">
+          <button data-v="bot" class="${c.vs_bot ? "on" : ""}">${T("with_bot")}</button><button data-v="friend" class="${c.vs_bot ? "" : "on"}">👥 ${T("with_friend")}</button>${isSh ? `<button data-jq>🧩 ${T("jq_t")}</button>` : ""}
         </div></div>
       <div class="who-slot">
         <div class="field ${c.vs_bot ? "" : "off"}"><div class="label">${T(c.game === "shashka" ? "rv_pick" : "level")}</div>
@@ -2028,7 +2033,8 @@
     if (rt) rt.onclick = () => { S.rulesOpen[c.game] = !open; render(); };
     const rr = $("#rules-reset");
     if (rr) rr.onclick = () => { S.rulesBy[c.game] = JSON.parse(JSON.stringify(def)); render(); };
-    view.querySelectorAll("#seg-format button").forEach((b) => (b.onclick = () => {
+    const jq = view.querySelector("[data-jq]"); if (jq) jq.onclick = () => { haptic(); openSolo("jumboq"); };
+    view.querySelectorAll("#seg-format [data-v]").forEach((b) => (b.onclick = () => {
       c.vs_bot = b.dataset.v === "bot"; haptic("light"); render();
     }));
     view.querySelectorAll("#seg-level button").forEach((b) => (b.onclick = () => { c.level = b.dataset.v; if (c.game === "shashka") localStorage.setItem("shLevel", c.level); render(); }));
@@ -7292,8 +7298,8 @@
     else if (params.get("play") === "shashka") {
       params.delete("play");
       try { history.replaceState(history.state, "", location.pathname + (String(params) ? "?" + params : "") + location.hash); } catch (e) {} // qayta yuklansa yana o'yin ochilmasin
-      startPlay();
-    } else if (Object.prototype.hasOwnProperty.call(SOLO, params.get("play"))) openSolo(params.get("play"));
+      openShashka();
+    } else if (Object.prototype.hasOwnProperty.call(SOLO, params.get("play"))) openSolo(params.get("play"), +params.get("n") || 0);
   }
   setInterval(() => { if (S.tab === "home" && !S.room && !document.hidden) loadHomeData(); }, 15000);
   // "Ilovadaman" signali: ilova ochiq turganda xonalar avtomatik yopilmaydi

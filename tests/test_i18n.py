@@ -25,6 +25,8 @@ def test_server_errors_have_russian():
     known = {json.loads(m) for m in re.findall(r'^    ("(?:[^"\\\\]|\\\\.)*"): "', block, re.M)}
     missing = set()
     for f in (ROOT / "app").glob("*.py"):
+        if f.name == "jumboq.py":  # bu xatolarni faqat admin botda ko'radi
+            continue
         for n in ast.walk(ast.parse(f.read_text())):
             texts = []
             if isinstance(n, ast.Raise) and isinstance(n.exc, ast.Call):

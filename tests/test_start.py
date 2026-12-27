@@ -45,6 +45,20 @@ def test_start_sends_one_message(monkeypatch, uid, arg):
         for _ in range(2):  # qayta bosilganda ham
             asyncio.run(bot.cmd_start(m, NS(args=arg), NS(clear=clear)))
         assert m.out == ["photo", "photo"]
-        # birinchi tugma darrov shashkani, ikkinchisi hamma o'yinni ochadi
+        # birinchi tugma shashka menyusini, ikkinchisi hamma o'yinni ochadi
         assert m.kb[0][0].web_app.url == "https://x.uz/?play=shashka"
         assert m.kb[1][0].web_app.url == "https://x.uz/"
+
+
+@pytest.mark.parametrize("arg", ["src_insta", "src_youtube"])
+def test_puzzle_visitors_get_puzzle_button(monkeypatch, tmp_path, arg):
+    """Instagram va YouTube'dan kelganlarga birinchi tugma jumboqlar ro'yxatini ochadi."""
+    async def clear():
+        pass
+    monkeypatch.setattr(config, "DB_PATH", str(tmp_path / "t.db"))
+    monkeypatch.setattr(config, "WEBAPP_URL", "https://x.uz")
+    monkeypatch.setattr(bot, "_banner_id", None)
+    asyncio.run(db.init())
+    m = Msg(5)
+    asyncio.run(bot.cmd_start(m, NS(args=arg), NS(clear=clear)))
+    assert [r[0].web_app.url for r in m.kb[:2]] == ["https://x.uz/?play=jumboq", "https://x.uz/"]
