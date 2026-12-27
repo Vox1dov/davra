@@ -144,3 +144,9 @@ Faqat uzun narda qoidalari, qisqa narda aralashmaydi. Zarni server tashlaydi; mi
 mos kelmasa xabar bajarilmaydi (takroriy bosish). Tanlangan qaror: durang va "oxirgi zar" huquqi yo'q, "mars" faqat yoziladi.
 Bot: Qiyin raqib javobini ham hisoblaydi (ko'pi bilan ~1,2 s, HEAVY navbati). Ekran: `S.nd` hodisalar navbati (zar, yurish, o'tkazish).
 Ko'rinish: 6 taxta (`nbd`) va 6 tosh (`npc`), rasmlar shashka va doska papkalaridan.
+
+## Minora (`webapp/minora.js`): menyu, qiyinlik, ko'rinish (foydalanuvchi qarori)
+
+O'yin to'g'ridan-to'g'ri boshlanmaydi: menyuda qiyinlik, ko'rinish, ⓘ va "Boshlash". Oson 3, O'rta 2, Qiyin 1 xatoda tugaydi, choyxona bu
+sondan oshirmaydi. Raqib faqat Bobo (Nevara/Qora Burgut darajalari faqat Shashkada): bir vaqtda quradi, balandi yutadi, teng bo'lsa balli ko'pi.
+6 manzara va 6 kran (Laylak bilan Qorbobo chanasi rad etilgan) alohida tanlanadi. Do'st bilan o'ynash hali yo'q ("Tez kunda").

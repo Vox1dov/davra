@@ -1277,7 +1277,7 @@
     if (S.room) { if (S.tab === "create") S.create.game = S.room.game; closeRoom(); render(); refreshBadge(); return; }
     if (S.tab === "search") { cancelSearch(); return; }
     if (S.tab === "jumboq" && window.Jumboq) { window.Jumboq.back(); return; } // jumboqdan ro'yxatga, ro'yxatdan shashka menyusiga
-    if (S.tab === "qochdi" && window.Qochdi) { window.Qochdi.back(); return; } // o'yindan sozlamaga, sozlamadan bosh sahifaga
+    if ((S.tab === "qochdi" || S.tab === "minora") && SOLO[S.tab].game()) { SOLO[S.tab].game().back(); return; } // o'yindan sozlamaga, sozlamadan bosh sahifaga
     if (isSolo()) { closeSolo(); return; }
     if (S.tab === "create" || S.tab === "cards") { setTab("home"); }
   }
@@ -1674,7 +1674,7 @@
     document.head.appendChild(s);
   });
   const SOLO = {
-    minora: { files: ["/static/minora.js?v=2"], game: () => window.Minora },
+    minora: { files: ["/static/minora.js?v=3"], game: () => window.Minora },
     jumboq: { files: ["/static/jumboq.js?v=2"], game: () => window.Jumboq },
     qochdi: { files: ["/static/lib/three.min.js?v=128", "/static/qochdi.js?v=6"], game: () => window.Qochdi },
   };

@@ -54,3 +54,16 @@ def test_files_and_languages():
     for f in re.findall(r"'(\w+\.(?:wav|mp3))'", js):
         assert (ROOT / "webapp/sounds" / f).exists(), f
     assert (ROOT / "webapp/brand/minora.webp").exists()
+
+
+def test_menu_looks_and_levels():
+    js = (ROOT / "webapp/minora.js").read_text()
+    for kind, block in (("w", js[js.index("const WORLDS="):js.index("let TH=")]), ("k", js[js.index("return{kran:null"):js.index("const IMG=")])):
+        names = re.findall(r"(?:^|\{)(\w+):(?:\{|null|\(g)", block, re.M)
+        assert len(names) == 6, names
+        for n in names:
+            assert (ROOT / f"webapp/brand/minora/{kind}_{n}.webp").exists(), n
+    assert "LIVES=[3,2,1]" in js  # Oson 3, O'rta 2, Qiyin 1 xato
+    assert "lives<LIVES[st.lv]" in js  # choyxona chegaradan oshirmaydi
+    fns = re.findall(r"^\s*function (\w+)\(", js[js.index("function start(o)"):], re.M)
+    assert len(fns) == len(set(fns))  # bir xil nomli funksiya jimgina ustidan yozib yuboradi
