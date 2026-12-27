@@ -39,6 +39,14 @@ CREATE TABLE IF NOT EXISTS game_players (
     rating_delta INTEGER NOT NULL DEFAULT 0
 );
 CREATE INDEX IF NOT EXISTS idx_gp_user ON game_players(user_id);
+CREATE INDEX IF NOT EXISTS idx_gp_game ON game_players(game_id);
+-- shashka: bot bilan tashlab ketilgan o'yinlar (bal ayrilgan, `games` ga yozilmaydi)
+CREATE TABLE IF NOT EXISTS shashka_left (
+    user_id INTEGER NOT NULL,
+    bot     TEXT NOT NULL,
+    at      INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_shashka_left ON shashka_left(user_id);
 CREATE TABLE IF NOT EXISTS room_state (
     code       TEXT PRIMARY KEY,
     data       BLOB NOT NULL,
@@ -240,7 +248,13 @@ async def shashka_abandoned(user_id: int, moves: int, bot_name: str):
         return
     async with _connect() as db:
         await bal.add(db, user_id, d)
+        await db.execute("INSERT INTO shashka_left (user_id, bot, at) VALUES (?, ?, ?)", (user_id, bot_name, int(time.time())))
         await db.commit()
+
+
+async def shashka_history(user_id: int) -> dict:
+    async with _connect() as db:
+        return await bal.history(db, user_id)
 
 
 async def shashka_top(user_id: int, limit: int) -> dict:

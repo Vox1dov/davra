@@ -1901,3 +1901,15 @@ html.ny:has(.overlay) #ny *, html.ny:has(.overlay) .ny-lights { animation-play-s
 .sb-r.mine { color: #ffd27a; }
 .sb-n { flex: none; min-width: 26px; text-align: center; font-weight: 800; }
 .sb-p { flex: none; color: #ffd27a; font-weight: 800; }
+.sb-go { flex: none; margin-left: -4px; color: #ffd27a; font-size: 20px; line-height: 1; }
+[data-hist] { cursor: pointer; }
+/* shashka tarixi ("Siz" qatori bosilganda) */
+.hs-st { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-top: 12px; }
+.hs-st div { min-width: 0; padding: 10px 1px; border-radius: 13px; background: rgba(255,255,255,.06); text-align: center; font-size: 11.5px; }
+.hs-st b { display: block; font-size: 21px; }
+.hs-r { display: flex; align-items: center; gap: 11px; padding: 9px 2px; border-top: 1px solid rgba(255,255,255,.08); }
+.hs-r img, .hs-r i { flex: none; width: 42px; height: 42px; border-radius: 50%; }
+.hs-r i { display: grid; place-items: center; background: rgba(255,255,255,.08); font-style: normal; font-size: 21px; }
+.hs-r .grow { min-width: 0; line-height: 1.35; overflow-wrap: anywhere; }
+.hs-r small { display: block; font-size: 13px; opacity: .8; }
+.sb-p.up { color: #7ee29a; } .sb-p.dn { color: #ff8d80; } .sb-p.zero { color: inherit; opacity: .7; }

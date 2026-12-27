@@ -135,6 +135,12 @@ async def shashka_top(full: bool = False, user: dict = Depends(current_user)):
     return await db.shashka_top(user["id"], 100 if full else 5)
 
 
+@router.get("/shashka/history")
+async def shashka_history(user: dict = Depends(current_user)):
+    """Faqat o'zining tarixi: boshqalarniki ko'rsatilmaydi (foydalanuvchi qarori)."""
+    return await db.shashka_history(user["id"])
+
+
 # ---------- Quvlashmachoq (bot bilan) ----------
 class QochdiIn(BaseModel):
     level: int = Field(ge=0, le=2)

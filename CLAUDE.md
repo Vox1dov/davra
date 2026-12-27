@@ -62,6 +62,7 @@ Loyiha tuzilishi va auditor (ChatGPT) qoidalari: `AGENTS.md`. Bu fayl — asosiy
 - Shashkaning alohida reytingi, faqat shashka menyusida ("Boshlash" tagida): tepada o'zi, keyin eng kuchli 5 kishi, "Hammasi". "Tanga" emas, "bal" deyiladi. Bosh sahifadagi ⭐ va "Reyting" bo'limiga aloqasi yo'q.
 - Boshida 100, 0 dan pastga tushmaydi, kunlik cheklov yo'q. Yutsa +, yutqazsa −: Nevara 1, Bobo 2, Qora Burgut 3, do'st 7; durang 0. Jumboq qiyinligiga qarab 1-3 (1-55%, 56-80%, 81-100%), har biri bir marta.
 - Bot bilan o'yinni tashlab, 10 daqiqada qaytmasa, minus bal (o'yin natijasi baribir yozilmaydi). Har tomon 3 martadan kam yurgan bot o'yini hisoblanmaydi.
+- "Siz" qatori bosilsa o'z tarixi ochiladi: umumiy, botlar, do'stlar, jumboqlar va oxirgi 3 o'yin. Boshqalarning tarixi ko'rsatilmaydi. Tashlab ketilgan bot o'yinlari `shashka_left` da.
 - Keyinchalik: tasodifiy raqib ham do'st kabi; boshqa o'yinlarga reyting alohida kelishiladi.
 
 ## "i" tugmasi

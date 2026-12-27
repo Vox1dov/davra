@@ -105,6 +105,28 @@ def test_abandoned_bot_game(base, monkeypatch, game, plies, want):
     asyncio.run(run())
 
 
+def test_history(base):
+    async def run():
+        await play(1, "win", "Bobo")
+        await play(1, "loss", "Bobo")
+        await play(1, "win", "Bobo", moves=3)  # hisoblanmaydi
+        await play(1, "win", "Botir")
+        await play(1, "win", game="chess")
+        await db.shashka_abandoned(1, 9, "Qora Burgut")
+        await play(1, "loss", other=3)
+        await db.jumboq_mark(1, 7, True, 3)
+        h = await db.shashka_history(1)
+        g = lambda k: tuple(h["groups"][k][x] for x in ("win", "loss", "draw", "bal"))
+        assert (g("Bobo"), g("old"), g("Qora Burgut"), g("friend"), g("Nevara")) == (
+            (1, 1, 0, 0), (1, 0, 0, 2), (0, 1, 0, -3), (0, 1, 0, -7), (0, 0, 0, 0))
+        assert h["puzzles"] == {"solved": 1, "all": 8, "bal": 3} and h["bal"] == 95
+        assert len(h["last"]) == 3 and {"Gani", "Qora Burgut"} <= {x["name"] for x in h["last"]}
+        assert [x["name"] for x in h["last"] if x["left"]] == ["Qora Burgut"]
+        other = await db.shashka_history(2)
+        assert other["last"] == [] and other["bal"] == 100
+    asyncio.run(run())
+
+
 def test_info_for_every_game():
     js, info = (ROOT / "webapp/app.js").read_text(), (ROOT / "webapp/info.js").read_text()
     for g in re.findall(r'"(\w+)"', re.search(r"const HOME_ROWS = (.+);", js)[1]):

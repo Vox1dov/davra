@@ -80,3 +80,34 @@ async def top(c, user_id: int, limit: int) -> dict:
         """SELECT COUNT(*) FROM shashka_bal b JOIN users u ON u.id = b.user_id
            WHERE (-b.bal, b.at, b.user_id) < (?, ?, ?)""", (-mine[0], mine[1], user_id))
     return {"rows": rows, "me": {"bal": mine[0], "place": (await cur.fetchone())[0] + 1}}
+
+
+async def history(c, user_id: int, last: int = 3) -> dict:
+    """O'yinchining o'z tarixi: raqiblar bo'yicha yutuq / mag'lubiyat / durang va bal, jumboqlar, oxirgi o'yinlar."""
+    cur = await c.execute(
+        """SELECT g.finished_at, g.vs_bot, g.moves, me.result, o.name, u.first_name, u.last_name
+           FROM game_players me JOIN games g ON g.id = me.game_id
+           LEFT JOIN game_players o ON o.game_id = g.id AND o.rowid != me.rowid
+           LEFT JOIN users u ON u.id = o.user_id
+           WHERE me.user_id = ? AND g.game = 'shashka' ORDER BY g.id DESC""", (user_id,))
+    games = []
+    for at, vs_bot, moves, result, name, first, second in await cur.fetchall():
+        d = delta(bool(vs_bot), moves, name, result)
+        if d is not None:
+            games.append({"at": at, "bot": bool(vs_bot), "result": result, "bal": d, "left": False,
+                          "name": name if vs_bot else " ".join(x for x in (first, second) if x) or name or ""})
+    cur = await c.execute("SELECT at, bot FROM shashka_left WHERE user_id = ?", (user_id,))
+    games = [{"at": at, "bot": True, "result": "loss", "bal": delta(True, MIN_PLIES, bot, "loss"), "left": True, "name": bot}
+              for at, bot in await cur.fetchall()] + games
+    groups = {k: {"win": 0, "loss": 0, "draw": 0, "bal": 0} for k in (*BOT, "old", "friend")}
+    for g in games:
+        s = groups["friend" if not g["bot"] else g["name"] if g["name"] in BOT else "old"]
+        s[g["result"]] += 1
+        s["bal"] += g["bal"]
+    cur = await c.execute("SELECT data FROM jumboqs")
+    points = {p["n"]: p.get("bal", 1) for p in jumboq.base() + [json.loads(r[0]) for r in await cur.fetchall()]}
+    cur = await c.execute("SELECT n FROM jumboq_users WHERE user_id = ? AND solved = 1", (user_id,))
+    solved = [n for n, in await cur.fetchall() if n in points]
+    return {**(await top(c, user_id, 0))["me"], "groups": groups,
+            "puzzles": {"solved": len(solved), "all": len(points), "bal": sum(points[n] for n in solved)},
+            "last": sorted(games, key=lambda g: -g["at"])[:last]}

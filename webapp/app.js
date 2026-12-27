@@ -37,7 +37,7 @@
       quick_wait: "O'rtacha kutish: {s} soniya", quick_online: "Hozir onlayn: {n}", quick_first: "Birinchi bo'lib navbatga turing",
       continue: "Davom ettirish", ny_soon: "{y}-yil ostonada!", ny_now: "{y}-yil muborak!", ny_wish: "Davra ahliga omad va shodlik", ny_left: "{n} kun qoldi",
       jq_t: "Jumboqlar", mn_t: "Minora", qd_t: "Quvlashmachoq", qd_load: "O'yin yuklanmoqda…", mn_err: "O'yin yuklanmadi, internetni tekshiring",
-      sb_t: "Shashka reytingi", sb_bal: "{n} bal", sb_all: "Hammasi", sb_info: "Qoidalar", sb_close: "Yopish", sb_none: "Birinchi bo'lib bal to'plang!", sb_who: "Kim bilan", sb_win: "Yutsa", sb_loss: "Yutqazsa", sb_draw: "Durang", sb_friend: "Do'st", sb_anon: "O'yinchi", home_games: "O'yinlar", bura_short: "Bura", dl_title: "Kunlik bonus", dl_streak: "{n} kunlik seriya", dl_sub: "Har kuni kiring: seriya o'sgani sari bonus kattalashadi", dl_back: "Bugungi bonus olindi. Ertaga qaytib keling!", dl_day: "{n}-kun", dl_claim: "Bonusni olish +{n} 🪙", dl_quests: "Bugungi vazifalar", q_play: "{n} ta o'yin o'ynang", q_win: "1 marta g'alaba qozoning", q_human: "Odam bilan 1 ta o'yin o'ynang", q_game: "{g} o'ynang", dl_note: "Tangalar tez orada do'konda bezaklarga almashtiriladi. Seriya uzilsa ham tangalar saqlanadi.", rules_std: "Qoidalar: standart", rules_std_d: "Ko'pchilik o'ynaydigan qoidalar. O'zgartirish shart emas.", rules_changed: "Qoidalar: {n} ta o'zgartirilgan", rules_changed_d: "Siz tanlagan qoidalar bilan o'ynaladi.", rules_setup: "Sozlash", rules_hide: "Yopish", rules_reset: "Standart qoidalarga qaytarish", ws_other: "Bu o'yin boshqa oynada ochildi", st_your_turn: "SIZNING NAVBATINGIZ", st_opp_turn: "RAQIB NAVBATI", st_waiting: "RAQIB KUTILMOQDA",
+      sb_t: "Shashka reytingi", hs_t: "Mening tarixim", hs_games: "o'yin", hs_win: "yutuq", hs_loss: "mag'lubiyat", hs_draw: "durang", hs_bot: "Bot bilan: {n} o'yin", hs_friend: "Do'st bilan: {n} o'yin", hs_old: "Eski botlar", hs_friends: "Do'stlar", hs_none: "Hali o'ynamagansiz", hs_w: "{n} yutuq", hs_l: "{n} mag'lubiyat", hs_d: "{n} durang", hs_jq: "{n} ta yechildi", hs_jq_all: "Jami {n} ta jumboqdan", hs_last: "Oxirgi o'yinlar", hs_rw: "Yutdingiz", hs_rl: "Yutqazdingiz", hs_rd: "Durang", hs_left: "Tashlab ketdingiz", hs_yest: "Kecha", sb_bal: "{n} bal", sb_all: "Hammasi", sb_info: "Qoidalar", sb_close: "Yopish", sb_none: "Birinchi bo'lib bal to'plang!", sb_who: "Kim bilan", sb_win: "Yutsa", sb_loss: "Yutqazsa", sb_draw: "Durang", sb_friend: "Do'st", sb_anon: "O'yinchi", home_games: "O'yinlar", bura_short: "Bura", dl_title: "Kunlik bonus", dl_streak: "{n} kunlik seriya", dl_sub: "Har kuni kiring: seriya o'sgani sari bonus kattalashadi", dl_back: "Bugungi bonus olindi. Ertaga qaytib keling!", dl_day: "{n}-kun", dl_claim: "Bonusni olish +{n} 🪙", dl_quests: "Bugungi vazifalar", q_play: "{n} ta o'yin o'ynang", q_win: "1 marta g'alaba qozoning", q_human: "Odam bilan 1 ta o'yin o'ynang", q_game: "{g} o'ynang", dl_note: "Tangalar tez orada do'konda bezaklarga almashtiriladi. Seriya uzilsa ham tangalar saqlanadi.", rules_std: "Qoidalar: standart", rules_std_d: "Ko'pchilik o'ynaydigan qoidalar. O'zgartirish shart emas.", rules_changed: "Qoidalar: {n} ta o'zgartirilgan", rules_changed_d: "Siz tanlagan qoidalar bilan o'ynaladi.", rules_setup: "Sozlash", rules_hide: "Yopish", rules_reset: "Standart qoidalarga qaytarish", ws_other: "Bu o'yin boshqa oynada ochildi", st_your_turn: "SIZNING NAVBATINGIZ", st_opp_turn: "RAQIB NAVBATI", st_waiting: "RAQIB KUTILMOQDA",
       fst_t: "Birinchi o'yiningizni boshlang", fst_s: "Oson bot bilan, vaqt cheklovisiz", fst_b: "Shashka o'ynash", fst_o: "Yoki pastdan boshqa o'yinni tanlang",
       
       q_chess: "Shaxmat · 10 daq", searching: "Raqib qidirilmoqda…", search_note: "Raqib topilishi bilan o'yin o'zi boshlanadi",
@@ -224,7 +224,7 @@
       quick_wait: "Среднее ожидание: {s} сек", quick_online: "Сейчас онлайн: {n}", quick_first: "Встаньте в очередь первым",
       continue: "Продолжить", ny_soon: "Скоро {y} год!", ny_now: "С Новым {y} годом!", ny_wish: "Удачи и радости всем в DAVRA", ny_left: "{n} дней",
       jq_t: "Задачи", mn_t: "Башня", qd_t: "Догонялки", qd_load: "Игра загружается…", mn_err: "Игра не загрузилась, проверьте интернет",
-      sb_t: "Рейтинг в шашках", sb_bal: "{n} б.", sb_all: "Все", sb_info: "Правила", sb_close: "Закрыть", sb_none: "Наберите баллы первым!", sb_who: "С кем", sb_win: "Победа", sb_loss: "Проигрыш", sb_draw: "Ничья", sb_friend: "Друг", sb_anon: "Игрок", home_games: "Игры", bura_short: "Бура", dl_title: "Ежедневный бонус", dl_streak: "Серия {n} дн.", dl_sub: "Заходите каждый день: чем длиннее серия, тем больше бонус", dl_back: "Бонус получен. Возвращайтесь завтра!", dl_day: "{n} день", dl_claim: "Забрать бонус +{n} 🪙", dl_quests: "Задания на сегодня", q_play: "Сыграйте {n} игры", q_win: "Победите 1 раз", q_human: "Сыграйте 1 игру с человеком", q_game: "Сыграйте в {g}", dl_note: "Скоро монеты можно будет обменять на украшения в магазине. Монеты сохраняются, даже если серия прервётся.", rules_std: "Правила: стандартные", rules_std_d: "Самые популярные правила. Менять не обязательно.", rules_changed: "Правила: изменено {n}", rules_changed_d: "Игра пойдёт по выбранным вами правилам.", rules_setup: "Настроить", rules_hide: "Скрыть", rules_reset: "Вернуть стандартные правила", ws_other: "Эта игра открыта в другом окне", st_your_turn: "ВАШ ХОД", st_opp_turn: "ХОД СОПЕРНИКА", st_waiting: "ЖДЁМ СОПЕРНИКА",
+      sb_t: "Рейтинг в шашках", hs_t: "Моя история", hs_games: "игр", hs_win: "побед", hs_loss: "поражений", hs_draw: "ничьих", hs_bot: "С ботом: {n} игр", hs_friend: "С другом: {n} игр", hs_old: "Прежние боты", hs_friends: "Друзья", hs_none: "Вы ещё не играли", hs_w: "{n} побед", hs_l: "{n} поражений", hs_d: "{n} ничьих", hs_jq: "Решено: {n}", hs_jq_all: "Всего задач: {n}", hs_last: "Последние игры", hs_rw: "Победа", hs_rl: "Поражение", hs_rd: "Ничья", hs_left: "Вы вышли из игры", hs_yest: "Вчера", sb_bal: "{n} б.", sb_all: "Все", sb_info: "Правила", sb_close: "Закрыть", sb_none: "Наберите баллы первым!", sb_who: "С кем", sb_win: "Победа", sb_loss: "Проигрыш", sb_draw: "Ничья", sb_friend: "Друг", sb_anon: "Игрок", home_games: "Игры", bura_short: "Бура", dl_title: "Ежедневный бонус", dl_streak: "Серия {n} дн.", dl_sub: "Заходите каждый день: чем длиннее серия, тем больше бонус", dl_back: "Бонус получен. Возвращайтесь завтра!", dl_day: "{n} день", dl_claim: "Забрать бонус +{n} 🪙", dl_quests: "Задания на сегодня", q_play: "Сыграйте {n} игры", q_win: "Победите 1 раз", q_human: "Сыграйте 1 игру с человеком", q_game: "Сыграйте в {g}", dl_note: "Скоро монеты можно будет обменять на украшения в магазине. Монеты сохраняются, даже если серия прервётся.", rules_std: "Правила: стандартные", rules_std_d: "Самые популярные правила. Менять не обязательно.", rules_changed: "Правила: изменено {n}", rules_changed_d: "Игра пойдёт по выбранным вами правилам.", rules_setup: "Настроить", rules_hide: "Скрыть", rules_reset: "Вернуть стандартные правила", ws_other: "Эта игра открыта в другом окне", st_your_turn: "ВАШ ХОД", st_opp_turn: "ХОД СОПЕРНИКА", st_waiting: "ЖДЁМ СОПЕРНИКА",
       fst_t: "Начните первую игру", fst_s: "С лёгким ботом, без ограничения времени", fst_b: "Играть в шашки", fst_o: "Или выберите другую игру ниже",
       
       q_chess: "Шахматы · 10 мин", searching: "Ищем соперника…", search_note: "Игра начнётся, как только найдётся соперник",
@@ -466,7 +466,7 @@
 
   // ruscha son bilan so'z moslashuvi: 1 очко, 2 очка, 5 очков
   const RU_FORMS = [["карта", "карты", "карт"], ["очко", "очка", "очков"], ["ход", "хода", "ходов"], ["удар", "удара", "ударов"],
-    ["игра", "игры", "игр"], ["победа", "победы", "побед"], ["козырь", "козыря", "козырей"], ["день", "дня", "дней"]];
+    ["игра", "игры", "игр"], ["победа", "победы", "побед"], ["поражение", "поражения", "поражений"], ["ничья", "ничьи", "ничьих"], ["козырь", "козыря", "козырей"], ["день", "дня", "дней"]];
   function ruNum(s) {
     return s.replace(/(\d+) ([а-яё]+)/g, (m, n, w) => {
       const f = RU_FORMS.find((x) => x[1] === w || x[2] === w);
@@ -1206,18 +1206,49 @@
   function shRows(d, full) {
     const nm = (r) => esc(r.name || T("sb_anon")), pts = (r) => `<span class="sb-p num">${T("sb_bal", { n: r.bal })}</span>`;
     const me = { ...d.me, name: userName(S.me || {}), photo_url: (S.me || {}).photo_url };
-    return `<div class="sb-r me"><span class="sb-n num">${me.place || "–"}</span>${avatarHtml(me.name, me.photo_url)}<span class="grow">${T("you")}</span>${pts(me)}</div>
-      ${d.rows.map((r, i) => `<div class="sb-r${full && r.me ? " mine" : ""}"><span class="sb-n num">${["🥇", "🥈", "🥉"][i] || i + 1}</span>${avatarHtml(r.name || T("sb_anon"), r.photo_url)}<span class="grow">${nm(r)}</span>${pts(r)}</div>`).join("") || `<p class="muted small" style="text-align:center">${T("sb_none")}</p>`}`;
+    return `<div class="sb-r me" role="button" data-hist><span class="sb-n num">${me.place || "–"}</span>${avatarHtml(me.name, me.photo_url)}<span class="grow">${T("you")}</span>${pts(me)}${full === "hist" ? "" : `<span class="sb-go">›</span>`}</div>
+      ${d.rows.map((r, i) => `<div class="sb-r${full && r.me ? " mine" : ""}"${r.me ? ' role="button" data-hist' : ""}><span class="sb-n num">${["🥇", "🥈", "🥉"][i] || i + 1}</span>${avatarHtml(r.name || T("sb_anon"), r.photo_url)}<span class="grow">${nm(r)}</span>${pts(r)}</div>`).join("") || `${full === "hist" ? "" : `<p class="muted small" style="text-align:center">${T("sb_none")}</p>`}`}`;
+  }
+  const bindHist = (el) => el.querySelectorAll("[data-hist]").forEach((b) => (b.onclick = openHist));
+  let histBusy = false;
+  async function openHist() { // faqat o'zining tarixi
+    if (histBusy) return;
+    histBusy = true;
+    try {
+      const h = await api("/shashka/history");
+      if (S.tab !== "create" || S.room) return;
+      const G = h.groups, n = (g) => g.win + g.loss + g.draw, all = Object.values(G), bots = all.reduce((s, g) => s + n(g), 0) - n(G.friend);
+      const sum = (k) => all.reduce((s, g) => s + g[k], 0);
+      const pts = (p) => `<span class="sb-p num ${p > 0 ? "up" : p < 0 ? "dn" : "zero"}">${p > 0 ? "+" : p < 0 ? "−" : ""}${Math.abs(p)}</span>`;
+      const ico = (k) => (RIVALS[k] ? `<img src="/static/brand/bots/${RIVALS[k]}.jpg?v=1" alt="">` : `<i>${k}</i>`);
+      const row = (i, name, sub, p) => `<div class="hs-r">${ico(i)}<span class="grow"><b>${name}</b><small>${sub}</small></span>${pts(p)}</div>`;
+      const wl = (g) => [["win", "hs_w"], ["loss", "hs_l"], ["draw", "hs_d"]].filter(([k]) => g[k]).map(([k, t]) => T(t, { n: g[k] })).join(" · ") || T("hs_none");
+      const nm = (b) => (RIVALS[b] ? T("rv_" + RIVALS[b]) : esc(b));
+      const when = (ts) => {
+        const d = new Date(ts * 1000), day = (x) => new Date(x.getFullYear(), x.getMonth(), x.getDate()), ago = Math.round((day(new Date()) - day(d)) / 864e5);
+        return `${ago === 0 ? T("today") : ago === 1 ? T("hs_yest") : fmtDate(ts)}, ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+      };
+      const res = { win: "hs_rw", loss: "hs_rl", draw: "hs_rd" };
+      openSheet("📊 " + T("hs_t"), shRows({ me: h, rows: [] }, "hist") + `
+        <div class="hs-st">${[["", bots + n(G.friend), "hs_games"], ["up", sum("win"), "hs_win"], ["dn", sum("loss"), "hs_loss"], ["", sum("draw"), "hs_draw"]]
+          .map(([c, v, t]) => `<div><b class="num ${c}">${v}</b>${T(t)}</div>`).join("")}</div>
+        <h3>🤖 ${T("hs_bot", { n: bots })}</h3>${["Nevara", "Bobo", "Qora Burgut"].map((b) => row(b, nm(b), wl(G[b]), G[b].bal)).join("")}${n(G.old) ? row("🤖", T("hs_old"), wl(G.old), G.old.bal) : ""}
+        <h3>👥 ${T("hs_friend", { n: n(G.friend) })}</h3>${row("👥", T("hs_friends"), wl(G.friend), G.friend.bal)}
+        <h3>🧩 ${T("jq_t")}</h3>${row("🧩", T("hs_jq", { n: h.puzzles.solved }), T("hs_jq_all", { n: h.puzzles.all }), h.puzzles.bal)}
+        ${h.last.length ? `<h3>🕘 ${T("hs_last")}</h3>` + h.last.map((g) => row(g.bot ? (RIVALS[g.name] ? g.name : "🤖") : "👥", nm(g.name) || T("sb_anon"),
+          `${T(g.left ? "hs_left" : res[g.result])} · ${when(g.at)}`, g.bal)).join("") : ""}`);
+    } catch (e) { toast(e.message); } finally { histBusy = false; }
   }
   function drawShTop() {
     const el = $("#sh-top"), d = S.shTop;
     if (!el || !d) return;
     el.hidden = false;
     el.innerHTML = `<div class="sb-h"><b>🏆 ${T("sb_t")}</b>${d.rows.length ? `<button id="sb-all">${T("sb_all")} ›</button>` : ""}</div>${shRows(d)}`;
+    bindHist(el);
     const all = $("#sb-all");
     if (all) all.onclick = async () => {
       all.disabled = true;
-      try { const f = await api("/shashka/top?full=1"); if ($("#sh-top")) openSheet("🏆 " + T("sb_t"), shRows(f, true)); } catch (e) { toast(e.message); }
+      try { const f = await api("/shashka/top?full=1"); if ($("#sh-top")) bindHist(openSheet("🏆 " + T("sb_t"), shRows(f, true))); } catch (e) { toast(e.message); }
       all.disabled = false;
     };
   }
