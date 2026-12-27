@@ -1587,7 +1587,7 @@
   });
   const SOLO = {
     minora: { files: ["/static/minora.js?v=1"], game: () => window.Minora },
-    jumboq: { files: ["/static/jumboq.js?v=1"], game: () => window.Jumboq },
+    jumboq: { files: ["/static/jumboq.js?v=2"], game: () => window.Jumboq },
     qochdi: { files: ["/static/lib/three.min.js?v=128", "/static/qochdi.js?v=5"], game: () => window.Qochdi },
   };
   const isSolo = () => !!SOLO[S.tab];

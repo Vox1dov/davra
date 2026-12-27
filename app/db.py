@@ -382,7 +382,7 @@ async def jumboq_added() -> list[dict]:
 
 async def jumboq_add(p: dict):
     async with _connect() as db:
-        await db.execute("INSERT INTO jumboqs (n, data) VALUES (?, ?)", (p["n"], json.dumps(p)))
+        await db.execute("INSERT INTO jumboqs (n, data) VALUES (?, ?)", (p["n"], json.dumps({**p, "at": time.time()})))
         await db.commit()
 
 

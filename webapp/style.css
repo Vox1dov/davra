@@ -1856,18 +1856,24 @@ html.ny:has(.overlay) #ny *, html.ny:has(.overlay) .ny-lights { animation-play-s
 .tg-back .jq-back { display: none; }
 .jq-ask { font-size: 20px; font-weight: 800; margin-top: 10px; margin-bottom: 14px; }
 .jq-ask small { display: block; font-size: 14px; font-weight: 500; opacity: .75; margin-top: 2px; }
-.jq-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.jq-list button { position: relative; display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: 0 8px; padding: 9px 9px 11px; border-radius: 18px; background: rgba(255,255,255,.07); text-align: left; }
+.jq-list { display: grid; gap: 10px; }
+.jq-list button { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 9px 12px 9px 9px; border-radius: 18px; background: rgba(255,255,255,.07); text-align: left; }
+.jq-list button.ok { box-shadow: inset 0 0 0 1.5px rgba(90,210,130,.45); }
 .jq-list button:active { transform: scale(.98); }
-.jq-list b { font-size: 30px; line-height: 1.1; font-weight: 900; color: #ffd873; padding-left: 4px; }
-.jq-list span { font-size: 14px; font-weight: 600; opacity: .85; }
-.jq-list em { position: absolute; right: 12px; bottom: 13px; font-style: normal; font-size: 18px; }
+.jq-t { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 3px 6px; }
+.jq-t b { font-size: 19px; line-height: 1.2; font-weight: 800; white-space: nowrap; }
+.jq-t em { font-style: normal; font-size: 11.5px; line-height: 1.3; font-weight: 800; white-space: nowrap; padding: 3px 9px; border-radius: 20px; background: #ffd873; color: #1c1408; }
+.jq-t em.ok { background: rgba(70,200,110,.16); color: #7ee29a; }
+.jq-t span { width: 100%; font-size: 15px; font-weight: 600; opacity: .85; }
+.jq-list s { font-size: 26px; line-height: 1; text-decoration: none; opacity: .5; }
+/* pastga surganda taxtalar Telegram tugmalari ostiga kirmaydi */
+#jumboq.lst::before { content: ""; position: fixed; left: 0; right: 0; top: 0; z-index: 2; max-width: none; height: max(env(safe-area-inset-top), var(--st, 0px)); background: #0a0b0f; }
 .jq-b { position: relative; aspect-ratio: 1; border: 5px solid #2b1a0e; border-radius: 10px; box-shadow: 0 0 0 2px #d6a84e, 0 14px 34px rgba(0,0,0,.55); overflow: hidden; box-sizing: border-box; touch-action: manipulation; }
 .jq-b div { position: absolute; width: 12.5%; height: 12.5%; }
 .jq-b i, .jq-b u { position: absolute; font: 800 10px Inter, system-ui, sans-serif; color: #f6e3c2; text-decoration: none; text-shadow: 0 1px 2px #000; }
 .jq-b i { left: 2px; top: 1px; } .jq-b u { right: 3px; bottom: 1px; }
 .jq-b img { position: absolute; width: 12.5%; height: 12.5%; padding: .7%; box-sizing: border-box; pointer-events: none; transition: left .25s ease, top .25s ease, transform .2s, opacity .25s; filter: drop-shadow(0 2px 2px rgba(0,0,0,.55)); }
-.jq-b.mini { grid-column: 1 / -1; width: 100%; margin-bottom: 8px; border-width: 3px; pointer-events: none; }
+.jq-b.mini { flex: none; width: 96px; border-width: 3px; pointer-events: none; }
 .jq-b.mini i, .jq-b.mini u { display: none; }
 .jq-b.mini img { filter: none; }
 .jq-b img.up { z-index: 5; transform: scale(1.1); }

@@ -154,7 +154,8 @@ async def _jumboqs() -> list[dict]:
 
 @router.get("/jumboq")
 async def jumboq_list(user: dict = Depends(current_user)):
-    return {"list": await _jumboqs(), "solved": await db.jumboq_solved(user["id"])}
+    ps = await _jumboqs()
+    return {"list": ps, "fresh": jumboq.fresh(ps, time.time()), "solved": await db.jumboq_solved(user["id"])}
 
 
 @router.post("/jumboq/mark")

@@ -4,6 +4,7 @@ Oqlar yuradi va `k` yurishda yutadi. Har bir jumboqda yagona yechim bor: qoralar
 oqlarning har yurishida esa bittagina yutuqli yurish. Shunday bo'lmasa, `build` ValueError beradi.
 """
 import re
+from datetime import datetime, timezone
 
 from .checkers import apply_move, legal_moves
 
@@ -21,6 +22,10 @@ BASE = {
     7: ("ruby", "p1", 4, "......../..b.b.../......../b...b.../...b.b.w/w......./.w.w.w../w......."),
     8: ("blue", "p1", 3, "......../..b.b.b./......../......b./......../b.w...w./.....w.w/......w."),
 }
+
+# "Yangi" belgisi uchun yuklangan vaqti (Toshkentda 28-dekabr 00:00); admin qo'shganlarining vaqti bazada
+ADDED = dict.fromkeys((7, 8), datetime(2026, 12, 27, 19, tzinfo=timezone.utc).timestamp())
+DAY = 86400
 
 
 def _sq(p) -> str:
@@ -97,5 +102,12 @@ _base: list[dict] = []
 
 def base() -> list[dict]:
     if not _base:
-        _base.extend(build(n, *v) for n, v in BASE.items())
+        _base.extend({**build(n, *v), "at": ADDED.get(n, 0)} for n, v in BASE.items())
     return _base
+
+
+def fresh(ps: list[dict], now: float) -> list[int]:
+    """"Yangi" belgisi: oxirgi yuklangan kundagi (Toshkent vaqti) hamma jumboqlar, har biri bir sutka turadi."""
+    day = lambda p: int(p.get("at", 0) + 5 * 3600) // DAY
+    last = max(map(day, ps), default=0)
+    return [p["n"] for p in ps if day(p) == last and now - p.get("at", 0) < DAY]

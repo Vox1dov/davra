@@ -2,12 +2,12 @@
 (() => {
 "use strict";
 const TXT={
-uz:{list:"Jumboqlar",ask:"Qaysi jumboqni ko'rdingiz?",sub:"Videodagi raqam yoki taxta rasmidan toping",moves:"{n} yurishda",done:"Yechilgan",title:"{n}-jumboq",
+uz:{list:"Jumboqlar",ask:"Qaysi jumboqni ko'rdingiz?",sub:"Videodagi raqam yoki taxta rasmidan toping",moves:"Oqlar {n} yurishda yutadi",done:"Yechilgan",fresh:"Yangi",title:"{n}-jumboq",
  start:"Oqlar {n} yurishda yutadi. Siz yurasiz!",good:["To'g'ri! Raqib urishga majbur","Ajoyib! Davom eting","Qoyil! Yana o'ylang"],finish:"Endi uring!",
  bad:["Bu yurish emas, yana o'ylang!","Yo'q, boshqacha yuring!","Shoshilmang, yaxshilab qarang!"],must:"Urish majburiy!",
  hint:"Yordam",hinted:"Mana shu dona yuradi",solve:"Yechimini ko'rish",solving:"Qarang, yechimi shunday",solved:"Yechimi shunday edi. Keyingisini o'zingiz toping!",
  win:"Zo'r! 🏆 Yechdingiz!",next:"Keyingi jumboq",bobo:"Bobo bilan o'ynash",all:"Hammasini ko'rib chiqdingiz! 🏆 Yangi jumboqni kuting",toList:"Ro'yxatga qaytish",again:"Boshidan",back:"Orqaga",err:"Yuklanmadi. Internetni tekshirib, qayta urinib ko'ring."},
-ru:{list:"Задачи",ask:"Какую задачу вы видели?",sub:"Найдите по номеру из видео или по доске",moves:"в {n} хода",done:"Решена",title:"Задача {n}",
+ru:{list:"Задачи",ask:"Какую задачу вы видели?",sub:"Найдите по номеру из видео или по доске",moves:"Белые: победа в {n} хода",done:"Решена",fresh:"Новая",title:"Задача {n}",
  start:"Белые выигрывают в {n} хода. Ваш ход!",good:["Верно! Соперник обязан бить","Отлично! Продолжайте","Молодец! Думайте дальше"],finish:"Теперь бейте!",
  bad:["Не тот ход, подумайте ещё!","Нет, попробуйте иначе!","Не спешите, посмотрите внимательно!"],must:"Бить обязательно!",
  hint:"Подсказка",hinted:"Ходит вот эта шашка",solve:"Показать решение",solving:"Смотрите, вот решение",solved:"Вот такое решение. Следующую найдите сами!",
@@ -25,7 +25,7 @@ const board=p=>{let h="";for(let y=0;y<8;y++)for(let x=0;x<8;x++){const d=(x+y)%
 function start(o){
 const t=TXT[o.lang]||TXT.uz,f=(s,n)=>s.replace("{n}",n);
 const root=document.createElement("div");root.id="jumboq";document.body.appendChild(root);
-let alive=true,all=[],solved=new Set(),G=null,seen;const timers=new Set();
+let alive=true,all=[],solved=new Set(),fresh=new Set(),G=null,seen;const timers=new Set();
 const wait=ms=>new Promise(ok=>{const i=setTimeout(()=>{timers.delete(i);if(alive)ok()},ms);timers.add(i)});
 try{seen=new Set(JSON.parse(localStorage.getItem("jqSeen")||"[]"))}catch(e){seen=new Set()}
 const see=n=>{seen.add(n);try{localStorage.setItem("jqSeen",JSON.stringify([...seen]))}catch(e){}};
@@ -39,8 +39,8 @@ const mark=(n,s)=>o.api("/jumboq/mark",{method:"POST",body:{n,solved:s}}).catch(
 const head=(title)=>`<header><button class="jq-back" aria-label="${t.back}">‹</button><h1>${title}</h1></header>`;
 
 function list(){
- G=null;root.className="";
- root.innerHTML=head(t.list)+`<p class="jq-ask">${t.ask}<small>${t.sub}</small></p><div class="jq-list">${all.map(p=>`<button data-n="${p.n}"><div class="jq-b mini">${board(p)}</div><b>${p.n}</b><span>${f(t.moves,p.k)}</span>${solved.has(p.n)?`<em aria-label="${t.done}">✅</em>`:""}</button>`).join("")}</div>`;
+ G=null;root.className="lst";
+ root.innerHTML=head(t.list)+`<p class="jq-ask">${t.ask}<small>${t.sub}</small></p><div class="jq-list">${all.map(p=>`<button data-n="${p.n}"${solved.has(p.n)?' class="ok"':""}><div class="jq-b mini">${board(p)}</div><div class="jq-t"><b>${f(t.title,p.n)}</b>${solved.has(p.n)?`<em class="ok">✅ ${t.done}</em>`:fresh.has(p.n)?`<em>${t.fresh}</em>`:""}<span>${f(t.moves,p.k)}</span></div><s>›</s></button>`).join("")}</div>`;
  root.scrollTop=0;
  root.querySelector(".jq-back").onclick=()=>o.close();
  root.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{o.buzz("light");open(all.find(p=>p.n==b.dataset.n))});
@@ -119,7 +119,7 @@ function open(p){
 function next(){const L=all.filter(p=>!seen.has(p.n));L.length?open(L[Math.random()*L.length|0]):list()}
 const back=()=>{G?list():o.close()};
 root.innerHTML=head(t.list)+`<div class="jq-load"></div>`;root.querySelector(".jq-back").onclick=()=>o.close();
-o.api("/jumboq").then(r=>{if(!alive)return;all=r.list;solved=new Set(r.solved);r.solved.forEach(see);
+o.api("/jumboq").then(r=>{if(!alive)return;all=r.list;solved=new Set(r.solved);fresh=new Set(r.fresh);r.solved.forEach(see);
  const p=all.find(q=>q.n==o.n);p?open(p):list()},()=>{if(alive){o.toast(t.err);o.close()}});
 return{back,close(){alive=false;timers.forEach(clearTimeout);if(ac)ac.close();root.remove()}}
 }

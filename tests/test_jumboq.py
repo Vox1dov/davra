@@ -95,3 +95,23 @@ def test_files_and_languages():
         assert (ROOT / f"webapp/board/{s}_d.jpg").exists() and (ROOT / f"webapp/board/{s}_l.jpg").exists()
     for p in jumboq.PIECES:
         assert all((ROOT / f"webapp/checkers/{p}_{c}.webp").exists() for c in ("w", "b", "kw")), p
+
+
+def test_fresh_badge(base, monkeypatch):
+    """"Yangi": oxirgi kunda yuklanganlarning hammasida, keyingi kuni yangisiga o'tadi, bir sutkadan keyin o'chadi."""
+    H = 3600
+    t0 = jumboq.ADDED[8]  # Toshkentda yarim tun
+    p = lambda n, h: {"n": n, "at": t0 + h * H}
+    old = [{"n": 6, "at": 0}, {"n": 5}]
+    f = lambda ps, h: jumboq.fresh(ps + old, t0 + h * H)
+    assert f([p(8, 1), p(7, 10)], 12) == [8, 7]
+    assert f([p(8, 1), p(7, 10)], 26) == [7] and f([p(8, 1), p(7, 10)], 35) == []
+    assert f([p(9, 25), p(8, 20)], 26) == [9]
+    assert f([], 1) == [] and jumboq.fresh(jumboq.base(), t0 + 5) == [7, 8]
+    monkeypatch.setattr("time.time", lambda: t0 + 80 * H)
+
+    async def run():
+        await db.jumboq_add(jumboq.build(*jumboq.parse(NEW)))
+        await db.jumboq_add(jumboq.build(*jumboq.parse(NEW.replace(" 9 ", " 10 "))))
+        assert (await api.jumboq_list({"id": 5}))["fresh"] == [10, 9]
+    asyncio.run(run())
