@@ -115,3 +115,13 @@ def test_fresh_badge(base, monkeypatch):
         await db.jumboq_add(jumboq.build(*jumboq.parse(NEW.replace(" 9 ", " 10 "))))
         assert (await api.jumboq_list({"id": 5}))["fresh"] == [10, 9]
     asyncio.run(run())
+
+
+def test_home_tiles():
+    """Bosh sahifada hamma o'yin bor, har birining rasmi va rangi bor."""
+    js, css = (ROOT / "webapp/app.js").read_text(), (ROOT / "webapp/style.css").read_text()
+    games = re.findall(r'"(\w+)"', re.search(r"const HOME_ROWS = (.+);", js)[1])
+    assert len(games) == len(set(games)) == 11
+    for g in games:
+        assert f".t-{g} {{ --g1" in css
+        assert g in ("minora", "qochdi") or (ROOT / f"webapp/brand/tiles/{g}.webp").exists()

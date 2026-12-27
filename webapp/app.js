@@ -36,10 +36,10 @@
       hello: "Xush kelibsiz", quick_lbl: "Tezkor o'yin", quick_title: "Raqib topib beramiz", play: "O'ynash",
       quick_wait: "O'rtacha kutish: {s} soniya", quick_online: "Hozir onlayn: {n}", quick_first: "Birinchi bo'lib navbatga turing",
       continue: "Davom ettirish", ny_soon: "{y}-yil ostonada!", ny_now: "{y}-yil muborak!", ny_wish: "Davra ahliga omad va shodlik", ny_left: "{n} kun qoldi",
-      jq_t: "Jumboqlar", mn_t: "Minora", mn_s: "Kran bilan uy qur, eng baland minora kimniki?", mn_new: "Yangi o'yin", qd_t: "Quvlashmachoq", qd_s: "Do'ppini olib qoch, Bobo tutib olmasin!", qd_load: "O'yin yuklanmoqda…", mn_err: "O'yin yuklanmadi, internetni tekshiring",
-      gr_board: "Stol o'yinlari", gr_cards: "Karta o'yinlari", bura_short: "Bura", g_now: "{n} kishi o'ynayapti", dl_title: "Kunlik bonus", dl_streak: "{n} kunlik seriya", dl_sub: "Har kuni kiring: seriya o'sgani sari bonus kattalashadi", dl_back: "Bugungi bonus olindi. Ertaga qaytib keling!", dl_day: "{n}-kun", dl_claim: "Bonusni olish +{n} 🪙", dl_quests: "Bugungi vazifalar", q_play: "{n} ta o'yin o'ynang", q_win: "1 marta g'alaba qozoning", q_human: "Odam bilan 1 ta o'yin o'ynang", q_game: "{g} o'ynang", dl_note: "Tangalar tez orada do'konda bezaklarga almashtiriladi. Seriya uzilsa ham tangalar saqlanadi.", rules_std: "Qoidalar: standart", rules_std_d: "Ko'pchilik o'ynaydigan qoidalar. O'zgartirish shart emas.", rules_changed: "Qoidalar: {n} ta o'zgartirilgan", rules_changed_d: "Siz tanlagan qoidalar bilan o'ynaladi.", rules_setup: "Sozlash", rules_hide: "Yopish", rules_reset: "Standart qoidalarga qaytarish", ws_other: "Bu o'yin boshqa oynada ochildi", st_your_turn: "SIZNING NAVBATINGIZ", st_opp_turn: "RAQIB NAVBATI", st_waiting: "RAQIB KUTILMOQDA",
+      jq_t: "Jumboqlar", mn_t: "Minora", qd_t: "Quvlashmachoq", qd_load: "O'yin yuklanmoqda…", mn_err: "O'yin yuklanmadi, internetni tekshiring",
+      home_games: "O'yinlar", bura_short: "Bura", dl_title: "Kunlik bonus", dl_streak: "{n} kunlik seriya", dl_sub: "Har kuni kiring: seriya o'sgani sari bonus kattalashadi", dl_back: "Bugungi bonus olindi. Ertaga qaytib keling!", dl_day: "{n}-kun", dl_claim: "Bonusni olish +{n} 🪙", dl_quests: "Bugungi vazifalar", q_play: "{n} ta o'yin o'ynang", q_win: "1 marta g'alaba qozoning", q_human: "Odam bilan 1 ta o'yin o'ynang", q_game: "{g} o'ynang", dl_note: "Tangalar tez orada do'konda bezaklarga almashtiriladi. Seriya uzilsa ham tangalar saqlanadi.", rules_std: "Qoidalar: standart", rules_std_d: "Ko'pchilik o'ynaydigan qoidalar. O'zgartirish shart emas.", rules_changed: "Qoidalar: {n} ta o'zgartirilgan", rules_changed_d: "Siz tanlagan qoidalar bilan o'ynaladi.", rules_setup: "Sozlash", rules_hide: "Yopish", rules_reset: "Standart qoidalarga qaytarish", ws_other: "Bu o'yin boshqa oynada ochildi", st_your_turn: "SIZNING NAVBATINGIZ", st_opp_turn: "RAQIB NAVBATI", st_waiting: "RAQIB KUTILMOQDA",
       fst_t: "Birinchi o'yiningizni boshlang", fst_s: "Oson bot bilan, vaqt cheklovisiz", fst_b: "Shashka o'ynash", fst_o: "Yoki pastdan boshqa o'yinni tanlang",
-      gs_durak: "2–4 kishi", gs_chess: "2 kishi", gs_shashka: "2 kishi", gs_bura: "2–4 kishi", gs_k108: "2–4 kishi",
+      
       q_chess: "Shaxmat · 10 daq", searching: "Raqib qidirilmoqda…", search_note: "Raqib topilishi bilan o'yin o'zi boshlanadi",
       search_long: "Hozir bu o'yinda navbat bo'sh. Bot bilan o'ynab turishingiz mumkin — qidiruv to'xtaydi.",
       cancel: "Bekor qilish", play_bot: "<img class=\"boti\" src=\"/static/brand/bot.jpg?v=1\" alt=\"\"> Bot bilan o'ynash", opp_found: "RAQIB TOPILDI", starting: "O'yin boshlanmoqda",
@@ -88,7 +88,7 @@
       share_text: "Davra'da {g} o'ynaymiz! Xona kodi: {c}", hide: "Yashirish",
       captured: "Urgan: {n}", del_room: "Xonani yopish",
       g_bura: "Bura (4 karta)", g_bura_d: "Ball yig'ish o'yini: 36 karta, kozer, urish yoki pastlash. 12 jarimaga birinchi yetgan yutqazadi.",
-      g_domino: "Domino", g_domino_d: "Klassik domino: 28 tosh, 0 dan 6 gacha. 2–4 kishi, 4 kishi 2 ga 2 o'ynaydi.", gs_domino: "2–4 kishi",
+      g_domino: "Domino", g_domino_d: "Klassik domino: 28 tosh, 0 dan 6 gacha. 2–4 kishi, 4 kishi 2 ga 2 o'ynaydi.", 
       dm_variant: "Yurish bo'lmasa", dm_v_draw: "Bozordan olinadi", dm_v_block: "Navbat o'tadi", dm_variant_d: "4 kishi bo'lsa, hamma tosh tarqatiladi va bozor bo'lmaydi.",
       dm_target: "Hisob", dm_t0: "Bitta raund", dm_t51: "51 gacha", dm_t101: "101 gacha", dm_target_d: "Raund g'olibi raqiblar qo'lida qolgan nuqtalar yig'indisini oladi.",
       dm_round: "{n}-raund", dm_one_round: "Bitta raund", dm_bone: "Bozor: {n}", dm_us: "Bizning jamoa", dm_them: "Raqiblar", dm_partner: "sherik",
@@ -100,18 +100,18 @@
       dm_fish: "Baliq: yo'l yopildi, kam ochko yutdi", dm_domino_by: "{name} toshlarini tugatdi", dm_win: "G'alaba! 🎉", dm_lose: "Mag'lubiyat", dm_draw_res: "Durang",
       dm_share: "Natijani ulashish", dm_look: "Taxtani ko'rish", dm_exit_q: "O'yindan chiqasizmi? Siz (va jamoangiz) mag'lub hisoblanasiz.",
       dm_share_win: "DAVRA'da {g} o'yinida {a}:{b} hisobida yutdim! 🏆 Sen ham kuchingni sinab ko'r:", dm_share_lose: "DAVRA'da {g} o'ynadim, hisob {a}:{b}. Qasos olishga yordam ber:", dm_share_draw: "DAVRA'da {g}: {a}:{b} durang! Sen ham qo'shil:",
-      g_narda: "Narda", g_narda_d: "Uzun narda. 15 ta toshni aylantirib, birinchi bo'lib chiqaring.", gs_narda: "2 kishi", lk_narda: "Taxta va toshlar", lk_walnut: "Yong'oq", lk_ivory: "Fil suyagi", lk_plain: "Oddiy", lk_metal: "Oltin",
+      g_narda: "Narda", g_narda_d: "Uzun narda. 15 ta toshni aylantirib, birinchi bo'lib chiqaring.", lk_narda: "Taxta va toshlar", lk_walnut: "Yong'oq", lk_ivory: "Fil suyagi", lk_plain: "Oddiy", lk_metal: "Oltin",
       nd_rules: "Uzun narda: toshlar bir tomonga aylanadi, urish yo'q. Boshdan bir navbatda bitta tosh olinadi. Raqib toshi turgan xonaga yurib bo'lmaydi. 15 toshni uyga yig'ib, birinchi chiqargan yutadi.",
       nd_yours: "Navbat sizda: toshni tanlang", nd_pick_to: "Qayerga? Belgilangan joyni bosing", nd_ready: "Yurdingiz. Tayyormi?", nd_bear: "Toshlarni chiqaring", nd_theirs: "{name} yuryapti…", nd_undo: "Qaytarish", nd_done: "Tayyor",
       nd_skip_you: "Yurish yo'q, navbat raqibga o'tdi", nd_skip_opp: "Raqibda yurish yo'q, navbat sizga o'tdi", nd_open_you: "Zar: siz {a}, raqib {b}. Siz boshlaysiz", nd_open_opp: "Zar: siz {a}, raqib {b}. Raqib boshlaydi",
       nd_head: "Boshdan bir navbatda bitta tosh olinadi", nd_pips: "Qolgan yo'l: {n}", nd_win: "Hamma toshni birinchi chiqardingiz. Raqibda {n} ta qoldi", nd_lose: "Raqib hamma toshini chiqardi. Sizda {n} ta qoldi",
       nd_mars_win: "Mars! Raqib birorta tosh ham chiqara olmadi", nd_mars_lose: "Mars: birorta tosh chiqarishga ulgurmadingiz", nd_stuck: "Ikkala tomonda ham yurish qolmadi", nd_st_me: "Siz chiqardingiz", nd_st_opp: "Raqib chiqardi", nd_st_turns: "Navbat",
-      g_sea: "Dengiz jangi", g_sea_d: "8×8 dengiz, 7 ta kema. Raqib kemalarini topib cho'ktiring.", gs_sea: "2 kishi",
+      g_sea: "Dengiz jangi", g_sea_d: "8×8 dengiz, 7 ta kema. Raqib kemalarini topib cho'ktiring.", 
       se_rules: "Raqibning 7 ta kemasini birinchi bo'lib cho'ktirgan yutadi. Tegsa — yana otasiz.", se_place: "Kemalarni joylang", se_place_hint: "Kemani suring — joyi o'zgaradi. Bosing — buriladi.",
       se_mix: "Aralashtirish", se_ready: "Tayyor", se_wait_place: "Raqib kemalarini joylayapti…", se_ready_hint: "Kemalaringiz tayyor. Raqib tayyor bo'lsa, jang boshlanadi.", se_opp_ready: "Tayyor", se_opp_placing: "Kemalarini joylayapti…",
       se_fire: "Navbat sizda — oting!", se_again: "Tegdi! Yana oting", se_theirs: "{name} otyapti…", se_result: "Natija", se_view: "Dengizni ko'rish",
       se_all_win: "Raqibning hamma kemasi cho'kdi", se_all_lose: "Hamma kemangiz cho'kdi", se_st_sunk: "Cho'ktirdingiz", se_st_acc: "Aniqlik", se_st_shots: "O'q uzdingiz",
-      g_pool: "Bilyard", g_pool_d: "Rus bilyardi (Amerikanka): 15 ta shar, istalgan sharni istalgan cho'ntakka tushiring. 8 ta shar tushirgan yutadi.", gs_pool: "2 kishi",
+      g_pool: "Bilyard", g_pool_d: "Rus bilyardi (Amerikanka): 15 ta shar, istalgan sharni istalgan cho'ntakka tushiring. 8 ta shar tushirgan yutadi.", 
       pl_rus_rules: "Amerikanka: istalgan shar istalgan cho'ntakka. 8 ta shar tushirgan yutadi. Foul bo'lsa, raqib oq sharni xohlagan joyga qo'yadi.", pl_r_rus8_you: "8 ta shar tushirdingiz", pl_r_rus8_opp: "Raqib 8 ta shar tushirdi",
       pl_call8: "8-shar uchun cho'ntak e'lon qilinsin", pl_call8_d: "8-shar e'lon qilinmagan cho'ntakka tushsa — mag'lubiyat.",
       pl_rerack: "8-shar break'da tushdi — sharlar qayta teriladi", pl_foul_scratch: "Foul: oq shar tushdi", pl_foul_no_hit: "Foul: hech bir sharga tegilmadi",
@@ -223,10 +223,10 @@
       hello: "Добро пожаловать", quick_lbl: "Быстрая игра", quick_title: "Найдём соперника", play: "Играть",
       quick_wait: "Среднее ожидание: {s} сек", quick_online: "Сейчас онлайн: {n}", quick_first: "Встаньте в очередь первым",
       continue: "Продолжить", ny_soon: "Скоро {y} год!", ny_now: "С Новым {y} годом!", ny_wish: "Удачи и радости всем в DAVRA", ny_left: "{n} дней",
-      jq_t: "Задачи", mn_t: "Башня", mn_s: "Строй краном: чья башня выше?", mn_new: "Новая игра", qd_t: "Догонялки", qd_s: "Унеси тюбетейку, пока дедушка не поймал!", qd_load: "Игра загружается…", mn_err: "Игра не загрузилась, проверьте интернет",
-      gr_board: "Настольные игры", gr_cards: "Карточные игры", bura_short: "Бура", g_now: "Играют: {n}", dl_title: "Ежедневный бонус", dl_streak: "Серия {n} дн.", dl_sub: "Заходите каждый день: чем длиннее серия, тем больше бонус", dl_back: "Бонус получен. Возвращайтесь завтра!", dl_day: "{n} день", dl_claim: "Забрать бонус +{n} 🪙", dl_quests: "Задания на сегодня", q_play: "Сыграйте {n} игры", q_win: "Победите 1 раз", q_human: "Сыграйте 1 игру с человеком", q_game: "Сыграйте в {g}", dl_note: "Скоро монеты можно будет обменять на украшения в магазине. Монеты сохраняются, даже если серия прервётся.", rules_std: "Правила: стандартные", rules_std_d: "Самые популярные правила. Менять не обязательно.", rules_changed: "Правила: изменено {n}", rules_changed_d: "Игра пойдёт по выбранным вами правилам.", rules_setup: "Настроить", rules_hide: "Скрыть", rules_reset: "Вернуть стандартные правила", ws_other: "Эта игра открыта в другом окне", st_your_turn: "ВАШ ХОД", st_opp_turn: "ХОД СОПЕРНИКА", st_waiting: "ЖДЁМ СОПЕРНИКА",
+      jq_t: "Задачи", mn_t: "Башня", qd_t: "Догонялки", qd_load: "Игра загружается…", mn_err: "Игра не загрузилась, проверьте интернет",
+      home_games: "Игры", bura_short: "Бура", dl_title: "Ежедневный бонус", dl_streak: "Серия {n} дн.", dl_sub: "Заходите каждый день: чем длиннее серия, тем больше бонус", dl_back: "Бонус получен. Возвращайтесь завтра!", dl_day: "{n} день", dl_claim: "Забрать бонус +{n} 🪙", dl_quests: "Задания на сегодня", q_play: "Сыграйте {n} игры", q_win: "Победите 1 раз", q_human: "Сыграйте 1 игру с человеком", q_game: "Сыграйте в {g}", dl_note: "Скоро монеты можно будет обменять на украшения в магазине. Монеты сохраняются, даже если серия прервётся.", rules_std: "Правила: стандартные", rules_std_d: "Самые популярные правила. Менять не обязательно.", rules_changed: "Правила: изменено {n}", rules_changed_d: "Игра пойдёт по выбранным вами правилам.", rules_setup: "Настроить", rules_hide: "Скрыть", rules_reset: "Вернуть стандартные правила", ws_other: "Эта игра открыта в другом окне", st_your_turn: "ВАШ ХОД", st_opp_turn: "ХОД СОПЕРНИКА", st_waiting: "ЖДЁМ СОПЕРНИКА",
       fst_t: "Начните первую игру", fst_s: "С лёгким ботом, без ограничения времени", fst_b: "Играть в шашки", fst_o: "Или выберите другую игру ниже",
-      gs_durak: "2–4 игрока", gs_chess: "2 игрока", gs_shashka: "2 игрока", gs_bura: "2–4 игрока", gs_k108: "2–4 игрока",
+      
       q_chess: "Шахматы · 10 мин", searching: "Ищем соперника…", search_note: "Игра начнётся, как только найдётся соперник",
       search_long: "Сейчас в этой игре никого нет. Можно сыграть с ботом — поиск остановится.",
       cancel: "Отмена", play_bot: "<img class=\"boti\" src=\"/static/brand/bot.jpg?v=1\" alt=\"\"> Играть с ботом", opp_found: "СОПЕРНИК НАЙДЕН", starting: "Игра начинается",
@@ -275,7 +275,7 @@
       share_text: "Сыграем в Davra: {g}! Код комнаты: {c}", hide: "Скрыть",
       captured: "Сбито: {n}", del_room: "Закрыть комнату",
       g_bura: "Бура (4 карты)", g_bura_d: "Игра на очки: 36 карт, козырь, бить или сбрасывать. Кто первым наберёт 12 штрафов, проигрывает.",
-      g_domino: "Домино", g_domino_d: "Классическое домино: 28 костей от 0 до 6. 2–4 игрока, вчетвером 2 на 2.", gs_domino: "2–4 игрока",
+      g_domino: "Домино", g_domino_d: "Классическое домино: 28 костей от 0 до 6. 2–4 игрока, вчетвером 2 на 2.", 
       dm_variant: "Если нечем ходить", dm_v_draw: "Брать из базара", dm_v_block: "Пропуск хода", dm_variant_d: "Вчетвером раздаются все кости, базара нет.",
       dm_target: "Счёт", dm_t0: "Один раунд", dm_t51: "До 51", dm_t101: "До 101", dm_target_d: "Победитель раунда получает сумму очков в руках соперников.",
       dm_round: "Раунд {n}", dm_one_round: "Один раунд", dm_bone: "Базар: {n}", dm_us: "Наша команда", dm_them: "Соперники", dm_partner: "партнёр",
@@ -287,18 +287,18 @@
       dm_fish: "Рыба: ходов нет, победили меньшие очки", dm_domino_by: "{name} выложил все кости", dm_win: "Победа! 🎉", dm_lose: "Поражение", dm_draw_res: "Ничья",
       dm_share: "Поделиться результатом", dm_look: "Посмотреть стол", dm_exit_q: "Выйти из игры? Вам (и команде) засчитается поражение.",
       dm_share_win: "Выиграл в {g} в DAVRA со счётом {a}:{b}! 🏆 Попробуй и ты:", dm_share_lose: "Сыграл в {g} в DAVRA, счёт {a}:{b}. Помоги отыграться:", dm_share_draw: "{g} в DAVRA: ничья {a}:{b}! Присоединяйся:",
-      g_narda: "Нарды", g_narda_d: "Длинные нарды. Проведите 15 шашек по кругу и выбросьте их первым.", gs_narda: "2 игрока", lk_narda: "Доска и шашки", lk_walnut: "Орех", lk_ivory: "Слоновая кость", lk_plain: "Простые", lk_metal: "Золото",
+      g_narda: "Нарды", g_narda_d: "Длинные нарды. Проведите 15 шашек по кругу и выбросьте их первым.", lk_narda: "Доска и шашки", lk_walnut: "Орех", lk_ivory: "Слоновая кость", lk_plain: "Простые", lk_metal: "Золото",
       nd_rules: "Длинные нарды: шашки идут по кругу в одну сторону, бить нельзя. С головы за ход снимают одну шашку. На пункт с шашкой соперника ходить нельзя. Побеждает тот, кто первым соберёт 15 шашек в доме и выбросит их.",
       nd_yours: "Ваш ход: выберите шашку", nd_pick_to: "Куда? Нажмите на отмеченное место", nd_ready: "Ход сделан. Готово?", nd_bear: "Выбрасывайте шашки", nd_theirs: "{name} ходит…", nd_undo: "Вернуть", nd_done: "Готово",
       nd_skip_you: "Ходов нет, ход переходит сопернику", nd_skip_opp: "У соперника нет ходов, ваш ход", nd_open_you: "Кубики: вы {a}, соперник {b}. Начинаете вы", nd_open_opp: "Кубики: вы {a}, соперник {b}. Начинает соперник",
       nd_head: "С головы за ход снимают одну шашку", nd_pips: "Осталось пути: {n}", nd_win: "Вы первым выбросили все шашки. У соперника осталось {n}", nd_lose: "Соперник выбросил все шашки. У вас осталось {n}",
       nd_mars_win: "Марс! Соперник не выбросил ни одной шашки", nd_mars_lose: "Марс: вы не успели выбросить ни одной шашки", nd_stuck: "Ни у кого не осталось ходов", nd_st_me: "Вы выбросили", nd_st_opp: "Соперник выбросил", nd_st_turns: "Ходов",
-      g_sea: "Морской бой", g_sea_d: "Море 8×8, 7 кораблей. Найдите и потопите корабли соперника.", gs_sea: "2 игрока",
+      g_sea: "Морской бой", g_sea_d: "Море 8×8, 7 кораблей. Найдите и потопите корабли соперника.", 
       se_rules: "Побеждает тот, кто первым потопит все 7 кораблей. Попали — стреляете ещё раз.", se_place: "Расставьте корабли", se_place_hint: "Перетащите корабль, чтобы переставить. Нажмите, чтобы повернуть.",
       se_mix: "Перемешать", se_ready: "Готово", se_wait_place: "Соперник расставляет корабли…", se_ready_hint: "Ваши корабли готовы. Бой начнётся, когда соперник будет готов.", se_opp_ready: "Готов", se_opp_placing: "Расставляет корабли…",
       se_fire: "Ваш ход — стреляйте!", se_again: "Попадание! Ещё выстрел", se_theirs: "{name} стреляет…", se_result: "Результат", se_view: "Посмотреть море",
       se_all_win: "Все корабли соперника потоплены", se_all_lose: "Все ваши корабли потоплены", se_st_sunk: "Потоплено", se_st_acc: "Точность", se_st_shots: "Выстрелов",
-      g_pool: "Бильярд", g_pool_d: "Русский бильярд (Американка): 15 шаров, любой шар в любую лузу. Кто забил 8 шаров — выиграл.", gs_pool: "2 игрока",
+      g_pool: "Бильярд", g_pool_d: "Русский бильярд (Американка): 15 шаров, любой шар в любую лузу. Кто забил 8 шаров — выиграл.", 
       pl_rus_rules: "Американка: любой шар в любую лузу. Кто забил 8 шаров — выиграл. После фола соперник ставит биток куда угодно.", pl_r_rus8_you: "Вы забили 8 шаров", pl_r_rus8_opp: "Соперник забил 8 шаров",
       pl_call8: "Заказывать лузу для шара 8", pl_call8_d: "Если 8 упадёт не в заказанную лузу — поражение.",
       pl_rerack: "Шар 8 упал на разбое — расстановка заново", pl_foul_scratch: "Фол: биток в лузе", pl_foul_no_hit: "Фол: ни один шар не задет",
@@ -1213,9 +1213,10 @@
     play: `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>`,
     chev: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>`,
   };
-  // bosh sahifada ikki guruh: stol o'yinlari 2 tadan, karta o'yinlari 3 ta bir qatorda
-  const HOME_GROUPS = [["gr_board", ["shashka", "chess", "narda", "domino", "pool", "sea"]], ["gr_cards", ["k108", "bura", "durak"]]];
-  const GAMES = HOME_GROUPS.flatMap((x) => x[1]);
+  // bosh sahifa qatorlari (foydalanuvchi belgilagan tartib): har tugmada o'yinning o'z rasmi va faqat nomi
+  const HOME_ROWS = [["shashka", "chess"], ["pool", "sea"], ["minora", "qochdi"], ["k108", "bura", "durak"], ["narda", "domino"]];
+  const HOME_SOLO = { minora: ["mn_t", "/static/brand/minora.webp?v=1"], qochdi: ["qd_t", "/static/brand/qochdi/tile.jpg?v=1"] };
+  const GAMES = HOME_ROWS.flat().filter((g) => !HOME_SOLO[g]);
   const QUICK = [{ game: "shashka" }, { game: "chess", time: "10+0" }, { game: "k108" }, { game: "bura" }, { game: "pool" }, { game: "domino" }, { game: "narda" }, { game: "durak" }];
   const CARD_SET = new Set(["bura", "k108", "durak", "domino"]);
   // eski nom: karta sahifasidagi ro'yxat
@@ -1641,19 +1642,14 @@
       ${NY.banner()}
       <div id="daily">${dailyHtml()}</div>
       <div id="resume"></div>
-      <div class="solo">
-        <button id="mn-open" class="s-mn"><i><img src="/static/brand/minora.webp?v=1" alt=""></i><b>${T("mn_t")}</b><span>${T("mn_s")}</span></button>
-        <button id="qd-open" class="s-qd"><em>${T("mn_new")}</em><i><img src="/static/brand/qochdi/tile.jpg?v=1" alt=""></i><b>${T("qd_t")}</b><span>${T("qd_s")}</span></button>
-      </div>
-      ${HOME_GROUPS.map(([title, list], gi) => `<div class="sec"><h3>${T(title)}</h3>${!gi && CODE_JOIN_ON ? `<button class="link" id="code-toggle">${T("join_by_code")}</button>` : ""}</div>
-      ${gi ? "" : `<div class="codebox" id="codebox" hidden>${codeJoinHtml()}<div style="height:12px"></div></div>`}
-      <div class="games ${title}">${list.map((g) => {
-        const n = (lobby.playing || {})[g] || 0;
-        return `<button class="game g-${g}" data-game="${g}"><div class="gi">${ICON[g]}</div><div class="gt">${T(g === "bura" ? "bura_short" : "g_" + g)}</div><div class="gs">${T("gs_" + g)}</div>${n ? `<div class="pl" aria-label="${T("g_now", { n })}"><i></i>${n}</div>` : ""}</button>`;
+      <div class="sec"><h3>${T("home_games")}</h3>${CODE_JOIN_ON ? `<button class="link" id="code-toggle">${T("join_by_code")}</button>` : ""}</div>
+      <div class="codebox" id="codebox" hidden>${codeJoinHtml()}<div style="height:12px"></div></div>
+      ${HOME_ROWS.map((row) => `<div class="tiles${row.length > 2 ? " three" : ""}">${row.map((g) => {
+        const [name, img] = HOME_SOLO[g] || [g === "bura" ? "bura_short" : "g_" + g, `/static/brand/tiles/${g}.webp?v=1`];
+        return `<button class="tile t-${g}" ${HOME_SOLO[g] ? "data-solo" : "data-game"}="${g}"><i><img src="${img}" alt=""></i><b>${T(name)}</b></button>`;
       }).join("")}</div>`).join("")}`;
     bindCodeJoin();
-    $("#mn-open").onclick = () => { haptic(); openSolo("minora"); };
-    $("#qd-open").onclick = () => { haptic(); openSolo("qochdi"); };
+    view.querySelectorAll("[data-solo]").forEach((b) => (b.onclick = () => { haptic(); openSolo(b.dataset.solo); }));
     $("#home-me").onclick = () => setTab("account");
     const ct = $("#code-toggle"); if (ct) ct.onclick = () => { const b = $("#codebox"); b.hidden = !b.hidden; if (!b.hidden) $("#code-input").focus(); };
     view.querySelectorAll("[data-q]").forEach((b) => (b.onclick = () => { S.quick.game = b.dataset.q; localStorage.setItem("quickGame", S.quick.game); haptic(); renderHome(); }));

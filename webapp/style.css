@@ -140,16 +140,6 @@ h2 { font-size: 17px; margin: 22px 0 10px; letter-spacing: -.2px; }
 .resume .tag { font-size: 11px; font-weight: 800; color: var(--muted); letter-spacing: .3px; }
 .resume.turn .tag { color: var(--blue); }
 .resume + .resume { margin-top: 8px; }
-.games { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.game { height: 116px; border-radius: 20px; padding: 14px; position: relative; overflow: hidden; background: var(--card);
-  border: 1px solid var(--line); text-align: left; color: var(--text); transition: transform .12s var(--ease), border-color .2s; }
-.game:active { transform: scale(.97); border-color: rgba(214,168,78,.4); }
-.game .gi { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--card3); color: var(--accent); font-size: 20px; }
-.game .gi svg { width: 22px; height: 22px; }
-.game .gt { font-weight: 700; margin-top: 12px; font-size: 15.5px; }
-.game .gs { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
-.game .pl { position: absolute; right: 12px; top: 14px; font-size: 11px; color: var(--muted); display: flex; align-items: center; gap: 5px; }
-.game .pl i { width: 6px; height: 6px; border-radius: 50%; background: var(--win); box-shadow: 0 0 6px var(--win); }
 .codebox { margin-top: 10px; }
 .game-card { display: flex; align-items: center; gap: 14px; text-align: left; width: 100%; color: var(--text); }
 .game-card .gico { width: 54px; height: 54px; border-radius: 16px; background: var(--card3);
@@ -822,14 +812,7 @@ input[type=range].vol::-webkit-slider-thumb { -webkit-appearance: none; width: 2
   .plmid .small { display: none; }
 }
 .pc.dimc { filter: brightness(.55) saturate(.6); }
-.games .game { height: 106px; padding: 12px 14px; }
-.games .game .gt { margin-top: 9px; }
-.games.gr_cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.games.gr_cards .game { padding: 12px; }
-.games.gr_cards .pl { right: 10px; }
-@media (max-width: 350px) { .games.gr_cards .game { padding: 12px 9px; } .games.gr_cards .pl { right: 7px; gap: 4px; } }
-.game.g-chess .gi svg { transform: scale(1.22); }
-#view .sec:has(+ .games), #view .sec:has(+ .codebox) { margin: 18px 0 9px; }
+#view .sec:has(+ .codebox) { margin: 18px 0 9px; }
 /* to'liq ekranda: aylantirilgan kontent kamera va Telegram tugmalari ostida ko'rinmasin */
 html.fs body::before { content: ""; position: fixed; left: 0; right: 0; top: 0; height: calc(var(--st, 0px) - 6px); z-index: 9; pointer-events: none;
   background: linear-gradient(var(--bg) 78%, rgba(10,11,13,0)); }
@@ -1464,12 +1447,6 @@ html.ny:has(.felt) body::after, html.ny:has(.dfelt) body::after, html.ny:has(.po
 .ny-ban img { width: 30px; height: 34px; flex: none; }
 .ny-ban .grow { min-width: 0; } .ny-ban .grow b { display: block; color: #f3e3b8; font-size: 15.5px; font-weight: 800; } .ny-ban .grow span { font-size: 12px; color: rgba(255,255,255,.72); }
 .ny-n { flex: none; text-align: center; } .ny-n b { display: block; font-size: 21px; line-height: 1; font-weight: 800; color: #f3e3b8; } .ny-n span { font-size: 10.5px; color: rgba(255,255,255,.65); }
-.ny .games .game { overflow: visible; border-color: rgba(214,168,78,.22); }
-.ny .games .game::before { content: ""; position: absolute; left: -1px; right: -1px; top: -5px; height: 19px; background: url("/static/newyear/cap1.svg?v=1") center / 100% 100% no-repeat; pointer-events: none; }
-.ny .games .game:nth-child(even)::before { background-image: url("/static/newyear/cap2.svg?v=1"); }
-.ny .games.gr_cards .game::before { background-image: url("/static/newyear/cap3.svg?v=1"); }
-.ny .games.gr_cards .game:nth-child(2)::before { transform: scaleX(-1); }
-.ny .games .game .pl { top: 18px; }
 .ny #splash .logo { position: relative; }
 .ny #splash > div:not(.ny-snow) { position: relative; }
 .ny #splash > div:not(.ny-snow)::before { content: ""; position: absolute; left: 50%; top: -34px; margin-left: -46px; width: 84px; height: 68px; transform: rotate(10deg); background: url("/static/newyear/hat.svg?v=1") center / contain no-repeat; z-index: 1; animation: fadeUp .45s ease .55s both; }
@@ -1493,17 +1470,6 @@ html.ny:has(.felt) .ny-lights, html.ny:has(.dfelt) .ny-lights { display: none; }
 html.ny:has(.pool) #ny { background:
   radial-gradient(60% 40% at 0 30%, rgba(196,38,52,.34), rgba(196,38,52,0) 100%),
   radial-gradient(60% 40% at 100% 60%, rgba(40,96,220,.34), rgba(40,96,220,0) 100%); }
-.ny .g-shashka { --g1: #8e2230; --g2: #3a1420; --gi: #ffb0a2; } .ny .g-chess { --g1: #2c4ea6; --g2: #15224a; --gi: #b9d0ff; }
-.ny .g-domino { --g1: #14704f; --g2: #0c3329; --gi: #a5efcb; } .ny .g-pool { --g1: #a05f14; --g2: #42280e; --gi: #ffdc97; }
-.ny .g-k108 { --g1: #6a389f; --g2: #2a1845; --gi: #dfc1ff; } .ny .g-bura { --g1: #12707c; --g2: #0b3139; --gi: #a4eef5; }
-.ny .g-durak { --g1: #96264f; --g2: #3d1325; --gi: #ffb5cf; }
-.ny .games .game { background: radial-gradient(90% 90% at 100% 100%, rgba(255,255,255,.13), rgba(255,255,255,0) 70%), linear-gradient(145deg, var(--g1), var(--g2)); border-color: rgba(255,255,255,.17); box-shadow: 0 6px 18px rgba(0,0,0,.3); }
-.ny .games .game .gi { background: rgba(255,255,255,.14); color: var(--gi); }
-.ny .games .game .gs, .ny .games .game .pl { color: rgba(255,255,255,.8); }
-/* burchakdagi yulduzcha navbat bilan yaltiraydi */
-.ny .games .game::after { content: ""; position: absolute; right: 13px; bottom: 13px; width: 17px; height: 17px; background: url("/static/newyear/star.svg?v=1") center / contain no-repeat; pointer-events: none; animation: nyStar 3.6s ease-in-out infinite; }
-.ny .games .game:nth-child(2)::after { animation-delay: -1.2s; } .ny .games .game:nth-child(3)::after { animation-delay: -2.4s; } .ny .games .game:nth-child(4)::after { animation-delay: -.6s; }
-@keyframes nyStar { 0%, 100% { opacity: .25; transform: scale(.7) rotate(0deg); } 50% { opacity: 1; transform: scale(1.1) rotate(18deg); } }
 .ny-ban { background: linear-gradient(120deg, #7c2029, #9b6a1f); border-color: rgba(255,214,130,.6); }
 .ny-ban .grow b, .ny-n b { color: #ffefc4; } .ny-ban .grow span, .ny-n span { color: rgba(255,255,255,.88); }
 /* o'yin ichida: o'yinchilar qatori ham bayramona */
@@ -1511,7 +1477,7 @@ html.ny:has(.pool) #ny { background:
 .ny-room #view:not(:has(.felt)):not(:has(.dfelt)) .player-bar ~ .player-bar { background: linear-gradient(100deg, rgba(16,92,66,.78), rgba(24,32,58,.86) 60%); }
 .ny-room .player-bar.turn { border-color: rgba(255,206,110,.8) !important; }
 .ny-room .cboard, .ny-room .board { box-shadow: 0 0 34px rgba(255,190,90,.24), 0 8px 24px rgba(0,0,0,.3); }
-@media (prefers-reduced-motion: reduce) { .ny-lights, .ny .games .game::after { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .ny-lights { animation: none; } }
 /* o'yin ichidagi bayram uchqunlari (app.js: NYFx) */
 #nyfx { position: fixed; inset: 0; z-index: 65; pointer-events: none; overflow: hidden; }
 .nyfx-b { position: absolute; width: 0; height: 0; }
@@ -1602,7 +1568,6 @@ html.ny:has(.overlay) #ny *, html.ny:has(.overlay) .ny-lights { animation-play-s
 .s-prev img { height: 26px; width: calc(26px * var(--n) + 6px); object-fit: contain; filter: var(--wh); }
 .vs-ico .s-vs { width: 30px; height: 24px; object-fit: contain; }
 .vs-ico svg { max-width: 26px; }
-.ny .g-sea { --g1: #0d6f9c; --g2: #0b2c4c; --gi: #a8ecff; }
 @media (prefers-reduced-motion: reduce) { .s-m.aim::after { animation: none; } }
 
 /* shaxmat: qanday mot bo'lgani (hujum o'qi, yopiq kataklar) */
@@ -1621,7 +1586,6 @@ html.ny:has(.overlay) #ny *, html.ny:has(.overlay) .ny-lights { animation-play-s
 .cm-g circle, .cm-g path { fill: none; stroke: #ffc21f; stroke-width: 4; } .cm-g path { stroke-dasharray: 9 6; }
 
 /* ---- Uzun narda ---- */
-.ny .g-narda { --g1: #8a5a22; --g2: #38200e; --gi: #ffdca0; }
 .ndroom { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; --w: min(100vw - 28px, 520px, max(300px, (100dvh - var(--st, 0px) - var(--sb, 0px) - 344px) / 1.13)); }
 .ndroom .room-top { margin-bottom: 6px; }
 #app.in-room #view:has(.ndroom) { padding-bottom: calc(16px + var(--sb, 0px)); }
@@ -1755,18 +1719,6 @@ html.ny:has(.overlay) #ny *, html.ny:has(.overlay) .ny-lights { animation-play-s
 #mn-card button.alt { background: #f0d08c; color: #3a2508; margin-top: 8px; }
 #mn-card button.lnk { background: none; color: #6b5231; min-height: 44px; margin-top: 2px; font-size: 15px; }
 /* bosh sahifada yonma-yon ikki yakka o'yin */
-.solo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
-.solo button { position: relative; display: flex; flex-direction: column; padding: 0 0 13px; overflow: hidden; border: 1px solid rgba(255,255,255,.2); border-radius: 20px; text-align: left; font: inherit; line-height: 1.3; color: #fff; }
-.solo button:active { transform: scale(.98); }
-.solo i { display: block; width: 100%; height: 118px; margin-bottom: 10px; overflow: hidden; text-align: center; }
-.solo img { display: inline-block; height: 100%; }
-.solo b { display: block; padding: 0 13px; font-size: 18px; }
-.solo span { display: block; padding: 0 13px; font-size: 13px; opacity: .95; margin-top: 3px; }
-.solo em { position: absolute; right: 8px; top: 90px; z-index: 1; font-style: normal; font-size: 11.5px; font-weight: 800; color: #2a1c0c; background: #ffd873; border-radius: 99px; padding: 2px 9px; }
-.s-mn { background: linear-gradient(160deg, #2f9fa8, #17618c 70%); }
-.s-mn i { padding-top: 12px; }
-.s-qd { background: linear-gradient(160deg, #d9853a, #7a2f1d 70%); }
-.s-qd img { width: 100%; object-fit: cover; object-position: 50% 32%; }
 
 /* ================= QOCHDI-QUVDI (webapp/qochdi.js) ================= */
 #qochdi { position: fixed; inset: 0; z-index: 40; background: #0f1216; color: #f1ece0; line-height: 1.35; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
@@ -1899,3 +1851,20 @@ html.ny:has(.overlay) #ny *, html.ny:has(.overlay) .ny-lights { animation-play-s
 .jq-foot .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .jq-load { width: 34px; height: 34px; margin-top: 40vh !important; border: 4px solid rgba(255,255,255,.2); border-top-color: #ffd873; border-radius: 50%; animation: jq-l 1s linear infinite; }
 @keyframes jq-l { to { transform: rotate(1turn); } }
+/* ---------- bosh sahifa tugmalari: tepada o'yin ko'rinishi, pastda nomi ---------- */
+.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }
+.tiles.three { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.tile { display: flex; flex-direction: column; min-width: 0; padding: 0 0 12px; overflow: hidden; border: 1px solid rgba(255,255,255,.2); border-radius: 20px; text-align: left; font: inherit; line-height: 1.3; color: #fff; background: linear-gradient(160deg, var(--g1), var(--g2) 75%); }
+.tile:active { transform: scale(.98); }
+.tile i { display: block; width: 100%; aspect-ratio: 174 / 118; box-sizing: border-box; margin-bottom: 9px; overflow: hidden; text-align: center; }
+.tile img { width: 100%; height: 100%; object-fit: cover; }
+.tile b { padding: 0 13px; font-size: 18px; white-space: nowrap; }
+.tiles.three i { aspect-ratio: 113 / 88; }
+.tiles.three b { padding: 0 11px; font-size: 16px; }
+.t-shashka { --g1: #a8283c; --g2: #4e1020; } .t-chess { --g1: #3b63d0; --g2: #1b2a6b; } .t-pool { --g1: #b9741d; --g2: #54300d; } .t-sea { --g1: #1590c9; --g2: #0c3f72; }
+.t-k108 { --g1: #7d49c9; --g2: #371c6b; } .t-bura { --g1: #1d9390; --g2: #0b4249; } .t-durak { --g1: #c2386a; --g2: #5a1433; } .t-narda { --g1: #a06a2c; --g2: #4d2d10; } .t-domino { --g1: #1f8f5c; --g2: #0d4029; }
+.t-minora { --g1: #2f9fa8; --g2: #17618c; } .t-qochdi { --g1: #d9853a; --g2: #7a2f1d; }
+.t-minora i { padding-top: 12px; } .t-minora img { object-fit: contain; }
+.t-qochdi img { object-position: 50% 32%; }
+@media (max-width: 370px) { .tile b { font-size: 16px; padding: 0 10px; } }
+@media (max-width: 345px) { .tiles:not(.three) b { font-size: 14.5px; } }
