@@ -1142,7 +1142,11 @@
     render();
   }
 
+  // qayerdan kirgan bo'lsa, o'sha joyga qaytadi: bosh sahifa doim, qolgan sahifalar o'yindan (xona, jumboq) chiqqanda
+  const scrollAt = {};
   function render() {
+    const y0 = window.scrollY;
+    let goTo = null;
     applyTheme();
     view.classList.remove("cr-compact", "watching", "subbed");
     if (tg && tg.BackButton) {
@@ -1156,10 +1160,11 @@
     if (viewKey !== S._viewKey) {
       // o'yinga kirish/chiqishda ekran xiralashib paydo bo'lmaydi: orqadagi qora fon bir lahza ko'rinib qolardi
       const room = !!S.room || String(S._viewKey).startsWith("room:");
+      if (S._viewKey) scrollAt[S._viewKey] = y0;
+      goTo = !S.room && (S.tab === "home" || room || S._viewKey === "jumboq") ? scrollAt[viewKey] || 0 : 0;
       S._viewKey = viewKey;
       view.classList.remove("enter");
       if (!room) { void view.offsetWidth; view.classList.add("enter"); }
-      window.scrollTo(0, 0);
     }
     const inGame = isSolo() || !!(S.room && S.room.status === "playing");
     try {
@@ -1169,8 +1174,10 @@
       }
     } catch (e) {}
     Music.update();
+    if (goTo !== null) window.scrollTo(0, 0);
     if (S.room) return renderRoom();
     ({ home: renderHome, rooms: renderRooms, rating: renderRating, account: renderAccount, create: renderCreate, cards: renderCards, search: renderSearch }[S.tab] || renderHome)();
+    if (goTo) window.scrollTo(0, goTo);
   }
 
   // ---------------- pastdan chiqadigan oyna: "i" (webapp/info.js) va shashka reytingi ----------------
@@ -1663,7 +1670,7 @@
       } catch (e) { closeSolo(); toast(T("mn_err")); } // masalan, telefon 3D ni qo'llamaydi
     }, () => toast(T("mn_err")));
   }
-  function closeSolo() { const k = S.tab; if (!SOLO[k]) return; if (SOLO[k].game()) SOLO[k].game().close(); setTab("home"); if (k === "jumboq") openShashka(); Amb.update(); }
+  function closeSolo() { const k = S.tab; if (!SOLO[k]) return; if (SOLO[k].game()) SOLO[k].game().close(); if (k === "jumboq") openShashka(); else setTab("home"); Amb.update(); }
 
   function renderHome() {
     const u = S.me || {};

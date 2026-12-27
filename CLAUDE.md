@@ -101,6 +101,7 @@ Loyiha tuzilishi va auditor (ChatGPT) qoidalari: `AGENTS.md`. Bu fayl — asosiy
 
 ## Bosh sahifa
 
+- Foydalanuvchi qarori: o'yindan qaytganda ekran aynan kirgan joyida turadi, o'zi siljimaydi (`app.js`: `render`, `scrollAt`).
 - O'yinlar ikki guruhda (`HOME_GROUPS`): Stol o'yinlari (Shashka, Shaxmat, Domino, Bilyard) 2 tadan, Karta o'yinlari (108, Bura, Durak) 3 tasi bir qatorda. Yolg'iz qolgan katak bo'lmasin.
 
 ## Profil
