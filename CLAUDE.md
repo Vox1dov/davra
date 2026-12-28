@@ -149,4 +149,9 @@ Ko'rinish: 6 taxta (`nbd`) va 6 tosh (`npc`), rasmlar shashka va doska papkalari
 
 O'yin to'g'ridan-to'g'ri boshlanmaydi: menyuda qiyinlik, ko'rinish, ⓘ va "Boshlash". Oson 3, O'rta 2, Qiyin 1 xatoda tugaydi, choyxona bu
 sondan oshirmaydi. Raqib faqat Bobo (Nevara/Qora Burgut darajalari faqat Shashkada): bir vaqtda quradi, balandi yutadi, teng bo'lsa balli ko'pi.
-6 manzara va 6 kran (Laylak bilan Qorbobo chanasi rad etilgan) alohida tanlanadi. Do'st bilan o'ynash hali yo'q ("Tez kunda").
+6 manzara va 6 kran (Laylak bilan Qorbobo chanasi rad etilgan) alohida tanlanadi.
+
+Do'st bilan (`app/duel.py`, `webapp/duel.js`): xonalardan alohida, `/ws/duel/<kod>`, havola `duel_<kod>`. Do'stning minorasi orqada, o'ngda
+kichikroq chiziladi (yarim ekran rad etilgan: qavat qo'yish qiyin). Har qavat 10 ball + tekisligi uchun 5 gacha (`even()` serverda va
+minora.js da bir xil bo'lsin). Chiqib 1 daqiqada qaytmagan yutqazadi; raqib tugatgach 1 daqiqa qimirlamaganniki yakunlanadi.
+Oltin qavat bahsda yo'q. Holat xotirada: server yangilansa, ketayotgan bahs yo'qoladi.

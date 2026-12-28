@@ -523,7 +523,7 @@ def clean_source(arg: str) -> str | None:
     """/start yoki startapp parametri -> manba nomi. src_kanal1 -> 'kanal1', room_XXX -> 'invite'."""
     import re
     arg = (arg or "").strip()
-    if arg.startswith("room_"):
+    if arg.startswith(("room_", "duel_")):
         return "invite"
     if arg.startswith("src_"):
         src = re.sub(r"[^a-z0-9_-]", "", arg[4:].lower())[:32]

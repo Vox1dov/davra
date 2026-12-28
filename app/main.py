@@ -20,6 +20,7 @@ from fastapi.staticfiles import StaticFiles
 
 from . import api, config, db
 from . import bot as botmod
+from .duel import duels
 from .rooms import manager
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
@@ -40,6 +41,10 @@ async def _flush_loop():
             await manager.flush()
         except Exception:
             log.exception("Fon tsiklida xato")
+        try:
+            await duels.tick()
+        except Exception:
+            log.exception("Duel tsiklida xato")
 
 
 async def _backup_loop():
@@ -72,6 +77,7 @@ async def lifespan(app: FastAPI):
         botmod.BOT_USERNAME = me.username or ""
         manager.notifier = botmod.make_notifier(bot)
         manager.announcer = botmod.make_announcer(bot)
+        duels.on_join = botmod.make_duel_notifier(bot)
         await botmod.setup_commands(bot)
         await botmod.setup_branding(bot)
         dp = Dispatcher(storage=MemoryStorage())

@@ -64,6 +64,14 @@ def test_menu_looks_and_levels():
         for n in names:
             assert (ROOT / f"webapp/brand/minora/{kind}_{n}.webp").exists(), n
     assert "LIVES=[3,2,1]" in js  # Oson 3, O'rta 2, Qiyin 1 xato
-    assert "lives<LIVES[st.lv]" in js  # choyxona chegaradan oshirmaydi
+    assert "lives<LIVES[lvl()]" in js  # choyxona chegaradan oshirmaydi
     fns = re.findall(r"^\s*function (\w+)\(", js[js.index("function start(o)"):], re.M)
     assert len(fns) == len(set(fns))  # bir xil nomli funksiya jimgina ustidan yozib yuboradi
+
+
+def test_duel_rules_match_server():
+    from app import duel
+    js = (ROOT / "webapp/minora.js").read_text()
+    assert f"LIVES={str(duel.LIVES).replace(' ', '')}" in js
+    assert "return d<8?1:Math.max(0,1-(d-8)/50)" in js  # app/duel.py even() bilan bir xil
+    assert "Math.round(10*e.length+5*s)" in js

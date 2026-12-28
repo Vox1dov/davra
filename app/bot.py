@@ -70,6 +70,12 @@ def main_menu(lang: str) -> ReplyKeyboardMarkup:
     )
 
 
+def duel_keyboard(lang: str, code: str) -> InlineKeyboardMarkup | None:
+    url = webapp_url()
+    return InlineKeyboardMarkup(inline_keyboard=[[InlineKeyboardButton(
+        text=t(lang, "btn_duel"), web_app=WebAppInfo(url=f"{url}?duel={code}"))]]) if url else None
+
+
 def play_keyboard(lang: str, room: str | None = None, label_key: str = "btn_play") -> InlineKeyboardMarkup | None:
     url = webapp_url(room)
     if not url:
@@ -115,6 +121,10 @@ async def cmd_start(message: Message, command: CommandObject, state: FSMContext)
             text = t(lang, "room_invite", game="—", code=html.escape(code))
         kb = play_keyboard(lang, code, "btn_enter_room")
         await message.answer(text if kb else t(lang, "no_webapp"), reply_markup=kb)
+        return
+    if arg.startswith("duel_") and arg[5:].isalnum():
+        kb = duel_keyboard(lang, arg[5:].upper())
+        await message.answer(t(lang, "duel_invite" if kb else "no_webapp"), reply_markup=kb)
         return
     name = html.escape(message.from_user.first_name or "")
     kb = play_keyboard(lang, label_key="btn_other_games")
@@ -574,6 +584,16 @@ def make_notifier(bot: Bot):
             for k in sorted(sent, key=lambda k: sent[k][1])[:1000]:
                 sent.pop(k, None)
     return notify
+
+
+def make_duel_notifier(bot: Bot):
+    async def joined(user_id: int, game: str, code: str, name: str):
+        """Do'st havola orqali kirdi, taklif qilgan odam esa ilovada emas."""
+        user = await db.get_user(user_id)
+        if user:
+            await bot.send_message(user_id, t(user["lang"], "duel_joined", name=html.escape(name)),
+                                   reply_markup=duel_keyboard(user["lang"], code))
+    return joined
 
 
 def make_announcer(bot: Bot):

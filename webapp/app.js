@@ -564,6 +564,9 @@
     "Sharlar hali harakatda": "Шары ещё катятся",
     "Siz allaqachon o'yindan chiqqansiz": "Вы уже вышли из игры",
     "Siz bu xonada emassiz": "Вы не в этой комнате",
+    "Bu o'yin tugagan yoki topilmadi": "Эта игра закончилась или не найдена",
+    "Bu o'yinda joy yo'q": "В этой игре нет места",
+    "Bunday o'yin yo'q": "Такой игры нет",
     "Sozlamalarni faqat xona egasi o'zgartiradi": "Настройки меняет только владелец комнаты",
     "Taklif allaqachon yuborilgan": "Предложение уже отправлено",
     "Telegram orqali oching": "Откройте через Telegram",
@@ -1674,12 +1677,12 @@
     document.head.appendChild(s);
   });
   const SOLO = {
-    minora: { files: ["/static/minora.js?v=3"], game: () => window.Minora },
+    minora: { files: ["/static/duel.js?v=1", "/static/minora.js?v=4"], game: () => window.Minora },
     jumboq: { files: ["/static/jumboq.js?v=2"], game: () => window.Jumboq },
     qochdi: { files: ["/static/lib/three.min.js?v=128", "/static/qochdi.js?v=6"], game: () => window.Qochdi },
   };
   const isSolo = () => !!SOLO[S.tab];
-  function openSolo(k, n) {
+  function openSolo(k, n, duel) { // duel - do'stning taklif kodi (havola orqali kirgan)
     if (S.room || isSolo()) return;
     const from = S.tab;
     if (k === "qochdi" && !SOLO[k].game()) toast(T("qd_load"));
@@ -1688,12 +1691,13 @@
       S.tab = k; render(); Amb.update(); // bosh sahifa kuyi o'yin ichida chalinmaydi
       try {
         SOLO[k].game().open({
-          n, play: () => { closeSolo(); playBobo(); },
+          n, duel, initData, err: (m, c) => (c === 4409 ? T("ws_other") : errText(m) || T("mn_err")), avatar: avatarHtml, me: () => ({ name: (S.me && S.me.first_name) || "", photo: S.me && S.me.photo_url }), shown: () => !document.hidden && S.appActive !== false,
+          play: () => { closeSolo(); playBobo(); },
           lang: S.lang, api, toast, close: closeSolo, info: () => openInfo(k), sound: () => S.sound,
           toggleSound: () => { S.sound = !S.sound; localStorage.setItem("sound", S.sound ? "1" : "0"); },
           buzz: (b) => (b === "error" ? Hap.note("error") : Hap.impact(b)),
-          share: (text) => {
-            const link = S.botUsername ? `https://t.me/${S.botUsername}?start=src_${k}` : location.origin;
+          share: (text, start) => {
+            const link = S.botUsername ? `https://t.me/${S.botUsername}?start=${start || "src_" + k}` : location.origin + (start ? "/?duel=" + start.slice(5) : "");
             const url = `https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(text)}`;
             if (tg && tg.openTelegramLink) tg.openTelegramLink(url); else window.open(url, "_blank");
           },
@@ -7376,10 +7380,16 @@
     splashDone();
     const params = new URLSearchParams(location.search);
     const start = (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) || params.get("room") || "";
-    const code = /^src_/i.test(start) ? "" : start.replace(/^room_/, "").toUpperCase(); // src_* - reklama manbasi
+    const duel = params.get("duel") || (/^duel_/i.test(start) ? start.slice(5) : ""); // do'st bahsga chaqirgan
+    const code = duel || /^src_/i.test(start) ? "" : start.replace(/^room_/, "").toUpperCase(); // src_* - reklama manbasi
     setTab("home");
     refreshBadge();
-    if (code) joinRoom(code);
+    if (duel) {
+      params.delete("duel");
+      try { history.replaceState(history.state, "", location.pathname + (String(params) ? "?" + params : "") + location.hash); } catch (e) {}
+      const enter = () => $("#splash") ? setTimeout(enter, 120) : openSolo("minora", 0, duel.replace(/[^a-z0-9]/gi, "").toUpperCase()); // sanoq logotip ostida qolmasin
+      enter();
+    } else if (code) joinRoom(code);
     else if (params.get("play") === "shashka") {
       params.delete("play");
       try { history.replaceState(history.state, "", location.pathname + (String(params) ? "?" + params : "") + location.hash); } catch (e) {} // qayta yuklansa yana o'yin ochilmasin

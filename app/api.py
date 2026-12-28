@@ -13,6 +13,7 @@ from starlette.websockets import WebSocketDisconnected
 from . import bot as botmod
 from . import daily, db, jumboq
 from .auth import validate_init_data
+from .duel import DuelError, duels
 from .matchmaking import Matchmaker
 from .rooms import FRIENDS, RoomError, manager
 
@@ -178,6 +179,42 @@ async def jumboq_mark(body: JumboqIn, user: dict = Depends(current_user)):
     return {"solved": await db.jumboq_solved(user["id"])}
 
 
+# ---------- Do'st bilan jonli bahs (app/duel.py) ----------
+class DuelIn(BaseModel):
+    game: str = "minora"
+    lv: int = Field(default=1, ge=0, le=2)
+
+
+@router.post("/duel")
+async def duel_create(body: DuelIn, user: dict = Depends(current_user)):
+    if not rate_ok(f"duel{user['id']}", 12, 60):
+        raise HTTPException(429, "Juda tez. Biroz kuting")
+    try:
+        return {"code": duels.create(user, body.game, body.lv).code}
+    except DuelError as e:
+        raise HTTPException(400, str(e))
+
+
+@router.get("/duel/{code}")
+async def duel_info(code: str, user: dict = Depends(current_user)):
+    """Havola qaysi o'yinga olib borishi va o'yin hali tirikmi."""
+    try:
+        d = duels.get(code)
+    except DuelError as e:
+        raise HTTPException(404, str(e))
+    return {"code": d.code, "game": d.game, "state": d.state, "mine": d.player(user["id"]) is not None}
+
+
+async def _duel_end(d):
+    for p in d.players:
+        r = p.result()
+        if r["n"]:
+            await db.minora_save(p.uid, r["n"], r["ball"])
+
+
+duels.on_end = _duel_end
+
+
 # ---------- Minora (yakka o'yin) ----------
 _minora: dict[int, float] = {}  # o'yinchi -> o'yin boshlangan vaqt (soxta natijaga qarshi)
 MINORA_FLOOR_SEC = 0.45  # qavat tushishining o'zi shuncha vaqt oladi, bundan tez qurib bo'lmaydi
@@ -319,6 +356,44 @@ async def hide_room(code: str, leave: int = 0, user: dict = Depends(current_user
 
 ws_router = APIRouter()
 HELLO_TIMEOUT = 10  # soniya: ulanib, o'zini tanitmagan socket osilib qolmasin
+
+
+@ws_router.websocket("/ws/duel/{code}")
+async def duel_socket(ws: WebSocket, code: str):
+    await ws.accept()
+    try:
+        hello = await asyncio.wait_for(ws.receive_json(), HELLO_TIMEOUT)
+        user = validate_init_data(str(hello.get("init_data", "")))
+    except Exception:
+        user, hello = None, {}
+    d = p = None
+    try:
+        if not user:
+            await ws.close(code=4401)
+            return
+        try:
+            d, p = duels.enter(code, user)
+        except DuelError as e:
+            await ws.send_json({"type": "error", "message": str(e)})
+            await ws.close(code=4404)
+            return
+        await duels.connect(d, p, ws, str(hello.get("look", "")), hello.get("shown") is not False)
+        while True:
+            try:
+                msg = await ws.receive_json()
+            except ValueError:
+                await ws.close(code=1003)
+                break
+            if isinstance(msg, dict) and rate_ok(f"dw{user['id']}", 60, 5):
+                manager.here(user["id"])
+                await duels.message(d, p, msg)
+    except (WebSocketDisconnect, WebSocketDisconnected, RuntimeError):  # mijoz ketgan yoki ulanish boshqa oynaga o'tgan
+        pass
+    except Exception:
+        log.exception("Duel WebSocket xatosi (%s)", code)
+    finally:
+        if p:
+            await duels.drop(d, p, ws)
 
 
 @ws_router.websocket("/ws/{code}")

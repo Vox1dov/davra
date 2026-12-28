@@ -47,6 +47,9 @@ TEXTS = {
         "choose_lang": "Tilni tanlang · Выберите язык",
         "your_turn": "♟ Navbatingiz keldi! {game}, xona <code>{code}</code>.",
         "btn_enter_room": "🎲 Xonaga kirish",
+        "btn_duel": "🏗 O'yinga kirish",
+        "duel_invite": "🏗 Do'stingiz sizni <b>Minora</b> o'yiniga chaqirdi. Kimning minorasi baland va tekis bo'larkin?",
+        "duel_joined": "🏗 {name} Minora o'yiniga kirdi va sizni kutyapti!",
         "room_invite": "🎲 Sizni xonaga taklif qilishdi: {game}, xona <code>{code}</code>.",
         "room_open": "🎲 <b>Yangi ochiq xona!</b> {game}\nXona egasi: {owner}\nXona kodi: <code>{code}</code>\n\n"
                      "O'ynamoqchi bo'lsangiz, pastdagi tugmani bosing yoki kodni ilovada kiriting.",
@@ -113,6 +116,9 @@ TEXTS = {
         "choose_lang": "Tilni tanlang · Выберите язык",
         "your_turn": "♟ Ваш ход! {game}, комната <code>{code}</code>.",
         "btn_enter_room": "🎲 Войти в комнату",
+        "btn_duel": "🏗 Войти в игру",
+        "duel_invite": "🏗 Друг зовёт вас в игру <b>«Башня»</b>. Чья башня будет выше и ровнее?",
+        "duel_joined": "🏗 {name} в игре «Башня» и ждёт вас!",
         "room_invite": "🎲 Вас пригласили в комнату: {game}, комната <code>{code}</code>.",
         "room_open": "🎲 <b>Новая открытая комната!</b> {game}\nВладелец: {owner}\nКод комнаты: <code>{code}</code>\n\n"
                      "Хотите играть? Нажмите кнопку ниже или введите код в приложении.",
