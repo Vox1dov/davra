@@ -1909,7 +1909,6 @@ html.ny:has(.overlay) #ny *, html.ny:has(.overlay) .ny-lights { animation-play-s
 .t-shashka { --g1: #a8283c; --g2: #4e1020; } .t-chess { --g1: #3b63d0; --g2: #1b2a6b; } .t-pool { --g1: #b9741d; --g2: #54300d; } .t-sea { --g1: #1590c9; --g2: #0c3f72; }
 .t-k108 { --g1: #7d49c9; --g2: #371c6b; } .t-bura { --g1: #1d9390; --g2: #0b4249; } .t-durak { --g1: #c2386a; --g2: #5a1433; } .t-narda { --g1: #a06a2c; --g2: #4d2d10; } .t-domino { --g1: #1f8f5c; --g2: #0d4029; }
 .t-minora { --g1: #2f9fa8; --g2: #17618c; } .t-qochdi { --g1: #d9853a; --g2: #7a2f1d; }
-.t-minora i { padding-top: 12px; } .t-minora img { object-fit: contain; }
 .t-qochdi img { object-position: 50% 32%; }
 @media (max-width: 370px) { .tile b { font-size: 16px; padding: 0 10px; } }
 @media (max-width: 345px) { .tiles:not(.three) b { font-size: 14.5px; } }

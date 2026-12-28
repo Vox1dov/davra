@@ -53,7 +53,7 @@ def test_files_and_languages():
     assert keys(uz)[1:] == keys(ru)[1:]
     for f in re.findall(r"'(\w+\.(?:wav|mp3))'", js):
         assert (ROOT / "webapp/sounds" / f).exists(), f
-    assert (ROOT / "webapp/brand/minora.webp").exists()
+    assert (ROOT / "webapp/brand/tiles/minora.webp").exists()
 
 
 def test_menu_looks_and_levels():

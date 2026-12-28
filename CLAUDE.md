@@ -126,7 +126,7 @@ Loyiha tuzilishi va auditor (ChatGPT) qoidalari: `AGENTS.md`. Bu fayl — asosiy
 ## Yangi yil bezagi
 
 - Foydalanuvchi qarori: qorli va oltin bayram aralash, hamma joyda (o'yinda ham), 22-dekabrdan 10-yanvargacha (Toshkent vaqti). `app.js` dagi `NY`, rasmlari `webapp/newyear/`.
-- Foydalanuvchi qarori: juda qorong'u bo'lmasin. Bayramda fon rangli shu'lali, bosh sahifada har o'yin tugmasining o'z rangi (`--g1/--g2`) va o'yindan olingan rasmi bor (`webapp/brand/tiles/`), tagida faqat nomi, tartibi `HOME_ROWS` da; karta stollari va bilyardning o'z foni saqlanadi.
+- Foydalanuvchi qarori: juda qorong'u bo'lmasin. Bayramda fon rangli shu'lali, bosh sahifada har o'yin tugmasining o'z rangi (`--g1/--g2`) va o'yindan olingan rasmi bor (`webapp/brand/tiles/`, hajmli 3D sahnalar, yaqindan olingan - foydalanuvchi tanlagan), tagida faqat nomi, tartibi `HOME_ROWS` da; karta stollari va bilyardning o'z foni saqlanadi.
 - O'yin ichida har o'yinning o'z qisqa uchquni bor (`NYFx`): shashka/shaxmat urishda, domino toshida, bilyard cho'ntagida, 108/Bura/Durak kartasida. Butun o'yin yutilganda mushak (`NYFx.win`, bayram kunlari; raund yutug'ida yo'q), har o'yinning o'z belgisi bilan (`SIGN`: toj, yulduz, domino toshi, sharlar, 108, qor parchasi, yurak).
 - Bezak mazmun orqasida (`z-index: -1`): karta, tosh va yozuvlarni to'smasin. Sinash: `?dev=...&ny=2027-01-05` yoki `&ny=off`.
 - Yangi yil kuyi (`music/newyear.mp3`): foydalanuvchi tanlagan "Kino uslubi" (ElevenLabs, 48 s halqa), faqat bayram kunlari menyuda, bosh sahifadagi ♪ bilan o'chadi (`NY_MUSIC`). Juda past (`gain` 0.09) va asta (~8 s) kiradi: telefon ovozi baland bo'lsa ham bezovta qilmasin (foydalanuvchi talabi), balandlatma. Qo'ng'iroqchali, multfilmdagidek quvnoq kuylar unga yoqmagan.

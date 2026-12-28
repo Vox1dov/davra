@@ -1317,7 +1317,7 @@
   };
   // bosh sahifa qatorlari (foydalanuvchi belgilagan tartib): har tugmada o'yinning o'z rasmi va faqat nomi
   const HOME_ROWS = [["shashka", "chess"], ["pool", "sea"], ["minora", "qochdi"], ["k108", "bura", "durak"], ["narda", "domino"]];
-  const HOME_SOLO = { minora: ["mn_t", "/static/brand/minora.webp?v=1"], qochdi: ["qd_t", "/static/brand/qochdi/tile.jpg?v=1"] };
+  const HOME_SOLO = { minora: ["mn_t", "/static/brand/tiles/minora.webp?v=2"], qochdi: ["qd_t", "/static/brand/qochdi/tile.jpg?v=1"] };
   const GAMES = HOME_ROWS.flat().filter((g) => !HOME_SOLO[g]);
   const QUICK = [{ game: "shashka" }, { game: "chess", time: "10+0" }, { game: "k108" }, { game: "bura" }, { game: "pool" }, { game: "domino" }, { game: "narda" }, { game: "durak" }];
   const CARD_SET = new Set(["bura", "k108", "durak", "domino"]);
@@ -1748,7 +1748,7 @@
       <div class="sec"><h3>${T("home_games")}</h3>${CODE_JOIN_ON ? `<button class="link" id="code-toggle">${T("join_by_code")}</button>` : ""}</div>
       <div class="codebox" id="codebox" hidden>${codeJoinHtml()}<div style="height:12px"></div></div>
       ${HOME_ROWS.map((row) => `<div class="tiles${row.length > 2 ? " three" : ""}">${row.map((g) => {
-        const [name, img] = HOME_SOLO[g] || [g === "bura" ? "bura_short" : "g_" + g, `/static/brand/tiles/${g}.webp?v=1`];
+        const [name, img] = HOME_SOLO[g] || [g === "bura" ? "bura_short" : "g_" + g, `/static/brand/tiles/${g}.webp?v=2`];
         return `<button class="tile t-${g}" ${HOME_SOLO[g] ? "data-solo" : "data-game"}="${g}"><i><img src="${img}" alt=""></i><b>${T(name)}</b></button>`;
       }).join("")}</div>`).join("")}`;
     bindCodeJoin();
