@@ -32,6 +32,10 @@
   // ---------------- tarjimalar ----------------
   const I18N = {
     uz: {
+      gf_t: "Kunlik sovg'alar", gf_sub: "Bonus, vazifalar va g'ildirak kutyapti", gf_none: "Vazifalarni bajaring, tangacha yig'ing", gf_open: "Ochish", gf_got: "+{n} tangacha", gf_take: "+{n} olish", gf_more: "Yana qanday yig'iladi",
+      gf_online: "Online raqibni yutish", gf_online_n: "Bugun {n}/{m}", gf_jq: "Jumboq yechish", gf_ref: "Do'st taklif qilish", gf_ref_n: "Do'stingiz birinchi o'yinini tugatganda", gf_share: "DAVRA'da birga o'ynaymiz! 11 ta o'yin, bepul 👇",
+      wh_t: "Omad g'ildiragi", wh_free: "{n} ta bepul", wh_go: "Aylantirish", wh_later: "Keyinroq", wh_sub: "Har kuni 1 marta bepul. 3 ta vazifani bajarsangiz, yana 1 marta!", wh_tom: "Bugungi aylantirish tugadi. Ertaga yana keling!", wh_odds: "Har doim yutuq bor. Katta yutuqlar kamroq tushadi", wh_run: "Omad!", wh_won: "+{n} tangacha!", wh_again: "Yana 1 marta aylantirishingiz mumkin!", wh_ok: "Zo'r!",
+      rt_all: "Yig'ilgan tangachalar bo'yicha", rt_game: "{g}: shu o'yinning o'z reytingi", rt_none: "Birinchi bo'lib tangacha yig'ing!",
       tab_online: "Raqiblar", on_title: "O'yinlarni belgilang", on_tip: "Ko'p o'yin tanlasangiz, raqib topish oson bo'ladi", on_none: "Hali belgilanmagan", on_marked: "Belgilandi: {n} ta", on_all: "Hammasini belgilash", on_clear: "Tozalash", on_find: "Raqib qidirish", on_stop: "Qidiryapmiz... · To'xtatish",
       on_rivals: "Online raqiblar", on_pts: "{b} bal", on_play: "O'ynash", on_wait: "Kutyapmiz", on_which: "{n} bilan qaysi o'yin?", on_empty: "Hozircha raqib yo'q", on_more: "Yana o'yin belgilang, imkoniyat oshadi", on_allm: "Raqib chiqishi bilan shu yerda ko'rinadi", on_bot_q: "Qaysi o'yinni o'ynaysiz?", on_bot: "Kutguncha bot bilan o'ynash", on_bot_h: "Raqib chiqsa, o'yin ichida taklif keladi", on_busy: "O'yiningiz tugagach, raqiblar yana ko'rinadi",
       on_calls: "{n} sizni chaqiryapti", on_stake: "Yutsangiz <b class='up'>+7</b>, yutqazsangiz <b class='dn'>−7</b> bal", on_yes: "Qabul qilaman", on_no: "Hozir emas", on_ask: "{g} o'ynaymizmi?", on_y: "Qabul", on_n: "Yo'q", on_said_no: "{n} hozir o'ynay olmaydi", on_silent: "{n} javob bermadi", on_go: "O'yin boshlandi!", on_off: "Qidiruv to'xtadi",
@@ -41,7 +45,7 @@
       quick_wait: "O'rtacha kutish: {s} soniya", quick_online: "Hozir onlayn: {n}", quick_first: "Birinchi bo'lib navbatga turing",
       continue: "Davom ettirish", ny_soon: "{y}-yil ostonada!", ny_now: "{y}-yil muborak!", ny_wish: "Davra ahliga omad va shodlik", ny_left: "{n} kun qoldi",
       jq_t: "Jumboqlar", mn_t: "Minora", qd_t: "Quvlashmachoq", qd_load: "O'yin yuklanmoqda…", mn_err: "O'yin yuklanmadi, internetni tekshiring",
-      end_exit: "Chiqish", bal_line: "{g}: {b} bal · {p}-o'rin", bal_chip: "{d} bal", sb_how: "🏆 Reyting ballari", sb_r1: "Hamma 100 bal bilan boshlaydi, bal 0 dan pastga tushmaydi", sb_r2: "Bu bal faqat shu o'yin uchun: har o'yinning o'z reytingi bor", sb_r3: "3-4 tomon o'ynasa: birinchi +7, oxirgi −7, o'rtadagilar 0", sb_r4: "Bot bilan o'yindan chiqib, 10 daqiqada qaytmasangiz, yutqazgan hisoblanasiz", sb_r5: "Bot bilan boshlangan o'yindan chiqsangiz, yutqazgan hisoblanasiz", sb_botlv: "Bot, {l}", sb_t: "{g} reytingi", hs_t: "Mening tarixim", hs_games: "o'yin", hs_win: "yutuq", hs_loss: "mag'lubiyat", hs_draw: "durang", hs_bot: "Bot bilan: {n} o'yin", hs_friend: "Do'st bilan: {n} o'yin", hs_before: "Avvalgi o'yinlar", sb_bot: "Bot", hs_old: "Eski botlar", hs_friends: "Do'stlar", hs_none: "Hali o'ynamagansiz", hs_w: "{n} yutuq", hs_l: "{n} mag'lubiyat", hs_d: "{n} durang", hs_jq: "{n} ta yechildi", hs_jq_all: "Jami {n} ta jumboqdan", hs_last: "Oxirgi o'yinlar", hs_rw: "Yutdingiz", hs_rl: "Yutqazdingiz", hs_rd: "Durang", hs_left: "Tashlab ketdingiz", hs_yest: "Kecha", sb_bal: "{n} bal", sb_all: "Hammasi", sb_info: "Qoidalar", sb_close: "Yopish", sb_none: "Birinchi bo'lib bal to'plang!", sb_who: "Kim bilan", sb_win: "Yutsa", sb_loss: "Yutqazsa", sb_draw: "Durang", sb_friend: "Do'st yoki online raqib", sb_anon: "O'yinchi", home_games: "O'yinlar", bura_short: "Bura", dl_title: "Kunlik bonus", dl_streak: "{n} kunlik seriya", dl_sub: "Har kuni kiring: seriya o'sgani sari bonus kattalashadi", dl_back: "Bugungi bonus olindi. Ertaga qaytib keling!", dl_day: "{n}-kun", dl_claim: "Bonusni olish +{n} 🪙", dl_quests: "Bugungi vazifalar", q_play: "{n} ta o'yin o'ynang", q_win: "1 marta g'alaba qozoning", q_human: "Odam bilan 1 ta o'yin o'ynang", q_game: "{g} o'ynang", dl_note: "Tangalar tez orada do'konda bezaklarga almashtiriladi. Seriya uzilsa ham tangalar saqlanadi.", rules_std: "Qoidalar: standart", rules_std_d: "Ko'pchilik o'ynaydigan qoidalar. O'zgartirish shart emas.", rules_changed: "Qoidalar: {n} ta o'zgartirilgan", rules_changed_d: "Siz tanlagan qoidalar bilan o'ynaladi.", rules_setup: "Sozlash", rules_hide: "Yopish", rules_reset: "Standart qoidalarga qaytarish", ws_other: "Bu o'yin boshqa oynada ochildi", st_your_turn: "SIZNING NAVBATINGIZ", st_opp_turn: "RAQIB NAVBATI", st_waiting: "RAQIB KUTILMOQDA",
+      end_exit: "Chiqish", bal_line: "{g}: {b} bal · {p}-o'rin", bal_chip: "{d} bal", sb_how: "🏆 Reyting ballari", sb_r1: "Hamma 100 bal bilan boshlaydi, bal 0 dan pastga tushmaydi", sb_r2: "Bu bal faqat shu o'yin uchun: har o'yinning o'z reytingi bor", sb_r3: "3-4 tomon o'ynasa: birinchi +7, oxirgi −7, o'rtadagilar 0", sb_r4: "Bot bilan o'yindan chiqib, 10 daqiqada qaytmasangiz, yutqazgan hisoblanasiz", sb_r5: "Bot bilan boshlangan o'yindan chiqsangiz, yutqazgan hisoblanasiz", sb_botlv: "Bot, {l}", sb_t: "{g} reytingi", hs_t: "Mening tarixim", hs_games: "o'yin", hs_win: "yutuq", hs_loss: "mag'lubiyat", hs_draw: "durang", hs_bot: "Bot bilan: {n} o'yin", hs_friend: "Do'st bilan: {n} o'yin", hs_before: "Avvalgi o'yinlar", sb_bot: "Bot", hs_old: "Eski botlar", hs_friends: "Do'stlar", hs_none: "Hali o'ynamagansiz", hs_w: "{n} yutuq", hs_l: "{n} mag'lubiyat", hs_d: "{n} durang", hs_jq: "{n} ta yechildi", hs_jq_all: "Jami {n} ta jumboqdan", hs_last: "Oxirgi o'yinlar", hs_rw: "Yutdingiz", hs_rl: "Yutqazdingiz", hs_rd: "Durang", hs_left: "Tashlab ketdingiz", hs_yest: "Kecha", sb_bal: "{n} bal", sb_all: "Hammasi", sb_info: "Qoidalar", sb_close: "Yopish", sb_none: "Birinchi bo'lib bal to'plang!", sb_who: "Kim bilan", sb_win: "Yutsa", sb_loss: "Yutqazsa", sb_draw: "Durang", sb_friend: "Do'st yoki online raqib", sb_anon: "O'yinchi", home_games: "O'yinlar", bura_short: "Bura", dl_back: "Bugungi bonus olindi. Ertaga qaytib keling!", dl_day: "{n}-kun", dl_claim: "Bugungi bonus: +{n}", dl_quests: "Bugungi vazifalar", q_play: "{n} ta o'yin o'ynang", q_win: "1 marta yuting", q_human: "Do'st yoki online raqib bilan o'ynang", q_game: "{g} o'ynang", dl_note: "Kimning tangachasi ko'p bo'lsa, umumiy reytingda yuqorida turadi. Bir kun kirmasangiz, bonus 1-kundan boshlanadi, tangachalar esa saqlanadi.", rules_std: "Qoidalar: standart", rules_std_d: "Ko'pchilik o'ynaydigan qoidalar. O'zgartirish shart emas.", rules_changed: "Qoidalar: {n} ta o'zgartirilgan", rules_changed_d: "Siz tanlagan qoidalar bilan o'ynaladi.", rules_setup: "Sozlash", rules_hide: "Yopish", rules_reset: "Standart qoidalarga qaytarish", ws_other: "Bu o'yin boshqa oynada ochildi", st_your_turn: "SIZNING NAVBATINGIZ", st_opp_turn: "RAQIB NAVBATI", st_waiting: "RAQIB KUTILMOQDA",
       fst_t: "Birinchi o'yiningizni boshlang", fst_s: "Oson bot bilan, vaqt cheklovisiz", fst_b: "Shashka o'ynash", fst_o: "Yoki pastdan boshqa o'yinni tanlang",
       
       q_chess: "Shaxmat · 10 daq", searching: "Raqib qidirilmoqda…", search_note: "Raqib topilishi bilan o'yin o'zi boshlanadi",
@@ -74,8 +78,8 @@
       no_rooms: "Hozircha xona yo'q", no_open: "Ochiq xona yo'q. O'zingiz oching!",
       your_turn: "Navbatingiz", waiting: "Kutilmoqda", playing: "O'yinda", finished: "Tugagan", vs_bot_short: "bot bilan",
       rating: "Reyting", today: "Bugun", overall: "Umumiy", best: "Eng yaxshilar",
-      rating_note: "Reyting odamlar bilan o'yinlardan hisoblanadi. Birinchi o'yindan keyin o'rin chiqadi.",
-      record: "Yutuq {w} · Durang {d} · Mag'lubiyat {l}", place: "{n}-o'rin", no_leaders: "Bugun hali hech kim o'ynamadi",
+     
+      record: "Yutuq {w} · Durang {d} · Mag'lubiyat {l}", place: "{n}-o'rin",
       played: "O'ynalgan", won: "Yutilgan", winrate: "Yutish foizi", by_game: "O'yinlar bo'yicha",
       games_wins: "{p} ta o'yin, {w} ta yutuq · {r}%", recent: "So'nggi o'yinlar",
       win: "Yutdi", loss: "Yutqazdi", draw: "Durang", you: "Siz", moves: "{n} yurish", since: "{d} dan beri o'ynaydi",
@@ -133,7 +137,7 @@
       pl_potted_lbl: "tushirilgan sharlar", pl_shots: "{n} zarba", pl_look: "Stolni ko'rish",
       pl_share_win: "DAVRA'da Rus bilyardi o'ynab yutdim! 🎱🏆 Sen ham kuchingni sinab ko'r:", pl_share_lose: "DAVRA'da Rus bilyardi o'ynadim 🎱 Qasos olishga yordam ber:",
       leave_q: "O'yindan chiqib, xonani yopasizmi? Sizga mag'lubiyat yoziladi.", leave_q_bot: "Bot bilan o'yinni yopasizmi? O'yin mag'lubiyat bilan tugaydi.",
-      week: "Hafta", lb_all_games: "Hammasi", lb_wl: "{w} G · {l} M · {p}%",
+     
       g_durak: "Durak", g_durak_d: "Oddiy durak: 2–4 kishi, har kim o'zi uchun. Oxirida kartasi qolgan durak bo'ladi.",
       d_perevod: "Perevod (o'tkazish)", d_perevod_d: "Himoyachi bir xil qiymatli karta qo'yib hujumni keyingi o'yinchiga o'tkaza oladi",
       d_bot_hint: "1 ga 1, kompyuterga qarshi. Natijalar do'stlar bilan o'yinlar statistikasiga qo'shilmaydi.",
@@ -223,6 +227,10 @@
     
     },
     ru: {
+      gf_t: "Подарки дня", gf_sub: "Бонус, задания и колесо ждут вас", gf_none: "Выполняйте задания, собирайте монеты", gf_open: "Открыть", gf_got: "Монеты: +{n}", gf_take: "Взять +{n}", gf_more: "Как ещё собрать монеты",
+      gf_online: "Победа над соперником онлайн", gf_online_n: "Сегодня {n}/{m}", gf_jq: "Решённая задача", gf_ref: "Пригласить друга", gf_ref_n: "Когда друг закончит первую игру", gf_share: "Сыграем вместе в DAVRA! 11 игр, бесплатно 👇",
+      wh_t: "Колесо удачи", wh_free: "Бесплатно: {n}", wh_go: "Крутить", wh_later: "Позже", wh_sub: "1 раз в день бесплатно. Выполните 3 задания и крутите ещё раз!", wh_tom: "На сегодня всё. Возвращайтесь завтра!", wh_odds: "Выигрыш есть всегда. Крупные выпадают реже", wh_run: "Удачи!", wh_won: "Монеты: +{n}!", wh_again: "Можно крутить ещё 1 раз!", wh_ok: "Отлично!",
+      rt_all: "По собранным монетам", rt_game: "{g}: отдельный рейтинг этой игры", rt_none: "Соберите монеты первым!",
       tab_online: "Соперники", on_title: "Отметьте игры", on_tip: "Чем больше игр отметите, тем легче найти соперника", on_none: "Пока не отмечено", on_marked: "Отмечено: {n}", on_all: "Отметить все", on_clear: "Очистить", on_find: "Найти соперника", on_stop: "Ищем... · Остановить",
       on_rivals: "Соперники онлайн", on_pts: "{b} б.", on_play: "Играть", on_wait: "Ждём", on_which: "В какую игру? Соперник: {n}", on_empty: "Пока соперников нет", on_more: "Отметьте ещё игры, шансов станет больше", on_allm: "Соперник появится здесь, как только выйдет в сеть", on_bot_q: "Во что сыграем?", on_bot: "Пока поиграть с ботом", on_bot_h: "Когда соперник найдётся, приглашение придёт прямо в игру", on_busy: "Соперники снова появятся, когда ваша игра закончится",
       on_calls: "{n} вызывает вас", on_stake: "Победа <b class='up'>+7</b>, поражение <b class='dn'>−7</b> баллов", on_yes: "Принимаю", on_no: "Не сейчас", on_ask: "{g}: сыграем?", on_y: "Да", on_n: "Нет", on_said_no: "{n} сейчас не может играть", on_silent: "{n} не отвечает", on_go: "Игра началась!", on_off: "Поиск остановлен",
@@ -232,7 +240,7 @@
       quick_wait: "Среднее ожидание: {s} сек", quick_online: "Сейчас онлайн: {n}", quick_first: "Встаньте в очередь первым",
       continue: "Продолжить", ny_soon: "Скоро {y} год!", ny_now: "С Новым {y} годом!", ny_wish: "Удачи и радости всем в DAVRA", ny_left: "{n} дней",
       jq_t: "Задачи", mn_t: "Башня", qd_t: "Догонялки", qd_load: "Игра загружается…", mn_err: "Игра не загрузилась, проверьте интернет",
-      end_exit: "Выйти", bal_line: "{g}: {b} б. · {p}-е место", bal_chip: "{d} б.", sb_how: "🏆 Баллы рейтинга", sb_r1: "Все начинают со 100 баллов, ниже 0 баллы не падают", sb_r2: "Эти баллы только для этой игры: у каждой игры свой рейтинг", sb_r3: "Если сторон 3-4: первый +7, последний −7, остальные 0", sb_r4: "Если выйти из игры с ботом и не вернуться за 10 минут, это поражение", sb_r5: "Если выйти из начатой игры с ботом, это поражение", sb_botlv: "Бот, {l}", sb_t: "Рейтинг: {g}", hs_t: "Моя история", hs_games: "игр", hs_win: "побед", hs_loss: "поражений", hs_draw: "ничьих", hs_bot: "С ботом: {n} игр", hs_friend: "С другом: {n} игр", hs_before: "Прежние игры", sb_bot: "Бот", hs_old: "Прежние боты", hs_friends: "Друзья", hs_none: "Вы ещё не играли", hs_w: "{n} побед", hs_l: "{n} поражений", hs_d: "{n} ничьих", hs_jq: "Решено: {n}", hs_jq_all: "Всего задач: {n}", hs_last: "Последние игры", hs_rw: "Победа", hs_rl: "Поражение", hs_rd: "Ничья", hs_left: "Вы вышли из игры", hs_yest: "Вчера", sb_bal: "{n} б.", sb_all: "Все", sb_info: "Правила", sb_close: "Закрыть", sb_none: "Наберите баллы первым!", sb_who: "С кем", sb_win: "Победа", sb_loss: "Проигрыш", sb_draw: "Ничья", sb_friend: "Друг или соперник онлайн", sb_anon: "Игрок", home_games: "Игры", bura_short: "Бура", dl_title: "Ежедневный бонус", dl_streak: "Серия {n} дн.", dl_sub: "Заходите каждый день: чем длиннее серия, тем больше бонус", dl_back: "Бонус получен. Возвращайтесь завтра!", dl_day: "{n} день", dl_claim: "Забрать бонус +{n} 🪙", dl_quests: "Задания на сегодня", q_play: "Сыграйте {n} игры", q_win: "Победите 1 раз", q_human: "Сыграйте 1 игру с человеком", q_game: "Сыграйте в {g}", dl_note: "Скоро монеты можно будет обменять на украшения в магазине. Монеты сохраняются, даже если серия прервётся.", rules_std: "Правила: стандартные", rules_std_d: "Самые популярные правила. Менять не обязательно.", rules_changed: "Правила: изменено {n}", rules_changed_d: "Игра пойдёт по выбранным вами правилам.", rules_setup: "Настроить", rules_hide: "Скрыть", rules_reset: "Вернуть стандартные правила", ws_other: "Эта игра открыта в другом окне", st_your_turn: "ВАШ ХОД", st_opp_turn: "ХОД СОПЕРНИКА", st_waiting: "ЖДЁМ СОПЕРНИКА",
+      end_exit: "Выйти", bal_line: "{g}: {b} б. · {p}-е место", bal_chip: "{d} б.", sb_how: "🏆 Баллы рейтинга", sb_r1: "Все начинают со 100 баллов, ниже 0 баллы не падают", sb_r2: "Эти баллы только для этой игры: у каждой игры свой рейтинг", sb_r3: "Если сторон 3-4: первый +7, последний −7, остальные 0", sb_r4: "Если выйти из игры с ботом и не вернуться за 10 минут, это поражение", sb_r5: "Если выйти из начатой игры с ботом, это поражение", sb_botlv: "Бот, {l}", sb_t: "Рейтинг: {g}", hs_t: "Моя история", hs_games: "игр", hs_win: "побед", hs_loss: "поражений", hs_draw: "ничьих", hs_bot: "С ботом: {n} игр", hs_friend: "С другом: {n} игр", hs_before: "Прежние игры", sb_bot: "Бот", hs_old: "Прежние боты", hs_friends: "Друзья", hs_none: "Вы ещё не играли", hs_w: "{n} побед", hs_l: "{n} поражений", hs_d: "{n} ничьих", hs_jq: "Решено: {n}", hs_jq_all: "Всего задач: {n}", hs_last: "Последние игры", hs_rw: "Победа", hs_rl: "Поражение", hs_rd: "Ничья", hs_left: "Вы вышли из игры", hs_yest: "Вчера", sb_bal: "{n} б.", sb_all: "Все", sb_info: "Правила", sb_close: "Закрыть", sb_none: "Наберите баллы первым!", sb_who: "С кем", sb_win: "Победа", sb_loss: "Проигрыш", sb_draw: "Ничья", sb_friend: "Друг или соперник онлайн", sb_anon: "Игрок", home_games: "Игры", bura_short: "Бура", dl_back: "Бонус получен. Возвращайтесь завтра!", dl_day: "{n} день", dl_claim: "Бонус за сегодня: +{n}", dl_quests: "Задания на сегодня", q_play: "Сыграйте {n} игры", q_win: "Победите 1 раз", q_human: "Сыграйте с другом или онлайн", q_game: "Сыграйте в {g}", dl_note: "Чем больше монет, тем выше место в общем рейтинге. Если пропустить день, бонус начнётся с 1-го дня, но монеты сохранятся.", rules_std: "Правила: стандартные", rules_std_d: "Самые популярные правила. Менять не обязательно.", rules_changed: "Правила: изменено {n}", rules_changed_d: "Игра пойдёт по выбранным вами правилам.", rules_setup: "Настроить", rules_hide: "Скрыть", rules_reset: "Вернуть стандартные правила", ws_other: "Эта игра открыта в другом окне", st_your_turn: "ВАШ ХОД", st_opp_turn: "ХОД СОПЕРНИКА", st_waiting: "ЖДЁМ СОПЕРНИКА",
       fst_t: "Начните первую игру", fst_s: "С лёгким ботом, без ограничения времени", fst_b: "Играть в шашки", fst_o: "Или выберите другую игру ниже",
       
       q_chess: "Шахматы · 10 мин", searching: "Ищем соперника…", search_note: "Игра начнётся, как только найдётся соперник",
@@ -265,8 +273,8 @@
       no_rooms: "Пока нет комнат", no_open: "Открытых комнат нет. Откройте свою!",
       your_turn: "Ваш ход", waiting: "Ожидание", playing: "Идёт игра", finished: "Завершена", vs_bot_short: "с ботом",
       rating: "Рейтинг", today: "Сегодня", overall: "Общий", best: "Лучшие",
-      rating_note: "Рейтинг считается по играм с людьми. Место появится после первой игры.",
-      record: "Победы {w} · Ничьи {d} · Поражения {l}", place: "{n} место", no_leaders: "Сегодня ещё никто не играл",
+     
+      record: "Победы {w} · Ничьи {d} · Поражения {l}", place: "{n} место",
       played: "Сыграно", won: "Побед", winrate: "Процент побед", by_game: "По играм",
       games_wins: "{p} игр, {w} побед · {r}%", recent: "Последние игры",
       win: "Победа", loss: "Поражение", draw: "Ничья", you: "Вы", moves: "{n} ходов", since: "играет с {d}",
@@ -324,7 +332,7 @@
       pl_potted_lbl: "забитые шары", pl_shots: "{n} ударов", pl_look: "Посмотреть стол",
       pl_share_win: "Выиграл в бильярд в DAVRA! 🎱🏆 Попробуй и ты:", pl_share_lose: "Сыграл в бильярд (8 Ball Pool) в DAVRA 🎱 Помоги отыграться:",
       leave_q: "Выйти из игры и закрыть комнату? Вам засчитается поражение.", leave_q_bot: "Закрыть игру с ботом? Игра закончится поражением.",
-      week: "Неделя", lb_all_games: "Все", lb_wl: "{w} П · {l} Пр · {p}%",
+     
       g_durak: "Дурак", g_durak_d: "Обычный дурак: 2–4 игрока, каждый сам за себя. Кто остался с картами — дурак.",
       d_perevod: "Переводной", d_perevod_d: "Защитник может перевести атаку на следующего, положив карту того же достоинства",
       d_bot_hint: "1 на 1 против компьютера. Результаты не идут в статистику игр с друзьями.",
@@ -467,7 +475,6 @@
       narda: { time: "10" },
     },
     seenRound: null,
-    lbPeriod: "today",
     rulesOpen: {},
   };
   const RULE_DEFAULTS = JSON.parse(JSON.stringify(S.rulesBy)); // "standart qoidalar"
@@ -491,6 +498,7 @@
   };
   // Serverdan keladigan ogohlantirishlar o'zbekcha: rus tilida shu yerda tarjima qilinadi (tests/test_i18n.py to'liqligini tekshiradi)
   const ERR_RU = {
+    "Bugungi aylantirish tugadi": "На сегодня вращения закончились",
     "Qidiruv to'xtagan. Qayta boshlang": "Поиск остановлен. Начните заново",
     "Kamida bitta o'yin belgilang": "Отметьте хотя бы одну игру",
     "Avval boshlangan o'yinni tugating": "Сначала закончите начатую игру",
@@ -1169,11 +1177,11 @@
     applyTheme();
     view.classList.remove("cr-compact", "watching", "subbed");
     if (tg && tg.BackButton) {
-      if (S.room || S.tab === "create" || S.tab === "cards" || S.tab === "search" || isSolo()) { tg.BackButton.show(); } else { tg.BackButton.hide(); }
+      if (S.room || S.tab === "create" || S.tab === "cards" || S.tab === "gifts" || S.tab === "search" || isSolo()) { tg.BackButton.show(); } else { tg.BackButton.hide(); }
     }
     $("#app").classList.toggle("in-room", !!S.room);
     document.documentElement.classList.toggle("ny-room", !!S.room);
-    document.documentElement.classList.toggle("ny-tab", !S.room && ["home", "online", "rating", "account"].includes(S.tab));
+    document.documentElement.classList.toggle("ny-tab", !S.room && ["home", "online", "gifts", "rating", "account"].includes(S.tab));
     NY.apply();
     const viewKey = S.room ? "room:" + S.room.code : S.tab;
     if (viewKey !== S._viewKey) {
@@ -1196,7 +1204,7 @@
     drawInvite();
     if (goTo !== null) window.scrollTo(0, 0);
     if (S.room) return renderRoom();
-    ({ home: renderHome, online: renderOnline, rating: renderRating, account: renderAccount, create: renderCreate, cards: renderCards, search: renderSearch }[S.tab] || renderHome)();
+    ({ home: renderHome, online: renderOnline, gifts: renderGifts, rating: renderRating, account: renderAccount, create: renderCreate, cards: renderCards, search: renderSearch }[S.tab] || renderHome)();
     if (goTo) window.scrollTo(0, goTo);
   }
 
@@ -1293,7 +1301,7 @@
   }
 
   function goBack() {
-    if (closeSheet()) return;
+    if (closeWheel() || closeSheet()) return;
     const lr = S.room;
     if (lr && (lr.game === "shashka" || lr.game === "chess" || lr.game === "sea" || lr.game === "narda") && lr.status === "playing" && lr.leave_limit && !goBack._ok) {
       const go = (ok) => { if (ok) { goBack._ok = true; try { goBack(); } finally { goBack._ok = false; } } };
@@ -1312,7 +1320,7 @@
     if (S.tab === "jumboq" && window.Jumboq) { window.Jumboq.back(); return; } // jumboqdan ro'yxatga, ro'yxatdan shashka menyusiga
     if ((S.tab === "qochdi" || S.tab === "minora") && SOLO[S.tab].game()) { SOLO[S.tab].game().back(); return; } // o'yindan sozlamaga, sozlamadan bosh sahifaga
     if (isSolo()) { closeSolo(); return; }
-    if (S.tab === "create" || S.tab === "cards") { setTab("home"); }
+    if (S.tab === "create" || S.tab === "cards" || S.tab === "gifts") { setTab("home"); }
   }
   if (tg && tg.BackButton) tg.BackButton.onClick(goBack);
   // Telegramning o'z "Orqaga" tugmasi bor joyda ilovaning "‹" tugmasi yashiriladi (eski Telegram va brauzerda qoladi)
@@ -1748,7 +1756,7 @@
       <div class="home-top">
         <span class="brandmark grow">${MARK}<span>DAVRA</span></span>
         ${nyMusBtn()}
-        <span class="chip gold">${ICON.star}<span class="num">${u.rating ?? "—"}</span></span>
+        <button class="chip gold cchip" id="home-coins">${COIN}<span class="num" data-coins>${S.coins ?? "—"}</span></button>
         <button class="me-btn" id="home-me" aria-label="profile">${avatarHtml(name, u.photo_url, "gold")}</button>
       </div>
       ${QUICK_ON ? `      <div class="hero">
@@ -1772,6 +1780,7 @@
     bindCodeJoin();
     view.querySelectorAll("[data-solo]").forEach((b) => (b.onclick = () => { haptic(); openSolo(b.dataset.solo); }));
     $("#home-me").onclick = () => setTab("account");
+    $("#home-coins").onclick = () => { haptic(); openGifts(); };
     const ct = $("#code-toggle"); if (ct) ct.onclick = () => { const b = $("#codebox"); b.hidden = !b.hidden; if (!b.hidden) { $("#code-input").focus({ preventScroll: true }); b.scrollIntoView({ block: "center" }); } };
     view.querySelectorAll("[data-q]").forEach((b) => (b.onclick = () => { S.quick.game = b.dataset.q; localStorage.setItem("quickGame", S.quick.game); haptic(); renderHome(); }));
     const fp = $("#first-play"); if (fp) fp.onclick = firstPlay;
@@ -1788,71 +1797,119 @@
     loadDaily();
   }
 
-  // ---------------- kunlik bonus, seriya va vazifalar ----------------
-  const COIN = "🪙";
+  // ---------------- tangachalar: kunlik sovg'alar sahifasi (server: app/daily.py) ----------------
   const QUICK_ON = false; // "Tezkor o'yin" paneli bosh sahifada vaqtincha o'chirilgan
-  const DAILY_ON = false; // kunlik bonus, 7 kunlik seriya va vazifalar bosh sahifada vaqtincha o'chirilgan
-  function dailyHtml() {
-    const d = S.daily;
-    if (!DAILY_ON || !d) return "";
-    const td = Math.max(1, d.today_day);
-    const start = Math.max(1, td - 6);
-    const cells = Array.from({ length: 7 }, (_, i) => {
-      const day = start + i;
-      const st = day < td || (day === td && d.claimed_today) ? "done" : day === td ? "now" : "";
-      const r = d.rewards[Math.min(day, d.rewards.length) - 1];
-      return `<div class="dl-d ${st}"><div class="dl-dn">${T("dl_day", { n: day })}</div><div class="dl-dc">${st === "done" ? "✓" : COIN}</div><div class="dl-dr">+${r}</div></div>`;
-    }).join("");
-    const qtitle = (q) => q.kind === "play" ? T("q_play", { n: q.goal }) : q.kind === "win" ? T("q_win")
-      : q.kind === "human" ? T("q_human") : T("q_game", { g: T("g_" + q.game) });
-    const quests = d.quests.map((q) => `
-      <div class="dl-q ${q.claimed ? "claimed" : ""}">
-        <div class="grow"><div class="dl-qt">${qtitle(q)}</div>
-          <div class="dl-bar"><i style="width:${Math.round(100 * q.progress / q.goal)}%"></i></div></div>
-        <div class="dl-qr">${q.claimed ? "✓" : q.done ? `<button class="btn small" data-quest="${q.id}">+${q.reward} ${COIN}</button>` : `<span class="muted small">${q.progress}/${q.goal} · +${q.reward} ${COIN}</span>`}</div>
-      </div>`).join("");
-    return `
-      <div class="daily card">
-        <div class="row dl-h"><div class="grow"><div class="dl-t">${d.streak ? `🔥 ${T("dl_streak", { n: d.streak })}` : T("dl_title")}</div>
-          <div class="hint" style="margin-top:2px">${T(d.claimed_today ? "dl_back" : "dl_sub")}</div></div>
-          <span class="chip gold num">${COIN} ${d.coins}</span></div>
-        <div class="dl-days">${cells}</div>
-        ${d.claimed_today ? "" : `<button class="btn" id="daily-claim">🎁 ${T("dl_claim", { n: d.today_reward })}</button>`}
-        <div class="dl-qh">${T("dl_quests")}</div>
-        ${quests}
-        <div class="hint" style="margin-top:10px">${T("dl_note")}</div>
-      </div>`;
+  const COIN = '<i class="cn"></i>';
+  function setCoins(n) {
+    S.coins = n;
+    document.querySelectorAll("[data-coins]").forEach((e) => (e.textContent = n));
   }
-  function bindDaily() {
-    const box = $("#daily");
-    if (!box) return;
-    const after = (res, msg) => {
-      S.daily = res.state; S.dailyAt = Date.now();
-      toast(msg); sfx("reward"); haptic("medium");
-      box.innerHTML = dailyHtml(); bindDaily();
-    };
-    const cb = $("#daily-claim");
-    if (cb) cb.onclick = async () => {
-      cb.disabled = true;
-      try { const r = await api("/daily/claim", { method: "POST" }); after(r, `+${r.amount} ${COIN} · 🔥 ${T("dl_streak", { n: r.streak })}`); }
-      catch (e) { toast(e.message); loadDaily(true); }
-    };
-    box.querySelectorAll("[data-quest]").forEach((b) => (b.onclick = async () => {
-      b.disabled = true;
-      try { const r = await api(`/daily/quest/${encodeURIComponent(b.dataset.quest)}`, { method: "POST" }); after(r, `+${r.amount} ${COIN}`); }
-      catch (e) { toast(e.message); loadDaily(true); }
-    }));
+  const giftsReady = (d) => (d.claimed_today ? 0 : 1) + d.quests.filter((q) => q.done && !q.claimed).length + d.spins;
+  function dailyHtml() { // bosh sahifadagi ixcham qator
+    const d = S.daily;
+    if (!d) return "";
+    const n = giftsReady(d);
+    return `<button class="gf${n ? " on" : ""}" id="gifts-open"><span class="e">🎁</span><span class="t"><b>${T("gf_t")}</b><small>${T(n ? "gf_sub" : "gf_none")}</small></span><span class="go">${T("gf_open")}</span></button>`;
+  }
+  function bindDaily() { const b = $("#gifts-open"); if (b) b.onclick = () => { haptic(); openGifts(); }; }
+  function openGifts() { S.tab = "gifts"; render(); }
+  function newDaily(d) {
+    S.daily = d; S.dailyAt = Date.now(); setCoins(d.coins);
+    if (d.got) { toast(T("gf_got", { n: d.got })); sfx("reward"); }
   }
   async function loadDaily(force) {
     if (!force && S.dailyAt && Date.now() - S.dailyAt < 20000) return;
     try {
-      const d = await api("/daily");
-      S.dailyAt = Date.now();
-      const same = JSON.stringify(d) === JSON.stringify(S.daily);
-      S.daily = d;
+      newDaily(await api("/daily"));
       const box = $("#daily");
-      if (box && !same && S.tab === "home" && !S.room) { box.innerHTML = dailyHtml(); bindDaily(); }
-    } catch (e) { /* bonus kartasisiz ham ishlaydi */ }
+      if (box && S.tab === "home" && !S.room) { box.innerHTML = dailyHtml(); bindDaily(); }
+      if (S.tab === "gifts" && !S.room) drawGifts();
+    } catch (e) { /* sovg'alarsiz ham ishlaydi */ }
+  }
+  // g'ildirak: 8 ta teng bo'lak, qiymatlari serverdan, birinchisi tepada
+  const WH_COL = ["#b23a48", "#1f6f8b", "#d08c2e", "#2d7d5a", "#7a4fa3", "#b23a48", "#1f6f8b", "#e0b040"];
+  function wheelSvg(vals) {
+    const pt = (a, r) => [150 + r * Math.sin(a), 150 - r * Math.cos(a)].map((x) => x.toFixed(1)).join(" "), q = Math.PI / 4;
+    const parts = vals.map((v, i) => `<path d="M150 150L${pt((i - 0.5) * q, 128)}A128 128 0 0 1 ${pt((i + 0.5) * q, 128)}Z" fill="${WH_COL[i]}" stroke="#ffe3a0" stroke-width="2"/>
+      <g transform="rotate(${i * 45} 150 150)"><text x="150" y="62" text-anchor="middle" font-weight="900" font-size="24" fill="#fff">${v}</text><circle cx="150" cy="80" r="9" fill="#f3bf4d" stroke="#ffe9ae" stroke-width="2"/></g>`).join("");
+    const dots = Array.from({ length: 24 }, (_, i) => { const [x, y] = pt((i * Math.PI) / 12, 138).split(" "); return `<circle cx="${x}" cy="${y}" r="3.4" fill="${i % 2 ? "#fff3c9" : "#ff9f5a"}"/>`; }).join("");
+    return `<svg class="wh" viewBox="0 0 300 306" aria-hidden="true"><circle cx="150" cy="150" r="146" fill="#6b3f14" stroke="#f0c15c" stroke-width="5"/>${dots}<g class="wh-r">${parts}</g>
+      <circle cx="150" cy="150" r="27" fill="#f0c15c" stroke="#7a4a12" stroke-width="4"/><text x="150" y="159" text-anchor="middle" font-size="25" font-weight="900" fill="#4a2c08">D</text>
+      <path d="M134 1h32l-16 34z" fill="#ff5a4d" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>`;
+  }
+  function closeWheel() { const el = $("#wheel"); if (el) el.remove(); return !!el; }
+  function openWheel() {
+    if ($("#wheel")) return;
+    const el = document.createElement("div"); el.id = "wheel";
+    el.innerHTML = `<div class="wh-c">${wheelSvg(S.daily.wheel)}<h2 id="wh-t">${T("wh_t")}</h2><p id="wh-s">${T("wh_odds")}</p><button class="btn" id="wh-go">🎡 ${T("wh_go")}</button><button class="btn secondary" id="wh-x">${T("wh_later")}</button></div>`;
+    document.body.append(el);
+    const go = $("#wh-go"), x = $("#wh-x"), t = $("#wh-t"), s = $("#wh-s"), rot = el.querySelector(".wh-r");
+    x.onclick = closeWheel;
+    go.onclick = async () => {
+      if (el.dataset.done) return closeWheel();
+      go.disabled = true; x.hidden = true; haptic("medium");
+      let r;
+      try { r = await api("/daily/spin", { method: "POST" }); }
+      catch (e) { toast(e.message); closeWheel(); loadDaily(true); return; }
+      t.textContent = T("wh_run"); s.textContent = "\u00a0";
+      const ms = REDUCED.matches ? 300 : 4600;
+      rot.style.transition = `transform ${ms}ms cubic-bezier(.12,.72,.12,1)`;
+      rot.style.transform = `rotate(${360 * 6 - r.i * 45 + (Math.random() * 28 - 14)}deg)`; // bo'lak ichida, chetiga tegmaydi
+      setTimeout(() => {
+        S.dailyAt = 0; newDaily(r.state); // yopib yuborsa ham yutug'i yozilgan
+        if (S.tab === "gifts" && !S.room) drawGifts();
+        if (!el.isConnected) return;
+        el.dataset.done = "1"; sfx("reward"); Hap.note("success");
+        t.innerHTML = `🎉 ${T("wh_won", { n: r.amount })}`; s.textContent = T(r.state.spins ? "wh_again" : "wh_tom");
+        go.disabled = false; go.textContent = T("wh_ok");
+      }, ms + 150);
+    };
+  }
+  function shareRef() {
+    const d = S.daily; if (!d) return;
+    const link = S.botUsername ? `https://t.me/${S.botUsername}?start=ref_${d.ref}` : location.origin;
+    const url = `https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(T("gf_share"))}`;
+    if (tg && tg.openTelegramLink) tg.openTelegramLink(url); else window.open(url, "_blank");
+  }
+  function drawGifts() {
+    const d = S.daily, box = $("#gifts");
+    if (!d || !box) return;
+    const td = Math.max(1, d.today_day), start = Math.max(1, td - 6), x = d.extra;
+    const days = Array.from({ length: 7 }, (_, i) => {
+      const day = start + i, ok = day < td || (day === td && d.claimed_today);
+      return `<div class="${ok ? "ok" : day === td ? "now" : ""}">${T("dl_day", { n: day })}<b>${ok ? "✓" : "+" + d.rewards[Math.min(day, d.rewards.length) - 1]}</b></div>`;
+    }).join("");
+    const qt = (q) => (q.kind === "play" ? T("q_play", { n: q.goal }) : q.kind === "win" ? T("q_win") : q.kind === "human" ? T("q_human") : T("q_game", { g: gName(q.game) }));
+    const done = d.quests.filter((q) => q.done).length;
+    box.innerHTML = `
+      <div class="gk"><div class="gd">${days}</div>${d.claimed_today ? `<p class="gn">${T("dl_back")}</p>` : `<button class="btn" id="g-claim">🎁 ${T("dl_claim", { n: d.today_reward })}</button>`}</div>
+      <h3>🎯 ${T("dl_quests")} <small>${done}/${d.quests.length}</small></h3>
+      <div class="gk">${d.quests.map((q) => `<div class="gv${q.claimed ? " off" : ""}"><div class="t">${qt(q)}<div class="br"><i style="width:${Math.round((100 * q.progress) / q.goal)}%"></i></div></div>
+        ${q.claimed ? `<span class="p">✓</span>` : q.done ? `<button class="gb" data-quest="${q.id}">${T("gf_take", { n: q.reward })}</button>` : `<span class="p">${q.progress}/${q.goal} · +${q.reward}</span>`}</div>`).join("")}</div>
+      <h3>🎡 ${T("wh_t")} ${d.spins ? `<small>${T("wh_free", { n: d.spins })}</small>` : ""}</h3>
+      <div class="gk gw">${wheelSvg(d.wheel)}<div>${T(d.spins || done < d.quests.length ? "wh_sub" : "wh_tom")}<button class="btn" id="g-spin" ${d.spins ? "" : "disabled"}>${T("wh_go")}</button></div></div>
+      <h3>✨ ${T("gf_more")}</h3>
+      <div class="gk gm"><button id="g-online"><span>⚔️ ${T("gf_online")}<small>${T("gf_online_n", { n: x.online_n, m: x.online_max })}</small></span><b>+${x.online} ›</b></button>
+        <button id="g-jq"><span>🧩 ${T("gf_jq")}</span><b>+${x.puzzle} ›</b></button>
+        <button id="g-ref"><span>👥 ${T("gf_ref")}<small>${T("gf_ref_n")}</small></span><b>+${x.friend} ›</b></button></div>
+      <p class="gn">${T("dl_note")}</p>`;
+    const act = (b, path) => b && (b.onclick = async () => {
+      b.disabled = true;
+      try { const r = await api(path, { method: "POST" }); newDaily(r.state); toast(T("gf_got", { n: r.amount })); sfx("reward"); haptic("medium"); drawGifts(); }
+      catch (e) { toast(e.message); b.disabled = false; loadDaily(true); }
+    });
+    act($("#g-claim"), "/daily/claim");
+    box.querySelectorAll("[data-quest]").forEach((b) => act(b, `/daily/quest/${encodeURIComponent(b.dataset.quest)}`));
+    $("#g-spin").onclick = () => { haptic(); openWheel(); };
+    $("#g-online").onclick = () => setTab("online");
+    $("#g-jq").onclick = () => openSolo("jumboq");
+    $("#g-ref").onclick = shareRef;
+  }
+  function renderGifts() {
+    view.innerHTML = `<div class="gifts"><div class="row gh"><button class="icon-btn" id="back">‹</button><h1 class="grow">${T("gf_t")}</h1><span class="gc">${COIN}<span data-coins>${S.coins ?? "…"}</span></span></div><div id="gifts"><div class="empty">…</div></div></div>`;
+    $("#back").onclick = goBack;
+    drawGifts();
+    loadDaily(true);
   }
 
   async function loadHomeData() {
@@ -2232,7 +2289,7 @@
     const id = go.duel || go.room.code;
     if (On.last === id) return false;
     On.last = id;
-    setInvite(null); closeSheet(); sfx("notify"); Hap.note("success"); toast(T("on_go"));
+    setInvite(null); closeSheet(); closeWheel(); sfx("notify"); Hap.note("success"); toast(T("on_go"));
     if (On.d) { On.d.sent = null; On.d.rows = []; On.d.count = 0; } // ro'yxat o'yindan keyin yangilanadi
     onBadge();
     if (S.room && S.room.flex && S.room.status !== "playing") flexQuit(S.room);
@@ -2351,45 +2408,23 @@
   document.addEventListener("visibilitychange", onShown);
   if (tg && tg.onEvent) { tg.onEvent("activated", () => setTimeout(onShown, 0)); tg.onEvent("deactivated", () => setTimeout(onShown, 0)); }
 
-  // ---------------- reyting ----------------
+  // ---------------- reyting: umumiy (tangachalar) va har o'yinning o'z bali ----------------
   async function renderRating() {
+    const all = HOME_ROWS.flat(), g = all.includes(S.lbGame) ? S.lbGame : "", old = $("#lb-games"), sx = old ? old.scrollLeft : 0;
     view.innerHTML = `<h1>${T("rating")}</h1>
-      <div class="seg" id="lb-seg" style="display:grid;grid-template-columns:1fr 1fr 1fr">
-        <button data-v="today" class="${S.lbPeriod === "today" ? "on" : ""}">${T("today")}</button>
-        <button data-v="week" class="${S.lbPeriod === "week" ? "on" : ""}">${T("week")}</button>
-        <button data-v="all" class="${S.lbPeriod === "all" ? "on" : ""}">${T("overall")}</button>
-      </div>
-      <div class="qsel lb-games" id="lb-games">${["", ...GAMES].map((g) => `<button data-g="${g}" class="${(S.lbGame || "") === g ? "on" : ""}">${g ? T("g_" + g) : T("lb_all_games")}</button>`).join("")}</div>
-      <div id="lb"><div class="empty">…</div></div>`;
-    view.querySelectorAll("#lb-seg button").forEach((b) => (b.onclick = () => { S.lbPeriod = b.dataset.v; renderRating(); }));
+      <div class="qsel lb-games" id="lb-games">${["", ...all].map((x) => `<button data-g="${x}" class="${g === x ? "on" : ""}">${x ? gName(x) : "🏆 " + T("overall")}</button>`).join("")}</div>
+      <p class="rt-n">${g ? T("rt_game", { g: gName(g) }) : T("rt_all")}</p><div id="lb"><div class="empty">…</div></div>`;
+    $("#lb-games").scrollLeft = sx;
     view.querySelectorAll("#lb-games button").forEach((b) => (b.onclick = () => { S.lbGame = b.dataset.g; haptic(); renderRating(); }));
     try {
-      const [lb, me] = await Promise.all([api(`/leaderboard?period=${S.lbPeriod}&game=${S.lbGame || ""}`), api("/me")]);
-      if (S.tab !== "rating" || S.room) return;
-      S.me = me.user; S.record = me.record;
-      const rows = lb.rows;
-      const plus = S.lbPeriod !== "all" || S.lbGame;
-      const pts = (r) => (plus && r.points > 0 ? "+" + r.points : r.points);
-      const wl = (r) => (r.wins != null ? `<span class="small muted" style="margin-left:6px">${T("lb_wl", { w: r.wins, l: r.losses, p: Math.round((100 * r.wins) / Math.max(1, r.wins + r.losses)) })}</span>` : "");
-      const name = (r) => [r.first_name, r.last_name].filter(Boolean).join(" ");
-      const podium = [rows[1], rows[0], rows[2]].map((r, i) => {
-        const place = [2, 1, 3][i];
-        if (!r) return `<div class="p p${place}"></div>`;
-        return `<div class="p p${place}">${place === 1 ? "🏆<br>" : ""}${avatarHtml(name(r), r.photo_url)}<div class="nm">${esc(name(r))}</div>${r.wins != null ? `<div class="small muted">${T("lb_wl", { w: r.wins, l: r.losses, p: Math.round((100 * r.wins) / Math.max(1, r.wins + r.losses)) })}</div>` : ""}<div class="stand">${pts(r)}</div></div>`;
-      }).join("");
-      const rec = S.record;
-      const total = rec.win + rec.draw + rec.loss;
-      $("#lb").innerHTML = `
-        ${rows.length ? `<div class="card" style="padding-bottom:0;margin-top:14px"><div class="podium">${podium}</div></div>` : `<div class="card empty" style="margin-top:14px">${T("no_leaders")}</div>`}
-        <div class="card row" style="margin-top:12px">
-          ${avatarHtml(name(S.me), S.me.photo_url, "lg")}
-          <div class="grow"><div style="font-size:30px;font-weight:800;color:var(--primary)">${S.me.rating}</div>
-            <div class="small muted">${lb.my_place ? T("place", { n: lb.my_place }) : total ? "" : T("rating_note")}</div>
-            <div class="small muted">${T("record", { w: rec.win, d: rec.draw, l: rec.loss })}</div></div>
-        </div>
-        ${rows.length > 3 ? `<h2>${T("best")}</h2><div class="card" style="padding:4px 14px">${rows.slice(3).map((r, i) => `
-          <div class="lb-row"><span class="place">${i + 4}</span>${avatarHtml(name(r), r.photo_url)}
-            <span class="grow" style="${r.id === S.me.id ? "font-weight:800" : ""}">${esc(name(r))}${wl(r)}</span><span class="pts">${pts(r)}</span></div>`).join("")}</div>` : ""}`;
+      const d = await api(g ? `/bal/${g}/top?full=1` : "/coins/top"), box = $("#lb");
+      if (S.tab !== "rating" || S.room || !box || (S.lbGame || "") !== g) return;
+      if (!g) setCoins(d.me.bal);
+      const nm = (r) => esc(r.name || T("sb_anon")), pts = (r) => `<span class="rt-p num">${g ? T("sb_bal", { n: r.bal }) : COIN + r.bal}</span>`, u = S.me || {};
+      const pod = d.rows.length ? `<div class="rt-pod">${[1, 0, 2].map((i) => { const r = d.rows[i]; return r ? `<div class="p${i + 1}${r.me ? " mine" : ""}"><em>${["🥇", "🥈", "🥉"][i]}</em>${avatarHtml(r.name || T("sb_anon"), r.photo_url)}<b>${nm(r)}</b>${pts(r)}</div>` : `<div class="no"></div>`; }).join("")}</div>` : `<div class="card empty">${T(g ? "sb_none" : "rt_none")}</div>`;
+      box.innerHTML = `<button class="rt-r me" id="rt-me"><span class="rt-i num">${d.me.place || "–"}</span>${avatarHtml(userName(u), u.photo_url)}<b>${T("you")}</b>${pts(d.me)}<span class="sb-go">›</span></button>${pod}
+        ${d.rows.slice(3).map((r, i) => `<div class="rt-r${r.me ? " mine" : ""}"><span class="rt-i num">${i + 4}</span>${avatarHtml(r.name || T("sb_anon"), r.photo_url)}<b>${nm(r)}</b>${pts(r)}</div>`).join("")}`;
+      $("#rt-me").onclick = (e) => (g ? openHist(g, e.currentTarget) : openGifts());
     } catch (e) { toast(e.message); }
   }
 
@@ -2436,7 +2471,7 @@
         ${avatarHtml(name, u.photo_url, "lg gold")}
         <div class="grow"><div style="font-size:21px;font-weight:800" class="ell">${esc(name)}</div>
           ${u.username ? `<div class="muted small">@${esc(u.username)}</div>` : ""}
-          <div class="row" style="gap:6px;margin-top:8px"><span class="chip gold">${ICON.star}<span class="num">${u.rating ?? "—"}</span></span>
+          <div class="row" style="gap:6px;margin-top:8px"><span class="chip gold">${COIN}<span class="num" data-coins>${S.coins ?? "—"}</span></span>
           <span class="small muted">${T("since", { d: fmtDate(u.created_at) })}</span></div></div>
       </div>
       <div class="card row" style="margin-top:10px;gap:16px">
@@ -7444,7 +7479,7 @@
     }
     if (!me) { splashErr(T("load_err")); return; }
     try {
-      S.me = me.user; S.record = me.record; S.botUsername = me.bot_username; S.fresh = !!me.fresh;
+      S.me = me.user; S.coins = me.coins; S.botUsername = me.bot_username; S.fresh = !!me.fresh;
       syncLang(me.user.lang);
       const av = $("#tab-avatar");
       if (S.me.photo_url) av.innerHTML = `<img src="${esc(S.me.photo_url)}" alt="">`;

@@ -16,7 +16,7 @@ from aiogram.types import (BotCommand, BotCommandScopeAllGroupChats, BotCommandS
                            FSInputFile, MenuButtonCommands, MenuButtonWebApp, Message, ReplyKeyboardMarkup,
                            WebAppInfo)
 
-from . import config, db, jumboq
+from . import config, daily, db, jumboq
 from .duel import duels
 from .i18n import TEXTS, t
 from .rooms import Room, RoomError, manager
@@ -104,6 +104,19 @@ def all_texts(key: str) -> set[str]:
 
 # ---------------- /start va /help ----------------
 
+async def inviter_of(arg: str) -> int | None:
+    """Havola egasi: ref_<kalit>, yoki xonasiga / bahsiga chaqirgan do'st."""
+    if arg.startswith("ref_"):
+        return await daily.by_ref(arg[4:])
+    if arg.startswith("room_"):
+        room = manager.rooms.get(arg[5:].upper())
+        return room.owner_id if room else None
+    if arg.startswith("duel_"):
+        d = duels.all.get(arg[5:].upper())
+        return d.owner if d else None
+    return None
+
+
 PUZZLE_SOURCES = ("insta", "youtube", "tiktok")  # bu yerlarda jumboq videolari chiqadi
 
 @router.message(CommandStart(), F.chat.type == ChatType.PRIVATE)
@@ -115,6 +128,7 @@ async def cmd_start(message: Message, command: CommandObject, state: FSMContext)
     arg = (command.args or "").strip()
     if is_new and (src := db.clean_source(arg)):  # reklama havolasi yoki do'st taklifi
         await db.set_source(message.from_user.id, src)
+        await db.set_inviter(message.from_user.id, await inviter_of(arg))
     if arg == "izoh":
         await message.answer(t(lang, "feedback_ask"), reply_markup=feedback_keyboard(lang))
         return

@@ -132,6 +132,7 @@ def _connect():
 
 
 async def init():
+    from . import daily
     async with _connect() as db:
         await db.execute("PRAGMA journal_mode=WAL")  # yozish va o'qish bir-biriga xalal bermasin
         await db.executescript(SCHEMA)
@@ -141,11 +142,15 @@ async def init():
             await db.execute("ALTER TABLE users ADD COLUMN source TEXT NOT NULL DEFAULT ''")
         if "chess_color" not in cols:  # shaxmatda oxirgi o'ynagan rangi: ketma-ket ikki marta bir xil bo'lmasin
             await db.execute("ALTER TABLE users ADD COLUMN chess_color TEXT NOT NULL DEFAULT ''")
+        if "inviter" not in cols:  # kimning taklifi bilan kelgan (app/daily.py)
+            await db.execute("ALTER TABLE users ADD COLUMN inviter INTEGER")
+        await db.execute("CREATE INDEX IF NOT EXISTS idx_users_inviter ON users(inviter) WHERE inviter IS NOT NULL")
         cur = await db.execute("PRAGMA table_info(games)")
         if "online" not in {r[1] for r in await cur.fetchall()}:  # online raqib bilan o'ynalgan
             await db.execute("ALTER TABLE games ADD COLUMN online INTEGER NOT NULL DEFAULT 0")
         await db.commit()
         await bal.init(db)
+        await daily.init(db)
 
 
 # ---------- davom etayotgan o'yinlar (server qayta yonganda tiklash uchun) ----------
@@ -570,7 +575,7 @@ def clean_source(arg: str) -> str | None:
     """/start yoki startapp parametri -> manba nomi. src_kanal1 -> 'kanal1', room_XXX -> 'invite'."""
     import re
     arg = (arg or "").strip()
-    if arg.startswith(("room_", "duel_")):
+    if arg.startswith(("room_", "duel_", "ref_")):
         return "invite"
     if arg.startswith("src_"):
         src = re.sub(r"[^a-z0-9_-]", "", arg[4:].lower())[:32]
@@ -610,6 +615,15 @@ async def set_source(user_id: int, source: str):
     """Manba faqat bir marta, yangi foydalanuvchiga yoziladi."""
     async with _connect() as db:
         await db.execute("UPDATE users SET source = ? WHERE id = ? AND source = ''", (source, user_id))
+        await db.commit()
+
+
+async def set_inviter(user_id: int, inviter: int | None):
+    """Faqat yangi odamga, bir marta."""
+    if not inviter or inviter == user_id:
+        return
+    async with _connect() as db:
+        await db.execute("UPDATE users SET inviter = ? WHERE id = ? AND inviter IS NULL", (inviter, user_id))
         await db.commit()
 
 

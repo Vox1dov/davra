@@ -59,7 +59,7 @@ Loyiha tuzilishi va auditor (ChatGPT) qoidalari: `AGENTS.md`. Bu fayl — asosiy
 
 ### O'yin ballari (`app/bal.py`, foydalanuvchi qarori)
 
-- 11 ta o'yinning har birida alohida reyting, o'z menyusida ("Boshlash" tagida): tepada o'zi, keyin eng kuchli 5 kishi, "Hammasi". "Tanga" emas, "bal" deyiladi. Bosh sahifadagi ⭐ va "Reyting" bo'limiga aloqasi yo'q.
+- 11 ta o'yinning har birida alohida reyting, o'z menyusida ("Boshlash" tagida): tepada o'zi, keyin eng kuchli 5 kishi, "Hammasi". "Tanga" emas, "bal" deyiladi. "Reyting" bo'limida ham aynan shu ro'yxat.
 - Boshida 100, 0 dan pastga tushmaydi, kunlik cheklov yo'q. Yutsa +, yutqazsa −: Nevara 1, Bobo 2, Qora Burgut 3, do'st 7; durang 0. Boshqa o'yinlarda ham xuddi shunday: bot Oson 1, O'rta 2, Qiyin 3, do'st 7. 3-4 tomonli o'yinda birinchi +7, oxirgi −7, o'rtadagilar 0. Jumboq (faqat shashka baliga) qiyinligiga qarab 1-3 (1-55%, 56-80%, 81-100%), har biri bir marta.
 - Bot bilan o'yinni tashlab, 10 daqiqada qaytmasa, minus bal (o'yin natijasi baribir yozilmaydi). Har tomon 3 martadan kam yurgan bot o'yini hisoblanmaydi (shashka va shaxmatdan boshqasida faqat yutqazilgani).
 - Minora va Quvlashmachoqda bot bilan boshlangan o'yindan chiqish - mag'lubiyat (chiqishda ogohlantiriladi).
@@ -118,6 +118,13 @@ Loyiha tuzilishi va auditor (ChatGPT) qoidalari: `AGENTS.md`. Bu fayl — asosiy
 - Ilovadan chiqib 30 s qaytmasa, qidiruv to'xtaydi.
 - Bal do'st bilan o'yindagidek (+7/−7/0), tarixda alohida "Online raqiblar bilan" qismi.
 - "Tugamagan o'yin" bosh sahifa tepasida, "Do'stimda kod bor" eng pastida.
+
+## Tangachalar va "Reyting" bo'limi (`app/daily.py`): foydalanuvchi qarorlari
+
+- Ikki hisob: "bal" - har o'yinning o'z reytingi (kuch), "tangacha" - umumiy reyting (faollik). "Reyting" bo'limida "Umumiy" va 11 o'yin; o'yin ichidagi reyting bilan aynan bir xil. Eski ⭐ (users.rating) ekranda ko'rsatilmaydi.
+- Hamma 100 tangachadan boshlaydi, tangacha hech qachon kamaymaydi. Pulga sotilmaydi, almashtirilmaydi, tikilmaydi; g'ildirakni pulga ham, tangachaga ham aylantirib bo'lmaydi.
+- Yig'iladi: kunlik bonus (7 kun), 3 ta vazifa, omad g'ildiragi (kuniga 1, hamma vazifa bajarilsa yana 1), online yutuq (+10, kuniga 5 marta), jumboq (+5), yangi do'st birinchi o'yinini tugatsa (+50).
+- Har mukofot `quest_claims` da bitta qator: takror berilmaydi. Hali yig'magan odam umumiy ro'yxatga chiqmaydi.
 
 ## Bosh sahifa
 

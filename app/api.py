@@ -70,6 +70,7 @@ async def current_user(x_init_data: str = Header(default="")) -> dict:
         src = db.clean_source(user.get("_start", ""))
         if src:
             await db.set_source(user["id"], src)
+            await db.set_inviter(user["id"], await botmod.inviter_of(user["_start"]))
     _seen[user["id"]] = (time.monotonic(), sig)
     matcher.touch(user["id"])
     return user
@@ -104,6 +105,7 @@ async def me(user: dict = Depends(current_user)):
     return {
         "user": row,
         "record": await db.user_record(user["id"]),
+        "coins": await daily.coins(user["id"]),
         "bot_username": botmod.BOT_USERNAME,
         "fresh": not await db.has_played(user["id"]),  # birorta o'yinni tugatmagan: bosh sahifada "birinchi o'yin" taklifi
     }
@@ -123,15 +125,6 @@ async def save_settings(body: SettingsIn, user: dict = Depends(current_user)):
 @router.get("/stats")
 async def stats(user: dict = Depends(current_user)):
     return await db.user_stats(user["id"])
-
-
-@router.get("/leaderboard")
-async def leaderboard(period: str = "today", game: str = "", user: dict = Depends(current_user)):
-    period = period if period in ("today", "week", "all") else "today"
-    game = game if game in ("shashka", "chess", "bura", "k108", "durak", "domino", "pool", "sea", "narda") else None
-    rows = await db.leaderboard(period, game=game)
-    my_place = next((i + 1 for i, r in enumerate(rows) if r["id"] == user["id"]), None)
-    return {"rows": rows, "my_place": my_place}
 
 
 def _bal_game(game: str) -> str:
@@ -288,6 +281,20 @@ async def daily_claim(user: dict = Depends(current_user)):
     except daily.DailyError as e:
         raise HTTPException(400, str(e))
     return {**res, "state": await daily.state(user["id"])}
+
+
+@router.post("/daily/spin")
+async def daily_spin(user: dict = Depends(current_user)):
+    try:
+        res = await daily.spin(user["id"])
+    except daily.DailyError as e:
+        raise HTTPException(400, str(e))
+    return {**res, "state": await daily.state(user["id"])}
+
+
+@router.get("/coins/top")
+async def coins_top(user: dict = Depends(current_user)):
+    return await daily.top(user["id"])
 
 
 @router.post("/daily/quest/{quest_id}")
