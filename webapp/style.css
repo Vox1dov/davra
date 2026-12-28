@@ -1995,6 +1995,9 @@ html.ny:has(.overlay) #ny *, html.ny:has(.overlay) .ny-lights { animation-play-s
 .on-e small { display: block; margin-top: 8px; color: #c9cbd6; font-size: 12.5px; }
 .badge.ok { background: #2fa85a; }
 .on-pick { display: grid; gap: 8px; }
+.on-pick.two { grid-template-columns: 1fr 1fr; }
+.on-pick.two .btn { padding: 0 8px; font-size: 15px; }
+.on-pick.two .btn:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .on-pick small { color: #ffd27a; margin-left: 6px; }
 #on-inv { z-index: 70; position: fixed; font-family: Inter, sans-serif; }
 #on-inv .up { color: #7ee29a; } #on-inv .dn { color: #ff8d80; }

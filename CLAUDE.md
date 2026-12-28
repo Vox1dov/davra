@@ -114,6 +114,7 @@ Loyiha tuzilishi va auditor (ChatGPT) qoidalari: `AGENTS.md`. Bu fayl — asosiy
 - "Xonalar" o'rnida. Tepada o'yinlar (rasmsiz, ixcham so'z + belgi, raqiblar pastga tushib ketmasin), pastda online raqiblar. Belgilangan o'yinlar telefonda eslab qolinadi.
 - Ro'yxatda faqat hozir ilovada turgan haqiqiy odamlar; bot hech qachon odam qilib ko'rsatilmaydi. Telegramga hech qanday xabar yuborilmaydi (`Room.stranger`, `Duel.stranger`).
 - Taklif 20 s turadi: "Raqiblar" sahifasida katta oyna, menyu va bot o'yinida (Minora, Quvlashmachoq ham) tepada kichik qator. Qabul qilinsa, bot o'yini balsiz yopiladi. Boshqa odam bilan o'ynayotganga taklif kelmaydi va u ro'yxatda ko'rinmaydi, o'yindan keyin qidiruv o'zi davom etadi.
+- "Kutguncha bot bilan o'ynash": 11 o'yindan istaganini tanlaydi (belgilanganiga majburlanmaydi), qidiruv davom etadi.
 - Ilovadan chiqib 30 s qaytmasa, qidiruv to'xtaydi.
 - Bal do'st bilan o'yindagidek (+7/−7/0), tarixda alohida "Online raqiblar bilan" qismi.
 - "Tugamagan o'yin" bosh sahifa tepasida, "Do'stimda kod bor" eng pastida.

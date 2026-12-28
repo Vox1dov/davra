@@ -33,7 +33,7 @@
   const I18N = {
     uz: {
       tab_online: "Raqiblar", on_title: "O'yinlarni belgilang", on_tip: "Ko'p o'yin tanlasangiz, raqib topish oson bo'ladi", on_none: "Hali belgilanmagan", on_marked: "Belgilandi: {n} ta", on_all: "Hammasini belgilash", on_clear: "Tozalash", on_find: "Raqib qidirish", on_stop: "Qidiryapmiz... · To'xtatish",
-      on_rivals: "Online raqiblar", on_pts: "{b} bal", on_play: "O'ynash", on_wait: "Kutyapmiz", on_which: "{n} bilan qaysi o'yin?", on_empty: "Hozircha raqib yo'q", on_more: "Yana o'yin belgilang, imkoniyat oshadi", on_allm: "Raqib chiqishi bilan shu yerda ko'rinadi", on_bot: "Kutguncha bot bilan o'ynash", on_bot_h: "Raqib chiqsa, o'yin ichida taklif keladi", on_busy: "O'yiningiz tugagach, raqiblar yana ko'rinadi",
+      on_rivals: "Online raqiblar", on_pts: "{b} bal", on_play: "O'ynash", on_wait: "Kutyapmiz", on_which: "{n} bilan qaysi o'yin?", on_empty: "Hozircha raqib yo'q", on_more: "Yana o'yin belgilang, imkoniyat oshadi", on_allm: "Raqib chiqishi bilan shu yerda ko'rinadi", on_bot_q: "Qaysi o'yinni o'ynaysiz?", on_bot: "Kutguncha bot bilan o'ynash", on_bot_h: "Raqib chiqsa, o'yin ichida taklif keladi", on_busy: "O'yiningiz tugagach, raqiblar yana ko'rinadi",
       on_calls: "{n} sizni chaqiryapti", on_stake: "Yutsangiz <b class='up'>+7</b>, yutqazsangiz <b class='dn'>−7</b> bal", on_yes: "Qabul qilaman", on_no: "Hozir emas", on_ask: "{g} o'ynaymizmi?", on_y: "Qabul", on_n: "Yo'q", on_said_no: "{n} hozir o'ynay olmaydi", on_silent: "{n} javob bermadi", on_go: "O'yin boshlandi!", on_off: "Qidiruv to'xtadi",
       hs_online: "Online raqiblar bilan: {n} o'yin", unfinished: "Tugamagan o'yin", rs_go: "Davom etish", rs_you: "Sizning navbatingiz", rs_opp: "Raqib navbati", rs_wait: "Do'stingiz kutilmoqda", have_code: "Do'stimda kod bor",
       tab_home: "Bosh sahifa", tab_rating: "Reyting", tab_account: "Profil",
@@ -224,7 +224,7 @@
     },
     ru: {
       tab_online: "Соперники", on_title: "Отметьте игры", on_tip: "Чем больше игр отметите, тем легче найти соперника", on_none: "Пока не отмечено", on_marked: "Отмечено: {n}", on_all: "Отметить все", on_clear: "Очистить", on_find: "Найти соперника", on_stop: "Ищем... · Остановить",
-      on_rivals: "Соперники онлайн", on_pts: "{b} б.", on_play: "Играть", on_wait: "Ждём", on_which: "В какую игру? Соперник: {n}", on_empty: "Пока соперников нет", on_more: "Отметьте ещё игры, шансов станет больше", on_allm: "Соперник появится здесь, как только выйдет в сеть", on_bot: "Пока поиграть с ботом", on_bot_h: "Когда соперник найдётся, приглашение придёт прямо в игру", on_busy: "Соперники снова появятся, когда ваша игра закончится",
+      on_rivals: "Соперники онлайн", on_pts: "{b} б.", on_play: "Играть", on_wait: "Ждём", on_which: "В какую игру? Соперник: {n}", on_empty: "Пока соперников нет", on_more: "Отметьте ещё игры, шансов станет больше", on_allm: "Соперник появится здесь, как только выйдет в сеть", on_bot_q: "Во что сыграем?", on_bot: "Пока поиграть с ботом", on_bot_h: "Когда соперник найдётся, приглашение придёт прямо в игру", on_busy: "Соперники снова появятся, когда ваша игра закончится",
       on_calls: "{n} вызывает вас", on_stake: "Победа <b class='up'>+7</b>, поражение <b class='dn'>−7</b> баллов", on_yes: "Принимаю", on_no: "Не сейчас", on_ask: "{g}: сыграем?", on_y: "Да", on_n: "Нет", on_said_no: "{n} сейчас не может играть", on_silent: "{n} не отвечает", on_go: "Игра началась!", on_off: "Поиск остановлен",
       hs_online: "С соперниками онлайн: {n} игр", unfinished: "Незаконченная игра", rs_go: "Продолжить", rs_you: "Ваш ход", rs_opp: "Ход соперника", rs_wait: "Ждём друга", have_code: "У друга есть код",
       tab_home: "Главная", tab_rating: "Рейтинг", tab_account: "Профиль",
@@ -2291,12 +2291,16 @@
     openSheet("⚔️ " + T("on_which", { n: esc(row.name) }), `<div class="on-pick">${row.games.map((x) => `<button class="btn secondary" data-g="${x.g}">${gName(x.g)} <small>${T("on_pts", { b: x.bal })}</small></button>`).join("")}</div>`);
     document.querySelectorAll("#sheet [data-g]").forEach((b) => (b.onclick = () => { closeSheet(); onInvite(row, b.dataset.g); }));
   }
-  function onBot() { // kutguncha bot bilan: birinchi belgilangan o'yin menyusi
-    const g = On.games[0];
-    if (!g) return;
-    if (HOME_SOLO[g]) return openSolo(g);
-    S.create.game = g; S.create.vs_bot = true;
-    S.tab = "create"; render();
+  function onBot() { // kutguncha bot bilan: istagan o'yinini tanlaydi, qidiruv davom etadi
+    openSheet("🤖 " + T("on_bot_q"), `<div class="on-pick two">${HOME_ROWS.flat().map((g) => `<button class="btn secondary" data-g="${g}">${gName(g)}</button>`).join("")}</div>`);
+    document.querySelectorAll("#sheet [data-g]").forEach((b) => (b.onclick = () => {
+      const g = b.dataset.g;
+      closeSheet(); haptic();
+      if (HOME_SOLO[g]) return openSolo(g);
+      S.create.game = g; S.create.vs_bot = true;
+      if (!FORMATS[g].includes(S.create.fmt)) S.create.fmt = "1v1";
+      S.tab = "create"; render();
+    }));
   }
   const onListHtml = () => {
     const d = On.d;
