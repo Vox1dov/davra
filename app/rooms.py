@@ -17,6 +17,7 @@ from typing import Awaitable, Callable
 from fastapi import WebSocket
 
 from . import bal, bura, checkers, chess, db, domino, durak, k108, narda, pool, sea
+from .chat import Chat
 
 CARD_GAMES = {"bura": bura, "k108": k108, "durak": durak, "domino": domino, "pool": pool, "sea": sea, "narda": narda}
 
@@ -27,7 +28,6 @@ BOT_NAMES = ["Botir", "Jasur", "Sardor", "Malika"]  # webapp/brand/bots/<ism>.jp
 SH_RIVALS = {"easy": "Nevara", "medium": "Bobo", "hard": "Qora Burgut"}  # shashka: daraja = videodagi qahramon (app.js: RIVALS)
 LEVELS = ("easy", "medium", "hard")
 ELO_K = 32
-REACTIONS = ("👍", "😂", "😮", "😡", "🔥", "👏", "🤝", "😢")
 
 # Navbat uchun vaqt (soniya). Vaqt tugasa harakat avtomatik qilinadi,
 # ketma-ket AFK_LIMIT marta tugasa o'yinchi mag'lub bo'ladi. Bot bilan o'yinda taymer yo'q.
@@ -121,8 +121,10 @@ class Room:
     arm_round: tuple | None = None
     stepped_out: set = field(default_factory=set)  # o'yin tugagach xonadan chiqib ketganlar (saqlanmaydi)  # bot xonasida o'yinchi ulanmagan paytdan beri
 
+    chat: Chat = field(default_factory=Chat)  # yozishuv (saqlanmaydi)
+
     # saqlashda WebSocket, qulf va fon vazifalari tushib qoladi
-    _TRANSIENT = ("sockets", "lock", "clock_task", "left_at", "stepped_out")
+    _TRANSIENT = ("sockets", "lock", "clock_task", "left_at", "stepped_out", "chat")
 
     def __getstate__(self):
         state = {k: v for k, v in self.__dict__.items() if k not in self._TRANSIENT}
@@ -145,6 +147,7 @@ class Room:
         self.clock_task = None
         self.left_at = {}
         self.stepped_out = set()
+        self.chat = Chat()
         self.updated_at = state.get("updated_at", time.time())
         # shaxmat soati monotonic vaqtda: server o'chiq turgan vaqt hisobga olinmaydi
         g = self.game
@@ -1026,7 +1029,7 @@ class RoomManager:
         """Shu ikki o'yinchi uchun yangi partiya: ranglar almashadi, sozlamalar saqlanadi."""
         new_room = Room(code=self._new_code(), game_type=room.game_type, owner_id=room.owner_id,
                         owner_name=room.owner_name, vs_bot=False, level=room.level,
-                        visibility="private", fmt=room.fmt, rules=dict(room.rules), stranger=room.stranger)
+                        visibility="private", fmt=room.fmt, rules=dict(room.rules), stranger=room.stranger, chat=room.chat)
         for p in room.players:  # ranglar almashadi (dengiz jangida rang yo'q)
             if room.game_type in CARD_GAMES:
                 new_room.players.append(Player(p.user_id, p.name, p.color, p.photo_url, seat=p.seat))
@@ -1382,18 +1385,20 @@ class RoomManager:
 
     # ---------- WebSocket ----------
 
-    async def react(self, room: Room, user_id: int, emoji: str):
-        """Tayyor emoji reaksiyasi: saqlanmaydi, faqat xonadagilarga yuboriladi."""
-        me = room.player(user_id)
-        if not me or emoji not in REACTIONS:
-            return
-        msg = {"type": "react", "user_id": user_id, "seat": me.seat, "color": me.color, "emoji": emoji}
-        for socks in list(room.sockets.values()):
-            for ws in list(socks):
+    async def chat(self, room: Room, user_id: int, msg: dict | None = None):
+        """Yozishuv (app/chat.py): faqat o'yinchilar orasida; msg yo'q - oldingi xabarlar."""
+        async def send(uid: int, data: dict):
+            for ws in list(room.sockets.get(uid, ())):
                 try:
-                    await ws.send_json(msg)
+                    await ws.send_json(data)
                 except Exception:
-                    socks.discard(ws)
+                    room.sockets[uid].discard(ws)
+        people = {p.user_id: (p.name, p.seat if room.game_type != "shashka" and room.game_type != "chess" else p.color)
+                  for p in room.players if not p.is_bot}
+        if msg is not None:
+            await room.chat.handle(user_id, people, send, msg, room.game_type)
+        elif user_id in people:
+            await room.chat.hello(user_id, send)
 
     async def connect(self, room: Room, user_id: int, ws: WebSocket):
         socks = room.sockets.setdefault(user_id, set())
@@ -1412,6 +1417,7 @@ class RoomManager:
         room.left_at.pop(user_id, None)
         room.stepped_out.discard(user_id)
         await self.take_back(room, user_id)
+        await self.chat(room, user_id)
 
     async def disconnect(self, room: Room, user_id: int, ws: WebSocket):
         socks = room.sockets.get(user_id)

@@ -616,6 +616,35 @@ def make_duel_notifier(bot: Bot):
     return joined
 
 
+def chat_ban_kb(uid: int, banned: bool = False) -> InlineKeyboardMarkup:
+    rows = [("✅ Yozishga ruxsat berish", 0)] if banned else [("🔇 1 kun yozolmasin", 1), ("🔇 7 kun", 7), ("🔇 30 kun", 30)]
+    return InlineKeyboardMarkup(inline_keyboard=[[InlineKeyboardButton(text=x, callback_data=f"chban:{uid}:{d}") for x, d in rows]])
+
+
+def make_chat_report(bot: Bot):
+    async def report(who: tuple, whom: tuple, game: str, lines: list):
+        """O'yindagi yozishuv ustidan shikoyat (app/chat.py): oxirgi xabarlar bilan adminga."""
+        if not config.ADMIN_ID:
+            return
+        text = "\n".join(f"<b>{html.escape(n)}:</b> {html.escape(x)}" for n, x in lines)
+        await bot.send_message(
+            config.ADMIN_ID, f"🚩 <b>Yozishuv ustidan shikoyat</b> · {html.escape(game)}\n"
+            f"Kim ustidan: {html.escape(whom[1])}, ID <code>{whom[0]}</code>\n"
+            f"Kim yubordi: {html.escape(who[1])}, ID <code>{who[0]}</code>\n\n{text}", reply_markup=chat_ban_kb(whom[0]))
+    return report
+
+
+@router.callback_query(F.data.startswith("chban:"))
+async def cb_chat_ban(cb: CallbackQuery):
+    if not is_admin(cb):
+        await cb.answer()
+        return
+    _, uid, days = cb.data.split(":")
+    await db.set_chat_ban(int(uid), int(days))
+    await cb.answer(f"{days} kunga yozish yopildi" if int(days) else "Yana yoza oladi", show_alert=True)
+    await cb.message.edit_reply_markup(reply_markup=chat_ban_kb(int(uid), int(days) > 0))
+
+
 def make_announcer(bot: Bot):
     async def announce(room: Room):
         if not config.ANNOUNCE_CHAT_ID:

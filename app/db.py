@@ -144,6 +144,8 @@ async def init():
             await db.execute("ALTER TABLE users ADD COLUMN chess_color TEXT NOT NULL DEFAULT ''")
         if "inviter" not in cols:  # kimning taklifi bilan kelgan (app/daily.py)
             await db.execute("ALTER TABLE users ADD COLUMN inviter INTEGER")
+        if "chat_ban" not in cols:  # shu vaqtgacha o'yinda yozolmaydi (app/chat.py)
+            await db.execute("ALTER TABLE users ADD COLUMN chat_ban INTEGER NOT NULL DEFAULT 0")
         await db.execute("CREATE INDEX IF NOT EXISTS idx_users_inviter ON users(inviter) WHERE inviter IS NOT NULL")
         cur = await db.execute("PRAGMA table_info(games)")
         if "online" not in {r[1] for r in await cur.fetchall()}:  # online raqib bilan o'ynalgan
@@ -615,6 +617,18 @@ async def set_source(user_id: int, source: str):
     """Manba faqat bir marta, yangi foydalanuvchiga yoziladi."""
     async with _connect() as db:
         await db.execute("UPDATE users SET source = ? WHERE id = ? AND source = ''", (source, user_id))
+        await db.commit()
+
+
+async def chat_banned(user_id: int) -> bool:
+    async with _connect() as db:
+        row = await (await db.execute("SELECT chat_ban FROM users WHERE id = ?", (user_id,))).fetchone()
+    return bool(row and row[0] > time.time())
+
+
+async def set_chat_ban(user_id: int, days: int):
+    async with _connect() as db:
+        await db.execute("UPDATE users SET chat_ban = ? WHERE id = ?", (int(time.time() + days * 86400) if days else 0, user_id))
         await db.commit()
 
 

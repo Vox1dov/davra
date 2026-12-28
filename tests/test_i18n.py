@@ -31,6 +31,9 @@ def test_server_errors_have_russian():
             texts = []
             if isinstance(n, ast.Raise) and isinstance(n.exc, ast.Call):
                 texts = [t for a in n.exc.args for t in _strings(a)]
+                if getattr(n.exc.func, "id", "") == "Blocked":  # yozishuv: sabab kodi, matni ilovada
+                    assert all(JS.count(f"ch_e_{t}: ") == 2 for t in texts), texts
+                    continue
             elif isinstance(n, ast.Dict):
                 d = {k.value: v for k, v in zip(n.keys, n.values) if isinstance(k, ast.Constant)}
                 if isinstance(d.get("type"), ast.Constant) and d["type"].value == "error" and "message" in d:

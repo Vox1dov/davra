@@ -539,7 +539,7 @@ async def room_socket(ws: WebSocket, code: str):
             if not rate_ok(f"ws{uid}", 40, 5):
                 await ws.send_json({"type": "error", "message": "Juda tez. Biroz kuting"})
                 continue
-            if kind not in ("ping", "react"):
+            if kind not in ("ping", "chat"):
                 manager.touch(room)  # bot xonasi faolligi
             try:
                 if kind == "move":
@@ -571,9 +571,8 @@ async def room_socket(ws: WebSocket, code: str):
                     await manager.sea_action(room.code, uid, act, msg.get("ships" if act == "place" else "cell"))
                 elif kind == "narda":
                     await manager.narda_action(room.code, uid, str(msg.get("act", "")), msg.get("step"), msg.get("mc"))
-                elif kind == "react":
-                    if rate_ok(f"react{uid}", 3, 4):
-                        await manager.react(room, uid, str(msg.get("emoji", "")))
+                elif kind == "chat":
+                    await manager.chat(room, uid, msg)
                 elif kind == "ping":
                     await ws.send_json({"type": "pong"})
             except RoomError as e:

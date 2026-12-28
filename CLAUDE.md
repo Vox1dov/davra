@@ -189,3 +189,10 @@ Oltin qavat bahsda yo'q. Holat xotirada: server yangilansa, ketayotgan bahs yo'q
 - Yo'l ikkala telefonda bitta urug'dan (seed) chiqadi: `row()` ichida faqat `rnd()` ishlatiladi, `Math.random` emas. `way()` va `duel.meters()` bir xil bo'lishi shart (test bor).
 - Tutilganini qochayotgan telefon hal qiladi; to'siqqa urilganini har kim o'zi aytadi.
 - O'yin ichida musiqa yo'q.
+
+## O'yindagi yozishuv (`app/chat.py`, `app.js` dagi `Chat`): foydalanuvchi qarorlari
+- Hamma 11 ta o'yinda, do'st va online raqib bilan; bot bilan o'yinda va tomoshabinda tugma yo'q. Alohida smaylik (😊) tugmasi yo'q: smayliklar yozishuv oynasida.
+- Tugma tepada (`topShare`), raqib kirgach 📨 o'rnida; Minora va Quvlashmachoqda suzuvchi `#ch-fab`. Pufakcha yozgan o'yinchi qatoridan chiqadi (`data-ch`, `data-seat`), soat va donalarni to'smasin.
+- So'kinish `***` bo'ladi, havola/@nom/7+ raqam yuborilmaydi. O'chirish - shu o'yinda (⋯) yoki Profilda butunlay. Shikoyat adminga oxirgi 12 xabar bilan boradi, admin 1/7/30 kunga yopadi (`users.chat_ban`).
+- Xabarlar bazaga yozilmaydi, faqat xotirada. Raqibning Telegram ID si va nomi yozishuvda berilmaydi.
+- 2-bosqich (hali yo'q): jonli ovoz, avval faqat 2 kishilik o'yinda, raqib rozi bo'lsa, yozib olinmaydi.

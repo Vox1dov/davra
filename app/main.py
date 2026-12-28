@@ -18,7 +18,7 @@ from fastapi import FastAPI
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
-from . import api, config, db
+from . import api, chat, config, db
 from . import bot as botmod
 from .duel import duels
 from .rooms import manager
@@ -78,6 +78,7 @@ async def lifespan(app: FastAPI):
         manager.notifier = botmod.make_notifier(bot)
         manager.announcer = botmod.make_announcer(bot)
         duels.on_join = botmod.make_duel_notifier(bot)
+        chat.on_report = botmod.make_chat_report(bot)
         await botmod.setup_commands(bot)
         await botmod.setup_branding(bot)
         dp = Dispatcher(storage=MemoryStorage())

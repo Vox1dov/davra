@@ -52,6 +52,11 @@
       search_long: "Hozir bu o'yinda navbat bo'sh. Bot bilan o'ynab turishingiz mumkin — qidiruv to'xtaydi.",
       cancel: "Bekor qilish", play_bot: "<img class=\"boti\" src=\"/static/brand/bot.jpg?v=1\" alt=\"\"> Bot bilan o'ynash", opp_found: "RAQIB TOPILDI", starting: "O'yin boshlanmoqda",
       with_you: "Siz", vs_friends: "Do'st bilan yoki bot bilan",
+      ch_t: "Yozishuv", ch_more: "Yana", ch_ph: "Xabar yozing...", ch_send: "Yuborish", ch_quick: "Salom!|Omad!|Zo'r yurish!|Tezroq 🙂|Rahmat!|Yana o'ynaymizmi?",
+      ch_empty: "Salom deb yozing yoki tayyor so'zni bosing", ch_off: "Xabarlarni o'chirish", ch_on: "Xabarlarni yoqish", ch_is_off: "Xabarlar o'chirilgan",
+      ch_rep: "Shikoyat qilish: {name}", ch_rep_q: "Oxirgi xabarlar DAVRA adminiga yuboriladi. Shikoyat qilasizmi?", ch_rep_ok: "Shikoyat yuborildi. Rahmat",
+      ch_e_link: "Havola va raqam yuborib bo'lmaydi", ch_e_fast: "Juda tez. Biroz kuting", ch_e_off: "Raqib xabarlarni o'chirib qo'ygan", ch_e_ban: "Sizga yozish vaqtincha yopilgan", ch_e_empty: "Xabar bo'sh",
+      ch_set: "O'yinda yozishuv", ch_set_d: "Raqib bilan xabar yozishish",
       s_effects: "Ovoz effektlari", s_music: "Fon musiqasi", s_music_d: "Menyuda yengil musiqa, o'yin paytida o'chadi", s_vibe: "Vibratsiya",
       s_board: "Taxta rangi", s_pcs: "Shashka toshlari", sh_style: "Doska va toshlar", pl_style: "Stol va kiy", pl_table: "Stol", pl_cue: "Kiy", pl_table_owner: "Stolni xona egasi tanlaydi", pl_table_locked: "Stol o'yin tugagach almashtiriladi", t_green: "Yashil", t_blue: "Ko'k", t_bordo: "Bordo", t_black: "Qora-oltin", t_grey: "Kulrang", t_uz: "O'zbekona", cue_classic: "Klassik", cue_blackgold: "Qora-oltin", cue_silver: "Oq-kumush", cue_maple: "Zarang", cue_carbon: "Karbon", cue_uz: "O'zbekona", bot_closed: "O'yin faolsizlik sababli yopildi", sh_turn: "Navbat", sh_st_you: "Siz urgan", sh_st_opp: "Raqib urgan", sh_st_moves: "Yurishlar", s_gmusic: "O'yin musiqasi", s_gmusic_d: "Shashka o'yini paytidagi sokin musiqa", rm_btn: "Davom etish", rm_new: "Yangi o'yin", rm_wait: "Raqib javobini kutyapmiz…", rm_got: "{n} davom etmoqchi!", rm_declined: "Raqib davom etmadi", rm_start: "Davom etamiz!", sh_victory: "G'ALABA", sh_quiet: "durangga {n} yurish", sh_draw_agree: "Kelishuv bo'yicha durang", sh_draw_quiet: "Ko'p yurishdan beri urish bo'lmadi — durang", sh_draw_lone: "Yolg'iz damkani yuta olmadi — durang", sh_draw_kings1: "Bittadan damka qoldi — durang", sh_draw_repeat: "Bir xil holat 5 marta takrorlandi — durang", sh_time: "Vaqt", lk_cards: "Stol va kartalar", lk_domino: "Taxta va toshlar", lk_sea: "Dengiz va kemalar", lk_water: "Dengiz", lk_ships: "Kemalar", lk_bright: "Yorqin", lk_deep: "Okean", lk_lagoon: "Laguna", lk_sunset: "Shafaq", lk_ice: "Muzli", lk_night: "Tungi", lk_color: "Rangli", lk_steel: "Harbiy", lk_gold: "Qora-oltin", lk_white: "Oq yaxta", lk_neon: "Neon", lk_deck: "Kartalar", lk_board: "Taxta", lk_tiles: "Toshlar", lk_classic: "Klassik", lk_wood: "Yog'och", lk_emerald: "Zumrad", lk_navy: "To'q ko'k", lk_burgundy: "Bordo", lk_graphite: "Qora marmar", lk_marble: "Marmar", lk_black: "Qora-oltin", lk_ruby: "Yoqut", lk_rishton: "Rishton",
       sh_notime: "Vaqtsiz: shoshmasdan o'ylang", sh_time_hint: "Har bir o'yinchiga shuncha daqiqa beriladi. Vaqti tugagan yutqazadi. O'yin paytida o'yindan chiqib, 1 daqiqada qaytmagan o'yinchi ham yutqazadi.", sh_min: "{n} daq", sh_leave_q: "O'yindan chiqasizmi? 1 daqiqa ichida qaytmasangiz, mag'lub hisoblanasiz.", sh_opp_left: "Raqib chiqib ketdi: {s} soniya", sh_left_you: "Siz o'yindan chiqib ketdingiz", sh_left_opp: "Raqib o'yindan chiqib ketdi", sh_to_you: "Vaqtingiz tugadi", sh_to_opp: "Raqibning vaqti tugadi", sh_settings: "Sozlamalar", rejoin: "Qaytish mumkin", with_friend: "Do'st bilan", sh_abandon: "Ikkala o'yinchi ham o'yindan chiqib ketdi — durang", sh_settings_d: "Keyingi o'yin uchun", save: "Saqlash", sh_owner_style: "Doska va toshlarni xona egasi tanlaydi", change: "O'zgartirish", pc_std: "Oddiy", pc_p1: "Klassik", pc_uz: "O'zbek", pc_wood: "Yog'och", pc_p2: "Marmar", pc_p3: "Oltin", s_lang: "Til", wins: "G'alaba", draws: "Durang", losses: "Mag'lubiyat",
@@ -247,6 +252,11 @@
       search_long: "Сейчас в этой игре никого нет. Можно сыграть с ботом — поиск остановится.",
       cancel: "Отмена", play_bot: "<img class=\"boti\" src=\"/static/brand/bot.jpg?v=1\" alt=\"\"> Играть с ботом", opp_found: "СОПЕРНИК НАЙДЕН", starting: "Игра начинается",
       with_you: "Вы", vs_friends: "С другом или с ботом",
+      ch_t: "Чат", ch_more: "Ещё", ch_ph: "Напишите сообщение...", ch_send: "Отправить", ch_quick: "Привет!|Удачи!|Отличный ход!|Побыстрее 🙂|Спасибо!|Сыграем ещё?",
+      ch_empty: "Напишите привет или нажмите готовую фразу", ch_off: "Выключить сообщения", ch_on: "Включить сообщения", ch_is_off: "Сообщения выключены",
+      ch_rep: "Пожаловаться: {name}", ch_rep_q: "Последние сообщения будут отправлены админу DAVRA. Пожаловаться?", ch_rep_ok: "Жалоба отправлена. Спасибо",
+      ch_e_link: "Ссылки и номера отправлять нельзя", ch_e_fast: "Слишком быстро. Подождите немного", ch_e_off: "Соперник выключил сообщения", ch_e_ban: "Вам временно закрыли чат", ch_e_empty: "Пустое сообщение",
+      ch_set: "Чат в игре", ch_set_d: "Переписка с соперником",
       s_effects: "Звуковые эффекты", s_music: "Фоновая музыка", s_music_d: "Лёгкая музыка в меню, в игре выключается", s_vibe: "Вибрация",
       s_board: "Цвет доски", s_pcs: "Шашки", sh_style: "Доска и шашки", pl_style: "Стол и кий", pl_table: "Стол", pl_cue: "Кий", pl_table_owner: "Стол выбирает владелец комнаты", pl_table_locked: "Стол меняется после партии", t_green: "Зелёный", t_blue: "Синий", t_bordo: "Бордо", t_black: "Чёрно-золотой", t_grey: "Серый", t_uz: "Узбекский", cue_classic: "Классика", cue_blackgold: "Чёрно-золотой", cue_silver: "Бело-серебряный", cue_maple: "Клён", cue_carbon: "Карбон", cue_uz: "Узбекский", bot_closed: "Игра закрыта из-за неактивности", sh_turn: "Ход", sh_st_you: "Вы взяли", sh_st_opp: "Взял соперник", sh_st_moves: "Ходы", s_gmusic: "Музыка в игре", s_gmusic_d: "Спокойная музыка во время партии в шашки", sh_victory: "ПОБЕДА", rm_btn: "Продолжить", rm_new: "Новая игра", rm_wait: "Ждём ответа соперника…", rm_got: "{n} хочет продолжить!", rm_declined: "Соперник не стал продолжать", rm_start: "Продолжаем!", sh_quiet: "до ничьей {n} ходов", sh_draw_agree: "Ничья по соглашению", sh_draw_quiet: "Долго не было взятий — ничья", sh_draw_lone: "Одинокую дамку не поймали — ничья", sh_draw_kings1: "Осталось по одной дамке — ничья", sh_draw_repeat: "Позиция повторилась 5 раз — ничья", sh_time: "Время", lk_cards: "Стол и карты", lk_domino: "Доска и кости", lk_sea: "Море и корабли", lk_water: "Море", lk_ships: "Корабли", lk_bright: "Яркое", lk_deep: "Океан", lk_lagoon: "Лагуна", lk_sunset: "Закат", lk_ice: "Ледяное", lk_night: "Ночное", lk_color: "Цветные", lk_steel: "Военные", lk_gold: "Чёрное золото", lk_white: "Белая яхта", lk_neon: "Неон", lk_deck: "Карты", lk_board: "Доска", lk_tiles: "Кости", lk_classic: "Классика", lk_wood: "Дерево", lk_emerald: "Изумруд", lk_navy: "Тёмно-синий", lk_burgundy: "Бордо", lk_graphite: "Чёрный мрамор", lk_marble: "Мрамор", lk_black: "Чёрное золото", lk_ruby: "Рубин", lk_rishton: "Риштан",
       sh_notime: "Без времени: думайте спокойно", sh_time_hint: "Каждому игроку даётся столько минут. У кого время кончилось — проиграл. Кто вышел из партии и не вернулся за 1 минуту — тоже проиграл.", sh_min: "{n} мин", sh_leave_q: "Выйти из партии? Если не вернётесь за 1 минуту, вам засчитают поражение.", sh_opp_left: "Соперник вышел: {s} сек", sh_left_you: "Вы вышли из партии", sh_left_opp: "Соперник вышел из партии", sh_to_you: "Ваше время вышло", sh_to_opp: "У соперника кончилось время", sh_settings: "Настройки", rejoin: "Можно вернуться", with_friend: "С другом", sh_abandon: "Оба игрока вышли из партии — ничья", sh_settings_d: "Для следующей партии", save: "Сохранить", sh_owner_style: "Доску и шашки выбирает владелец комнаты", change: "Изменить", pc_std: "Обычные", pc_p1: "Классика", pc_uz: "Узбек.", pc_wood: "Дерево", pc_p2: "Мрамор", pc_p3: "Золото", s_lang: "Язык", wins: "Победы", draws: "Ничьи", losses: "Поражения",
@@ -1301,7 +1311,7 @@
   }
 
   function goBack() {
-    if (closeWheel() || closeSheet()) return;
+    if (Chat.close() || closeWheel() || closeSheet()) return;
     const lr = S.room;
     if (lr && (lr.game === "shashka" || lr.game === "chess" || lr.game === "sea" || lr.game === "narda") && lr.status === "playing" && lr.leave_limit && !goBack._ok) {
       const go = (ok) => { if (ok) { goBack._ok = true; try { goBack(); } finally { goBack._ok = false; } } };
@@ -1715,9 +1725,9 @@
     document.head.appendChild(s);
   });
   const SOLO = {
-    minora: { files: ["/static/duel.js?v=2", "/static/minora.js?v=5"], game: () => window.Minora },
+    minora: { files: ["/static/duel.js?v=3", "/static/minora.js?v=6"], game: () => window.Minora },
     jumboq: { files: ["/static/jumboq.js?v=2"], game: () => window.Jumboq },
-    qochdi: { files: ["/static/lib/three.min.js?v=128", "/static/duel.js?v=2", "/static/qochdi.js?v=8"], game: () => window.Qochdi },
+    qochdi: { files: ["/static/lib/three.min.js?v=128", "/static/duel.js?v=3", "/static/qochdi.js?v=9"], game: () => window.Qochdi },
   };
   const isSolo = () => !!SOLO[S.tab];
   function openSolo(k, n, duel) { // duel - bahs kodi (do'stning havolasi yoki online raqib)
@@ -1729,7 +1739,7 @@
       S.tab = k; render(); Amb.update(); // bosh sahifa kuyi o'yin ichida chalinmaydi
       try {
         SOLO[k].game().open({
-          n, duel, initData, err: (m, c) => (c === 4409 ? T("ws_other") : errText(m) || T("mn_err")), avatar: avatarHtml, me: () => ({ name: (S.me && S.me.first_name) || "", photo: S.me && S.me.photo_url }), shown: () => !document.hidden && S.appActive !== false,
+          n, duel, initData, chat: { msg: Chat.msg, duel: (d, send) => Chat.duel(k, d, send), leave: Chat.leave }, err: (m, c) => (c === 4409 ? T("ws_other") : errText(m) || T("mn_err")), avatar: avatarHtml, me: () => ({ name: (S.me && S.me.first_name) || "", photo: S.me && S.me.photo_url }), shown: () => !document.hidden && S.appActive !== false,
           play: () => { closeSolo(); playBobo(); },
           lang: S.lang, api, toast, close: closeSolo, top: (el) => balTop(el, k), bal: (b) => balHtml(k, b), info: () => openInfo(k), sound: () => S.sound,
           toggleSound: () => { S.sound = !S.sound; localStorage.setItem("sound", S.sound ? "1" : "0"); },
@@ -1743,7 +1753,7 @@
       } catch (e) { closeSolo(); toast(T("mn_err")); } // masalan, telefon 3D ni qo'llamaydi
     }, () => toast(T("mn_err")));
   }
-  function closeSolo() { const k = S.tab; if (!SOLO[k]) return; if (SOLO[k].game()) SOLO[k].game().close(); if (k === "jumboq") openShashka(); else setTab("home"); Amb.update(); }
+  function closeSolo() { const k = S.tab; if (!SOLO[k]) return; Chat.leave(); if (SOLO[k].game()) SOLO[k].game().close(); if (k === "jumboq") openShashka(); else setTab("home"); Amb.update(); }
 
   function renderHome() {
     const u = S.me || {};
@@ -2490,6 +2500,7 @@
         ${GAME_MUSIC ? `<div class="li" style="flex-wrap:wrap"><span class="ico">${SET_ICO.music}</span><div class="grow"><div class="t">${T("s_gmusic")}</div><div class="tiny muted">${T("s_gmusic_d")}</div></div>${sw("set-gmus", S.gMusic)}
           <input type="range" class="vol" id="set-mvol" min="0" max="100" value="${Math.round(S.mvol * 100)}" ${S.gMusic ? "" : "disabled"}></div>` : ""}
         <div class="li"><span class="ico">${SET_ICO.vibe}</span><span class="t grow">${T("s_vibe")}</span>${sw("set-vibe", S.vibe)}</div>
+        <div class="li"><span class="ico">${SET_ICO.msg}</span><div class="grow"><div class="t">${T("ch_set")}</div><div class="tiny muted">${T("ch_set_d")}</div></div>${sw("set-chat", !Chat.off())}</div>
         <div class="li"><span class="ico">${SET_ICO.bell}</span><span class="t grow">${T("notify")}</span>${sw("set-notify", !!u.notify)}</div>
         <div class="li" style="flex-wrap:wrap"><span class="ico">${SET_ICO.lang}</span><span class="t grow">${T("s_lang")}</span>
           <div class="seg" id="set-lang"><button data-v="uz" class="${S.lang === "uz" ? "on" : ""}">O'zbekcha</button><button data-v="ru" class="${S.lang === "ru" ? "on" : ""}">Русский</button></div></div>
@@ -2507,6 +2518,7 @@
     if (GAME_MUSIC) $("#set-mvol").oninput = (e) => { S.mvol = e.target.value / 100; localStorage.setItem("mvol", S.mvol); rampGain(musicBus, S.mvol); };
     $("#set-vol").onchange = () => sfx("cplace");
     $("#set-vibe").onclick = () => { S.vibe = !S.vibe; localStorage.setItem("vibe", S.vibe ? "1" : "0"); drawAccount(); haptic("medium"); };
+    $("#set-chat").onclick = () => { Chat.setOff(!Chat.off()); drawAccount(); haptic("light"); };
     $("#set-notify").onclick = async (e) => {
       const on = !e.currentTarget.classList.contains("on");
       e.currentTarget.classList.toggle("on", on);
@@ -2551,7 +2563,156 @@
     catch (e) { showErr("openRoom: " + (e && e.message) + " | " + String((e && e.stack) || "").split("\n").slice(0, 2).join(" ; ")); throw e; }
   }
 
+  // ---------------- o'yin ichidagi yozishuv (app/chat.py) ----------------
+  // Xonali o'yinlarda tugma tepada (topShare), Minora va Quvlashmachoqda alohida (#ch-fab). Oyna va pufakchalar body da: o'yin qayta chizilsa ham turadi.
+  const CH_EMO = ["😂", "👏", "🔥", "👍", "😮", "😢", "😡", "🤝"];
+  const chatOn = (r) => !!r && !r.vs_bot && !r.watching && (r.players || []).filter((p) => !p.is_bot && p.user_id).length > 1;
+  const topShare = (r, share) => (r.vs_bot ? "" : `${chatOn(r) ? Chat.btn() : ""}${share && (!chatOn(r) || r.players.length < r.capacity) ? `<button class="icon-btn" id="share">📨</button>` : ""}`);
+  const Chat = (() => {
+    let log = [], cur = null, unread = false, mute = false, menu = false, tick = 0, bubs = [];
+    const el = () => $("#chat");
+    const off = () => localStorage.getItem("chat") === "0";
+    const btn = () => `<button class="icon-btn ch-btn ${unread ? "new" : ""}" id="chat-btn" aria-label="${T("ch_t")}">💬</button>`;
+    const mark = (on) => { unread = on; document.querySelectorAll("#chat-btn, #ch-fab").forEach((b) => b.classList.toggle("new", on)); };
+    const send = (o) => (cur && cur.send({ type: "chat", ...o })) || false;
+
+    // cur: { id, names, send } - hozirgi o'yin; boshqa o'yinga o'tilsa hammasi yangilanadi
+    function use(c) {
+      if (!cur || cur.id !== c.id) {
+        if (!cur || cur.names !== c.names) mute = false; // revanshda o'chirilgan holat qoladi
+        log = []; mark(false); drop(); close(); cur = c; send({ off: off() || mute }); return;
+      }
+      const names = cur.names; cur = c;
+      if (el() && names !== c.names) el().querySelector(".ch-n").textContent = c.names;
+    }
+    function room(r) {
+      if (!chatOn(r)) { if (cur) leave(); return; }
+      // revanshda xona kodi almashadi, lekin suhbat davom etadi: serverdan ro'yxat yana keladi
+      use({ id: r.code, names: r.players.filter((p) => !p.is_bot && p.user_id !== myId(r)).map((p) => p.name).join(", "),
+        send: (o) => { if (!S.ws || S.ws.readyState !== 1) return false; S.ws.send(JSON.stringify(o)); return true; } });
+    }
+    const myId = (r) => { const m = r.players.find((p) => (r.game === "shashka" || r.game === "chess" ? p.color === r.you : p.seat === r.seat)); return m && m.user_id; };
+    function duel(k, d, sendFn) {
+      if (!d || !d.opp) return leave();
+      use({ id: "duel_" + d.code, names: d.opp.name, solo: k, send: sendFn });
+      let f = $("#ch-fab");
+      if (!f) { f = document.createElement("button"); f.id = "ch-fab"; f.textContent = "💬"; f.setAttribute("aria-label", T("ch_t")); document.body.appendChild(f); }
+      f.className = k + (unread ? " new" : "");
+    }
+    function leave() { cur = null; log = []; mute = false; unread = false; drop(); close(); const f = $("#ch-fab"); if (f) f.remove(); }
+
+    function msg(m) {
+      if (!cur) return;
+      if (m.err) { toast(T("ch_e_" + m.err)); return; }
+      if (off() || mute) return;
+      if (m.all) { log = m.all; list(); return; }
+      if (!m.m) return;
+      if (log.some((x) => x.i === m.m.i)) return;
+      log.push(m.m); if (log.length > 60) log.shift();
+      list();
+      if (!m.m.me) { sfx("tap"); haptic("light"); }
+      if (el()) return;
+      if (!m.m.me) mark(true);
+      bubble(m.m);
+    }
+
+    // ---- pufakcha: yozgan odamning qatori yonida bir necha soniya turadi ----
+    function bubble(m) {
+      const key = m.me ? "me" : String(m.seat);
+      bubs = bubs.filter((b) => b.key !== key || (b.e.remove(), false));
+      const e = document.createElement("div");
+      e.className = `chb ${m.me ? "m" : "o"} ${/^[\p{Extended_Pictographic}\u200d\ufe0f\s]+$/u.test(m.text) ? "emo" : ""}`;
+      e.innerHTML = `<span>${esc(m.text)}</span>`;
+      document.body.appendChild(e);
+      bubs.push({ e, key, seat: m.seat, me: m.me, till: Date.now() + Math.min(7500, 3600 + m.text.length * 45) });
+      place();
+      if (!tick) tick = setInterval(place, 250); // o'yin qayta chizilganda ham joyida tursin
+    }
+    function place() {
+      bubs = bubs.filter((b) => b.till > Date.now() || (b.e.remove(), false));
+      if (!bubs.length) { clearInterval(tick); tick = 0; return; }
+      const W = innerWidth, st = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--st")) || 0;
+      bubs.forEach((b) => {
+        const w = b.e.offsetWidth, h = b.e.offsetHeight, solo = cur && cur.solo;
+        const bar = solo ? null : view.querySelector(`[data-ch="${b.seat}"], .opp[data-seat="${b.seat}"], .dopp[data-seat="${b.seat}"], .dmopp[data-seat="${b.seat}"]`);
+        const hand = !bar && b.me && !solo ? view.querySelector(".hand, .dhand, .dmhand") : null;
+        let x = b.me ? W - w - 14 : 64, y = b.me ? innerHeight * 0.62 : st + 142;
+        if (bar) {
+          const r = bar.getBoundingClientRect();
+          if (b.me && r.width > W * 0.6) { x = r.left + 48; y = r.top + (r.height - h) / 2; } else { x = r.width > W * 0.6 ? r.left + 44 : r.left + (r.width - w) / 2; y = r.bottom - 10; }
+        } else if (hand) { const r = hand.getBoundingClientRect(); y = r.top - h - 6; }
+        b.e.style.left = Math.max(8, Math.min(W - w - 8, x)) + "px";
+        b.e.style.top = Math.max(st + 6, Math.min(innerHeight - h - 8, y)) + "px";
+      });
+    }
+    function drop() { bubs.forEach((b) => b.e.remove()); bubs = []; }
+
+    // ---- oyna ----
+    function open() {
+      if (!cur || el()) return;
+      drop(); mark(false); menu = false;
+      const e = document.createElement("div");
+      e.id = "chat";
+      e.innerHTML = `<div class="ch-h"><span>💬 <span class="ch-n">${esc(cur.names)}</span></span><button data-c="menu" aria-label="${T("ch_more")}">⋯</button><button data-c="x" aria-label="${T("sb_close")}">✕</button></div>
+        <div class="ch-menu" hidden></div><div class="ch-l"></div><div class="ch-q">${CH_EMO.map((x) => `<button data-q="${x}" class="e">${x}</button>`).join("")}</div><div class="ch-q">${T("ch_quick").split("|").map((x) => `<button data-q="${esc(x)}">${esc(x)}</button>`).join("")}</div>
+        <form class="ch-f"><input class="input" maxlength="120" placeholder="${T("ch_ph")}" autocomplete="off" enterkeyhint="send"><button aria-label="${T("ch_send")}">➤</button></form>`;
+      e.onclick = (ev) => {
+        const b = ev.target.closest("button"); if (!b) return;
+        if (b.dataset.c === "x") close();
+        else if (b.dataset.c === "menu") { menu = !menu; draw(); }
+        else if (b.dataset.q) { if (say(b.dataset.q)) close(); }
+        else if (b.dataset.m === "off") { mute = true; send({ off: true }); menu = false; draw(); }
+        else if (b.dataset.m === "on") { mute = false; if (off()) setOff(false); send({ off: false }); menu = false; draw(); }
+        else if (b.dataset.r) report(+b.dataset.r);
+        haptic("light");
+      };
+      const inp = e.querySelector("input");
+      ["keydown", "keyup"].forEach((k) => inp.addEventListener(k, (ev) => ev.stopPropagation())); // bo'sh joy va strelkalar o'yinga o'tmasin
+      e.querySelector("form").onsubmit = (ev) => { ev.preventDefault(); if (inp.value.trim() && say(inp.value)) inp.value = ""; };
+      document.body.appendChild(e);
+      if (window.visualViewport) { visualViewport.addEventListener("resize", fit); visualViewport.addEventListener("scroll", fit); }
+      draw(); fit();
+    }
+    function fit() { // klaviatura ochilganda yozish joyi uning ustida turadi
+      const e = el(), v = window.visualViewport; if (!e || !v) return;
+      const up = Math.max(0, innerHeight - v.height - v.offsetTop);
+      e.style.bottom = up + "px"; e.classList.toggle("kb", up > 80 || document.activeElement === e.querySelector("input"));
+      list();
+    }
+    function close() {
+      const e = el(); if (!e) return false;
+      if (window.visualViewport) { visualViewport.removeEventListener("resize", fit); visualViewport.removeEventListener("scroll", fit); }
+      e.querySelector("input").blur(); e.remove(); return true;
+    }
+    function say(text) { if (send({ text })) return true; toast(T("net_lost")); return false; }
+    function draw() {
+      const e = el(); if (!e) return;
+      const no = off() || mute, who = [...new Map(log.filter((m) => !m.me).map((m) => [m.name + m.seat, m])).values()], box = e.querySelector(".ch-menu");
+      e.classList.toggle("no", no);
+      box.hidden = !menu;
+      box.innerHTML = `<button data-m="${no ? "on" : "off"}">${no ? "🔔 " + T("ch_on") : "🔕 " + T("ch_off")}</button>` +
+        (who.length ? who.map((m) => `<button data-r="${m.i}">🚩 ${T("ch_rep", { name: esc(m.name) })}</button>`).join("") : "");
+      list();
+    }
+    function list() {
+      const e = el(), box = e && e.querySelector(".ch-l"); if (!box) return;
+      const many = new Set(log.filter((m) => !m.me).map((m) => m.name)).size > 1;
+      box.innerHTML = off() || mute ? `<p>${T("ch_is_off")}</p><button class="btn small" data-m="on">${T("ch_on")}</button>`
+        : log.length ? log.map((m) => `<div class="${m.me ? "m" : ""}">${many && !m.me ? `<small>${esc(m.name)}</small>` : ""}${esc(m.text)}</div>`).join("") : `<p>${T("ch_empty")}</p>`;
+      box.scrollTop = box.scrollHeight;
+    }
+    function report(i) {
+      const go = (ok) => { if (!ok || !send({ report: i })) return; toast(T("ch_rep_ok")); mute = true; send({ off: true }); menu = false; draw(); };
+      if (tg && tg.showConfirm) tg.showConfirm(T("ch_rep_q"), go); else go(confirm(T("ch_rep_q")));
+    }
+    function setOff(v) { localStorage.setItem("chat", v ? "0" : "1"); }
+
+    document.addEventListener("click", (e) => { if (e.target.closest && e.target.closest("#chat-btn, #ch-fab")) { haptic("light"); if (!close()) open(); } });
+    return { btn, room, duel, leave, msg, close, off, setOff };
+  })();
+
   function closeRoom() {
+    Chat.leave();
     shClearTimers(); if (shRun) { try { shRun.finish(); } catch (e) {} shRun = null; }
     if (S.ws) { S.wsCode = null; try { S.ws.close(); } catch (e) {} }
     S.ws = null; S.room = null; S.selected = []; S.buraQ = null; S.buraSyn = null;
@@ -2575,8 +2736,8 @@
       const msg = JSON.parse(ev.data);
       S.wsReady = true; S.wsSeen = Date.now(); S.wsPing = 0;
       if (S.wsFails) { S.wsFails = 0; netbar(false); toast(T("net_back")); }
-      if (msg.type === "room") onRoomUpdate(msg.room);
-      else if (msg.type === "react") { onReact(msg); if (S.room && S.room.game === "pool") renderPool(); }
+      if (msg.type === "room") { Chat.room(msg.room); onRoomUpdate(msg.room); }
+      else if (msg.type === "chat") Chat.msg(msg);
       else if (msg.type === "aim") plOnAim(msg);
       else if (msg.type === "error") {
         toast(msg.message === "auth" ? T("open_in_tg") : errText(msg.message)); S.selected = [];
@@ -3003,7 +3164,7 @@
       const turn = st && r.status === "playing" && st.turn === p.color;
       const isMe = p.color === r.you;
       const left = st ? st.board.reduce((n, row) => n + [...row].filter((ch) => ch.toLowerCase() === p.color).length, 0) : 12;
-      return `<div class="player-bar sh-pbar ${turn ? "turn" : r.status === "playing" ? "idle" : ""}">${avatarHtml(p.name, p.photo_url, "", p.is_bot)}
+      return `<div class="player-bar sh-pbar ${turn ? "turn" : r.status === "playing" ? "idle" : ""}" data-ch="${p.color}">${avatarHtml(p.name, p.photo_url, "", p.is_bot)}
         <div class="grow"><div class="pname"><span class="pn">${isMe ? T("you") : p.is_bot && RIVALS[p.name] ? T("rv_" + RIVALS[p.name]) : esc(p.name)}</span>${!p.is_bot && !isMe && online.has(p.user_id) ? '<span class="dot-online"></span>' : ""}${turn ? `<span class="sh-turn">${T("sh_turn")}</span>` : ""}</div>
           <div class="small muted">${st ? shCaps(st.captured[p.color], p.color === "w" ? "b" : "w") : ""}</div></div>
         ${st && st.clock ? `<span class="sh-clock ${st.clock.running === p.color ? "run" : ""}" data-clock="${p.color}">${fmtClock(st.clock[p.color])}</span>` : ""}
@@ -3029,7 +3190,7 @@
     const head = `<div class="room-top"><button class="icon-btn" id="back">‹</button>
       <div class="grow"><div class="title">${T("g_shashka")}${r.vs_bot ? ` <span class="muted small">· ${T("vs_bot_short")}</span>` : ""}</div>
         <div class="small muted">${r.code}</div></div>
-      ${!r.vs_bot && r.status !== "finished" ? `<button class="icon-btn" id="share">📨</button>` : ""}${r.status !== "playing" && !(r.rules && r.rules.board) ? `<button class="icon-btn shs-btn" id="sh-style" aria-label="style">${SET_ICO.board}</button>` : ""}${musBtn()}${soundBtn()}</div>`;
+      ${topShare(r, r.status !== "finished")}${r.status !== "playing" && !(r.rules && r.rules.board) ? `<button class="icon-btn shs-btn" id="sh-style" aria-label="style">${SET_ICO.board}</button>` : ""}${musBtn()}${soundBtn()}</div>`;
 
     if (r.status === "waiting") {
       view.innerHTML = head + `<div class="card waiting-box">
@@ -3706,7 +3867,7 @@
     const head = `<div class="room-top"><button class="icon-btn" id="back">‹</button>
       <div class="grow"><div class="title">${T("g_" + r.game)} <span class="muted small">· ${r.vs_bot ? T("vs_bot_short") : T("f_" + r.fmt)}</span></div>
         <div class="small muted">${r.code}</div></div>
-      ${!r.vs_bot && r.status !== "finished" ? `<button class="icon-btn" id="share">📨</button>` : ""}${soundBtn()}</div>`;
+      ${topShare(r, r.status !== "finished")}${soundBtn()}</div>`;
 
     if (r.status === "waiting" && r.flex) return renderFlexWait(r, head);
     if (r.status === "waiting") {
@@ -3931,7 +4092,7 @@
     const meId = S.me && S.me.id;
     if (prev.game_no !== room.game_no || (prev.state && !room.state)) {
       S.buraQ = null; S.buraSyn = null; S.buraSent = null; S.roundModal = null; S.selected = []; S.fx = null; S.kSel = null; S.suitPick = null;
-      S.dGhost = null; S.dNew = null; S.dHandNew = null; S.dBubbles = {}; S.dHideResult = false; S.dShuffled = null; S._kModal = null; S.dmDealt = null; S.dmSel = null; S.dmRoundShow = null; S.dmHideResult = false; S.dmBub = {}; S.dmTray = false;
+      S.dGhost = null; S.dNew = null; S.dHandNew = null; S.dBubbles = {}; S.dHideResult = false; S.dShuffled = null; S._kModal = null; S.dmDealt = null; S.dmSel = null; S.dmRoundShow = null; S.dmHideResult = false; S.dmBub = {};
       S.room = { ...S.room, state: null, status: "waiting" };
     }
     const ids = (r) => new Set([...r.players, ...(r.watchers || [])].map((p) => p.user_id));
@@ -3993,7 +4154,7 @@
     view.querySelectorAll("[data-kick]").forEach((b) => (b.onclick = (e) => { e.stopPropagation(); flexAsk("fx_kick_q", (ok) => ok && flexSend({ type: "kick", user_id: +b.dataset.kick })); }));
     const hand = view.querySelector(".hand, .dhand, .dmhand"), quit = $("#resign") || $("#exit"), stop = $("#round-stop");
     if (r.watching) {
-      quit && quit.remove(); stop && stop.remove(); $("#react-btn") && $("#react-btn").remove();
+      quit && quit.remove(); stop && stop.remove();
       if (playing && hand) {
         hand.insertAdjacentHTML("afterend", `<div class="card fx-note"><b>${T("fx_watch")}</b><div class="small muted">${T(!rounds ? "fx_watch_game" : r.game === "domino" ? "fx_watch_dm" : "fx_watch_round")}</div><button class="btn secondary" id="fx-bot">${T("fx_watch_bot")}</button></div>`);
         $("#fx-bot").onclick = () => { flexQuit(r); closeRoom(); S.create.game = r.game; S.create.vs_bot = true; S.tab = "create"; render(); };
@@ -4019,7 +4180,6 @@
     else { again.disabled = true; again.textContent = T("fx_wait_owner", { name: owner.name || "" }); }
   }
 
-  const REACT_SET = ["👍", "😂", "😮", "😡", "🔥", "👏", "🤝", "😢"];
   // reklama moduli (ads.js) yuklanmagan bo'lsa ham o'yin ishlayveradi
   const Ads = window.DavraAds || { show: () => Promise.resolve(false) };
 
@@ -4147,7 +4307,7 @@
     const sub = r.vs_bot ? T("d_level", { l: T(r.level) }) : `${T("f_" + r.fmt)} · ${r.code}`;
     const head = `<div class="room-top"><button class="icon-btn" id="back">‹</button>
       <div class="grow" style="min-width:0"><div class="title">${T("g_durak")}</div><div class="small muted ell">${sub}</div></div>
-      ${!r.vs_bot && playing ? `<button class="icon-btn" id="share">📨</button>` : ""}${soundBtn()}
+      ${topShare(r, playing)}${soundBtn()}
       ${playing && !iAmOut ? `<button class="icon-btn" id="exit" aria-label="exit">${ICON_EXIT}</button>` : ""}</div>`;
 
     // raqiblar
@@ -4352,15 +4512,6 @@
     setTimeout(() => { if (S.room && S.room.game === "domino") renderDomino(); }, 2600);
   }
 
-  function onReact(msg) {
-    if (!S.room || msg.seat == null) return;
-    S.reacts = S.reacts || {};
-    S.reacts[msg.seat] = { e: msg.emoji, t: Date.now() };
-    if (msg.seat !== S.room.seat) { sfx("tap"); haptic("light"); }
-    if (S.room.game === "domino") renderDomino();
-    setTimeout(() => { if (S.room && S.room.game === "domino") renderDomino(); }, 2700);
-  }
-
   function onDominoUpdate(room) {
     const prev = S.room;
     const ps = prev && prev.code === room.code ? prev.state : null;
@@ -4513,8 +4664,7 @@
     const sub = r.vs_bot ? `${T("vs_bot_short")} · ${T(r.level)}` : `${T("f_" + r.fmt)} · ${r.code}`;
     const head = `<div class="room-top"><button class="icon-btn" id="back">‹</button>
       <div class="grow" style="min-width:0"><div class="title">${T("g_domino")}</div><div class="small muted ell">${sub}</div></div>
-      ${playing ? `<button class="icon-btn" id="react-btn" aria-label="emoji">😊</button>` : ""}
-      ${!r.vs_bot ? `<button class="icon-btn" id="share">📨</button>` : ""}${soundBtn()}
+      ${topShare(r, true)}${soundBtn()}
       ${playing ? `<button class="icon-btn" id="exit" aria-label="exit">${ICON_EXIT}</button>` : ""}</div>`;
 
     // hisob paneli
@@ -4525,7 +4675,7 @@
       <div class="dminfo"><div>${st.target ? T("dm_round", { n: st.round }) : T("dm_one_round")}</div><div class="num" id="dm-clock">${Math.floor(el / 60)}:${String(el % 60).padStart(2, "0")}</div></div></div>`;
 
     // raqiblar
-    const bub = S.dmBub || {}, rx = S.reacts || {};
+    const bub = S.dmBub || {};
     const others = Array.from({ length: me < 0 ? n : n - 1 }, (_, i) => (me + 1 + i) % n);
     const opp = `<div class="dmopps n${others.length}">${others.map((seat) => {
       const p = seatPlayer(r, seat) || {};
@@ -4533,9 +4683,8 @@
       const partner = n === 4 && st.teams[seat] === mySide;
       const cnt = st.hand_counts[seat];
       const b = bub[seat] && now - bub[seat].t < 2500 ? bub[seat].text : "";
-      const e = rx[seat] && now - rx[seat].t < 2600 ? rx[seat].e : "";
       return `<div class="dmopp ${turn ? "turn" : ""} ${partner ? "partner" : ""}" data-seat="${seat}">
-        ${e ? `<div class="rxb">${e}</div>` : b ? `<div class="dbub">${esc(b)}</div>` : ""}
+        ${b ? `<div class="dbub">${esc(b)}</div>` : ""}
         ${avatarHtml(p.name, p.photo_url, "sm", p.is_bot)}
         <div class="opp-name ell">${esc(p.name || "?")}${!p.is_bot && online.has(p.user_id) ? '<span class="dot-online"></span>' : ""}</div>
         ${partner ? `<span class="dtag att">${T("dm_partner")}</span>` : ""}
@@ -4570,13 +4719,12 @@
     const perRow = Math.min(hand.length, hand.length > 10 ? Math.ceil(hand.length / 2) : 10);
     const tw = Math.max(26, Math.min(52, Math.floor((HW - (perRow - 1) * 6) / Math.max(perRow, 1))));
     const fresh = S.dmHandNew || new Set();
-    const myRx = rx[me] && now - rx[me].t < 2600 ? rx[me].e : "";
     const handHtml = `<div class="dmhand ${myTurn ? "active" : ""}" style="--s:${Math.round(tw / 2)}px">${hand.map((k, i) => {
       const [a, b] = tParse(k);
       const cls = `${k === sel ? "sel" : ""} ${myTurn ? (playable.has(k) ? "can" : "dim") : ""} ${fresh.has(k) ? "deal" : ""}`;
       return tileHtml(a, b, true, cls, `data-tile="${k}" style="animation-delay:${fresh.has(k) ? 120 + i * 50 : 0}ms"`);
     }).join("")}</div>`;
-    const myBar = `<div class="dme">${myRx ? `<span class="rxb me">${myRx}</span>` : ""}<span class="dme-name">${T("you")}</span>
+    const myBar = `<div class="dme"><span class="dme-name">${T("you")}</span>
       ${myTurn ? `<span class="dtag att">${T("dm_turn_tag")}</span>` : ""}<span class="grow"></span>
       <span class="small muted">${T("dm_pips", { n: hand.reduce((s, k) => s + tParse(k)[0] + tParse(k)[1], 0) })}</span></div>`;
 
@@ -4584,12 +4732,11 @@
     if (myTurn && st.can_draw) actions = `<button class="btn" id="dm-draw">${T("dm_draw_btn", { n: st.boneyard })}</button>`;
     else if (myTurn && sel && selEnds.length > 1) actions = `<button class="btn secondary" data-end="0">◀ ${T("dm_left")}</button><button class="btn secondary" data-end="1">${T("dm_right")} ▶</button>`;
 
-    const tray = S.dmTray && playing ? `<div class="rxtray">${REACT_SET.map((e) => `<button data-rx="${e}">${e}</button>`).join("")}</div>` : "";
     const roundPop = S.dmRoundShow && (r.vs_bot || now - S.dmRoundShow.t < 7000) && r.status === "playing" ? dmRoundPop(r, S.dmRoundShow) : "";
 
     view.innerHTML = `<div class="domino">` + head + score + opp + board +
       `<div class="dhint ${myTurn ? "mine" : ""}">${status || "&nbsp;"}</div>` + myBar + handHtml +
-      `<div class="actions dacts">${actions}</div>${tray}</div>` + roundPop +
+      `<div class="actions dacts">${actions}</div></div>` + roundPop +
       (r.status === "finished" && !S.dmHideResult ? dominoResult(r) : "");
     if (S.dmNew) NYFx.at("domino", () => view.querySelector(".dt[data-new]"), 220);
     S.dmNew = null; S.dmHandNew = null;
@@ -4601,13 +4748,6 @@
       const doIt = (ok) => ok && S.ws && S.ws.send(JSON.stringify({ type: "resign" }));
       if (tg && tg.showConfirm) tg.showConfirm(T("dm_exit_q"), doIt); else doIt(confirm(T("dm_exit_q")));
     };
-    const rb = $("#react-btn");
-    if (rb) rb.onclick = () => { S.dmTray = !S.dmTray; renderDomino(); };
-    view.querySelectorAll("[data-rx]").forEach((b) => (b.onclick = () => {
-      S.dmTray = false;
-      S.ws && S.ws.send(JSON.stringify({ type: "react", emoji: b.dataset.rx }));
-      haptic("light"); renderDomino();
-    }));
     const dr = $("#dm-draw");
     if (dr) dr.onclick = () => dmSend("draw");
     view.querySelectorAll("[data-end]").forEach((b) => (b.onclick = () => { if (sel) dmSend("play", sel, +b.dataset.end); }));
@@ -5713,19 +5853,15 @@
     const mine = plMine(r);
     const online = new Set(r.online || []);
     const land = window.innerWidth > window.innerHeight * 1.15;
-    const now = Date.now();
-    const rx = S.reacts || {};
     const sub = r.vs_bot ? `${T("vs_bot_short")} · ${T(r.level)}` : `${T("f_1v1")} · ${r.code}`;
     const head = `<div class="room-top"><button class="icon-btn" id="back">‹</button>
       <div class="grow" style="min-width:0"><div class="title">${T("g_pool")}</div><div class="small muted ell">${sub}</div></div>
-      ${playing ? `<button class="icon-btn" id="react-btn" aria-label="emoji">😊</button>` : ""}
-      ${!r.vs_bot ? `<button class="icon-btn" id="share">📨</button>` : ""}<button class="icon-btn shs-btn" id="pl-style" aria-label="style">${SET_ICO.board}</button>${soundBtn()}
+      ${topShare(r, true)}<button class="icon-btn shs-btn" id="pl-style" aria-label="style">${SET_ICO.board}</button>${soundBtn()}
       ${playing ? `<button class="icon-btn" id="exit" aria-label="exit">${ICON_EXIT}</button>` : ""}</div>`;
     const card = (seat) => {
       const p = seatPlayer(r, seat) || {};
       const turn = playing && st.turn === seat;
-      const e = rx[seat] && now - rx[seat].t < 2600 ? rx[seat].e : "";
-      return `<div class="plp ${turn ? "turn" : ""} ${seat === me ? "me" : ""}">${e ? `<div class="rxb">${e}</div>` : ""}
+      return `<div class="plp ${turn ? "turn" : ""} ${seat === me ? "me" : ""}" data-ch="${seat}">
         ${avatarHtml(p.name, p.photo_url, "sm", p.is_bot)}
         <div class="grow" style="min-width:0"><div class="plname ell">${seat === me ? T("you") : esc(p.name || "?")}${!p.is_bot && seat !== me && online.has(p.user_id) ? '<span class="dot-online"></span>' : ""}</div>
         ${plGroupHtml(st, seat)}</div></div>`;
@@ -5746,13 +5882,12 @@
       <button class="plspin" id="pl-spin" aria-label="spin"><b><i style="top:${50 - P.spin * 32}%"></i></b><span>${T("pl_spin_lbl")}</span></button>
       <div class="plfine" id="pl-fine"><em>◀</em><span>🎯 ${T("pl_fine")}</span><em>▶</em></div>
       <div class="plpow" id="pl-pow"><div class="plpow-fill" id="pl-pow-fill" style="width:${P.power * 100}%"></div><span><b>💥</b> <span id="pl-pow-txt">${P.power > 0 ? Math.round(P.power * 100) + "%" : T("pl_pull")}</span></span></div></div>`;
-    const tray = S.dmTray && playing ? `<div class="rxtray">${REACT_SET.map((e) => `<button data-rx="${e}">${e}</button>`).join("")}</div>` : "";
     const spinPop = S.plSpinOpen ? `<div class="plspin-pop" id="pl-spin-pop"><div class="plspin-ball" id="pl-spin-ball"><i style="top:${50 - P.spin * 38}%"></i></div><div class="small muted" style="margin-top:10px;text-align:center">${T("pl_spin_hint")}</div></div>` : "";
     const showRes = r.status === "finished" && !S.dmHideResult && (!S.plResultAt || Date.now() >= S.plResultAt);
     view.innerHTML = `<div class="pool ${land ? "land" : ""}">${head}${bar}
       <div class="plwrap" id="pl-wrap"><canvas id="pl-cv"></canvas><div class="plmsg" id="pl-msg"></div>
         ${hint && hint !== "&nbsp;" && P.hintShot !== st.shot_no + ":" + st.turn ? `<div class="plhint ${mine ? "mine" : ""}">${hint}</div>` : ""}</div>
-      ${ctl}</div>${tray}${spinPop}${showRes ? poolResult(r) : ""}`;
+      ${ctl}</div>${spinPop}${showRes ? poolResult(r) : ""}`;
     // izoh nishonni to'smasin: stolga tegilgan zahoti yoki 4 soniyadan keyin yo'qoladi
     const hintEl = view.querySelector(".plhint");
     if (hintEl) {
@@ -5794,11 +5929,6 @@
       const doIt = (ok) => ok && S.ws && S.ws.send(JSON.stringify({ type: "resign" }));
       if (tg && tg.showConfirm) tg.showConfirm(T("pl_exit_q"), doIt); else doIt(confirm(T("pl_exit_q")));
     };
-    const rb = $("#react-btn");
-    if (rb) rb.onclick = () => { S.dmTray = !S.dmTray; renderPool(); };
-    view.querySelectorAll("[data-rx]").forEach((b) => (b.onclick = () => {
-      S.dmTray = false; S.ws && S.ws.send(JSON.stringify({ type: "react", emoji: b.dataset.rx })); haptic("light"); renderPool();
-    }));
     plBindTable(cv, r);
     plBindCtl(r);
     const sp = $("#pl-spin-pop");
@@ -6003,7 +6133,7 @@
     const head = `<div class="room-top"><button class="icon-btn" id="back">‹</button>
       <div class="grow"><div class="title">108 <span class="muted small">· ${r.vs_bot ? T("vs_bot_short") : T("f_" + r.fmt)}</span></div>
         <div class="small muted">${r.code}</div></div>
-      ${!r.vs_bot && r.status !== "finished" ? `<button class="icon-btn" id="share">📨</button>` : ""}${soundBtn()}</div>`;
+      ${topShare(r, r.status !== "finished")}${soundBtn()}</div>`;
 
     const score = `<div class="score-board wrap">${Array.from({ length: n }, (_, seat) => {
       const sc = st.scores[seat];
@@ -6414,7 +6544,7 @@
     const caps = (st.captured[color] || []).slice().sort((a, b) => PVAL[b.toLowerCase()] - PVAL[a.toLowerCase()]);
     const adv = color === "w" ? st.material : -st.material;
     const left = clockLeft(st, color);
-    return `<div class="player-bar c-bar ${turn ? "turn" : ""}">${avatarHtml(p.name, p.photo_url, "", p.is_bot)}
+    return `<div class="player-bar c-bar ${turn ? "turn" : ""}" data-ch="${color}">${avatarHtml(p.name, p.photo_url, "", p.is_bot)}
       <div class="grow"><div class="pname">${isMe ? T("you") : esc(p.name)}${!p.is_bot && !isMe && online.has(p.user_id) ? '<span class="dot-online"></span>' : ""}</div>
         <div class="capt">${caps.map((c) => `<img src="${pieceImg(c)}" alt="">`).join("")}${adv > 0 ? `<b>+${adv}</b>` : ""}</div></div>
       ${st.clock ? `<div class="clock ${st.clock.running === color && !S.cPending ? "run" : ""} ${left < 20000 ? "low" : ""}" data-clock="${color}">${fmtClock(left)}</div>` : ""}</div>`;
@@ -6457,7 +6587,7 @@
     const head = `<div class="room-top"><button class="icon-btn" id="back">‹</button>
       <div class="grow"><div class="title">${T("g_chess")} <span class="muted small">· ${r.vs_bot ? T("vs_bot_short") + " · " + T(r.level) : T("tc_" + (r.rules.time || "none"))}</span></div>
         <div class="small muted">${r.code}${r.vs_bot && r.rules.time !== "none" ? " · " + T("tc_" + r.rules.time) : ""}</div></div>
-      ${!r.vs_bot && r.status !== "finished" ? `<button class="icon-btn" id="share">📨</button>` : ""}${soundBtn()}</div>`;
+      ${topShare(r, r.status !== "finished")}${soundBtn()}</div>`;
     if (r.status === "waiting" || !st) return chessWaiting(r, head);
     try { tg && tg.disableVerticalSwipes && tg.disableVerticalSwipes(); } catch (e) {}
 
@@ -6897,7 +7027,7 @@
     seaPreload();
     const head = `<div class="room-top"><button class="icon-btn" id="back">‹</button>
       <div class="grow"><div class="title">${T("g_sea")}</div><div class="small muted">${r.vs_bot ? T("vs_bot_short") + " · " + T(r.level) : T("sh_min", { n: r.rules.time }) + " · " + r.code}</div></div>
-      ${!r.vs_bot && r.status === "waiting" ? `<button class="icon-btn" id="share">📨</button>` : ""}${!r.state || r.state.phase === "place" ? `<button class="icon-btn shs-btn" id="sea-look" aria-label="${T("lk_sea")}">${SET_ICO.board}</button>` : ""}${soundBtn()}</div>`;
+      ${topShare(r, r.status === "waiting")}${!r.state || r.state.phase === "place" ? `<button class="icon-btn shs-btn" id="sea-look" aria-label="${T("lk_sea")}">${SET_ICO.board}</button>` : ""}${soundBtn()}</div>`;
     clearInterval(S.clockTimer); S.clockTimer = null;
     if (r.status === "waiting" || !r.state) {
       view.innerHTML = head + `<div class="card waiting-box"><img class="s-wait" src="${seaImg(4)}" alt=""><h2 style="margin:6px 0">${T("wait_opponent")}</h2>
@@ -6926,7 +7056,7 @@
     else if (r.status === "playing") status = away || `<span class="sh-pill ${myTurn ? "me" : "opp"}"><i></i>${myTurn ? T(again ? "se_again" : "se_fire") : T("se_theirs", { name: esc(opp.name) })}</span>`;
     else status = `<span class="sh-pill"><b>${T(r.result && r.result.seat == null ? "draw_res" : r.result && r.result.seat === seat ? "you_won" : "you_lost")}</b></span>`;
     if (placing && away) status += away;
-    const oppBar = `<div class="player-bar sh-pbar s-opp ${!placing && !myTurn && r.status === "playing" ? "turn" : ""}">${avatarHtml(opp.name, opp.photo_url, "", opp.is_bot)}
+    const oppBar = `<div class="player-bar sh-pbar s-opp ${!placing && !myTurn && r.status === "playing" ? "turn" : ""}" data-ch="${foe}">${avatarHtml(opp.name, opp.photo_url, "", opp.is_bot)}
       <div class="grow"><div class="pname"><span class="pn">${esc(opp.name)}</span>${!opp.is_bot && online.has(opp.user_id) ? '<span class="dot-online"></span>' : ""}</div>${placing ? `<div class="small muted">${T(st.ready[foe] ? "se_opp_ready" : "se_opp_placing")}</div>` : seaFleetHtml(st, foe)}</div>${placing ? "" : clock(foe)}</div>`;
     let big, mini = null, foot;
     if (placing) {
@@ -7214,7 +7344,7 @@
     ndPreload();
     const head = `<div class="room-top"><button class="icon-btn" id="back">‹</button>
       <div class="grow"><div class="title">${T("g_narda")}</div><div class="small muted">${r.vs_bot ? T("vs_bot_short") + " · " + T(r.level) : T("sh_min", { n: r.rules.time }) + " · " + r.code}</div></div>
-      ${!r.vs_bot && r.status === "waiting" ? `<button class="icon-btn" id="share">📨</button>` : ""}<button class="icon-btn shs-btn" id="nd-look" aria-label="${T("lk_narda")}">${SET_ICO.board}</button>${soundBtn()}</div>`;
+      ${topShare(r, r.status === "waiting")}<button class="icon-btn shs-btn" id="nd-look" aria-label="${T("lk_narda")}">${SET_ICO.board}</button>${soundBtn()}</div>`;
     clearInterval(S.clockTimer); S.clockTimer = null;
     if (r.status === "waiting" || !r.state) {
       view.innerHTML = head + `<div class="card waiting-box"><div class="nd-wait"><img src="${ndImg(0)}" alt=""><img src="${ndImg(1)}" alt=""></div><h2 style="margin:6px 0">${T("wait_opponent")}</h2>
@@ -7234,7 +7364,7 @@
     const clk = st.clock, clock = (s) => clk ? `<span class="sh-clock ${clk.running === String(s) ? "run" : ""}" data-clock="${s}">${fmtClock(clockLeft(st, String(s)))}</span>` : "";
     const myTurn = playing && z.who === seat, live = playing && !z.busy && !z.q.length && z.pend === null && ndSame(z, st) && st.turn === seat;
     const pip = (s) => z.pos[s].reduce((a, n, p) => a + n * (24 - p), 0);
-    const bar = (p, s, cls) => `<div class="player-bar sh-pbar nd-bar ${cls} ${playing && z.who === s ? "turn" : ""}">${avatarHtml(p.name, p.photo_url, "", p.is_bot)}
+    const bar = (p, s, cls) => `<div class="player-bar sh-pbar nd-bar ${cls} ${playing && z.who === s ? "turn" : ""}" data-ch="${s}">${avatarHtml(p.name, p.photo_url, "", p.is_bot)}
       <div class="grow"><div class="pname"><img class="nd-ic" src="${ndImg(s)}" alt=""><span class="pn">${s === seat ? T("you") : esc(p.name)}</span>${s !== seat && !p.is_bot && online.has(p.user_id) ? '<span class="dot-online"></span>' : ""}</div><div class="small muted">${T("nd_pips", { n: pip(s) })}</div></div>${clock(s)}</div>`;
     const away = playing ? awayPill(r, opp) : "";
     let status, cls = myTurn ? "me" : "opp";

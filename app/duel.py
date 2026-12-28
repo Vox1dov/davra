@@ -12,6 +12,8 @@ import secrets
 import time
 from dataclasses import dataclass, field
 
+from .chat import Chat
+
 log = logging.getLogger("davra.duel")
 
 LIVES = [3, 2, 1]  # Minora: Oson, O'rta, Qiyin (webapp/minora.js dagi LIVES bilan bir xil)
@@ -81,6 +83,7 @@ class Duel:
         self.win: int | None = None  # g'olib; 0 - durang
         self.stranger = False  # online raqib bilan (app/online.py)
         self.bal: dict[int, dict] = {}  # o'yin bali o'zgarishi (natija bazaga yozilgach to'ladi)
+        self.chat = Chat()
         self.touched = time.monotonic()
 
     def player(self, uid: int) -> Player | None:
@@ -274,6 +277,14 @@ class Duels:
             await self._close(old)
         self._presence(d, p)
         await self.sync(d)
+        await self._chat(d, p)
+
+    async def _chat(self, d: Duel, p: Player, msg: dict | None = None):
+        send = lambda uid, data: self._send(d.player(uid), data)
+        if msg is None:
+            await d.chat.hello(p.uid, send)
+        else:
+            await d.chat.handle(p.uid, {q.uid: (q.name, i) for i, q in enumerate(d.players)}, send, msg, d.game)
 
     async def drop(self, d: Duel, p: Player, ws):
         if p.ws is ws:
@@ -307,6 +318,8 @@ class Duels:
         kind = msg.get("type")
         if kind == "ping":
             await self._send(p, {"type": "pong"})
+        elif kind == "chat":
+            await self._chat(d, p, msg)
         elif kind == "shown":
             p.shown = bool(msg.get("on"))
             self._presence(d, p)
