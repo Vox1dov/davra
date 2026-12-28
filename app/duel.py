@@ -79,6 +79,7 @@ class Duel:
         self.go = 0.0
         self.round = 0
         self.win: int | None = None  # g'olib; 0 - durang
+        self.stranger = False  # online raqib bilan (app/online.py)
         self.bal: dict[int, dict] = {}  # o'yin bali o'zgarishi (natija bazaga yozilgach to'ladi)
         self.touched = time.monotonic()
 
@@ -259,7 +260,7 @@ class Duels:
             p = self._player(user)
             d.players.append(p)
             o = d.other(p)
-            if not o.on and self.on_join:
+            if not o.on and self.on_join and not d.stranger:
                 self._later(self.on_join(o.uid, d.game, d.code, p.name))
         return d, p
 

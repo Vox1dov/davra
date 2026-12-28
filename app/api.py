@@ -16,9 +16,11 @@ from . import bal, daily, db, jumboq
 from .auth import validate_init_data
 from .duel import DuelError, duels
 from .matchmaking import Matchmaker
+from .online import Online
 from .rooms import FRIENDS, RoomError, manager
 
 matcher = Matchmaker(manager)
+online = Online(manager)
 
 router = APIRouter(prefix="/api")
 log = logging.getLogger("davra.api")
@@ -226,7 +228,7 @@ async def _duel_end(d):
         if r["n"]:
             await db.minora_save(p.uid, r["n"], r["ball"])
     # o'yin bali: natija oynasida ko'rinishi uchun holat yana yuboriladi
-    d.bal = {p.uid: await db.solo_bal(d.game, p.uid, False, bal.LEVELS[d.lv], d.other(p).name,
+    d.bal = {p.uid: await db.solo_bal(d.game, p.uid, False, "online" if d.stranger else bal.LEVELS[d.lv], d.other(p).name,
                                       "win" if d.win == p.uid else "loss" if d.win else "draw", p.left) for p in d.players}
     for uid, b in d.bal.items():  # o'rinlar ikkalasining bali yozilgach aniq bo'ladi
         b.update((await db.bal_top(d.game, uid, 0))["me"])
@@ -346,6 +348,53 @@ async def quick_poll(user: dict = Depends(current_user)):
 @router.delete("/quick")
 async def quick_cancel(user: dict = Depends(current_user)):
     return await matcher.cancel(user["id"])
+
+
+# ---------- Online raqiblar (app/online.py) ----------
+class OnlineIn(BaseModel):
+    games: list[str] = Field(max_length=20)
+
+
+class InviteIn(BaseModel):
+    key: str = Field(max_length=32)
+    game: str = Field(max_length=16)
+
+
+class AnswerIn(BaseModel):
+    id: str = Field(max_length=32)
+    ok: bool
+
+
+@router.post("/online")
+async def online_poll(body: OnlineIn, user: dict = Depends(current_user)):
+    try:
+        return await online.poll(user, body.games)
+    except RoomError as e:
+        room_error(e)
+
+
+@router.delete("/online")
+async def online_stop(user: dict = Depends(current_user)):
+    online.stop(user["id"])
+    return {"ok": True}
+
+
+@router.post("/online/invite")
+async def online_invite(body: InviteIn, user: dict = Depends(current_user)):
+    if not rate_ok(f"inv{user['id']}", 12, 60):
+        raise HTTPException(429, "Juda tez. Biroz kuting")
+    try:
+        return await online.invite(user["id"], body.key, body.game)
+    except RoomError as e:
+        room_error(e)
+
+
+@router.post("/online/answer")
+async def online_answer(body: AnswerIn, user: dict = Depends(current_user)):
+    try:
+        return await online.answer(user["id"], body.id, body.ok)
+    except RoomError as e:
+        room_error(e)
 
 
 @router.post("/here")

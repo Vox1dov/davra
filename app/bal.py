@@ -4,6 +4,7 @@ Foydalanuvchi tanlagan qoidalar (so'ramasdan o'zgartirilmaydi):
 - hamma 100 bal bilan boshlaydi, bal 0 dan pastga tushmaydi, kunlik cheklov yo'q;
 - bot: oson 1, o'rta 2, qiyin 3 (shashkada Nevara, Bobo, Qora Burgut); do'st 7. Yutsa qo'shiladi, yutqazsa ayriladi, durang 0;
 - 3-4 tomonli o'yin: birinchi +7, oxirgi -7, o'rtadagilar 0;
+- online raqib (app/online.py) bilan ballar do'st bilan bir xil, tarixda alohida (`level = 'online'`, `games.online`);
 - jumboq (faqat shashka bali): qiyinligiga qarab 1-3, har biri bir marta;
 - bot bilan o'yinni tashlab, BOT_AWAY ichida qaytmagan yutqazgan hisoblanadi;
 - bot bilan har tomon 3 martadan kam yurgan o'yin hisoblanmaydi (shashka va shaxmatdan boshqasida faqat yutqazilgani).
@@ -86,6 +87,10 @@ async def mine(c, game: str, user_id: int) -> dict:
         """SELECT COUNT(*) FROM game_bal b JOIN users u ON u.id = b.user_id
            WHERE b.game = ? AND (-b.bal, b.at, b.user_id) < (?, ?, ?)""", (game, -me[0], me[1], user_id))
     return {"bal": me[0], "place": (await cur.fetchone())[0] + 1}
+
+
+async def every(c, user_id: int) -> dict[str, int]:
+    return dict(await (await c.execute("SELECT game, bal FROM game_bal WHERE user_id = ?", (user_id,))).fetchall())
 
 
 async def init(c):
@@ -201,39 +206,39 @@ async def history(c, game: str, user_id: int, last: int = 3) -> dict:
     """O'yinchining o'z tarixi: daraja va do'stlar bo'yicha yutuq / mag'lubiyat / durang va bal, oxirgi o'yinlar."""
     if game == "shashka":
         return await _shashka_history(c, user_id, last)
-    groups = {k: {"win": 0, "loss": 0, "draw": 0, "bal": 0} for k in (*LEVELS, "old", "friend")}
+    groups = {k: {"win": 0, "loss": 0, "draw": 0, "bal": 0} for k in (*LEVELS, "old", "friend", "online")}
     cur = await c.execute("SELECT vs_bot, level, result, COUNT(*), SUM(d) FROM bal_log WHERE user_id = ? AND game = ? GROUP BY 1, 2, 3", (user_id, game))
     for vs_bot, level, result, n, d in await cur.fetchall():
-        s = groups[level if vs_bot else "friend"]
+        s = groups[level if vs_bot or level == "online" else "friend"]
         s[result] += n
         s["bal"] += d
     cur = await c.execute("SELECT at, vs_bot, level, name, result, d, left FROM bal_log WHERE user_id = ? AND game = ? AND at > 0 ORDER BY at DESC, id DESC LIMIT ?",
                           (user_id, game, last))
     return {**await mine(c, game, user_id), "groups": groups, "puzzles": None,
-            "last": [{"at": at, "bot": bool(b), "level": lv, "name": n, "result": r, "bal": d, "left": bool(lf)}
+            "last": [{"at": at, "bot": bool(b), "online": lv == "online", "level": lv, "name": n, "result": r, "bal": d, "left": bool(lf)}
                      for at, b, lv, n, r, d, lf in await cur.fetchall()]}
 
 
 async def _shashka_history(c, user_id: int, last: int) -> dict:
     """O'yinchining o'z tarixi: raqiblar bo'yicha yutuq / mag'lubiyat / durang va bal, jumboqlar, oxirgi o'yinlar."""
     cur = await c.execute(
-        """SELECT g.finished_at, g.vs_bot, g.moves, me.result, o.name, u.first_name, u.last_name
+        """SELECT g.finished_at, g.vs_bot, g.moves, me.result, o.name, u.first_name, u.last_name, g.online
            FROM game_players me JOIN games g ON g.id = me.game_id
            LEFT JOIN game_players o ON o.game_id = g.id AND o.rowid != me.rowid
            LEFT JOIN users u ON u.id = o.user_id
            WHERE me.user_id = ? AND g.game = 'shashka' ORDER BY g.id DESC""", (user_id,))
     games = []
-    for at, vs_bot, moves, result, name, first, second in await cur.fetchall():
+    for at, vs_bot, moves, result, name, first, second, online in await cur.fetchall():
         d = delta(bool(vs_bot), moves, name, result)
         if d is not None:
-            games.append({"at": at, "bot": bool(vs_bot), "result": result, "bal": d, "left": False,
+            games.append({"at": at, "bot": bool(vs_bot), "online": bool(online), "result": result, "bal": d, "left": False,
                           "name": name if vs_bot else " ".join(x for x in (first, second) if x) or name or ""})
     cur = await c.execute("SELECT at, bot FROM shashka_left WHERE user_id = ?", (user_id,))
-    games = [{"at": at, "bot": True, "result": "loss", "bal": delta(True, MIN_PLIES, bot, "loss"), "left": True, "name": bot}
+    games = [{"at": at, "bot": True, "online": False, "result": "loss", "bal": delta(True, MIN_PLIES, bot, "loss"), "left": True, "name": bot}
               for at, bot in await cur.fetchall()] + games
-    groups = {k: {"win": 0, "loss": 0, "draw": 0, "bal": 0} for k in (*BOT, "old", "friend")}
+    groups = {k: {"win": 0, "loss": 0, "draw": 0, "bal": 0} for k in (*BOT, "old", "friend", "online")}
     for g in games:
-        s = groups["friend" if not g["bot"] else g["name"] if g["name"] in BOT else "old"]
+        s = groups["online" if g["online"] else "friend" if not g["bot"] else g["name"] if g["name"] in BOT else "old"]
         s[g["result"]] += 1
         s["bal"] += g["bal"]
     cur = await c.execute("SELECT data FROM jumboqs")

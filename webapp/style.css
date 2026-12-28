@@ -134,13 +134,6 @@ h2 { font-size: 17px; margin: 22px 0 10px; letter-spacing: -.2px; }
 .sec { margin: 22px 0 10px; display: flex; justify-content: space-between; align-items: baseline; }
 .sec h3 { margin: 0; font-size: 17px; letter-spacing: -.2px; }
 .sec a, .link { color: var(--accent); font-size: 13px; font-weight: 600; background: none; border: 0; padding: 0; }
-.resume { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 18px; background: var(--card);
-  border: 1px solid var(--line); width: 100%; text-align: left; color: var(--text); }
-.resume.turn { border-color: rgba(91,140,255,.5); }
-.resume .tag { font-size: 11px; font-weight: 800; color: var(--muted); letter-spacing: .3px; }
-.resume.turn .tag { color: var(--blue); }
-.resume + .resume { margin-top: 8px; }
-.codebox { margin-top: 10px; }
 .game-card { display: flex; align-items: center; gap: 14px; text-align: left; width: 100%; color: var(--text); }
 .game-card .gico { width: 54px; height: 54px; border-radius: 16px; background: var(--card3);
   display: flex; align-items: center; justify-content: center; font-size: 26px; flex: none; color: var(--accent); }
@@ -812,7 +805,6 @@ input[type=range].vol::-webkit-slider-thumb { -webkit-appearance: none; width: 2
   .plmid .small { display: none; }
 }
 .pc.dimc { filter: brightness(.55) saturate(.6); }
-#view .sec:has(+ .codebox) { margin: 18px 0 9px; }
 /* to'liq ekranda: aylantirilgan kontent kamera va Telegram tugmalari ostida ko'rinmasin */
 html.fs body::before { content: ""; position: fixed; left: 0; right: 0; top: 0; height: calc(var(--st, 0px) - 6px); z-index: 9; pointer-events: none;
   background: linear-gradient(var(--bg) 78%, rgba(10,11,13,0)); }
@@ -1972,3 +1964,66 @@ html.ny:has(.overlay) #ny *, html.ny:has(.overlay) .ny-lights { animation-play-s
 #minora .sb-h .sb-all, #qochdi .sb-h .sb-all { color: #ffd27a; font-size: 14px; font-weight: 700; }
 #minora.wait .sb-box, #qochdi.wait .sb-box { display: none; }
 #qochdi #qd-cd .alt.lnk { min-height: 40px; margin-top: 4px; background: none; color: #ffd98a; }
+
+/* ---- "Raqiblar": online raqiblar, taklif oynasi va qatori; bosh sahifadagi tugamagan o'yin ---- */
+.onl h1 { font-size: 23px; margin-bottom: 6px; }
+.on-tip { padding: 7px 11px; border-radius: 12px; background: rgba(255,210,122,.13); border: 1px solid rgba(255,210,122,.45); color: #ffe3ab; font-weight: 600; font-size: 12.6px; line-height: 1.38; }
+.on-rw { display: flex; justify-content: space-between; align-items: center; margin: 5px 2px 3px; font-size: 13px; color: #c9cbd6; }
+.on-rw button { background: none; border: 0; padding: 6px 0; color: #ffd27a; font: inherit; font-weight: 700; }
+.on-ck { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
+.on-ck button { flex: 1 0 auto; display: flex; align-items: center; justify-content: center; gap: 6px; height: 38px; padding: 0 9px; border-radius: 12px; background: rgba(18,21,32,.86); border: 1.5px solid rgba(255,255,255,.14); color: #f4f0e6; font-weight: 700; font-size: 14px; white-space: nowrap; }
+.on-ck i { flex: none; width: 18px; height: 18px; border-radius: 6px; border: 2px solid #6d7386; font: 900 12px/14px Inter, sans-serif; text-align: center; }
+.on-ck .y { border-color: #ffd27a; background: rgba(255,210,122,.14); }
+.on-ck .y i { background: #ffd27a; border-color: #ffd27a; color: #241a08; }
+#on-go { min-height: 44px; height: 44px; padding: 0 14px; font-size: 15.5px; }
+#on-go:disabled { opacity: .45; }
+.on-h { margin: 13px 0 8px; font-size: 18px; }
+.on-h span { color: #7ee29a; font-size: 15px; font-weight: 800; }
+.on-r { display: flex; align-items: center; gap: 11px; padding: 8px 11px; margin-bottom: 7px; border-radius: 18px; background: rgba(18,21,32,.88); border: 1px solid rgba(255,255,255,.14); }
+.on-r .grow { min-width: 0; }
+.on-r b { display: block; font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.on-r small { display: block; color: #ffd27a; font-weight: 700; font-size: 13px; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.on-a { position: relative; flex: none; width: 44px; height: 44px; overflow: visible; }
+.on-a img { border-radius: 50%; }
+.on-a::after { content: ""; position: absolute; right: 0; bottom: 0; width: 11px; height: 11px; border-radius: 50%; background: #4fdc7c; border: 2px solid #141722; }
+.on-r button, .rs-go { flex: none; height: 40px; padding: 0 13px; border: 0; border-radius: 13px; font: 800 14px Inter, sans-serif; color: #241a08; background: linear-gradient(180deg, #f7d58c, #c4902f); }
+.on-r button:disabled { background: rgba(255,255,255,.1); color: #e8e3d6; }
+.on-e { padding: 16px 12px; border-radius: 18px; background: rgba(18,21,32,.88); border: 1px solid rgba(255,255,255,.14); text-align: center; }
+.on-e b { font-size: 16.5px; }
+.on-e p { margin: 5px 0 0; color: #c9cbd6; font-size: 14px; line-height: 1.4; }
+.on-e .btn { margin-top: 12px; }
+.on-e small { display: block; margin-top: 8px; color: #c9cbd6; font-size: 12.5px; }
+.badge.ok { background: #2fa85a; }
+.on-pick { display: grid; gap: 8px; }
+.on-pick small { color: #ffd27a; margin-left: 6px; }
+#on-inv { z-index: 70; position: fixed; font-family: Inter, sans-serif; }
+#on-inv .up { color: #7ee29a; } #on-inv .dn { color: #ff8d80; }
+#on-inv.big { inset: 0; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(5,6,8,.66); animation: fadeIn .2s ease; }
+.oi-c { width: 100%; max-width: 420px; padding: 24px 18px; border-radius: 26px; background: #161a26; border: 2px solid #ffd27a; text-align: center; color: #f4f0e6; }
+.oi-c .avatar { width: 76px; height: 76px; margin: 0 auto; font-size: 26px; }
+.oi-c h2 { margin: 12px 0 6px; font-size: 22px; overflow-wrap: anywhere; }
+.oi-c p { margin: 0; color: #c9cbd6; font-size: 16px; line-height: 1.5; }
+.oi-c .btn { margin-top: 12px; }
+.oi-bar { height: 5px; border-radius: 9px; background: #2a3042; margin-top: 14px; overflow: hidden; }
+.oi-bar i { display: block; height: 100%; background: #ffd27a; transform-origin: left; animation: oiBar linear forwards; }
+@keyframes oiBar { to { transform: scaleX(0); } }
+#on-inv.row { left: 10px; right: 10px; top: calc(8px + max(env(safe-area-inset-top), var(--st, 0px))); max-width: 520px; margin: 0 auto; padding: 9px 10px 8px 13px; border-radius: 17px; background: rgba(22,26,38,.97); border: 1.5px solid #ffd27a; color: #f4f0e6; box-shadow: 0 10px 28px rgba(0,0,0,.5); animation: fadeIn .2s ease; }
+.oi-r { display: flex; align-items: center; gap: 7px; }
+.oi-t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; }
+.oi-t small { display: block; margin-top: 2px; color: #ffd27a; font-weight: 700; font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; }
+.oi-r button { flex: none; height: 38px; padding: 0 13px; border: 0; border-radius: 12px; font: 800 14px Inter, sans-serif; color: #241a08; background: linear-gradient(180deg, #f7d58c, #c4902f); }
+.oi-r .no { color: #f4f0e6; background: rgba(255,255,255,.13); }
+#on-inv.row .oi-bar { height: 3px; margin-top: 8px; }
+.rs { display: flex; align-items: center; gap: 6px; padding: 9px 6px 9px 9px; border-radius: 18px; background: rgba(18,21,32,.86); border: 1.5px solid rgba(255,210,122,.55); }
+.rs + .rs { margin-top: 8px; }
+.rs-m { flex: 1; min-width: 0; display: flex; align-items: center; gap: 11px; padding: 0; background: none; border: 0; color: #f4f0e6; font: inherit; text-align: left; }
+.rs-m img { flex: none; width: 60px; height: 46px; border-radius: 12px; object-fit: cover; }
+.rs-m span { min-width: 0; }
+.rs-m b { display: block; font-size: 16px; }
+.rs-m small { color: #c9cbd6; font-weight: 700; font-size: 12.5px; }
+.rs-m .you { color: #7ee29a; }
+.rs-go { padding: 0 11px; font-size: 13.5px; }
+.rs-x { flex: none; width: 34px; height: 40px; border: 0; background: none; color: #aab; font-size: 17px; }
+.hcode { margin: 14px 0 20px; text-align: center; }
+.hcode > button { background: none; border: 0; padding: 8px 14px; color: #ffd27a; font: 700 15px Inter, sans-serif; }
+#codebox { margin-top: 8px; text-align: left; }

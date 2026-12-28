@@ -27,7 +27,8 @@ CREATE TABLE IF NOT EXISTS games (
     room_code   TEXT NOT NULL,
     vs_bot      INTEGER NOT NULL DEFAULT 0,
     moves       INTEGER NOT NULL DEFAULT 0,
-    finished_at INTEGER NOT NULL
+    finished_at INTEGER NOT NULL,
+    online      INTEGER NOT NULL DEFAULT 0
 );
 CREATE TABLE IF NOT EXISTS game_players (
     game_id      INTEGER NOT NULL REFERENCES games(id),
@@ -140,6 +141,9 @@ async def init():
             await db.execute("ALTER TABLE users ADD COLUMN source TEXT NOT NULL DEFAULT ''")
         if "chess_color" not in cols:  # shaxmatda oxirgi o'ynagan rangi: ketma-ket ikki marta bir xil bo'lmasin
             await db.execute("ALTER TABLE users ADD COLUMN chess_color TEXT NOT NULL DEFAULT ''")
+        cur = await db.execute("PRAGMA table_info(games)")
+        if "online" not in {r[1] for r in await cur.fetchall()}:  # online raqib bilan o'ynalgan
+            await db.execute("ALTER TABLE games ADD COLUMN online INTEGER NOT NULL DEFAULT 0")
         await db.commit()
         await bal.init(db)
 
@@ -230,13 +234,13 @@ async def add_feedback(user_id: int, kind: str, text: str):
 
 
 async def save_game(game: str, room_code: str, vs_bot: bool, moves: int, players: list[dict],
-                    level: str = "medium", ranks: list[int] | None = None) -> dict[int, dict]:
+                    level: str = "medium", ranks: list[int] | None = None, online: bool = False) -> dict[int, dict]:
     """players: [{user_id, name, is_bot, score, result, rating_delta}]. Qaytaradi: {user_id: {d, bal, place}} - o'yin bali."""
     changed = {}
     async with _connect() as db:
         cur = await db.execute(
-            "INSERT INTO games (game, room_code, vs_bot, moves, finished_at) VALUES (?, ?, ?, ?, ?)",
-            (game, room_code, int(vs_bot), moves, int(time.time())),
+            "INSERT INTO games (game, room_code, vs_bot, moves, finished_at, online) VALUES (?, ?, ?, ?, ?, ?)",
+            (game, room_code, int(vs_bot), moves, int(time.time()), int(online)),
         )
         game_id = cur.lastrowid
         for i, p in enumerate(players):
@@ -261,7 +265,7 @@ async def save_game(game: str, room_code: str, vs_bot: bool, moves: int, players
                 continue
             changed[uid] = await bal.add(db, game, uid, d)
             if game != "shashka":
-                await bal.log(db, game, uid, vs_bot, level, ", ".join(q["name"] for q in players if q is not p), p["result"], changed[uid])
+                await bal.log(db, game, uid, vs_bot, "online" if online else level, ", ".join(q["name"] for q in players if q is not p), p["result"], changed[uid])
         out = {uid: {"d": d, **await bal.mine(db, game, uid)} for uid, d in changed.items()}
         await db.commit()
         return out
@@ -293,6 +297,11 @@ async def solo_bal(game: str, user_id: int, vs_bot: bool, level: str, name: str,
 async def bal_history(game: str, user_id: int) -> dict:
     async with _connect() as db:
         return await bal.history(db, game, user_id)
+
+
+async def bal_all(user_id: int) -> dict[str, int]:
+    async with _connect() as db:
+        return await bal.every(db, user_id)
 
 
 async def bal_top(game: str, user_id: int, limit: int) -> dict:

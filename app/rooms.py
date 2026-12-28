@@ -112,6 +112,7 @@ class Room:
     act_at: float = field(default_factory=time.time)  # o'yinchining oxirgi harakati (bot xonasini yopish uchun)
     away_since: float | None = None
     left_at: dict = field(default_factory=dict)  # o'yinchi -> o'yindan chiqqan vaqt (saqlanmaydi)
+    stranger: bool = False  # online raqib bilan (app/online.py)
     flex: bool = False  # do'st bilan xona: o'yinchilar soni ochiq (2-4)
     watchers: list = field(default_factory=list)  # tomoshabinlar (Player, seat=-1)
     subs: dict = field(default_factory=dict)  # user_id -> o'rniga o'ynayotgan bot darajasi
@@ -136,7 +137,7 @@ class Room:
         self.__dict__.setdefault("next_code", None)
         self.__dict__.setdefault("act_at", time.time())
         self.__dict__.setdefault("away_since", None)
-        for k, v in (("flex", False), ("watchers", []), ("subs", {}), ("game_no", 0),
+        for k, v in (("flex", False), ("stranger", False), ("watchers", []), ("subs", {}), ("game_no", 0),
                      ("round_seen", 0), ("arm_round", None)):
             self.__dict__.setdefault(k, v)
         self.sockets = {}
@@ -231,6 +232,7 @@ class Room:
             "time": self.rules.get("time") if self.game_type in ("chess", "sea", "narda") else None,
             "your_turn": bool(me and tp and tp is me and me.user_id not in self.subs),
             "flex": self.flex,
+            "stranger": self.stranger,
             "watching": bool(for_user and self.watcher(for_user)),
             "rejoin": self.rejoinable(),
         }
@@ -1024,7 +1026,7 @@ class RoomManager:
         """Shu ikki o'yinchi uchun yangi partiya: ranglar almashadi, sozlamalar saqlanadi."""
         new_room = Room(code=self._new_code(), game_type=room.game_type, owner_id=room.owner_id,
                         owner_name=room.owner_name, vs_bot=False, level=room.level,
-                        visibility="private", fmt=room.fmt, rules=dict(room.rules))
+                        visibility="private", fmt=room.fmt, rules=dict(room.rules), stranger=room.stranger)
         for p in room.players:  # ranglar almashadi (dengiz jangida rang yo'q)
             if room.game_type in CARD_GAMES:
                 new_room.players.append(Player(p.user_id, p.name, p.color, p.photo_url, seat=p.seat))
@@ -1221,7 +1223,7 @@ class RoomManager:
         many = len(set(teams)) > 2 if teams else len(players_out) > 2
         try:
             changed = await db.save_game(room.game_type, room.code, room.vs_bot, room.game.move_count, self._records(room, players_out),
-                                         level=room.level, ranks=bal.ranks(room.game_type, players_out) if many else None)
+                                         level=room.level, online=room.stranger, ranks=bal.ranks(room.game_type, players_out) if many else None)
             for p in players_out:
                 if p["user_id"] in changed:
                     p["bal"] = changed[p["user_id"]]
@@ -1562,6 +1564,18 @@ class RoomManager:
         """O'yinchi biror harakat qildi (yurish, karta, zarba...)."""
         room.act_at = time.time()
 
+    async def drop_bot_rooms(self, user_id: int):
+        """Online raqib topildi: hozir ochiq turgan bot o'yini jimgina yopiladi, na natija, na bal yoziladi."""
+        for room in list(self.rooms.values()):
+            if room.vs_bot and room.status == "playing" and room.player(user_id) and room.sockets.get(user_id):
+                async with room.lock:
+                    if room.status != "playing":
+                        continue
+                    room.status = "closed"  # bot vazifalari to'xtaydi
+                if room.clock_task:
+                    room.clock_task.cancel()
+                self.forget(room.code)
+
     async def close_room(self, room: Room, reason: str):
         """Tashlab ketilgan xonani yopish: o'yin natijasi yozilmaydi, xona o'chiriladi."""
         room.status = "closed"  # bot vazifalari to'xtaydi (ular status == "playing" ni tekshiradi)
@@ -1691,7 +1705,7 @@ class RoomManager:
 
     async def _maybe_notify(self, room: Room):
         """Navbat kelgan o'yinchi ilovada bo'lmasa, bot xabar yuboradi."""
-        if room.status != "playing" or not room.game or not self.notifier:
+        if room.status != "playing" or not room.game or not self.notifier or room.stranger:  # online raqib: Telegramga xabar yo'q
             return
         p = room.turn_player()
         if room.game_type == "sea" and room.game.phase == "place":  # kemalarini joylamagan, ilovada bo'lmagan o'yinchi
