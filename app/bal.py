@@ -89,7 +89,13 @@ async def mine(c, game: str, user_id: int) -> dict:
 
 
 async def init(c):
-    """`game_bal` birinchi marta ochilganda shashka ballari ko'chiriladi; boshqa o'yinlarda hamma 100 dan boshlaydi."""
+    """Baza ochilganda: jadval bo'lmasa yaratiladi, eski o'yinlar natijasi bir marta reytingga qo'shiladi."""
+    await _create(c)
+    if (await (await c.execute("PRAGMA user_version")).fetchone())[0] < 1:
+        await _fill_old(c)
+
+
+async def _create(c):
     has = lambda name: c.execute("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?", (name,))
     if await (await has("game_bal")).fetchone():
         return
@@ -102,6 +108,61 @@ async def init(c):
                        PRIMARY KEY (game, user_id))""")
     await c.execute("CREATE INDEX idx_game_bal ON game_bal(game, bal DESC, at, user_id)")
     await c.executemany("INSERT INTO game_bal (game, user_id, bal, at) VALUES ('shashka', ?, ?, ?)", [tuple(r) for r in rows])
+    await c.commit()
+
+
+async def _fill_old(c):
+    """Reyting chiqqunga qadar o'ynalganlar (foydalanuvchi qarori: hamma o'ynagan odam reytingda ko'rinsin).
+
+    Bot darajasi yozilmagan: o'rtacha (OLD_BOT). Minorada kim yutgani saqlanmagan: o'ynaganlar 100 bal bilan turadi.
+    Quvlashmachoqda faqat yutuqlar soni bor: qolgani mag'lubiyat yoki durangligi noma'lum, bal ayrilmaydi.
+    """
+    await c.execute("BEGIN IMMEDIATE")  # hammasi yoki hech narsa: yarmida to'xtasa, keyingi safar boshidan
+    logs = await (await c.execute("SELECT game, user_id, at, d, result FROM bal_log ORDER BY id")).fetchall()
+    cut = min((r[2] for r in logs), default=float("inf"))
+    seen = {(g, uid, at + i) for g, uid, at, *_ in logs for i in range(-3, 1)}  # yangi hisobda allaqachon bor o'yinlar
+    cur = await c.execute(
+        """SELECT g.id, g.game, g.vs_bot, g.moves, g.finished_at, gp.user_id, gp.name, gp.score, gp.result
+           FROM games g JOIN game_players gp ON gp.game_id = g.id ORDER BY g.id, gp.rowid""")
+    played: dict[int, list] = {}
+    for r in await cur.fetchall():
+        if r[1] in GAMES and r[1] != "shashka" and r[4] < cut:
+            played.setdefault(r[0], []).append(r)
+    old, steps = [], []
+    for rows in played.values():
+        _, game, vs_bot, moves, at = rows[0][:5]
+        ps = [{"score": r[7], "result": r[8]} for r in rows]
+        sides = {(p["score"], p["result"]) for p in ps}
+        teams = game in ("bura", "domino") and len(ps) == 4 and len(sides) == 2 and sum(p["result"] == "win" for p in ps) == 2
+        rk = ranks(game, ps) if len(ps) > 2 and not teams else [None] * len(ps)
+        for i, r in enumerate(rows):
+            if not r[5] or (game, r[5], at) in seen:
+                continue
+            d = level_delta(game, bool(vs_bot), moves, LEVELS[OLD_BOT - 1], r[8], rk[i])
+            if d is not None:
+                steps.append((game, r[5], at, d, len(old)))
+                old.append([game, r[5], at, vs_bot, "old", ", ".join(q[6] for q in rows if q is not r), r[8], d])
+    won = {}
+    for g, uid, _, _, result in logs:
+        if g == "qochdi" and result == "win":
+            won[uid] = won.get(uid, 0) + 1
+    for uid, wins in await (await c.execute("SELECT user_id, wins FROM qochdi WHERE games > 0")).fetchall():
+        steps.append(("qochdi", uid, 0, 0, None))
+        for _ in range(wins - won.get(uid, 0)):  # vaqti noma'lum: 0
+            steps.append(("qochdi", uid, 0, OLD_BOT, None))
+            old.append(["qochdi", uid, 0, 1, "old", "Bot", "win", OLD_BOT])
+    for uid, in await (await c.execute("SELECT user_id FROM minora WHERE games > 0")).fetchall():
+        steps.append(("minora", uid, 0, 0, None))
+    total: dict[tuple, list] = {}
+    for game, uid, at, d, i in sorted(steps, key=lambda s: s[2]) + [(g, uid, at, d, None) for g, uid, at, d, _ in logs if g != "shashka"]:
+        was = total.get((game, uid), [START, 0])[0]
+        now = max(0, was + d)
+        total[game, uid] = [now, at]
+        if i is not None:
+            old[i][-1] = now - was
+    await c.executemany("INSERT INTO bal_log (game, user_id, at, vs_bot, level, name, result, d) VALUES (?, ?, ?, ?, ?, ?, ?, ?)", old)
+    await c.executemany("INSERT OR REPLACE INTO game_bal (game, user_id, bal, at) VALUES (?, ?, ?, ?)", [(*k, *v) for k, v in total.items()])
+    await c.execute("PRAGMA user_version = 1")
     await c.commit()
 
 
@@ -140,13 +201,13 @@ async def history(c, game: str, user_id: int, last: int = 3) -> dict:
     """O'yinchining o'z tarixi: daraja va do'stlar bo'yicha yutuq / mag'lubiyat / durang va bal, oxirgi o'yinlar."""
     if game == "shashka":
         return await _shashka_history(c, user_id, last)
-    groups = {k: {"win": 0, "loss": 0, "draw": 0, "bal": 0} for k in (*LEVELS, "friend")}
+    groups = {k: {"win": 0, "loss": 0, "draw": 0, "bal": 0} for k in (*LEVELS, "old", "friend")}
     cur = await c.execute("SELECT vs_bot, level, result, COUNT(*), SUM(d) FROM bal_log WHERE user_id = ? AND game = ? GROUP BY 1, 2, 3", (user_id, game))
     for vs_bot, level, result, n, d in await cur.fetchall():
         s = groups[level if vs_bot else "friend"]
         s[result] += n
         s["bal"] += d
-    cur = await c.execute("SELECT at, vs_bot, level, name, result, d, left FROM bal_log WHERE user_id = ? AND game = ? ORDER BY id DESC LIMIT ?",
+    cur = await c.execute("SELECT at, vs_bot, level, name, result, d, left FROM bal_log WHERE user_id = ? AND game = ? AND at > 0 ORDER BY at DESC, id DESC LIMIT ?",
                           (user_id, game, last))
     return {**await mine(c, game, user_id), "groups": groups, "puzzles": None,
             "last": [{"at": at, "bot": bool(b), "level": lv, "name": n, "result": r, "bal": d, "left": bool(lf)}

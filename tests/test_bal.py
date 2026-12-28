@@ -217,3 +217,42 @@ def test_end_buttons_are_the_same_everywhere():
     js = (ROOT / "webapp/app.js").read_text()
     assert js.count("${endBtns(r") + js.count("= endBtns(r") == 9 and "endInner(r, canSet" in js  # 8 o'yin (shaxmatda ikki joy) va shashka
     assert not re.search(r"rating_delta\b", js)  # natijada faqat o'yin bali
+
+
+def test_old_games_enter_every_rating(base):
+    """Reyting chiqquncha o'ynaganlar ham ro'yxatda; yangilanishdan keyingi o'yin ikki marta hisoblanmaydi."""
+    async def run():
+        T0 = 1_700_000_000
+        async def old(game, at, ps, vs_bot=0, moves=20):
+            async with db._connect() as c:
+                gid = (await c.execute("INSERT INTO games (game, room_code, vs_bot, moves, finished_at) VALUES (?, 'R', ?, ?, ?)", (game, vs_bot, moves, at))).lastrowid
+                for uid, name, score, res in ps:
+                    await c.execute("INSERT INTO game_players (game_id, user_id, name, is_bot, score, result) VALUES (?, ?, ?, ?, ?, ?)", (gid, uid, name, int(not uid), score, res))
+                await c.commit()
+        await db.save_game("chess", "R", False, 30, [{"user_id": 1, "name": "Ali", "result": "win"}, {"user_id": 2, "name": "Vali", "result": "loss"}])
+        await old("chess", T0, [(1, "Ali", 0, "win"), (2, "Vali", 0, "loss")])
+        await old("pool", T0, [(1, "Ali", 8, "win"), (None, "Botir", 2, "loss")], vs_bot=1)
+        await old("pool", T0, [(1, "Ali", 0, "loss"), (None, "Botir", 0, "win")], vs_bot=1, moves=2)  # hisoblanmaydi
+        await old("durak", T0, [(1, "Ali", 1, "win"), (2, "Vali", 2, "win"), (3, "Guli", 0, "loss")])
+        await old("domino", T0, [(1, "Ali", 101, "win"), (2, "Vali", 60, "loss"), (3, "Guli", 101, "win"), (4, "Soli", 60, "loss")])
+        for _ in range(16):
+            await old("sea", T0, [(1, "Ali", 0, "loss"), (2, "Vali", 9, "win")])
+        await db.minora_save(3, 9, 100)
+        for w in (True, False, True):
+            await db.qochdi_save(2, w)
+        async with db._connect() as c:
+            await c.execute("PRAGMA user_version = 0")
+            await c.commit()
+        for _ in range(2):
+            await db.init()
+        async with db._connect() as c:
+            got = {(g, u): b for g, u, b in await (await c.execute("SELECT game, user_id, bal FROM game_bal")).fetchall()}
+        assert got == {("chess", 1): 114, ("chess", 2): 86, ("pool", 1): 102, ("durak", 1): 107, ("durak", 2): 100, ("durak", 3): 93,
+                       ("domino", 1): 107, ("domino", 2): 93, ("domino", 3): 107, ("domino", 4): 93, ("sea", 1): 0, ("sea", 2): 212,
+                       ("minora", 3): 100, ("qochdi", 2): 104}
+        h = await db.bal_history("pool", 1)
+        assert h["groups"]["old"] == {"win": 1, "loss": 0, "draw": 0, "bal": 2} and h["last"][0]["level"] == "old"
+        h = await db.bal_history("qochdi", 2)
+        assert h["groups"]["old"]["bal"] == 4 and h["last"] == []
+        assert sum(g["bal"] for g in (await db.bal_history("sea", 1))["groups"].values()) == -100
+    asyncio.run(run())

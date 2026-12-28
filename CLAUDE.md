@@ -66,6 +66,7 @@ Loyiha tuzilishi va auditor (ChatGPT) qoidalari: `AGENTS.md`. Bu fayl — asosiy
 - Natija oynasida umumiy ⭐ emas, o'yin bali ko'rinadi: "+7 bal" va "Shaxmat: 107 bal · 1-o'rin" (`balHtml`).
 - "Siz" qatori bosilsa o'z tarixi ochiladi: umumiy, botlar, do'stlar, jumboqlar va oxirgi 3 o'yin. Boshqalarning tarixi ko'rsatilmaydi. Tashlab ketilgan bot o'yinlari `shashka_left` da.
 - Keyinchalik: tasodifiy raqib ham do'st kabi.
+- Reyting chiqquncha o'ynalganlar ham hisobga olingan (`bal._fill_old`, bir marta): bot o'yini o'rtacha 2 bal, Minorada 100, Quvlashmachoqda faqat yutuqlar.
 - Jadvallar: `game_bal` (ballar), `bal_log` (shashkadan boshqa o'yinlar tarixi). `shashka_bal` - eski zaxira.
 
 ### O'yin tugagandagi tugmalar (foydalanuvchi qarori)
