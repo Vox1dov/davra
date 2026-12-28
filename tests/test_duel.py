@@ -277,6 +277,18 @@ def test_chase_pauses_and_resumes(g):
     g.run(run())
 
 
+def test_chase_break_skipped_when_both_ready(g):
+    async def run():
+        d, p, q, a, b = await chase(g)
+        await beat(g, d, 4)
+        await g.m.message(d, p, {"type": "fin", "turn": 1, "k": "catch"})
+        await g.m.message(d, p, {"type": "again"})
+        assert d.state == "break" and b.last["opp"]["again"]
+        await g.m.message(d, q, {"type": "again"})
+        assert d.state == "count" and d.leg == 2 and not p.again and not q.again
+    g.run(run())
+
+
 def test_chase_leaver_in_break(g):
     async def run():
         d, p, q, a, b = await chase(g)

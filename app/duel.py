@@ -79,6 +79,7 @@ class Duel:
         self.go = 0.0
         self.round = 0
         self.win: int | None = None  # g'olib; 0 - durang
+        self.bal: dict[int, dict] = {}  # o'yin bali o'zgarishi (natija bazaga yozilgach to'ladi)
         self.touched = time.monotonic()
 
     def player(self, uid: int) -> Player | None:
@@ -94,6 +95,7 @@ class Duel:
         o = self.other(p)
         return {"type": "duel", "code": self.code, "game": self.game, "lv": self.lv, "state": self.state, "round": self.round,
                 "go": round(max(0.0, self.go - now), 2), "you": side(p), "opp": side(o) if o else None,
+                "bal": self.bal.get(p.uid),
                 "res": None if self.win is None else 0 if self.win == 0 else 1 if self.win == p.uid else -1}
 
 
@@ -119,7 +121,7 @@ class Duel:
         return len(self.players) == 2 and all(p.on for p in self.players)
 
     def begin(self, now: float):
-        self.state, self.go, self.win = "count", now + COUNT, None
+        self.state, self.go, self.win, self.bal = "count", now + COUNT, None, {}
         self.round += 1
         for p in self.players:
             p.lives, p.log, p.done, p.left, p.again, p.acted = LIVES[self.lv], [], False, False, False, 0
@@ -197,6 +199,8 @@ class Chase(Duel):
         if self.over:
             self.leg, self.over = self.leg + 1, False
             self.T, self.G, self.seed = 0.0, self.START_GAP, secrets.randbelow(2**31)
+            for p in self.players:
+                p.again = False
         self.state, self.go, self.T0 = "count", now + COUNT, self.T
         self.turn += 1
 
@@ -318,6 +322,12 @@ class Duels:
             p.again = True
             if d.all_on() and all(q.again for q in d.players):
                 d.begin(now)
+            await self.sync(d)
+        elif kind == "again" and d.state == "break":  # raund orasi: ikkalasi "Davom etish"ni bossa, kutmasdan boshlanadi
+            p.again = True
+            if d.all_on() and all(q.again for q in d.players):
+                d.go = now
+                self._advance(d, now)
             await self.sync(d)
 
     async def _event(self, d: Duel, p: Player, msg: dict, now: float):

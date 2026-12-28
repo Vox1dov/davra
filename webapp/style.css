@@ -1935,9 +1935,9 @@ html.ny:has(.overlay) #ny *, html.ny:has(.overlay) .ny-lights { animation-play-s
 .sh-b td small { font-weight: 500; opacity: .7; }
 .sh-b .up { color: #7ee29a; font-weight: 800; }
 .sh-b .dn { color: #ff8d80; font-weight: 800; }
-#sh-top { margin-top: 20px; padding: 13px 13px 5px; border-radius: 20px; border: 1px solid rgba(214,168,78,.35); background: rgba(14,16,24,.82); color: #f4f0e6; }
+.sb-box { margin-top: 20px; padding: 13px 13px 5px; border-radius: 20px; border: 1px solid rgba(214,168,78,.35); background: rgba(14,16,24,.82); color: #f4f0e6; }
 .sb-h { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; font-size: 17px; }
-.sb-h button { margin: -8px -6px -8px 0; padding: 10px 6px; border: 0; background: none; color: #ffd27a; font-family: inherit; font-size: 14px; font-weight: 700; }
+.sb-h .sb-all { margin: -8px -6px -8px 0; padding: 10px 6px; border: 0; background: none; color: #ffd27a; font-family: inherit; font-size: 14px; font-weight: 700; }
 .sb-r { display: flex; align-items: center; gap: 11px; padding: 8px 4px; border-top: 1px solid rgba(255,255,255,.07); font-weight: 700; font-size: 15.5px; }
 .sb-r .grow { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sb-r.me { margin-bottom: 6px; padding: 9px 10px; border: 1px solid rgba(232,183,90,.5); border-radius: 14px; background: linear-gradient(120deg, rgba(232,183,90,.25), rgba(232,183,90,.08)); }
@@ -1957,3 +1957,19 @@ html.ny:has(.overlay) #ny *, html.ny:has(.overlay) .ny-lights { animation-play-s
 .hs-r .grow { min-width: 0; line-height: 1.35; overflow-wrap: anywhere; }
 .hs-r small { display: block; font-size: 13px; opacity: .8; }
 .sb-p.up { color: #7ee29a; } .sb-p.dn { color: #ff8d80; } .sb-p.zero { color: inherit; opacity: .7; }
+
+/* natija oynasi: o'yin bali va bir xil uch tugma */
+.bal-res { display: grid; justify-items: center; gap: 6px; margin: 12px 0 4px; }
+.bal-res b { padding: 5px 16px; border-radius: 99px; font-weight: 900; font-size: 19px; }
+.bal-res .up { background: rgba(126,226,154,.17); color: #7ee29a; }
+.bal-res .dn { background: rgba(255,141,128,.17); color: #ff8d80; }
+.bal-res span { font-weight: 700; font-size: 14.5px; opacity: .85; }
+#mn-card .bal-res .up, #view:has(.felt) .bal-res .up, #view:has(.dfelt) .bal-res .up, .card.res .bal-res .up { background: #d5efd9; color: #17693a; }
+#mn-card .bal-res .dn, #view:has(.felt) .bal-res .dn, #view:has(.dfelt) .bal-res .dn, .card.res .bal-res .dn { background: #fbdcd4; color: #a5281a; }
+.end-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 18px; }
+#view:has(.dfelt) .end-links button, #view:has(.felt) .end-links button { color: #7a4d0c; }
+.end-links button { min-height: 40px; padding: 6px 4px; border: 0; background: none; color: #ffd27a; font: inherit; font-weight: 700; font-size: 14.5px; }
+#minora .sb-box, #qochdi .sb-box { margin-bottom: 8px; }
+#minora .sb-h .sb-all, #qochdi .sb-h .sb-all { color: #ffd27a; font-size: 14px; font-weight: 700; }
+#minora.wait .sb-box, #qochdi.wait .sb-box { display: none; }
+#qochdi #qd-cd .alt.lnk { min-height: 40px; margin-top: 4px; background: none; color: #ffd98a; }

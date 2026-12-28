@@ -5,13 +5,14 @@ import asyncio
 import logging
 import time
 from collections import defaultdict, deque
+from typing import Literal
 
 from fastapi import APIRouter, Depends, Header, HTTPException, WebSocket, WebSocketDisconnect
 from pydantic import BaseModel, Field
 from starlette.websockets import WebSocketDisconnected
 
 from . import bot as botmod
-from . import daily, db, jumboq
+from . import bal, daily, db, jumboq
 from .auth import validate_init_data
 from .duel import DuelError, duels
 from .matchmaking import Matchmaker
@@ -131,26 +132,37 @@ async def leaderboard(period: str = "today", game: str = "", user: dict = Depend
     return {"rows": rows, "my_place": my_place}
 
 
-@router.get("/shashka/top")
-async def shashka_top(full: bool = False, user: dict = Depends(current_user)):
-    return await db.shashka_top(user["id"], 100 if full else 5)
+def _bal_game(game: str) -> str:
+    if game not in bal.GAMES:
+        raise HTTPException(404, "Bunday o'yin yo'q")
+    return game
 
 
-@router.get("/shashka/history")
-async def shashka_history(user: dict = Depends(current_user)):
+@router.get("/bal/{game}/top")
+async def bal_top(game: str, full: bool = False, user: dict = Depends(current_user)):
+    return await db.bal_top(_bal_game(game), user["id"], 100 if full else 5)
+
+
+@router.get("/bal/{game}/history")
+async def bal_history(game: str, user: dict = Depends(current_user)):
     """Faqat o'zining tarixi: boshqalarniki ko'rsatilmaydi (foydalanuvchi qarori)."""
-    return await db.shashka_history(user["id"])
+    return await db.bal_history(_bal_game(game), user["id"])
 
 
 # ---------- Quvlashmachoq (bot bilan) ----------
 class QochdiIn(BaseModel):
     level: int = Field(ge=0, le=2)
     wins: int = Field(ge=0, le=2)  # yutilgan raundlar
+    left: bool = False  # o'yinni tashlab chiqdi: yutqazgan hisoblanadi
 
 
 @router.post("/qochdi/finish")
 async def qochdi_finish(body: QochdiIn, user: dict = Depends(current_user)):
-    return await db.qochdi_save(user["id"], body.wins == 2)
+    out = await db.qochdi_save(user["id"], body.wins == 2 and not body.left)
+    if rate_ok(f"qd{user['id']}", 8, 60):  # soxta natijaga qarshi: ikki raund bundan tez tugamaydi
+        res = "loss" if body.left else ("loss", "draw", "win")[body.wins]
+        out["bal"] = await db.solo_bal("qochdi", user["id"], True, bal.LEVELS[body.level], "Bot", res, body.left)
+    return out
 
 
 # ---------- Shashka jumboqlari ----------
@@ -209,11 +221,16 @@ async def _duel_end(d):
     if d.game == "qochdi":
         for p in d.players:
             await db.qochdi_save(p.uid, d.win == p.uid)
-        return
-    for p in d.players:
+    for p in d.players if d.game == "minora" else ():
         r = p.result()
         if r["n"]:
             await db.minora_save(p.uid, r["n"], r["ball"])
+    # o'yin bali: natija oynasida ko'rinishi uchun holat yana yuboriladi
+    d.bal = {p.uid: await db.solo_bal(d.game, p.uid, False, bal.LEVELS[d.lv], d.other(p).name,
+                                      "win" if d.win == p.uid else "loss" if d.win else "draw", p.left) for p in d.players}
+    for uid, b in d.bal.items():  # o'rinlar ikkalasining bali yozilgach aniq bo'ladi
+        b.update((await db.bal_top(d.game, uid, 0))["me"])
+    await duels.sync(d)
 
 
 duels.on_end = _duel_end
@@ -224,10 +241,16 @@ _minora: dict[int, float] = {}  # o'yinchi -> o'yin boshlangan vaqt (soxta natij
 MINORA_FLOOR_SEC = 0.45  # qavat tushishining o'zi shuncha vaqt oladi, bundan tez qurib bo'lmaydi
 
 
+MINORA_BOBO = (6, 9, 12)  # Bobo minorasining eng pasti (webapp/minora.js): bundan past qurib yutib bo'lmaydi
+
+
 class MinoraIn(BaseModel):
     floors: int = Field(ge=0, le=2000)
     score: int = Field(ge=0, le=10_000_000)
     people: int = Field(default=0, ge=0, le=100_000)
+    lv: int = Field(default=1, ge=0, le=2)
+    res: Literal["win", "loss", "draw"] | None = None  # Bobo bilan bahs natijasi
+    left: bool = False
 
 
 @router.post("/minora/start")
@@ -242,9 +265,13 @@ async def minora_start(user: dict = Depends(current_user)):
 @router.post("/minora/finish")
 async def minora_finish(body: MinoraIn, user: dict = Depends(current_user)):
     began = _minora.pop(user["id"], None)
+    changed = None
     if began is not None and time.monotonic() - began >= body.floors * MINORA_FLOOR_SEC:
         await db.minora_save(user["id"], body.floors, body.score)
-    return await db.minora_top(user["id"])
+        if body.res and (body.res == "loss" or body.floors >= MINORA_BOBO[body.lv]):
+            changed = await db.solo_bal("minora", user["id"], True, bal.LEVELS[body.lv], "Bobo", body.res, body.left)
+    top = await db.minora_top(user["id"])
+    return {**top, "bal": changed} if changed else top
 
 
 @router.get("/daily")

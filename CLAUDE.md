@@ -57,13 +57,21 @@ Loyiha tuzilishi va auditor (ChatGPT) qoidalari: `AGENTS.md`. Bu fayl — asosiy
   holat 5 marta takrorlansa.
 - G'olibni hech qachon urilgan toshlar soni bilan aniqlama — faqat server natijasi.
 
-### Shashka bali (`app/bal.py`, foydalanuvchi qarori)
+### O'yin ballari (`app/bal.py`, foydalanuvchi qarori)
 
-- Shashkaning alohida reytingi, faqat shashka menyusida ("Boshlash" tagida): tepada o'zi, keyin eng kuchli 5 kishi, "Hammasi". "Tanga" emas, "bal" deyiladi. Bosh sahifadagi ⭐ va "Reyting" bo'limiga aloqasi yo'q.
-- Boshida 100, 0 dan pastga tushmaydi, kunlik cheklov yo'q. Yutsa +, yutqazsa −: Nevara 1, Bobo 2, Qora Burgut 3, do'st 7; durang 0. Jumboq qiyinligiga qarab 1-3 (1-55%, 56-80%, 81-100%), har biri bir marta.
-- Bot bilan o'yinni tashlab, 10 daqiqada qaytmasa, minus bal (o'yin natijasi baribir yozilmaydi). Har tomon 3 martadan kam yurgan bot o'yini hisoblanmaydi.
+- 11 ta o'yinning har birida alohida reyting, o'z menyusida ("Boshlash" tagida): tepada o'zi, keyin eng kuchli 5 kishi, "Hammasi". "Tanga" emas, "bal" deyiladi. Bosh sahifadagi ⭐ va "Reyting" bo'limiga aloqasi yo'q.
+- Boshida 100, 0 dan pastga tushmaydi, kunlik cheklov yo'q. Yutsa +, yutqazsa −: Nevara 1, Bobo 2, Qora Burgut 3, do'st 7; durang 0. Boshqa o'yinlarda ham xuddi shunday: bot Oson 1, O'rta 2, Qiyin 3, do'st 7. 3-4 tomonli o'yinda birinchi +7, oxirgi −7, o'rtadagilar 0. Jumboq (faqat shashka baliga) qiyinligiga qarab 1-3 (1-55%, 56-80%, 81-100%), har biri bir marta.
+- Bot bilan o'yinni tashlab, 10 daqiqada qaytmasa, minus bal (o'yin natijasi baribir yozilmaydi). Har tomon 3 martadan kam yurgan bot o'yini hisoblanmaydi (shashka va shaxmatdan boshqasida faqat yutqazilgani).
+- Minora va Quvlashmachoqda bot bilan boshlangan o'yindan chiqish - mag'lubiyat (chiqishda ogohlantiriladi).
+- Natija oynasida umumiy ⭐ emas, o'yin bali ko'rinadi: "+7 bal" va "Shaxmat: 107 bal · 1-o'rin" (`balHtml`).
 - "Siz" qatori bosilsa o'z tarixi ochiladi: umumiy, botlar, do'stlar, jumboqlar va oxirgi 3 o'yin. Boshqalarning tarixi ko'rsatilmaydi. Tashlab ketilgan bot o'yinlari `shashka_left` da.
-- Keyinchalik: tasodifiy raqib ham do'st kabi; boshqa o'yinlarga reyting alohida kelishiladi.
+- Keyinchalik: tasodifiy raqib ham do'st kabi.
+- Jadvallar: `game_bal` (ballar), `bal_log` (shashkadan boshqa o'yinlar tarixi). `shashka_bal` - eski zaxira.
+
+### O'yin tugagandagi tugmalar (foydalanuvchi qarori)
+
+- Hamma o'yinda bir xil: "Davom etish" (o'sha raqib, o'sha sozlama), "Yangi o'yin" (o'yin menyusi), "Chiqish" (bosh sahifa); qolgani (ulashish, taxtani ko'rish) pastda kichik havola (`endBtns`). Do'st bilan ikkalasi rozi bo'lsa boshlanadi.
+- Raundlar orasida faqat "Davom etish" va "Chiqish".
 
 ## "i" tugmasi
 

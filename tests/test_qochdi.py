@@ -18,7 +18,9 @@ def test_wins_counted(monkeypatch, tmp_path):
         await db.init()
         await db.upsert_user(1, "U1")
         await db.upsert_user(2, "U2")
-        fin = lambda u, w: api.qochdi_finish(api.QochdiIn(level=1, wins=w), {"id": u})
+        async def fin(u, w):
+            r = await api.qochdi_finish(api.QochdiIn(level=1, wins=w), {"id": u})
+            return {k: r[k] for k in ("games", "wins")}
         assert await fin(1, 2) == {"games": 1, "wins": 1}
         assert await fin(1, 1) == {"games": 2, "wins": 1}  # durang g'alaba emas
         assert await fin(2, 0) == {"games": 1, "wins": 0}

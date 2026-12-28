@@ -47,6 +47,20 @@ CREATE TABLE IF NOT EXISTS shashka_left (
     at      INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_shashka_left ON shashka_left(user_id);
+-- shashkadan boshqa o'yinlar: bal o'zgarishlari tarixi (app/bal.py)
+CREATE TABLE IF NOT EXISTS bal_log (
+    id      INTEGER PRIMARY KEY AUTOINCREMENT,
+    game    TEXT NOT NULL,
+    user_id INTEGER NOT NULL,
+    at      INTEGER NOT NULL,
+    vs_bot  INTEGER NOT NULL,
+    level   TEXT NOT NULL,
+    name    TEXT NOT NULL,
+    result  TEXT NOT NULL,
+    d       INTEGER NOT NULL,
+    left    INTEGER NOT NULL DEFAULT 0
+);
+CREATE INDEX IF NOT EXISTS idx_bal_log ON bal_log(user_id, game, id);
 CREATE TABLE IF NOT EXISTS room_state (
     code       TEXT PRIMARY KEY,
     data       BLOB NOT NULL,
@@ -215,51 +229,75 @@ async def add_feedback(user_id: int, kind: str, text: str):
         await db.commit()
 
 
-async def save_game(game: str, room_code: str, vs_bot: bool, moves: int, players: list[dict]) -> int:
-    """players: [{user_id, name, is_bot, score, result, rating_delta}]"""
+async def save_game(game: str, room_code: str, vs_bot: bool, moves: int, players: list[dict],
+                    level: str = "medium", ranks: list[int] | None = None) -> dict[int, dict]:
+    """players: [{user_id, name, is_bot, score, result, rating_delta}]. Qaytaradi: {user_id: {d, bal, place}} - o'yin bali."""
+    changed = {}
     async with _connect() as db:
         cur = await db.execute(
             "INSERT INTO games (game, room_code, vs_bot, moves, finished_at) VALUES (?, ?, ?, ?, ?)",
             (game, room_code, int(vs_bot), moves, int(time.time())),
         )
         game_id = cur.lastrowid
-        for p in players:
+        for i, p in enumerate(players):
             await db.execute(
                 """INSERT INTO game_players (game_id, user_id, name, is_bot, score, result, rating_delta)
                    VALUES (?, ?, ?, ?, ?, ?, ?)""",
                 (game_id, p.get("user_id"), p["name"], int(p.get("is_bot", False)),
                  p.get("score", 0), p["result"], p.get("rating_delta", 0)),
             )
-            if p.get("rating_delta") and p.get("user_id"):
-                await db.execute("UPDATE users SET rating = rating + ? WHERE id = ?",
-                                 (p["rating_delta"], p["user_id"]))
-            if game == "shashka" and p.get("user_id"):
+            uid = p.get("user_id")
+            if not uid:
+                continue
+            if p.get("rating_delta"):
+                await db.execute("UPDATE users SET rating = rating + ? WHERE id = ?", (p["rating_delta"], uid))
+            if game not in bal.GAMES:
+                continue
+            if game == "shashka":
                 d = bal.delta(vs_bot, moves, next((q["name"] for q in players if q.get("is_bot")), None), p["result"])
-                if d is not None:
-                    await bal.add(db, p["user_id"], d)
+            else:
+                d = bal.level_delta(game, vs_bot, moves, level, p["result"], ranks[i] if ranks else None)
+            if d is None:
+                continue
+            changed[uid] = await bal.add(db, game, uid, d)
+            if game != "shashka":
+                await bal.log(db, game, uid, vs_bot, level, ", ".join(q["name"] for q in players if q is not p), p["result"], changed[uid])
+        out = {uid: {"d": d, **await bal.mine(db, game, uid)} for uid, d in changed.items()}
         await db.commit()
-        return game_id
+        return out
 
 
-async def shashka_abandoned(user_id: int, moves: int, bot_name: str):
-    """Bot bilan o'yinni tashlab ketdi: faqat shashka bali ayriladi, o'yin natijasi yozilmaydi."""
-    d = bal.delta(True, moves, bot_name, "loss")
+async def bot_abandoned(game: str, user_id: int, moves: int, level: str, bot_name: str):
+    """Bot bilan o'yinni tashlab ketdi: faqat o'yin bali ayriladi, o'yin natijasi yozilmaydi."""
+    d = bal.delta(True, moves, bot_name, "loss") if game == "shashka" else bal.level_delta(game, True, moves, level, "loss")
     if d is None:
         return
     async with _connect() as db:
-        await bal.add(db, user_id, d)
-        await db.execute("INSERT INTO shashka_left (user_id, bot, at) VALUES (?, ?, ?)", (user_id, bot_name, int(time.time())))
+        d = await bal.add(db, game, user_id, d)
+        if game == "shashka":
+            await db.execute("INSERT INTO shashka_left (user_id, bot, at) VALUES (?, ?, ?)", (user_id, bot_name, int(time.time())))
+        else:
+            await bal.log(db, game, user_id, True, level, bot_name, "loss", d, left=True)
         await db.commit()
 
 
-async def shashka_history(user_id: int) -> dict:
+async def solo_bal(game: str, user_id: int, vs_bot: bool, level: str, name: str, result: str, left: bool = False) -> dict:
+    """Minora va Quvlashmachoq: xonasiz o'yin natijasi."""
     async with _connect() as db:
-        return await bal.history(db, user_id)
+        d = await bal.add(db, game, user_id, bal.level_delta(game, vs_bot, bal.MIN_PLIES, level, result))
+        await bal.log(db, game, user_id, vs_bot, level, name, result, d, left)
+        await db.commit()
+        return {"d": d, **await bal.mine(db, game, user_id)}
 
 
-async def shashka_top(user_id: int, limit: int) -> dict:
+async def bal_history(game: str, user_id: int) -> dict:
     async with _connect() as db:
-        return await bal.top(db, user_id, limit)
+        return await bal.history(db, game, user_id)
+
+
+async def bal_top(game: str, user_id: int, limit: int) -> dict:
+    async with _connect() as db:
+        return await bal.top(db, game, user_id, limit)
 
 
 async def user_stats(user_id: int) -> dict:
@@ -435,7 +473,7 @@ async def jumboq_mark(user_id: int, n: int, solved: bool, points: int = 1):
         if solved:
             cur = await db.execute("UPDATE jumboq_users SET solved = 1 WHERE user_id = ? AND n = ? AND solved = 0", (user_id, n))
             if cur.rowcount == 1:
-                await bal.add(db, user_id, points)
+                await bal.add(db, "shashka", user_id, points)
         await db.commit()
 
 

@@ -16,7 +16,7 @@ from typing import Awaitable, Callable
 
 from fastapi import WebSocket
 
-from . import bura, checkers, chess, db, domino, durak, k108, narda, pool, sea
+from . import bal, bura, checkers, chess, db, domino, durak, k108, narda, pool, sea
 
 CARD_GAMES = {"bura": bura, "k108": k108, "durak": durak, "domino": domino, "pool": pool, "sea": sea, "narda": narda}
 
@@ -962,7 +962,7 @@ class RoomManager:
         async with room.lock:
             me = room.player(user_id)
             if (not me or room.status != "finished" or room.vs_bot or room.tournament
-                    or room.game_type not in ("shashka", "chess", "sea", "narda")):
+                    or room.game_type not in ("shashka", "chess", "pool", "sea", "narda")):
                 raise RoomError("Revanch mumkin emas")
             if room.next_code:
                 return
@@ -1213,8 +1213,18 @@ class RoomManager:
             })
         room.result = {"winner": game.winner, "resigned": resigned, "players": players_out,
                        "reason": getattr(game, "reason", None)}
+        await self._store(room, players_out)
+
+    async def _store(self, room: Room, players_out: list[dict]):
+        """Natijani bazaga yozadi; o'yin balining o'zgarishi natija oynasida ko'rinadi (players[].bal)."""
+        teams = getattr(room.game, "teams", None)
+        many = len(set(teams)) > 2 if teams else len(players_out) > 2
         try:
-            await db.save_game(room.game_type, room.code, room.vs_bot, game.move_count, self._records(room, players_out))
+            changed = await db.save_game(room.game_type, room.code, room.vs_bot, room.game.move_count, self._records(room, players_out),
+                                         level=room.level, ranks=bal.ranks(room.game_type, players_out) if many else None)
+            for p in players_out:
+                if p["user_id"] in changed:
+                    p["bal"] = changed[p["user_id"]]
         except Exception:  # bazadagi xato o'yinni buzmasin
             log.exception("O'yin natijasini saqlab bo'lmadi")
 
@@ -1246,10 +1256,7 @@ class RoomManager:
                 "rating_delta": deltas.get(p.user_id, 0),
             })
         room.result = {"winner": "done", "losers": game.losers, "resigned": resigned, "players": players_out}
-        try:
-            await db.save_game(room.game_type, room.code, room.vs_bot, game.move_count, self._records(room, players_out))
-        except Exception:
-            log.exception("O'yin natijasini saqlab bo'lmadi")
+        await self._store(room, players_out)
 
     async def _after_k108(self, room: Room, resigned: str | None):
         game: k108.Game = room.game
@@ -1265,10 +1272,7 @@ class RoomManager:
             "rating_delta": deltas.get(p.user_id, 0),
         } for p in room.players]
         room.result = {"winner": "done", "winners": game.winners, "resigned": resigned, "players": players_out}
-        try:
-            await db.save_game(room.game_type, room.code, room.vs_bot, game.move_count, self._records(room, players_out))
-        except Exception:
-            log.exception("O'yin natijasini saqlab bo'lmadi")
+        await self._store(room, players_out)
 
     async def _after_durak(self, room: Room, resigned: str | None):
         game: durak.Game = room.game
@@ -1291,10 +1295,7 @@ class RoomManager:
             })
         room.result = {"winner": "done", "durak": game.durak, "out": list(game.out),
                        "resigned": resigned, "players": players_out}
-        try:
-            await db.save_game(room.game_type, room.code, room.vs_bot, game.move_count, self._records(room, players_out))
-        except Exception:
-            log.exception("O'yin natijasini saqlab bo'lmadi")
+        await self._store(room, players_out)
 
     async def _after_domino(self, room: Room, resigned: str | None):
         game: domino.Game = room.game
@@ -1313,10 +1314,7 @@ class RoomManager:
                                 "rating_delta": deltas.get(p.user_id, 0)})
         room.result = {"winner": "done", "side": win, "scores": list(game.scores),
                        "resigned": resigned, "players": players_out}
-        try:
-            await db.save_game(room.game_type, room.code, room.vs_bot, game.move_count, self._records(room, players_out))
-        except Exception:
-            log.exception("O'yin natijasini saqlab bo'lmadi")
+        await self._store(room, players_out)
 
     async def _after_pool(self, room: Room, resigned: str | None):
         game: pool.Game = room.game
@@ -1335,10 +1333,7 @@ class RoomManager:
                                 "rating_delta": deltas.get(p.user_id, 0)})
         room.result = {"winner": "done", "seat": win, "reason": game.reason, "resigned": resigned,
                        "players": players_out}
-        try:
-            await db.save_game(room.game_type, room.code, room.vs_bot, game.move_count, self._records(room, players_out))
-        except Exception:
-            log.exception("O'yin natijasini saqlab bo'lmadi")
+        await self._store(room, players_out)
 
     async def _after_sea(self, room: Room, resigned: str | None):
         game: sea.Game | narda.Game = room.game
@@ -1354,10 +1349,7 @@ class RoomManager:
                         "rating_delta": deltas.get(p.user_id, 0)} for p in room.players]
         room.result = {"winner": "done", "seat": win, "reason": game.reason, "resigned": resigned,
                        "players": players_out}
-        try:
-            await db.save_game(room.game_type, room.code, room.vs_bot, game.move_count, self._records(room, players_out))
-        except Exception:
-            log.exception("O'yin natijasini saqlab bo'lmadi")
+        await self._store(room, players_out)
 
     async def _elo(self, pair: list[Player], score_a: float) -> dict[int, int]:
         a, b = pair
@@ -1488,11 +1480,11 @@ class RoomManager:
             elif room.away_since is None:
                 room.away_since = now
             elif now - room.away_since >= (BOT_AWAY if room.vs_bot else FRIEND_AWAY):
-                lost = room.game_type == "shashka" and room.vs_bot and room.status == "playing"
+                lost = room.vs_bot and room.status == "playing"
                 await self.close_room(room, "away")
-                if lost:  # tashlab ketgan yutqazgan hisoblanadi (shashka bali)
-                    await self._safe(db.shashka_abandoned(humans[0], room.game.move_count,
-                                                          next(p.name for p in room.players if p.is_bot)))
+                if lost:  # tashlab ketgan yutqazgan hisoblanadi (o'yin bali)
+                    await self._safe(db.bot_abandoned(room.game_type, humans[0], room.game.move_count, room.level,
+                                                      next(p.name for p in room.players if p.is_bot)))
 
     def _shashka_watch(self, room: Room, now: float):
         """Shashka soati tugadimi, o'yinchi o'yindan chiqib 1 daqiqada qaytmadimi (shaxmat soatini _clock_watch kuzatadi)."""
