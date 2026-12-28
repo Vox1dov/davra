@@ -168,7 +168,7 @@ sariq chiziq - hujumchini himoya qilgan dona. Natijada "Qanday mot bo'ldi?" qayt
 
 Faqat uzun narda qoidalari, qisqa narda aralashmaydi. Zarni server tashlaydi; mijoz `step`/`undo`/`done` yuboradi, `mc` (move_count)
 mos kelmasa xabar bajarilmaydi (takroriy bosish). Tanlangan qaror: durang va "oxirgi zar" huquqi yo'q, "mars" faqat yoziladi.
-Bot: Qiyin raqib javobini ham hisoblaydi (ko'pi bilan ~1,2 s, HEAVY navbati). Ekran: `S.nd` hodisalar navbati (zar, yurish, o'tkazish).
+Bot: Qiyin raqib javobini ham hisoblaydi (ko'pi bilan ~1,2 s, THINK navbati). Ekran: `S.nd` hodisalar navbati (zar, yurish, o'tkazish).
 Ko'rinish: 6 taxta (`nbd`) va 6 tosh (`npc`), rasmlar shashka va doska papkalaridan.
 
 ## Minora (`webapp/minora.js`): menyu, qiyinlik, ko'rinish (foydalanuvchi qarori)
@@ -196,3 +196,9 @@ Oltin qavat bahsda yo'q. Holat xotirada: server yangilansa, ketayotgan bahs yo'q
 - So'kinish `***` bo'ladi, havola/@nom/7+ raqam yuborilmaydi. O'chirish - shu o'yinda (⋯) yoki Profilda butunlay. Shikoyat adminga oxirgi 12 xabar bilan boradi, admin 1/7/30 kunga yopadi (`users.chat_ban`).
 - Xabarlar bazaga yozilmaydi, faqat xotirada. Raqibning Telegram ID si va nomi yozishuvda berilmaydi.
 - 2-bosqich (hali yo'q): jonli ovoz, avval faqat 2 kishilik o'yinda, raqib rozi bo'lsa, yozib olinmaydi.
+
+## Qotmaslik va tezlik (buzilmasin)
+- Fon vazifalari faqat `manager._spawn` orqali; bot `_go_bot` bilan yurgiziladi. Bot xato bersa oddiy yurish qiladi, jim qolsa `_bot_watch` 6 soniyada qayta yurgizadi.
+- Ulanishlarga faqat `_post` / `_shut` orqali yuboriladi (5 soniya chegara): interneti uzilgan telefon boshqalarni kuttirmaydi.
+- Og'ir bot hisobi `_think` orqali (bir vaqtda 2 ta). `?v=` li fayllar telefonda doim saqlanadi: fayl almashsa, `v` albatta oshirilsin.
+- Ovozlar o'yinga kirganda yuklanadi (`SND_GAME`); yangi ovoz qo'shilsa, shu ro'yxatga yoziladi.

@@ -126,7 +126,7 @@ h2 { font-size: 17px; margin: 22px 0 10px; letter-spacing: -.2px; }
 .hero h1 { margin: 6px 0 2px; font-size: 24px; letter-spacing: -.4px; max-width: 64%; }
 .hero .sub { color: var(--muted); font-size: 13px; min-height: 18px; }
 .hero .deco { position: absolute; right: -12px; top: 8px; width: 132px; height: 132px; pointer-events: none; }
-.qsel { display: flex; gap: 6px; overflow-x: auto; margin: 12px -18px 14px; padding: 0 18px; scrollbar-width: none; }
+.qsel { display: flex; gap: 6px; overflow-x: auto; margin: 12px -16px 14px; padding: 0 16px; scrollbar-width: none; }
 .qsel::-webkit-scrollbar { display: none; }
 .qsel button { flex: none; padding: 8px 12px; border-radius: 12px; background: rgba(255,255,255,.05); border: 1px solid var(--line2);
   font-weight: 600; font-size: 13.5px; color: var(--muted); }

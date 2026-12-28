@@ -423,12 +423,14 @@ class Duels:
                         self._later(self._close(p.ws, 4404))
 
     # ---- yordamchi ----
-    @staticmethod
-    async def _send(p: Player | None, data: dict):
+    async def _send(self, p: Player | None, data: dict):
         if p is None or p.ws is None:
             return
+        ws = p.ws
         try:
-            await asyncio.wait_for(p.ws.send_json(data), 5)
+            await asyncio.wait_for(ws.send_json(data), 5)
+        except TimeoutError:  # interneti qotgan: ulanishni uzamiz, telefon o'zi qayta ulanib, holatni to'liq oladi
+            self._later(self._close(ws, 1011))
         except Exception:  # uzilgan ulanish: o'qish tomoni o'zi drop() chaqiradi
             pass
 

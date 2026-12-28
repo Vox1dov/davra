@@ -729,11 +729,14 @@
     try { node.gain.cancelScheduledValues(audioCtx.currentTime); node.gain.setTargetAtTime(v, audioCtx.currentTime, 0.06); } catch (e) { node.gain.value = v; }
   }
   // yozib olingan tovushlar (Kenney, CC0)
-  // shashka namunalari ro'yxatda birinchi: brauzer ularni birinchi navbatda yuklaydi
-  const SAMPLE_NAMES = ["ktake", "kbito", "kwin", "klose", "kturn", "pwin", "plose", "cmove", "ccap", "ccheck", "cmate", "smove2", "scap2", "sking", "swin", "slose", "smove1", "scap1", "sstart", "ssel", "bell", "win", "lose",
-    "move1", "move2", "move3", "capture", "notify", "card", "slide", "take",
-    "cplace1", "cplace2", "cplace3", "cslide1", "cslide2", "cshove", "cfan", "shuffle",
-    "pball4", "pcue3", "prail3", "ppocket3", "pball1", "pball2", "pball3", "pcue1", "pcue2", "prail1", "prail2", "ppocket1", "ppocket2"];
+  // Hammasi ~3,5 MB: ilova ochilganda faqat umumiylari, o'yinnikilar o'yinga kirganda yuklanadi. Ro'yxatdan tushib qolgani birinchi chalinganda so'raladi.
+  const SND_BASE = ["move1", "move2", "move3", "notify", "capture", "card", "slide", "take", "bell", "win"];
+  const SND_CARD = ["ktake", "kbito", "kturn", "kwin", "klose", "cplace1", "cplace2", "cplace3", "cslide1", "cslide2", "cshove", "cfan", "shuffle"];
+  const SND_GAME = {
+    shashka: ["smove1", "smove2", "scap1", "scap2", "ssel", "sstart", "sking", "swin", "slose", "lose"], chess: ["cmove", "ccap", "ccheck", "cmate", "lose"],
+    durak: SND_CARD, bura: SND_CARD, k108: SND_CARD, domino: [...SND_CARD, "lose"], sea: ["lose"], narda: ["lose"],
+    pool: ["pball1", "pball2", "pball3", "pball4", "pcue1", "pcue2", "pcue3", "prail1", "prail2", "prail3", "ppocket1", "ppocket2", "ppocket3", "pwin", "plose"],
+  };
   // har fayl holati: "loading" | "ok" | "fail". Yuklangan fayl qayta so'ralmaydi; 3 urinishdan keyin ham
   // yuklanmagani 30 soniyadan so'ng (keyingi ovoz chaqirilganda) yana sinab ko'riladi.
   const samples = {}, sampleSt = {};
@@ -750,8 +753,8 @@
       });
   }
   function loadSamples(a) {
-    const now = Date.now();
-    for (const n of SAMPLE_NAMES) {
+    const now = Date.now(), g = S.room ? S.room.game : S.tab === "create" ? S.create.game : "";
+    for (const n of [...(SND_GAME[g] || []), ...SND_BASE]) {
       const st = sampleSt[n];
       if (!st || (st.s === "fail" && now - st.at > 30000)) fetchSample(a, n);
     }
@@ -762,7 +765,7 @@
   let synthOut = null; // shashka zaxira ovozlari uchun vaqtincha chiqish (shSynth), aks holda master
   function play(a, name, t, gain = 1, rate = 1, bus = null) {
     const b = samples[name];
-    if (!b) return false;
+    if (!b) { if (!sampleSt[name]) fetchSample(a, name); return false; }
     if (bus) { // shashka: bir xil tovush 35 ms ichida takrorlanmaydi, bir vaqtda ko'pi bilan 8 ta ovoz
       if (lastAt[name] != null && Math.abs(t - lastAt[name]) < 0.035) return true;
       if (voices >= 8) return true;
@@ -1194,6 +1197,7 @@
     document.documentElement.classList.toggle("ny-tab", !S.room && ["home", "online", "gifts", "rating", "account"].includes(S.tab));
     NY.apply();
     const viewKey = S.room ? "room:" + S.room.code : S.tab;
+    if (viewKey !== S._viewKey && audioCtx && S.sound) loadSamples(audioCtx);
     if (viewKey !== S._viewKey) {
       // o'yinga kirish/chiqishda ekran xiralashib paydo bo'lmaydi: orqadagi qora fon bir lahza ko'rinib qolardi
       const room = !!S.room || String(S._viewKey).startsWith("room:");
@@ -2785,8 +2789,9 @@
     el.innerHTML = `<span class="spin"></span><span class="grow">${navigator.onLine === false ? T("net_offline") : T("net_lost")}</span><button id="net-retry">${T("net_retry")}</button>`;
     $("#net-retry").onclick = () => { if (S.wsCode) { clearTimeout(S.reconnectTimer); S.wsFails = 1; connectWs(S.wsCode); } };
   }
-  window.addEventListener("online", () => { if (S.wsCode && S.wsFails) { clearTimeout(S.reconnectTimer); connectWs(S.wsCode); } });
-  window.addEventListener("offline", () => { if (S.wsCode) netbar(true); });
+  // internet qisqa uzilib, ulanish tirik qolsa ham "Aloqa uzildi" yozuvi ekranda qolib ketmasin
+  window.addEventListener("online", () => { if (S.wsCode) { S.wsFails = S.wsFails || 1; clearTimeout(S.reconnectTimer); connectWs(S.wsCode); } });
+  window.addEventListener("offline", () => { if (S.wsCode) { S.wsFails = S.wsFails || 1; netbar(true); } });
 
   // ---------------- navbat taymeri (barcha o'yinlar) ----------------
   function timerTick() {
