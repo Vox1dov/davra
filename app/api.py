@@ -206,6 +206,10 @@ async def duel_info(code: str, user: dict = Depends(current_user)):
 
 
 async def _duel_end(d):
+    if d.game == "qochdi":
+        for p in d.players:
+            await db.qochdi_save(p.uid, d.win == p.uid)
+        return
     for p in d.players:
         r = p.result()
         if r["n"]:
@@ -384,7 +388,7 @@ async def duel_socket(ws: WebSocket, code: str):
             except ValueError:
                 await ws.close(code=1003)
                 break
-            if isinstance(msg, dict) and rate_ok(f"dw{user['id']}", 60, 5):
+            if isinstance(msg, dict) and rate_ok(f"dw{user['id']}", 90, 5):
                 manager.here(user["id"])
                 await duels.message(d, p, msg)
     except (WebSocketDisconnect, WebSocketDisconnected, RuntimeError):  # mijoz ketgan yoki ulanish boshqa oynaga o'tgan

@@ -44,3 +44,19 @@ def test_files_and_languages():
     for f in ["w_" + k for k in worlds] + ["f_" + k for k in fits] + ["tile"]:
         assert (ROOT / f"webapp/brand/qochdi/{f}.jpg").exists(), f
     assert (ROOT / "webapp/lib/three.min.js").exists()
+
+
+def test_duel_rules_match_server():
+    """Do'st bilan: yo'l formulasi va tezliklar serverdagi bilan bir xil, yo'l faqat urug'dan chiqadi."""
+    import json
+    import subprocess
+    from app import duel
+    js = (ROOT / "webapp/qochdi.js").read_text()
+    assert [float(x) for x in re.findall(r"\{sp:([\d.]+),gap:\d+,fill:[\d.]+,yuk", js)][-3:] == duel.SPEED
+    way = re.search(r"const (way=q=>\{.*?\}),pace", js)[1]
+    ts = [0, 1, 30, 45, 60, 165, 200, 600]
+    out = subprocess.run(["node", "-e", f"const cfg={{sp:13.5}},{way};console.log(JSON.stringify({ts}.map(way)))"], capture_output=True, text=True, check=True)
+    assert json.loads(out.stdout) == pytest.approx([duel.meters(1, t) for t in ts])
+    row = js[js.index(" function row(z,s){"):js.index(" let next=0,mode=")]
+    assert "Math.random" not in row and "rnd()" in row
+    assert not re.search(r"45 (soniya|секунд)", js)

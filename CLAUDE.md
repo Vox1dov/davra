@@ -155,3 +155,11 @@ Do'st bilan (`app/duel.py`, `webapp/duel.js`): xonalardan alohida, `/ws/duel/<ko
 kichikroq chiziladi (yarim ekran rad etilgan: qavat qo'yish qiyin). Har qavat 10 ball + tekisligi uchun 5 gacha (`even()` serverda va
 minora.js da bir xil bo'lsin). Chiqib 1 daqiqada qaytmagan yutqazadi; raqib tugatgach 1 daqiqa qimirlamaganniki yakunlanadi.
 Oltin qavat bahsda yo'q. Holat xotirada: server yangilansa, ketayotgan bahs yo'qoladi.
+
+
+## Quvlashmachoq (`webapp/qochdi.js`): foydalanuvchi qarorlari
+- Vaqt cheklovi (45 soniya) yo'q: raund Nevara tutilguncha yoki kimdir to'siqqa urilguncha davom etadi, tezlik asta oshadi. Bot bilan ham shunday.
+- Do'st bilan (`app/duel.py` dagi `Chase`): 2 raund, biri qochadi, biri quvlaydi, keyin almashadi. Nevara tutilsa yoki urilsa Bobo yutadi, Bobo urilsa Nevara yutadi. 1:1 bo'lsa ko'proq metr qochgan yutadi. 1 daqiqa qaytmagan yutqazadi.
+- Yo'l ikkala telefonda bitta urug'dan (seed) chiqadi: `row()` ichida faqat `rnd()` ishlatiladi, `Math.random` emas. `way()` va `duel.meters()` bir xil bo'lishi shart (test bor).
+- Tutilganini qochayotgan telefon hal qiladi; to'siqqa urilganini har kim o'zi aytadi.
+- O'yin ichida musiqa yo'q.

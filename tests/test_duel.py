@@ -192,3 +192,99 @@ def test_owner_notified_only_when_away(g):
 
 def test_source():
     assert db.clean_source("duel_ABC123") == "invite"
+
+
+# ---------- Quvlashmachoq ----------
+def chase(g, lv=1):
+    async def start():
+        d = g.m.create({"id": 1, "first_name": "Aziz"}, "qochdi", lv)
+        a, b = WS(), WS()
+        _, p = g.m.enter(d.code, {"id": 1})
+        await g.m.connect(d, p, a, "zar")
+        _, q = g.m.enter(d.code, {"id": 2, "first_name": "Sardor"})
+        await g.m.connect(d, q, b, "adras")
+        return d, p, q, a, b
+    return start()
+
+
+async def beat(g, d, sec):
+    g.now += sec
+    for p in d.players:
+        if p.ws:
+            p.seen = g.now
+    await g.m.tick()
+
+
+def test_chase_two_legs_and_meters(g):
+    async def run():
+        ends = []
+
+        async def end(d):
+            ends.append(d.win)
+        g.m.on_end = end
+        d, p, q, a, b = await chase(g)
+        say = lambda who, **k: g.m.message(d, who, {"turn": d.turn, **k})
+        assert (a.last["role"], b.last["role"], a.last["leg"], a.last["state"]) == ("run", "chase", 1, "count")
+        assert a.last["seed"] == b.last["seed"]
+        await beat(g, d, 4)
+        assert d.state == "play"
+        await say(p, type="q", T=0.4, G=0.55, e=["l", 0, 12.5])
+        assert b.out[-1] == {"type": "q", "turn": 1, "e": ["l", 0, 12.5], "G": 0.55}
+        await say(q, type="q", P=0.022)
+        assert a.out[-1] == {"type": "q", "turn": 1, "P": 0.022}
+        await say(q, type="fin", k="catch")  # tutganini faqat qochayotgan tomon aytadi
+        await say(p, type="fin", k="bob")
+        assert d.state == "play"
+        await beat(g, d, 20)
+        await say(p, type="fin", k="nev", ob="tandir", T=20)
+        assert d.state == "break" and b.last["sc"] == [1, 0] and b.last["last"]["win"] and a.last["last"]["role"] == "run"
+        assert a.last["m"][0] == round(duel.meters(1, 20))
+        await say(q, type="fin", k="bob")
+        assert d.score == {2: 1}
+        await beat(g, d, 7.1)
+        assert d.state == "count" and d.leg == 2 and a.last["role"] == "chase" and d.T == 0
+        await beat(g, d, 4)
+        await beat(g, d, 30)
+        await say(q, type="fin", k="catch", T=30)
+        assert d.state == "end" and d.win == 2 and b.last["res"] == 1 and a.last["sc"] == [1, 1]  # 1:1, Sardor uzoqroq qochgan
+        await asyncio.sleep(0.01)
+        assert ends == [2]
+        await say(p, type="again")
+        await say(q, type="again")
+        assert d.state == "count" and d.leg == 1 and d.round == 2 and b.last["role"] == "run" and d.score == {}
+    g.run(run())
+
+
+def test_chase_pauses_and_resumes(g):
+    async def run():
+        d, p, q, a, b = await chase(g)
+        await beat(g, d, 4)
+        await beat(g, d, 10)
+        await g.m.message(d, p, {"type": "q", "turn": 1, "T": 10, "G": 0.3})
+        await g.m.message(d, p, {"type": "q", "turn": 1, "T": 900})  # kelajakka sakrab bo'lmaydi
+        assert d.T < 12
+        await g.m.message(d, q, {"type": "shown", "on": False})
+        assert d.state == "wait" and d.leg == 1
+        seed, t = d.seed, d.T
+        await beat(g, d, 50)
+        await g.m.message(d, q, {"type": "shown", "on": True})
+        assert d.state == "count" and d.turn == 2 and (d.seed, d.T, d.G) == (seed, t, 0.3)
+        await g.m.message(d, p, {"type": "fin", "turn": 1, "k": "nev"})
+        assert d.state == "count"
+        await g.m.drop(d, q, b)
+        await beat(g, d, 61)
+        assert d.state == "end" and d.win == 1 and a.last["opp"]["left"]
+    g.run(run())
+
+
+def test_chase_leaver_in_break(g):
+    async def run():
+        d, p, q, a, b = await chase(g)
+        await beat(g, d, 4)
+        await g.m.message(d, p, {"type": "fin", "turn": 1, "k": "catch"})
+        await g.m.drop(d, p, a)
+        await beat(g, d, 8)
+        assert d.state == "wait"
+        await beat(g, d, 53)
+        assert d.state == "end" and d.win == 2
+    g.run(run())

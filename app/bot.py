@@ -17,6 +17,7 @@ from aiogram.types import (BotCommand, BotCommandScopeAllGroupChats, BotCommandS
                            WebAppInfo)
 
 from . import config, db, jumboq
+from .duel import duels
 from .i18n import TEXTS, t
 from .rooms import Room, RoomError, manager
 
@@ -68,6 +69,11 @@ def main_menu(lang: str) -> ReplyKeyboardMarkup:
         keyboard=[[KeyboardButton(text=t(lang, "btn_feedback")), KeyboardButton(text=t(lang, "btn_settings"))]],
         resize_keyboard=True,
     )
+
+
+def duel_text(kind: str, code: str) -> str:
+    d = duels.all.get(code.upper())
+    return f"duel_{kind}_q" if d and d.game == "qochdi" else f"duel_{kind}"
 
 
 def duel_keyboard(lang: str, code: str) -> InlineKeyboardMarkup | None:
@@ -124,7 +130,7 @@ async def cmd_start(message: Message, command: CommandObject, state: FSMContext)
         return
     if arg.startswith("duel_") and arg[5:].isalnum():
         kb = duel_keyboard(lang, arg[5:].upper())
-        await message.answer(t(lang, "duel_invite" if kb else "no_webapp"), reply_markup=kb)
+        await message.answer(t(lang, duel_text("invite", arg[5:]) if kb else "no_webapp"), reply_markup=kb)
         return
     name = html.escape(message.from_user.first_name or "")
     kb = play_keyboard(lang, label_key="btn_other_games")
@@ -591,7 +597,7 @@ def make_duel_notifier(bot: Bot):
         """Do'st havola orqali kirdi, taklif qilgan odam esa ilovada emas."""
         user = await db.get_user(user_id)
         if user:
-            await bot.send_message(user_id, t(user["lang"], "duel_joined", name=html.escape(name)),
+            await bot.send_message(user_id, t(user["lang"], duel_text("joined", code), name=html.escape(name)),
                                    reply_markup=duel_keyboard(user["lang"], code))
     return joined
 

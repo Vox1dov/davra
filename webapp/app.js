@@ -1677,9 +1677,9 @@
     document.head.appendChild(s);
   });
   const SOLO = {
-    minora: { files: ["/static/duel.js?v=1", "/static/minora.js?v=4"], game: () => window.Minora },
+    minora: { files: ["/static/duel.js?v=2", "/static/minora.js?v=4"], game: () => window.Minora },
     jumboq: { files: ["/static/jumboq.js?v=2"], game: () => window.Jumboq },
-    qochdi: { files: ["/static/lib/three.min.js?v=128", "/static/qochdi.js?v=6"], game: () => window.Qochdi },
+    qochdi: { files: ["/static/lib/three.min.js?v=128", "/static/duel.js?v=2", "/static/qochdi.js?v=7"], game: () => window.Qochdi },
   };
   const isSolo = () => !!SOLO[S.tab];
   function openSolo(k, n, duel) { // duel - do'stning taklif kodi (havola orqali kirgan)
@@ -7387,7 +7387,8 @@
     if (duel) {
       params.delete("duel");
       try { history.replaceState(history.state, "", location.pathname + (String(params) ? "?" + params : "") + location.hash); } catch (e) {}
-      const enter = () => $("#splash") ? setTimeout(enter, 120) : openSolo("minora", 0, duel.replace(/[^a-z0-9]/gi, "").toUpperCase()); // sanoq logotip ostida qolmasin
+      const dc = duel.replace(/[^a-z0-9]/gi, "").toUpperCase(), info = api("/duel/" + dc).catch((e) => ({ err: e.message })); // havola qaysi o'yinga
+      const enter = () => $("#splash") ? setTimeout(enter, 120) : info.then((d) => { if (d.err) toast(d.err); else openSolo(d.game, 0, dc); }); // sanoq logotip ostida qolmasin
       enter();
     } else if (code) joinRoom(code);
     else if (params.get("play") === "shashka") {

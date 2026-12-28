@@ -1,4 +1,4 @@
-// Quvlashmachoq: Nevara do'ppini olib qochadi, Bobo quvlaydi (bot bilan, 2 raund). Ilova uni kerak bo'lganda yuklaydi (app.js: openQochdi).
+// Quvlashmachoq: Nevara do'ppini olib qochadi, Bobo quvlaydi (bot yoki do'st bilan, 2 raund, vaqt cheklovi yo'q). Ilova uni kerak bo'lganda yuklaydi (app.js: openQochdi).
 // Sahna three.js r128 da (webapp/lib/three.min.js) kod bilan chiziladi; gaplar faqat yozuv, ovozi yo'q.
 (() => {
 "use strict";
@@ -151,68 +151,73 @@ function create(canvas,opt){
  // tezlik chiziqlari: uchganda kuchli, tez yugurganda yengil
  function lines(d,v,A){const k=mode=='play'?(A.fly>0?.6:Math.max(0,sp-15)*.05):0;lineM.opacity+=(Math.min(.6,k)-lineM.opacity)*Math.min(1,d*4);LS.forEach(o=>{o.visible=lineM.opacity>.02;o.position.z+=v*1.7;if(o.position.z>5||o.position.z<-50){const r=3+Math.random()*2.4,q=Math.random()*Math.PI;o.position.set(cam.position.x+Math.cos(q)*r,cam.position.y-1.6+Math.sin(q)*r*.9,-34-Math.random()*10)}});if(A.fly>0&&Math.random()<d*40)burst(A.x+(Math.random()-.5)*1.2,A.y,A.z+1.2,1,Math.random()<.5?'#ffd24a':'#ffffff',1.2,.13)}
  function setFit(k){key.f=k;[bob,nev].forEach(p=>{if(p){S.remove(p.g);free(p.g);drop(p.g)}});bob=bobo(k);nev=nevara(FITS[k].hat);S.add(bob.g,nev.g);act=[{p:nev,l:1,x:0,v:0,y:0,duck:0,s:act[0]?act[0].s:sh(1.5)},{p:bob,l:1,x:0,v:0,y:0,duck:0,s:act[1]?act[1].s:sh(1.8)}];place()}
- function place(){const run=role=='run';stars.visible=seat.visible=false;act.forEach(a=>{a.x=0;a.l=1;a.y=0;a.v=0;a.duck=0;a.act=a.seen=a.from=null;a.pl=1;a.g=a.air=a.fly=a.mag=a.shoe=a.im=a.st=0;a.p.g.rotation.y=0});act[1].p.kal.visible=true;act[1].p.lid.visible=false;hats(false);carpet.visible=false;cy=0;act[0].z=run?-3.4:-6.5;act[1].z=run?0:1.4;if(mode=='demo'){act[1].l=act[1].pl=2;act[1].x=2}act[0].s0=act[1].s0=1}
- const coin=(l,y,z)=>{const c=grp(m(G.cyl,M('#ffcf3f',{emissive:C('#8a5600')}),[0,0,0],[.36,.1,.36],[Math.PI/2,0,0]),m(G.cyl,M('#e09a1a',{emissive:C('#5a3000')}),[0,0,0],[.23,.12,.23],[Math.PI/2,0,0]));c.position.set(LN[l],y,z);c.rotation.y=z*.4;S.add(c);coins.push(c)};
- const place1=(kk,l,z)=>{const o=spawn(kk),dam=kk.startsWith('dam'),yuk=kk.startsWith('yuk')||dam,ln=dam?VL:YL;o.position.set(LN[l],0,z);const q=m(new T.PlaneGeometry(1,1),shadowM,[0,.03,yuk?-ln/2:0],yuk?[2.9,ln+2,1]:[2.3,2.6,1],[-Math.PI/2,0,0]);o.add(q);o.userData={low:o.userData.low,l,k:dam?'dam':yuk?'yuk':kk,ramp:yuk&&!dam&&kk[4]=='1',len:yuk?ln:0,on:dam};S.add(o);obs.push(o)};
- const SM=['arava','tandir','arqon','eshak'],rn=n=>Math.random()*n|0;let noVan=1;let pk=60,lastP='';
- function row(z){const play=mode=='play';let fr=rn(3);if(play&&Math.abs(fr-lastFr)>1)fr=1;lastFr=fr;
+ function place(){const run=role=='run';stars.visible=seat.visible=false;act.forEach(a=>{a.x=0;a.l=1;a.y=0;a.v=0;a.duck=0;a.act=a.seen=a.from=null;a.pl=1;a.g=a.air=a.fly=a.mag=a.shoe=a.im=a.st=0;a.p.g.rotation.y=0});act[1].p.kal.visible=true;act[1].p.lid.visible=false;hats(false);noFly();cy=0;act[0].z=run?-3.4:-6.5;act[1].z=run?0:1.4;if(mode=='demo'){act[1].l=act[1].pl=2;act[1].x=2}act[0].s0=act[1].s0=1}
+ const coin=(l,y,z)=>{if(z>clr)return;const c=grp(m(G.cyl,M('#ffcf3f',{emissive:C('#8a5600')}),[0,0,0],[.36,.1,.36],[Math.PI/2,0,0]),m(G.cyl,M('#e09a1a',{emissive:C('#5a3000')}),[0,0,0],[.23,.12,.23],[Math.PI/2,0,0]));c.position.set(LN[l],y,z);c.rotation.y=z*.4;S.add(c);coins.push(c)};
+ const place1=(kk,l,z)=>{const dam=kk.startsWith('dam');if(dam)z+=.3*Math.max(0,z+76);if(z>clr)return;const o=spawn(kk),yuk=kk.startsWith('yuk')||dam,ln=dam?VL:YL;o.position.set(LN[l],0,z);const q=m(new T.PlaneGeometry(1,1),shadowM,[0,.03,yuk?-ln/2:0],yuk?[2.9,ln+2,1]:[2.3,2.6,1],[-Math.PI/2,0,0]);o.add(q);o.userData={low:o.userData.low,l,k:dam?'dam':yuk?'yuk':kk,ramp:yuk&&!dam&&kk[4]=='1',len:yuk?ln:0,on:dam};S.add(o);obs.push(o)};
+ // yo'l masofaga bog'langan: do'st bilan ikkala telefonda bitta urug'dan (seed) aynan bir xil chiqadi
+ let rnd=Math.random;const mulb=s=>()=>{s=s+0x6D2B79F5|0;let q=Math.imul(s^s>>>15,1|s);q=q+Math.imul(q^q>>>7,61|q)^q;return((q^q>>>14)>>>0)/4294967296};
+ // T soniyada bosilgan yo'l va tezlik (app/duel.py dagi meters() bilan bir xil)
+ const way=q=>{const a=q<45?q*q/90:q-22.5,u=Math.max(0,q-45),b=u<120?u*u/240:u-60;return cfg.sp*(q+.28*a+.3*b)},pace=q=>cfg.sp*(1+.28*Math.min(1,q/45)+.3*Math.min(1,Math.max(0,q-45)/120)),wide=s=>cfg.gap*(1+.3*Math.min(1,Math.max(0,s-700)/2500));
+ let nx=0,clr=12;const lay=()=>{while(nx<=dist+62){const s=nx;nx+=wide(s)+row(dist-s,s)}};
+ const SM=['arava','tandir','arqon','eshak'],rn=n=>rnd()*n|0;let noVan=1;let pk=122,lastP='';
+ function row(z,s){const play=mode=='play';let fr=rn(3);if(play&&Math.abs(fr-lastFr)>1)fr=1;lastFr=fr;
   // qarshidan keladigan mikroavtobus: tezroq yaqinlashadi, shuning uchun oldingi qatordan uzoqroq qo'yiladi
-  if(play&&!noVan&&T0>3&&Math.random()<cfg.van){noVan=1;const L=[0,1,2].filter(l=>l!=fr),two=Math.random()<.3;(two?L:[L[rn(2)]]).forEach(l=>place1('dam'+rn(3),l,z-14));for(let i=0;i<6;i++)coin(fr,1,z-2-i*1.6);return 14}
+  if(play&&!noVan&&s>100&&rnd()<cfg.van){noVan=1;const L=[0,1,2].filter(l=>l!=fr),two=rnd()<.3;(two?L:[L[rn(2)]]).forEach(l=>place1('dam'+rn(3),l,z-14));for(let i=0;i<6;i++)coin(fr,1,z-2-i*1.6);return 14}
   noVan=0;
-  if(Math.random()<(play?cfg.yuk:.3)){const ot=[0,1,2].filter(l=>l!=fr),two=Math.random()<.45,L=two?ot:[ot[rn(2)]],rp=Math.random()<.7?L[rn(L.length)]:-1;L.forEach(l=>place1('yuk'+rn(3)+(l==rp?1:0),l,z));
+  if(rnd()<(play?cfg.yuk:.3)){const ot=[0,1,2].filter(l=>l!=fr),two=rnd()<.45,L=two?ot:[ot[rn(2)]],rp=rnd()<.7?L[rn(L.length)]:-1;L.forEach(l=>place1('yuk'+rn(3)+(l==rp?1:0),l,z));
    if(rp>=0){for(let i=0;i<3;i++)coin(rp,1.35+i*.75,z+2.9-i*1.4);for(let i=0;i<5;i++)coin(rp,HT+1,z-1.4-i*1.6)}else for(let i=0;i<6;i++)coin(fr,1,z-i*1.5);
-   if(!two&&Math.random()<cfg.fill){const l=ot.find(x=>x!=L[0]);place1(SM[rn(4)],l,z-5)}return YL}
-  let arc=0;for(let l=0;l<3;l++){if(l==fr)continue;if(Math.random()<(play?cfg.fill:.62)){const kk=SM[rn(4)];place1(kk,l,z);if(kk=='tandir'&&!arc&&Math.random()<.45){arc=1;for(let i=-2;i<=2;i++)coin(l,1+1.5*(1-i*i/5),z+i*1.35)}}}
-  if(!arc&&Math.random()<.8)for(let i=0;i<5;i++)coin(fr,1,z+2-i*1.5);
-  if(play&&pk<=0){pk=95+rn(40);const K=Object.keys(PW).filter(k=>k!=lastP),k=K[rn(K.length)];lastP=k;const g=grp(PW[k](),m(new T.TorusGeometry(.72,.045,8,28),new T.MeshBasicMaterial({color:C('#fff2a8')})));g.position.set(LN[fr],1.25,z-7.6);g.pw=k;S.add(g);coins.push(g)}
+   if(!two&&rnd()<cfg.fill){const l=ot.find(x=>x!=L[0]);place1(SM[rn(4)],l,z-5)}return YL}
+  let arc=0;for(let l=0;l<3;l++){if(l==fr)continue;if(rnd()<(play?cfg.fill:.62)){const kk=SM[rn(4)];place1(kk,l,z);if(kk=='tandir'&&!arc&&rnd()<.45){arc=1;for(let i=-2;i<=2;i++)coin(l,1+1.5*(1-i*i/5),z+i*1.35)}}}
+  if(!arc&&rnd()<.8)for(let i=0;i<5;i++)coin(fr,1,z+2-i*1.5);
+  if(play&&s>=pk){pk=s+95+rn(40);const K=Object.keys(PW).filter(k=>k!=lastP),k=K[rn(K.length)];lastP=k;if(z-7.6>clr)return 0;const g=grp(PW[k](),m(new T.TorusGeometry(.72,.045,8,28),new T.MeshBasicMaterial({color:C('#fff2a8')})));g.position.set(LN[fr],1.25,z-7.6);g.pw=k;S.add(g);coins.push(g)}
   return 0}
- let next=0,mode='demo',it=0,et=0,res=null,cfg={sp:13,gap:15,fill:.62,err:.03,drift:.014},T0=0,gap=.55,said=0,lastFr=1;
+ let next=0,mode='demo',it=0,et=0,res=null,cfg={sp:13,gap:15,fill:.62,err:.03,drift:.014},T0=0,gap=.55,lastFr=1;
  const stars=grp(...[0,1,2,3,4].map(k=>m(new T.OctahedronGeometry(.13),new T.MeshBasicMaterial({color:C('#ffd93b')}),[Math.cos(k*1.257)*.6,0,Math.sin(k*1.257)*.6])));stars.visible=false;S.add(stars);
  const seat=grp(m(G.box,M('#9a6433'),[0,.62,0],[1.15,.12,.9]),m(G.box,M('#c0392b'),[0,.7,0],[1.05,.07,.8]),...[[-.48,-.35],[.48,-.35],[-.48,.35],[.48,.35]].map(([x,z])=>m(G.box,M('#6b3b17'),[x,.3,z],[.1,.6,.1])));seat.visible=false;S.add(seat);
  const hats=own=>{act[1].p.hat.visible=own;act[0].p.hat.visible=!own};
- function seed(){obs.concat(coins).forEach(o=>S.remove(o));obs=[];coins=[];pk=60;const g=mode=='play'?cfg.gap:15;let z=mode=='play'?-34:-16;while(z>-62)z-=g+row(z);next=-62-z}
+ function seed(){obs.concat(coins).forEach(o=>S.remove(o));obs=[];coins=[];if(mode=='play'){pk=122;lastP='';nx=34;lay();return}let z=-16;while(z>-62)z-=15+row(z);next=-62-z}
  /* zarrachalar */
  const parts=[...Array(36)].map(()=>{const o=m(G.ico,new T.MeshBasicMaterial(),[0,0,0]);o.visible=false;o.l=0;S.add(o);return o});let pi=0;
  function burst(x,y,z,n,col,sp0=3,s=.1){for(let i=0;i<n;i++){const o=parts[pi=(pi+1)%36];o.material.color.copy(C(col));o.position.set(x,y,z);o.v=[(Math.random()-.5)*sp0,Math.random()*sp0,(Math.random()-.2)*sp0];o.l=.45;o.s=s*(.6+Math.random()*.8);o.visible=true}}
- const carpet=gilam();carpet.visible=false;S.add(carpet);let shake=0;
+ const carpets=[gilam(),gilam()],noFly=()=>carpets.forEach(c=>c.visible=false);noFly();S.add(...carpets);let shake=0;
  const top=(o,z,y)=>{const u=o.userData,q=o.position.z-z;if(!u.len)return 0;if(u.ramp&&q<0&&q>=-RL)return HT*(1+q/RL);return q>=0&&q<=u.len&&y>=HT-.8?HT:0};
  const ground=a=>{let g=0;for(const o of obs)if(o.userData.len&&Math.abs(o.position.x-a.x)<1.05)g=Math.max(g,top(o,a.z,a.y));return g};
  const jump=a=>{if(!a.air&&!(a.fly>0)){a.v=a.shoe>0?11.6:8.3;a.air=1;a.y+=.03;a.duck=0}},duck=a=>{a.duck=.6};
  const busy=(l,z0,z1,a)=>obs.some(o=>{const u=o.userData;if(u.l!=l||(u.len&&a.y>1.4))return false;return o.position.z+(u.ramp?RL:0)>z1&&o.position.z-(u.len||1)<z0});
- function brain(a){const ah=obs.filter(o=>o.position.z<a.z-.5&&o.position.z>a.z-Math.max(7.5,sp*.62)*(o.userData.on?1.45:1)-(o.userData.ramp?RL:0)&&o.userData.l==a.l).sort((x,y)=>y.position.z-x.position.z)[0];if(!ah)return;if(a.seen!=ah){a.seen=ah;a.bad=mode=='play'&&Math.random()<cfg.err;a.pref=Math.random()<.75}const u=ah.userData;if(a.bad||a.im>.1||(a.act&&a.act[1]==ah)||(u.len&&(u.ramp||a.y>1.4)))return;if(u.low==1&&a.pref){a.act=['j',ah];return}if(u.low==2&&a.pref){a.act=['d',ah];return}
+ function brain(a){const ah=obs.filter(o=>o.position.z<a.z-.5&&o.position.z>a.z-Math.max(7.5,sp*.62)*(o.userData.on?1.45:1)-(o.userData.ramp?RL:0)&&o.userData.l==a.l).sort((x,y)=>y.position.z-x.position.z)[0];if(!ah)return;if(a.seen!=ah){a.seen=ah;a.bad=mode=='play'&&Math.random()<cfg.err*(1+T0/60);a.pref=Math.random()<.75}const u=ah.userData;if(a.bad||a.im>.1||(a.act&&a.act[1]==ah)||(u.len&&(u.ramp||a.y>1.4)))return;if(u.low==1&&a.pref){a.act=['j',ah];return}if(u.low==2&&a.pref){a.act=['d',ah];return}
   const far=ah.position.z-3,c=[a.l-1,a.l+1,a.l-2,a.l+2].filter(l=>l>=0&&l<3&&!busy(l,a.z+1.3,far,a)&&(Math.abs(l-a.l)<2||!busy(1,a.z+1.3,a.z-5,a)));if(c.length)a.l=c[0];else if(u.low==1)a.act=['j',ah];else if(u.low==2)a.act=['d',ah]}
- function step(d){if(mode=='intro')return intro(d);if(mode=='idle')return;t+=d;const v=sp*d;houses.forEach(h=>{h.position.z+=v;if(h.position.z>14)h.position.z-=LEN});road.material.map.offset.y+=v*14/(LEN+20);
+ function step(d){if(mode=='intro')return intro(d);if(mode=='idle')return;t+=d;const v=mode=='play'?way(T0+d)-dist:sp*d;houses.forEach(h=>{h.position.z+=v;if(h.position.z>14)h.position.z-=LEN});road.material.map.offset.y+=v*14/(LEN+20);
   const A=me(),cz=cam.position.z;if(mode=='play'||mode=='demo'){gate.position.z+=v;if(gate.position.z>TL+8)gate.position.z=-150-Math.random()*60;gate.visible=gate.position.z>-84;houses.forEach(h=>h.children[2].visible=!gate.visible||h.position.z>gate.position.z+2.5||h.position.z<gate.position.z-TL-2.5)}if(mode=='play')dist+=v;lines(d,v,A);
   for(let i=obs.length-1;i>=0;i--){const o=obs[i],u=o.userData;o.position.z+=v;if(u.on&&mode=='play'){o.position.z+=v*.3;if(!u.h&&o.position.z>A.z-26){u.h=1;if(Math.abs(u.l-A.l)<2)opt.horn&&opt.horn()}}o.visible=o.position.z-o.userData.len<cz-1&&(o.userData.len>0||o.position.z<cz-1.4);if(o.position.z-o.userData.len>12){S.remove(o);obs.splice(i,1)}}
   for(let i=coins.length-1;i>=0;i--){const o=coins[i],p=o.position;p.z+=v;o.rotation.y+=d*4;if(mode=='play'||mode=='demo'){const hy=A.y+1;if(!o.pw&&A.mag>0&&p.z>A.z-10&&p.z<A.z+1.5){const k=Math.min(1,d*11);p.x+=(A.x-p.x)*k;p.y+=(hy-p.y)*k;p.z+=(A.z-.2-p.z)*k*.6}
     if(Math.abs(p.z-A.z)<.75&&Math.abs(p.x-A.x)<.9&&Math.abs(p.y-hy)<1.25){S.remove(o);coins.splice(i,1);if(o.pw)power(o.pw);else{burst(p.x,p.y,p.z,3,'#ffe27a',3.2,.09);opt.coin&&opt.coin()}continue}}
    o.visible=p.z<cz-1.5;if(p.z>9){S.remove(o);coins.splice(i,1)}}
-  next-=v;pk-=v;if(next<=0)next=(mode=='play'?cfg.gap:15)+row(-62);
+  if(mode=='play')lay();else if((next-=v)<=0)next=15+row(-62);
   parts.forEach(o=>{if(o.l>0){o.l-=d;o.v[1]-=9*d;o.position.x+=o.v[0]*d;o.position.y+=o.v[1]*d;o.position.z+=o.v[2]*d+v*.35;const s=Math.max(0,o.l/.45)*o.s;o.scale.set(s,s,s);if(o.l<=0)o.visible=false}});
-  act.forEach((a,i)=>{const mine=a==A;if(mode=='demo'||(mode=='play'&&!mine))brain(a);if(a.act){const o=a.act[1],dz=a.z-o.position.z,k=sp/13;if(dz<(a.act[0]=='j'?3.7:2.3)*k){a.act[0]=='j'?jump(a):duck(a);a.act=null}}
+  act.forEach((a,i)=>{const mine=a==A;if(mode=='demo'||(mode=='play'&&!mine&&!cfg.duel))brain(a);if(a.act){const o=a.act[1],dz=a.z-o.position.z,k=sp/13;if(dz<(a.act[0]=='j'?3.7:2.3)*k){a.act[0]=='j'?jump(a):duck(a);a.act=null}}
    if(a.l!=a.pl){a.from=a.pl;a.pl=a.l}const dx=LN[a.l]-a.x;a.x+=Math.sign(dx)*Math.min(Math.abs(dx),(5+Math.abs(dx)*9)*d);for(const k of['im','st','mag','shoe','duck'])a[k]=Math.max(0,(a[k]||0)-d);
-   if(a.fly>0){a.fly-=d;a.y+=(4.4+Math.sin(t*3)*.12-a.y)*Math.min(1,d*5);a.v=0;a.air=1;a.im=1.2;if(a.fly<=0)carpet.visible=false;else{carpet.visible=true;carpet.position.set(a.x,a.y+.02,a.z);carpet.rotation.set(.06*Math.sin(t*5),0,-dx*.18)}}
+   if(a.fly>0){a.fly-=d;a.y+=(4.4+Math.sin(t*3)*.12-a.y)*Math.min(1,d*5);a.v=0;a.air=1;a.im=1.2;const carpet=carpets[i];if(a.fly<=0)carpet.visible=false;else{carpet.visible=true;carpet.position.set(a.x,a.y+.02,a.z);carpet.rotation.set(.06*Math.sin(t*5),0,-dx*.18)}}
    else{const g=ground(a);if(a.air||a.y>g+.35){a.air=1;a.v-=23*d;a.y+=a.v*d;if(a.y<=g){const hard=a.v<-5;a.y=g;a.v=0;a.air=0;if(hard)burst(a.x,g+.1,a.z+.2,5,w.snow?'#ffffff':'#d9c29a',2.6,.13)}}else{a.y=g;a.v=0}a.g=g}
    if(mode=='play'){const z=role=='run'?(i?.3+gap*9:-1.2):(i?1.4:-.6-gap*12);a.z+=(z-a.z)*Math.min(1,d*4)}
    pose(a.p,t*(i?11:12.8)+i,{jump:a.air&&!(a.fly>0),fly:a.fly>0,roll:a.duck>0?a.duck/.6:0,lean:-dx*.16,stum:a.st});put(a,i)});
   uB.value.x=mode=='play'?Math.sin(T0*.22)*.0013:0;
-  if(mode=='play'){T0+=d;sp=cfg.sp*(1+Math.min(1,T0/45)*.28);gap=Math.min(1,gap+(role=='run'?-cfg.near:cfg.drift)*d);
-   for(const a of act){if(a.im>0)continue;for(const o of obs){const u=o.userData,q=o.position.z-a.z,ax=Math.abs(o.position.x-a.x);let hit=false,side=false;
+  if(mode=='play'){T0+=d;sp=pace(T0);gap=Math.min(1,gap+(cfg.duel?-(.006+T0*.0001):role=='run'?-cfg.near*(1+T0/120):cfg.drift)*d);
+   for(const a of act){if(a.im>0||(cfg.duel&&a!=me()))continue;for(const o of obs){const u=o.userData,q=o.position.z-a.z,ax=Math.abs(o.position.x-a.x);let hit=false,side=false;
      if(u.len){if(ax>1.2)continue;if(q>=0&&q<=u.len&&a.y<HT-.8){hit=true;side=q>1.1}else if(u.ramp&&q<0&&q>-RL&&a.y<HT*(1+q/RL)-1.1)hit=side=true}
      else hit=Math.abs(q)<(u.low==2?.35:u.low==1?.55:.8)&&ax<1.05&&a.y<2&&!(u.low==1&&a.y>.5)&&!(u.low==2&&a.duck>0);
      if(!hit)continue;const mv=a.from!=null&&a.from!=a.l&&Math.abs(LN[a.l]-a.x)>.3;
      // yondan tegsa qoqiladi va joyiga qaytadi, ro'paradan ursa yutqazadi
-     if(mv){a.l=a.pl=a.from;a.act=null;a.im=.5;a.st=.45;const mine=a==me();gap=Math.min(1,gap+(role=='run'?-1:1)*(mine?.15:-.15));burst(a.x,a.y+1,a.z-.3,5,'#ffffff',3,.1);if(mine){shake=.35;opt.bump&&opt.bump()}break}
+     if(mv){a.l=a.pl=a.from;a.act=null;a.im=.5;a.st=.45;const mine=a==me();nudge((role=='run'?-1:1)*(mine?.15:-.15));tell('s',a.l);burst(a.x,a.y+1,a.z-.3,5,'#ffffff',3,.1);if(mine){shake=.35;opt.bump&&opt.bump()}break}
      finish(a==act[0]?'nev':'bob',u.k);return cams(d)}}
-   if(gap<=.015)finish('catch');else if(T0>=45)finish('time')}
+   if(gap<=.015&&!(cfg.duel&&role!='run'))finish('catch')}
   if(mode=='end')ending(d);
   snow(d,v);cams(d)}
  function put(a,i){a.p.g.position.set(a.x,a.y+.1,a.z);const h=a.y-(a.g||0);a.s.position.set(a.x,(a.g||0)+.045,a.z);const q=(i?1.9:1.5)*Math.max(.35,1-h*.18);a.s.scale.set(q,q,1)}
- function finish(k,ob){mode='end';et=0;res={k,ob,win:(k=='nev'||k=='catch')==(role!='run'),t:T0};shake=k=='nev'||k=='bob'?.5:0;carpet.visible=false;act.forEach(a=>{a.act=null;a.g=ground(a);a.y=a.g;a.duck=a.fly=a.mag=a.shoe=0});if(role=='run'&&(k=='bob'||k=='time'))act[1].z=1.3;opt.hit&&opt.hit(res)}
+ function finish(k,ob){mode='end';et=0;res={k,ob,win:(k=='nev'||k=='catch')==(role!='run'),t:T0};shake=k=='nev'||k=='bob'?.5:0;next=15;noFly();act.forEach(a=>{a.act=null;a.g=ground(a);a.y=a.g;a.duck=a.fly=a.mag=a.shoe=0});if(role=='run'&&k=='bob')act[1].z=1.3;opt.hit&&opt.hit(res)}
  const fall=(p,q)=>{pose(p,0);p.lg.concat(p.ar).forEach(l=>l.k.rotation.x=0);p.b.rotation.set(1.35*q,0,0);p.b.position.y=.28*q;p.lg[0].rotation.x=.5;p.lg[1].rotation.x=.2;p.ar[0].rotation.set(-2.2*q,0,-.7);p.ar[1].rotation.set(-2.4*q,0,.7)};
- function ending(d){const w0=et;et+=d;const [n,b]=act,k=res.k,q=Math.min(1,et*4);sp=k=='nev'||k=='catch'||k=='bob'?0:Math.max(0,sp-d*12);
+ function ending(d){const w0=et;et+=d;const [n,b]=act,k=res.k,q=Math.min(1,et*4);sp=0;
   if(k=='nev'||k=='catch'){if(k=='nev'){if(w0==0)n.z+=.9;fall(n.p,q);star(n)}else pose(n.p,0,{duck:true});n.x+=0;put(n,0);const tz=n.z+(k=='nev'?2.3:1.2),mv=Math.abs(b.z-tz)>.15;b.z+=(tz-b.z)*Math.min(1,d*5);b.x+=(n.x+.75-b.x)*Math.min(1,d*6);pose(b.p,mv?et*12:0);if(et>.9){hats(true);b.p.kal.visible=false;b.p.ar[0].rotation.set(-2.7,0,-.4);b.p.ar[1].rotation.set(-2.7,0,.4);b.y=(b.g=n.g)+Math.abs(Math.sin(et*7))*.35}put(b,1)}
-  else{if(k=='bob'){if(w0==0)b.z+=.9;fall(b.p,q);star(b)}else{pose(b.p,0,{duck:et>.4})}put(b,1);n.z-=(k=='bob'?9:10)*d;pose(n.p,et*13);put(n,0)}
+  else{if(w0==0)b.z+=.9;fall(b.p,q);star(b);put(b,1);n.z-=9*d;pose(n.p,et*13);put(n,0)}
   if(w0<2.3&&et>=2.3){opt.end&&opt.end(res)}}
  const star=a=>{stars.visible=true;stars.position.set(a.x,1.5+Math.sin(et*5)*.06,a.z+1.4);stars.rotation.y=et*5};
  /* ---------- sahna: do'ppi o'g'irlandi ---------- */
@@ -235,52 +240,57 @@ function create(canvas,opt){
  function snow(d,v){if(w.snow){const p=flakes.geometry.attributes.position;for(let i=0;i<p.count;i++){let y=p.getY(i)-d*2.2,z=p.getZ(i)+v*.5;if(y<0)y+=11;if(z>7)z-=40;p.setY(i,y);p.setZ(i,z)}p.needsUpdate=true}}
  function cams(d){const a=me(),Z=role=='run'?-1.2:1.4,k=Math.min(1,d*7),y=a.y*.72;shake=Math.max(0,shake-d);const sx=shake>0?Math.sin(t*70)*shake*.35:0;cy+=(y-cy)*Math.min(1,d*6);cam.position.x+=(a.x*.72-cam.position.x)*k;cam.position.y=4.35+cy+sx*.6;cam.position.z=Z+6.1;cam.lookAt(cam.position.x*.9+sx,1.25+cy*.92,Z-5);const f=fov0+(mode=='play'?Math.max(0,sp-12)*.7+(a.fly>0?7:0):0);if(Math.abs(cam.fov-f)>.05){cam.fov+=(f-cam.fov)*Math.min(1,d*3);cam.updateProjectionMatrix()}}
  let cy=0,fov0=60;
- function power(k){const a=me();burst(a.x,a.y+1.2,a.z,8,'#fff2a8',4.5,.14);if(k=='mag')a.mag=8;if(k=='shoe')a.shoe=8;if(k=='fly'){a.fly=5;a.duck=0;let l=a.l;for(let i=0;i<Math.floor(sp*4.4/1.9);i++){if(i%8==7)l=Math.max(0,Math.min(2,l+(l==1?(Math.random()<.5?-1:1):1-l)));coin(l,5.4,a.z-9-i*1.9)}}opt.pick&&opt.pick(k)}
+ // do'st bilan: o'z harakatim serverga ketadi (tell), do'stniki remote() orqali keladi
+ const tell=(k,x)=>{if(cfg.duel&&mode=='play')opt.tell({e:[k,x,+T0.toFixed(2)]})},nudge=x=>{gap=Math.max(0,Math.min(1,gap+x));if(cfg.duel&&mode=='play'&&role!='run')opt.tell({P:x})};
+ function remote(k,x,at){if(mode!='play')return;const a=act[role=='run'?1:0],l=Math.max(0,Math.min(2,x|0)),q=Math.max(0,Math.min(.25,T0-at||0));
+  if(k=='l')a.l=l;if(k=='s'){a.l=a.pl=l;a.im=.5;a.st=.45;burst(a.x,a.y+1,a.z-.3,5,'#ffffff',3,.1)}if(k=='d'){duck(a);if(a.air&&!(a.fly>0))a.v=-15}if(k=='p'&&PW[x])power(x,a);
+  if(k=='u'&&!(a.fly>0)){a.air=0;jump(a);a.y+=a.v*q-11.5*q*q;a.v-=23*q}}
+ function power(k,a=me()){const mine=a==me();if(mine)tell('p',k);burst(a.x,a.y+1.2,a.z,8,'#fff2a8',4.5,.14);if(k=='mag')a.mag=8;if(k=='shoe')a.shoe=8;if(k=='fly'){a.fly=5;a.duck=0;let l=a.l;if(mine)for(let i=0;i<Math.floor(sp*4.4/1.9);i++){if(i%8==7)l=Math.max(0,Math.min(2,l+(l==1?(Math.random()<.5?-1:1):1-l)));coin(l,5.4,a.z-9-i*1.9)}}mine&&opt.pick&&opt.pick(k)}
  const me=()=>act[role=='run'?0:1];
  function size(W,H,dp){R.setPixelRatio(Math.min(dp||devicePixelRatio||1,2));R.setSize(W,H,false);cam.aspect=W/H;fov0=cam.fov=W/H<.75?66:W/H>1.3?44:54;cam.updateProjectionMatrix()}
- return{setWorld,setFit,seed,step,size,render:()=>R.render(S,cam),setRole(r){role=r;place()},input(k){if(mode!='play')return;const a=me();a.act=null;if(k=='l')a.l=Math.max(0,a.l-1);if(k=='r')a.l=Math.min(2,a.l+1);if(k=='u')jump(a);if(k=='d'){duck(a);if(a.air&&!(a.fly>0))a.v=-15}},boost(){gap=Math.max(0,Math.min(1,gap+(role=='run'?cfg.up:-cfg.up)))},get s(){return{mode,gap,dist,air:!!me().air||me().duck>0,pw:{mag:me().mag/8,fly:Math.max(0,me().fly)/5,shoe:me().shoe/8},left:Math.max(0,45-T0),role,sp}},
-  demo(){mode='demo';sp=13;place();seed()},intro(){cam.fov=fov0;cam.updateProjectionMatrix();uB.value.x=0;place();obs.concat(coins).forEach(o=>S.remove(o));obs=[];coins=[];mode='intro';gate.visible=false;lineM.opacity=0;LS.forEach(o=>o.visible=false);it=0;seat.visible=true;intro(0)},skip(){if(mode=='intro'){it=7.4;intro(0)}},
-  ready(r,c){role=r;cfg=c;mode='play';sp=c.sp;gap=r=='run'?.55:.6;T0=0;dist=0;noVan=1;gate.position.z=-120;gate.visible=false;place();lastFr=1;seed();act[0].z=r=='run'?-1.2:-.6-gap*12;act[1].z=r=='run'?.3+gap*9:1.4;act.forEach((a,i)=>{pose(a.p,1);put(a,i)});cam.position.x=0;cams(1);mode='idle'},play(){mode='play'},pause(){if(mode!='play')return false;mode='idle';return true},gate(z){gate.position.z=z;gate.visible=true},spawn(k,l,z){place1(k,l,z)},
+ return{setWorld,setFit,seed,step,size,render:()=>R.render(S,cam),setRole(r){role=r;place()},input(k){if(mode!='play')return;const a=me();a.act=null;const l0=a.l;if(k=='l')a.l=Math.max(0,a.l-1);if(k=='r')a.l=Math.min(2,a.l+1);if(a.l!=l0)tell('l',a.l);if(k=='u'){if(!a.air)tell('u',0);jump(a)}if(k=='d'){tell('d',0);duck(a);if(a.air&&!(a.fly>0))a.v=-15}},boost(){nudge(role=='run'?cfg.up:-cfg.up)},remote,push(x){if(mode=='play')gap=Math.max(0,Math.min(1,gap+x))},pull(x){if(mode=='play')gap+=(x-gap)*.5},over(k,ob){if(mode!='end'||res.k!=k)finish(k,ob)},get s(){return{mode,gap,dist,air:!!me().air||me().duck>0,pw:{mag:me().mag/8,fly:Math.max(0,me().fly)/5,shoe:me().shoe/8},T:T0,l:me().l,l2:act[role=='run'?1:0].l,res,role,sp}},map:()=>obs.map(o=>[o.userData.k,o.userData.l,+(dist-o.position.z).toFixed(2)]),
+  demo(){mode='demo';sp=13;rnd=Math.random;place();seed()},intro(){cam.fov=fov0;cam.updateProjectionMatrix();uB.value.x=0;place();obs.concat(coins).forEach(o=>S.remove(o));obs=[];coins=[];mode='intro';gate.visible=false;lineM.opacity=0;LS.forEach(o=>o.visible=false);it=0;seat.visible=true;intro(0)},skip(){if(mode=='intro'){it=7.4;intro(0)}},
+  ready(r,c){role=r;cfg=c;mode='play';sp=c.sp;T0=c.T||0;gap=c.duel?c.G:r=='run'?.55:.6;dist=way(T0);rnd=c.duel?mulb(c.seed):Math.random;clr=T0?-22:12;noVan=1;gate.position.z=-120;gate.visible=false;place();lastFr=1;seed();clr=12;act[0].z=r=='run'?-1.2:-.6-gap*12;act[1].z=r=='run'?.3+gap*9:1.4;act.forEach((a,i)=>{pose(a.p,1);put(a,i)});cam.position.x=0;cams(1);mode='idle'},play(){mode='play'},pause(){if(mode!='play')return false;mode='idle';return true},gate(z){gate.position.z=z;gate.visible=true},spawn(k,l,z){place1(k,l,z)},
   auto(on){this._a=on},pilot(e,g){const a=me(),x=cfg.err;if(g){const c=coins.filter(c=>Math.abs(c.position.y-a.y-1)<1.6&&c.position.z<a.z&&c.position.z>a.z-9)[0];if(c){const l=LN.indexOf(c.position.x);if(l>=0&&l!=a.l&&Math.random()<g&&!busy(l,a.z+1.5,a.z-9,a))a.l=l}}cfg.err=e;brain(a);cfg.err=x},dbg(){const a=me();return{y:a.y,air:a.air,fly:a.fly,duck:a.duck,calls:R.info.render.calls}},get info(){return R.info},
  dispose(){obs.concat(coins).forEach(free);drop(S);S.background&&S.background.dispose();R.dispose();R.forceContextLoss&&R.forceContextLoss()}}}
 return{create,WORLDS,FITS}})();
 const TXT={
-uz:{t:"Quvlashmachoq",s:"Nevara Boboning do'ppisini olib qochdi!",lvl:"Bot darajasi",lv:["Oson","O'rta","Qiyin"],r1:"1-raund",r2:"2-raund",bot:"Bot bilan",friend:"Do'st bilan",soon:"Tez kunda",fsoon:"Do'st bilan o'ynash tez kunda qo'shiladi",look:"Mahalla va kiyim",change:"O'zgartirish",ok:"Tayyor",wt:"Mahalla ko'rinishi",ft:"Bobo kiyimi",go:"Boshlash",skip:"O'tkazib yuborish",set:"Sozlamalar",close:"Yopish",coins:"tanga",
+uz:{t:"Quvlashmachoq",s:"Nevara Boboning do'ppisini olib qochdi!",lvl:"Bot darajasi",lv:["Oson","O'rta","Qiyin"],r1:"1-raund",r2:"2-raund",bot:"Bot bilan",friend:"Do'st bilan",diff:"Qiyinlik",call:"Do'stni chaqirish",send:"Havolani yuborish",inv:"Quvlashmachoq o'ynaymizmi? Biringiz qochasiz, biringiz quvlaysiz! 🏃",whint:"Do'stingiz havolani bossa, o'yin ikkalangizda birga boshlanadi",wback:"{n} qaytishi bilan o'yin boshlanadi",waiting:"Kutilmoqda",conn:"Ulanmoqda…",resume:"O'yinga qaytish",off:"{n} chiqib ketdi",offp:"1 daqiqa ichida qaytmasa, siz yutasiz",ask:"O'yindan chiqasizmi?",askp:"1 daqiqa ichida qaytmasangiz, yutqazasiz",stay:"O'yinda qolaman",exit:"Chiqaman",mygone:"O'yindan chiqib ketgansiz",re:"Yana o'ynaymiz",rew:"Do'stingizni kutyapmiz…",wants:"{n} yana o'ynamoqchi!",swap:["Hozir almashasiz: endi siz qochasiz","Hozir almashasiz: endi siz quvlaysiz"],dsc:"Siz {a} : {b} {n}",dm:"Qochgan masofa: siz {a} m, {n} {b} m",dfin:["{n} yutdi","Durang 🤝","Siz yutdingiz! 🏆"],look:"Mahalla va kiyim",change:"O'zgartirish",ok:"Tayyor",wt:"Mahalla ko'rinishi",ft:"Bobo kiyimi",go:"Boshlash",skip:"O'tkazib yuborish",set:"Sozlamalar",close:"Yopish",coins:"tanga",
  w:["Eski mahalla","Bozor","Registon","Qishki mahalla","Tungi shahar","Tog' qishlog'i"],f:["Yo'l-yo'l to'n","Zarchopon","Adras","Qorbobo","Sportchi","Pahlavon"],
  sc:["Xrrr… xrrr… 😴","Hehe, do'ppi endi meniki! 😄","Iya! Do'ppim qani?!","To'xta, shumtaka! Qaytar do'ppimni! 😤"],
  srun:["To'xta, shumtaka!","Do'ppimni ber!","Ushlasam, idish yuvasan!","Voy, belim!"],schase:["Bobo, yetolmaysiz!","Do'ppi menga yarashdi-ku!","Tezroq, Bobojon!"],
- hit:["Voy!","Voy, belim!","Qo'lga tushding!","Uh… charchadim…"],
+ hit:["Voy!","Voy, belim!","Qo'lga tushding!"],
  aim:["Do'ppini olib qoching!","Do'ppini qaytarib oling!"],h:["Siz Nevarasiz. Qoching!","Siz Bobosiz. Quvlang!"],p:["Bobo do'ppisini qaytarib olmoqchi.","Nevara do'ppingizni olib qochyapti."],
- r:["To'siqqa urilsangiz, yutqazasiz","Tanga yig'ing, tezroq yugurasiz","45 soniya tutqich bermasangiz, yutasiz","45 soniyada yetib olsangiz, yutasiz"],b:["Qochdim!","Quvladim!"],tip:"Barmoq bilan suring\n← → ↑ ↓",
+ r:["To'siqqa urilsangiz, yutqazasiz","Tanga yig'ing, tezroq yugurasiz","Bobo to'siqqa urilguncha tutqich bermang","Nevarani tuting yoki u urilguncha quvlang"],b:["Qochdim!","Quvladim!"],tip:"Barmoq bilan suring\n← → ↑ ↓",
  ob:["tarvuz aravasiga","tandirga","osilgan gilamga","eshakka","yuk mashinasiga","mikroavtobusga"],pw:["Magnit!","Uchar gilam!","Sehrli kalish!"],
- yrun:["Siz {o} urildingiz. Bobo do'ppisini qaytarib oldi.","Bobo {o} urildi. Do'ppi sizda qoldi!","Bobo sizga yetib oldi va do'ppisini qaytarib oldi.","Bobo charchab qoldi. Do'ppi sizda!"],
- ychase:["Nevara {o} urildi. Do'ppi yana boshingizda!","Siz {o} urildingiz. Nevara do'ppi bilan qochib ketdi.","Nevarani tutdingiz. Do'ppi yana boshingizda!","Vaqt tugadi. Nevara do'ppi bilan qochib ketdi."],
+ yrun:["Siz {o} urildingiz. Bobo do'ppisini qaytarib oldi.","Bobo {o} urildi. Do'ppi sizda qoldi!","Bobo sizga yetib oldi va do'ppisini qaytarib oldi."],
+ ychase:["Nevara {o} urildi. Do'ppi yana boshingizda!","Siz {o} urildingiz. Nevara do'ppi bilan qochib ketdi.","Nevarani tutdingiz. Do'ppi yana boshingizda!"],
  pts:"ball",rec:"Yangi rekord! 🔥 {n} ball",best:"{n} ball · Rekord: {b}",pz:"To'xtatildi",pzp:"Dam olib, davom eting. Chiqsangiz, bu o'yin hisobga olinmaydi.",pzb:"Davom etish",pzx:"Chiqish",over:"1-raund tugadi",win:"Yutdingiz! 🎉",lose:"Yutqazdingiz 😅",next:"2-raund: endi siz quvlaysiz",score:"Hisob: siz {a}, bot {b}",fin:["Bot yutdi 😅","Durang 🤝","Siz g'olibsiz! 🏆"],again:"Yana o'ynash",shareb:"Do'stimga ko'rsataman",share:"Men DAVRA'da Boboning do'ppisini olib qochdim, tutolmadi! Sen-chi? 🏃",wins:"G'alabalaringiz: {n}"},
-ru:{t:"Догонялки",s:"Внук стащил у дедушки тюбетейку!",lvl:"Уровень бота",lv:["Легко","Средне","Сложно"],r1:"1-й раунд",r2:"2-й раунд",bot:"С ботом",friend:"С другом",soon:"Скоро",fsoon:"Игра с другом скоро появится",look:"Махалля и наряд",change:"Изменить",ok:"Готово",wt:"Вид махалли",ft:"Наряд дедушки",go:"Начать",skip:"Пропустить",set:"Настройки",close:"Закрыть",coins:"монет",
+ru:{t:"Догонялки",s:"Внук стащил у дедушки тюбетейку!",lvl:"Уровень бота",lv:["Легко","Средне","Сложно"],r1:"1-й раунд",r2:"2-й раунд",bot:"С ботом",friend:"С другом",diff:"Сложность",call:"Позвать друга",send:"Отправить ссылку",inv:"Сыграем в «Догонялки»? Один убегает, другой догоняет! 🏃",whint:"Друг нажмёт на ссылку, и игра начнётся у вас обоих",wback:"Начнём, как только вернётся {n}",waiting:"Ждём",conn:"Подключение…",resume:"Вернуться в игру",off:"{n} вне игры",offp:"Если не вернётся за 1 минуту, вы победите",ask:"Выйти из игры?",askp:"Если не вернётесь за 1 минуту, проиграете",stay:"Остаться",exit:"Выйти",mygone:"Вы вышли из игры",re:"Сыграем ещё",rew:"Ждём друга…",wants:"{n} хочет сыграть ещё!",swap:["Меняемся: теперь убегаете вы","Меняемся: теперь догоняете вы"],dsc:"Вы {a} : {b} {n}",dm:"Дистанция: вы {a} м, {n} {b} м",dfin:["Победа: {n}","Ничья 🤝","Вы победили! 🏆"],look:"Махалля и наряд",change:"Изменить",ok:"Готово",wt:"Вид махалли",ft:"Наряд дедушки",go:"Начать",skip:"Пропустить",set:"Настройки",close:"Закрыть",coins:"монет",
  w:["Старая махалля","Базар","Регистан","Зимняя махалля","Ночной город","Горный кишлак"],f:["Полосатый чапан","Золотой чапан","Адрас","Дед Мороз","Спортсмен","Богатырь"],
  sc:["Хррр… хррр… 😴","Хе-хе, тюбетейка теперь моя! 😄","Ой! Где моя тюбетейка?!","Стой, проказник! Верни тюбетейку! 😤"],
  srun:["Стой, проказник!","Отдай тюбетейку!","Поймаю — будешь мыть посуду!","Ой, спина!"],schase:["Дедушка, не догоните!","А мне тюбетейка идёт!","Быстрее, дедушка!"],
- hit:["Ой!","Ой, спина!","Попался!","Уф… устал…"],
+ hit:["Ой!","Ой, спина!","Попался!"],
  aim:["Унесите тюбетейку!","Верните тюбетейку!"],h:["Вы — внук. Бегите!","Вы — дедушка. Догоняйте!"],p:["Дедушка хочет вернуть свою тюбетейку.","Внук убегает с вашей тюбетейкой."],
- r:["Врежетесь в препятствие — проиграете","Собирайте монеты, побежите быстрее","Продержитесь 45 секунд — победа","Догоните за 45 секунд — победа"],b:["Бегу!","Догоняю!"],tip:"Проводите пальцем\n← → ↑ ↓",
+ r:["Врежетесь в препятствие — проиграете","Собирайте монеты, побежите быстрее","Убегайте, пока дедушка не врежется","Поймайте внука или гоните, пока он не врежется"],b:["Бегу!","Догоняю!"],tip:"Проводите пальцем\n← → ↑ ↓",
  ob:["в тележку с арбузами","в тандыр","в ковёр","в ослика","в грузовик","в микроавтобус"],pw:["Магнит!","Ковёр-самолёт!","Волшебные калоши!"],
- yrun:["Вы врезались {o}. Дедушка вернул тюбетейку.","Дедушка врезался {o}. Тюбетейка у вас!","Дедушка догнал вас и вернул тюбетейку.","Дедушка устал. Тюбетейка у вас!"],
- ychase:["Внук врезался {o}. Тюбетейка снова у вас!","Вы врезались {o}. Внук убежал с тюбетейкой.","Вы поймали внука. Тюбетейка снова у вас!","Время вышло. Внук убежал с тюбетейкой."],
+ yrun:["Вы врезались {o}. Дедушка вернул тюбетейку.","Дедушка врезался {o}. Тюбетейка у вас!","Дедушка догнал вас и вернул тюбетейку."],
+ ychase:["Внук врезался {o}. Тюбетейка снова у вас!","Вы врезались {o}. Внук убежал с тюбетейкой.","Вы поймали внука. Тюбетейка снова у вас!"],
  pts:"очков",rec:"Новый рекорд! 🔥 {n}",best:"Очки: {n} · Рекорд: {b}",pz:"Пауза",pzp:"Отдохните и продолжайте. Если выйти, игра не засчитается.",pzb:"Продолжить",pzx:"Выйти",over:"1-й раунд окончен",win:"Победа! 🎉",lose:"Проигрыш 😅",next:"2-й раунд: теперь догоняете вы",score:"Счёт: вы {a}, бот {b}",fin:["Победил бот 😅","Ничья 🤝","Вы победили! 🏆"],again:"Играть ещё",shareb:"Показать другу",share:"Я убежал с дедушкиной тюбетейкой в DAVRA! А ты сможешь? 🏃",wins:"Ваши победы: {n}"}};
 const V="?v=1",PIC={bobo:"/static/brand/bots/bobo.jpg"+V,nevara:"/static/brand/bots/nevara.jpg"+V},pic=k=>`/static/brand/qochdi/${k}.jpg${V}`;
 // daraja: tezlik, to'siqlar orasi va zichligi, botning adashishi, masofaning o'zgarishi, tanga foydasi
 const CF=[{sp:11.5,gap:17,fill:.5,yuk:.25,van:0.12,err:.08,drift:.008,near:.02,up:.011},{sp:13.5,gap:16,fill:.62,yuk:.35,van:0.2,err:.03,drift:.012,near:.034,up:.01},{sp:16,gap:16,fill:.78,yuk:.42,van:0.28,err:.01,drift:.02,near:.046,up:.0105}];
 const FILES=Object.fromEntries("coin jump duck side hit win lose take go power bump horn".split(" ").map(k=>[k,`/static/sounds/qd_${k}.mp3?v=3`]));
-const OBS=["arava","tandir","arqon","eshak","yuk","dam"],PK=["mag","fly","shoe"],KIND=["nev","bob","catch","time"];
+const OBS=["arava","tandir","arqon","eshak","yuk","dam"],PK=["mag","fly","shoe"],KIND=["nev","bob","catch"];
 const HTML=t=>`<div id="qd-set"><div class="row"><button class="icon-btn" id="qd-back" aria-label="${t.close}">‹</button><h1 class="grow">${t.t}</h1><button class="info-btn" id="qd-i" aria-label="info">i</button></div>
 <div id="qd-stage"><canvas id="qd-c"></canvas></div>
-<div class="field"><div class="seg seg-who"><button class="on"><img class="boti" src="/static/brand/bot.jpg?v=1" alt=""> ${t.bot}</button><button id="qd-fr"><span>👥 ${t.friend}<small>${t.soon}</small></span></button></div></div>
-<div class="field"><div class="label">${t.lvl}</div><div class="seg qd-3" id="qd-lv">${t.lv.map((x,i)=>`<button data-v="${i}">${x}</button>`).join("")}</div></div>
+<div class="field"><div class="seg seg-who" id="qd-who"><button data-v="bot"><img class="boti" src="/static/brand/bot.jpg?v=1" alt=""> ${t.bot}</button><button data-v="fr">👥 ${t.friend}</button></div></div>
+<div class="field"><div class="label" id="qd-ll"></div><div class="seg qd-3" id="qd-lv">${t.lv.map((x,i)=>`<button data-v="${i}">${x}</button>`).join("")}</div></div>
 <div class="field"><div class="label">${t.look}</div><button class="shs-pick" id="qd-pick"><img id="qd-pw1" alt=""><img id="qd-pw2" alt=""><span class="grow" id="qd-pn"></span><span class="shs-ch">${t.change}</span></button></div>
-<button class="btn" id="qd-play">${t.go}</button></div>
+<button class="btn" id="qd-play"></button><button class="btn" id="qd-res" hidden>${t.resume}</button><div id="qd-wait"><div class="vs"><div id="qd-w1"></div><b>VS</b><div id="qd-w2"></div></div><p id="qd-wl"></p><button class="btn" id="qd-send">${t.send}</button><p id="qd-wh"></p></div></div>
 <div id="qd-sheet"><div class="card"><div class="label">${t.wt}</div><div class="qd-g" id="qd-w">${Object.keys(Quvla.WORLDS).map((k,i)=>`<button data-v="${k}"><img src="${pic("w_"+k)}" alt="">${t.w[i]}</button>`).join("")}</div>
 <div class="label">${t.ft}</div><div class="qd-g" id="qd-f">${Object.keys(Quvla.FITS).map((k,i)=>`<button data-v="${k}"><img src="${pic("f_"+k)}" alt="">${t.f[i]}</button>`).join("")}</div><button class="btn" id="qd-ok">${t.ok}</button></div></div>
-<div id="qd-full"><div id="qd-hud"><div class="r"><div><b id="qd-rn"></b><span id="qd-cn"></span></div><div class="tm"><span id="qd-tm">45</span><small id="qd-pt">0</small></div></div><div id="qd-bar"><i id="qd-bf"></i><img id="qd-bb" src="${PIC.bobo}" alt=""><img id="qd-bn" src="${PIC.nevara}" alt=""></div>
+<div id="qd-full"><div id="qd-hud"><div class="r"><div><b id="qd-rn"></b><span id="qd-cn"></span></div><div class="tm"><span id="qd-tm"></span><small id="qd-pt">0</small></div></div><div id="qd-bar"><i id="qd-bf"></i><img id="qd-bb" src="${PIC.bobo}" alt=""><img id="qd-bn" src="${PIC.nevara}" alt=""></div>
 <div id="qd-pw">${["🧲","🧞","👟"].map(x=>`<div hidden><span>${x}</span><i><b></b></i></div>`).join("")}</div>
 <button id="qd-mu" aria-label="sound"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="#fff"/><path class="w1" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="w0" d="M17 9l5 6M22 9l-5 6"/></svg></button></div>
 <button id="qd-ps" aria-label="pause">❚❚</button><div id="qd-big"></div><div id="qd-tip"></div><div id="qd-say"></div><button id="qd-sk">${t.skip}</button>
@@ -290,31 +300,32 @@ const t=TXT[o.lang]||TXT.uz,root=document.createElement("div");root.id="qochdi";
 const $=i=>root.querySelector("#qd-"+i),cv=$("c"),stage=$("stage"),fullEl=$("full");
 let st={lv:1,w:"mahalla",f:"ton"};try{Object.assign(st,JSON.parse(localStorage.getItem("qochdi")||"{}"))}catch(e){}
 if(!Quvla.WORLDS[st.w])st.w="mahalla";if(!Quvla.FITS[st.f])st.f="ton";if(!CF[st.lv])st.lv=1;
-let ct=0,cs=0,alive=true,full=false,coin=0,rd=1,sc=[0,0],next=null,sayAt=3,sh=0,th=0,E=null,ac=null;const buf={};
+let ct=0,cs=0,alive=true,full=false,coin=0,rd=1,sc=[0,0],next=null,D=null,who="bot",sayAt=3,sh=0,th=0,E=null,ac=null;const buf={};
 function audio(){if(ac){if(ac.state=="suspended")ac.resume();return}const C=window.AudioContext||window.webkitAudioContext;if(!C||!o.sound())return;ac=new C();ac.resume();const A=ac;for(const k in FILES)fetch(FILES[k]).then(x=>x.arrayBuffer()).then(x=>A.decodeAudioData(x,y=>{buf[k]=y},()=>{})).catch(()=>{})}
 function snd(k,v=1,rate=1){if(!ac||!buf[k]||!alive||!o.sound())return;const n=ac.createBufferSource(),q=ac.createGain();n.buffer=buf[k];n.playbackRate.value=rate;q.gain.value=v;n.connect(q).connect(ac.destination);n.start();return n}
-const role=()=>rd==1?"run":"chase",coins=()=>$("cn").textContent=coin+" "+t.coins;
+const role=()=>D?D.s.role||"run":rd==1?"run":"chase",coins=()=>$("cn").textContent=coin+" "+t.coins;
 try{E=Quvla.create(cv,{coin:()=>{if(!full)return;coin++;E.boost();coins();const n=performance.now();cs=n-ct<700?Math.min(8,cs+1):0;ct=n;snd("coin",.3,1+cs*.06)},
  say:k=>{const i=["snore","take","where","stop"].indexOf(k);say(t.sc[i],1500);if(i==1)snd("take",.7)},introEnd:()=>card(1),
  pick:k=>{snd("power",.6);tip(t.pw[PK.indexOf(k)]);o.buzz("medium")},horn:()=>snd("horn",.4),bump:()=>{snd("bump",.7);o.buzz("heavy")},
- hit:r=>{const i=KIND.indexOf(r.k);say(t.hit[i],1800);if(i<2)snd("hit",.85);o.buzz(r.win?"medium":"error")},end:done})}catch(e){root.remove();throw e}
+ hit:r=>{const i=KIND.indexOf(r.k);say(t.hit[i],1800);if(i<2)snd("hit",.85);o.buzz(r.win?"medium":"error");if(D)tell({type:"fin",k:r.k,ob:r.ob})},end:r=>D?(D.end=1,duelCard()):done(r),tell:m=>tell({type:"q",...m})})}catch(e){root.remove();throw e}
 const store=()=>{try{localStorage.setItem("qochdi",JSON.stringify(st))}catch(e){}};
 const mark=(id,v)=>$(id).querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.v==v));
 const pick=(id,f)=>$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;f(b.dataset.v);mark(id,b.dataset.v);store();o.buzz("light")});
 const paint=()=>{E.step(1/60);E.render()},up=()=>$("set").scrollTo({top:0,behavior:"smooth"});
 const look=()=>{const a=Object.keys(Quvla.WORLDS).indexOf(st.w),b=Object.keys(Quvla.FITS).indexOf(st.f);$("pw1").src=pic("w_"+st.w);$("pw2").src=pic("f_"+st.f);$("pn").textContent=t.w[a]+" · "+t.f[b]};
-const sheet=on=>$("sheet").classList.toggle("on",on);$("pick").onclick=()=>{up();sheet(true);o.buzz("light")};$("ok").onclick=()=>sheet(false);$("sheet").onclick=e=>{if(e.target==$("sheet"))sheet(false)};$("fr").onclick=()=>o.toast(t.fsoon);
+const sheet=on=>$("sheet").classList.toggle("on",on);$("pick").onclick=()=>{up();sheet(true);o.buzz("light")};$("ok").onclick=()=>sheet(false);$("sheet").onclick=e=>{if(e.target==$("sheet"))sheet(false)};
+const whose=()=>{$("ll").textContent=who=="fr"?t.diff:t.lvl;$("play").textContent=who=="fr"?t.call:t.go};pick("who",v=>{who=v;whose()});mark("who",who);whose();
 pick("lv",v=>{st.lv=+v});pick("w",v=>{st.w=v;E.setWorld(v);E.setFit(st.f);paint();look()});pick("f",v=>{st.f=v;E.setFit(v);paint();look()});
 mark("lv",st.lv);mark("w",st.w);mark("f",st.f);look();
 let dp=Math.min(2,window.devicePixelRatio||1);
 function fit(){const r=cv.parentElement.getBoundingClientRect();if(r.width&&r.height){E.size(r.width,r.height,dp);E.render()}}
 function say(s,ms){const el=$("say");el.textContent=s;el.classList.add("on");clearTimeout(sh);sh=setTimeout(()=>el.classList.remove("on"),ms||2300)}
 function tip(s){const el=$("tip");el.textContent=s;el.classList.add("on");clearTimeout(th);th=setTimeout(()=>el.classList.remove("on"),2600)}
-function box(b){root.classList.remove("scene");$("say").classList.remove("on");$("tip").classList.remove("on");$("ci").src=PIC[b.i];$("ck").textContent=b.k;$("ch").textContent=b.h;$("cp").textContent=b.p;$("cr").innerHTML=(b.r||[]).map(x=>`<li>${x}</li>`).join("");$("cr").hidden=!b.r;$("cw").textContent="";$("cb").textContent=b.b;$("cs").hidden=!b.s;$("cs").textContent=t.set;$("cf").hidden=!b.sh;next=b.f;$("cd").classList.add("on")}
+function box(b){root.classList.remove("scene");$("say").classList.remove("on");$("tip").classList.remove("on");$("ci").src=PIC[b.i];$("ck").textContent=b.k;$("ch").textContent=b.h;$("cp").textContent=b.p;$("cr").innerHTML=(b.r||[]).map(x=>`<li>${x}</li>`).join("");$("cr").hidden=!b.r;$("cw").textContent="";$("cb").textContent=b.b||"";$("cb").hidden=!b.b;$("cb").disabled=false;$("cs").hidden=!b.s;$("cs").textContent=typeof b.s=="string"?b.s:t.set;$("cf").hidden=!b.sh;next=b.f;$("cd").classList.add("on")}
 function card(n){rd=n;coin=0;coins();const i=n-1;E.ready(role(),CF[st.lv]);E.render();hud(0);$("rn").textContent=t.aim[i];
  box({i:i?"bobo":"nevara",k:i?t.r2:t.r1,h:t.h[i],p:t.p[i],r:[t.r[0],t.r[1],t.r[2+i]],b:t.b[i],f:()=>{E.play();sayAt=2;tip(t.tip);snd("go",.55)}})}
 const points=()=>Math.round(E.s.dist)+coin*10;
-function pause(){if(!E.pause())return;box({i:rd==1?"nevara":"bobo",k:rd==1?t.r1:t.r2,h:t.pz,p:t.pzp,b:t.pzb,f:resume,s:1});$("cs").textContent=t.pzx}
+function pause(){if(D){if(["count","play"].includes(D.s.state))box({i:pn(),k:"",h:t.ask,p:t.askp,b:t.stay,s:t.exit});return}if(!E.pause())return;box({i:rd==1?"nevara":"bobo",k:rd==1?t.r1:t.r2,h:t.pz,p:t.pzp,b:t.pzb,f:resume,s:t.pzx})}
 function resume(){clearInterval(cdt);let n=3;const f=()=>{if(!full)return clearInterval(cdt);if(n){big(n--)}else{clearInterval(cdt);big("");E.play()}};f();cdt=setInterval(f,650)}
 let cdt=0;const big=s=>{const e=$("big");e.textContent=s;e.classList.remove("on");void e.offsetWidth;if(s)e.classList.add("on")};
 function record(){const n=points(),b=st.best||0;if(n>b){st.best=n;store()}$("cw").textContent=(n>b&&b?t.rec:t.best).replace("{n}",n).replace("{b}",Math.max(n,b))}
@@ -322,28 +333,62 @@ function done(r){sc[r.win?0:1]++;const i=KIND.indexOf(r.k),run=rd==1,why=(run?t.
  if(run){box({i:r.win?"nevara":"bobo",k:t.over,h:r.win?t.win:t.lose,p:why,b:t.next,f:()=>card(2),s:1});record();return}
  const w=sc[0];box({i:r.win?"bobo":"nevara",k:t.score.replace("{a}",sc[0]).replace("{b}",sc[1]),h:t.fin[w],p:why,b:t.again,f:()=>{sc=[0,0];card(1)},s:1,sh:w==2});record();
  o.api("/qochdi/finish",{method:"POST",body:{level:st.lv,wins:w}}).then(x=>{if(alive&&x&&x.wins&&rd==2)$("cw").textContent+=" · "+t.wins.replace("{n}",x.wins)}).catch(()=>{})}
-function begin(){audio();sheet(false);full=true;sc=[0,0];rd=1;root.classList.add("play","scene");$("cd").classList.remove("on");fullEl.prepend(cv);E.setRole("run");fit();E.intro()}
+/* --- do'st bilan: ulanish, kutish oynasi, sanoq, natija (server: app/duel.py, Chase) --- */
+const fmt=(s,v)=>s.replace(/\{(\w)\}/g,(_,k)=>v[k]),pn=()=>role()=="run"?"nevara":"bobo",num=x=>+x.toFixed(4);
+const tell=m=>{if(D&&D.c){const run=role()=="run";D.at=performance.now();D.c.send({turn:D.turn,...(run?{T:num(E.s.T),G:num(E.s.gap)}:{}),...m})}};
+const keep=c=>{try{c?localStorage.setItem("duel_q",JSON.stringify({c,at:Date.now()})):localStorage.removeItem("duel_q")}catch(e){}$("res").hidden=true};
+const saved=()=>{try{const d=JSON.parse(localStorage.getItem("duel_q")||"null");if(d&&Date.now()-d.at<9e5)return d.c}catch(e){}};
+function join(code){if(D)return;keep(code);D={code,s:{lv:st.lv,state:"wait",opp:null},turn:0,n:0,go:0,T:0,at:0,end:0};waitView();
+ D.c=window.Duel.join(o,code,st.f,{state:onState,ev:m=>{if(!D||m.turn!=D.turn)return;if(m.e)E.remote(...m.e);if(m.P!=null)E.push(m.P);if(m.G!=null)E.pull(m.G)},
+ dead:(m,c)=>{keep();o.toast(o.err(m,c));quit()},net:ok=>{if(D&&full&&!ok){E.pause();tip(t.conn)}}})}
+const face=(p,el)=>{el.innerHTML=o.avatar(p.name,p.photo)+"<span></span>";el.lastChild.textContent=p.name};
+function waitView(){root.classList.add("wait");const s=D.s;face(s.you||o.me(),$("w1"));if(s.opp)face(s.opp,$("w2"));else $("w2").innerHTML='<i class="q">?</i><span>'+t.waiting+"</span>";
+ $("wl").textContent=t.lv[s.lv];$("send").hidden=!!s.opp;$("wh").textContent=!s.you?t.conn:s.opp?fmt(t.wback,{n:s.opp.name}):t.whint}
+function enter(){audio();sheet(false);full=true;root.classList.remove("wait","scene");root.classList.add("play","duel");$("cd").classList.remove("on");fullEl.prepend(cv);$("ps").textContent="✕";fit();up()}
+function onState(s){if(!alive||!D)return;D.s=s;
+ if(!s.leg){if(full)leave();waitView();return}
+ if(!full){enter();D.end=1}
+ rd=s.leg;
+ if(s.state=="count"||s.state=="play"){if(s.turn==D.turn)return;D.turn=s.turn;D.end=0;D.n=9;D.go=performance.now()+s.go*1000;D.T=s.T;coin=0;coins();$("cd").classList.remove("on");
+  E.ready(role(),{...CF[s.lv],duel:1,seed:s.seed,T:s.T,G:s.G});E.render();$("rn").textContent=t.aim[role()=="run"?0:1];hud(0);tip(t.h[role()=="run"?0:1]);sayAt=5;return}
+ D.n=0;big("");
+ if(s.state=="wait"){E.pause();if(!s.opp.on)box({i:pn(),k:fmt(t.dsc,{a:s.sc[0],b:s.sc[1],n:s.opp.name}),h:fmt(t.off,{n:s.opp.name}),p:t.offp,s:t.exit});return}
+ // raund tugadi: yiqilish sahnasi serverdagi natija bo'yicha ko'rsatiladi
+ const gone=s.opp.left||s.you.left;if(!gone&&!D.end&&s.last)E.over(s.last.k,s.last.ob);if(gone||D.end)duelCard()}
+function duelCard(){const s=D.s;if(s.state!="break"&&s.state!="end")return;const L=s.last,n=s.opp.name,sc={a:s.sc[0],b:s.sc[1],n},gone=s.you.left?t.mygone:s.opp.left?fmt(t.off,{n}):"",
+  why=gone||(L?(L.role=="run"?t.yrun:t.ychase)[KIND.indexOf(L.k)].replace("{o}",t.ob[OBS.indexOf(L.ob)]||""):"");
+ if(s.state=="break"){box({i:L.win==(L.role=="run")?"nevara":"bobo",k:t.over,h:L.win?t.win:t.lose,p:why,s:t.exit});$("cw").textContent=t.swap[L.role=="run"?1:0];snd(L.win?"win":"lose",.75);return}
+ const y=s.you.again,first=!D.done;D.done=1;box({i:s.res>=0?"nevara":"bobo",k:fmt(t.dsc,sc),h:fmt(t.dfin[s.res+1],{n}),p:why,b:!s.opp.on?"":y?t.rew:t.re,s:t.set,f:()=>{$("cd").classList.add("on");$("cb").disabled=true;D.c.send({type:"again"});o.buzz("light")}});
+ $("cb").disabled=!!y;$("cw").textContent=s.opp.again?fmt(t.wants,{n}):fmt(t.dm,{a:s.m[0],b:s.m[1],n});if(first)snd(s.res>0?"win":"lose",.75)}
+function counter(){if(!D||!D.n)return;const k=Math.ceil((D.go-performance.now())/1000);if(k>=D.n)return;D.n=Math.max(0,k);D.done=0;if(k>0){if(k<4)big(k)}else{big("");E.play();snd("go",.55);tip(t.tip)}}
+// do'st bilan vaqt soat bo'yicha yuradi: telefon sekin bo'lsa ham ikkalasida o'yin bir joyda
+function clock(){const T=D.T+(performance.now()-D.go)/1000;for(let i=0;i<40&&E.s.mode=="play"&&E.s.T<T;i++)E.step(Math.min(.04,T-E.s.T+1e-4));if(E.s.mode=="play"&&role()=="run"&&performance.now()-D.at>300)tell({type:"q"})}
+function quit(){if(!D)return;D.c&&D.c.close();const live=D.s.leg&&D.s.state!="end";if(!live)keep();D=null;$("ps").textContent="❚❚";$("res").hidden=!live;root.classList.remove("wait","duel");if(full)leave()}
+$("send").onclick=()=>o.share(t.inv,"duel_"+D.code);$("res").onclick=()=>{const c=saved();audio();c?join(c):keep()};
+function begin(){audio();if(who=="fr"){$("play").disabled=true;o.api("/duel",{method:"POST",body:{game:"qochdi",lv:st.lv}}).then(d=>{if(alive)join(d.code)}).catch(e=>o.toast(e.message)).finally(()=>$("play").disabled=false);return}
+ sheet(false);full=true;sc=[0,0];rd=1;root.classList.add("play","scene");$("cd").classList.remove("on");fullEl.prepend(cv);E.setRole("run");fit();E.intro()}
 function leave(){clearInterval(cdt);big("");full=false;root.classList.remove("play","scene");$("cd").classList.remove("on");$("say").classList.remove("on");stage.prepend(cv);E.setRole("run");E.demo();fit()}
-$("play").onclick=begin;$("i").onclick=()=>o.info();$("cs").onclick=leave;$("sk").onclick=()=>E.skip();$("cb").onclick=()=>{audio();$("cd").classList.remove("on");next&&next()};$("back").onclick=()=>back();$("ps").onclick=()=>{pause();o.buzz("light")};$("cf").onclick=()=>o.share(t.share);
+$("play").onclick=begin;$("i").onclick=()=>o.info();$("cs").onclick=()=>D?quit():leave();$("sk").onclick=()=>E.skip();$("cb").onclick=()=>{audio();$("cd").classList.remove("on");next&&next()};$("back").onclick=()=>back();$("ps").onclick=()=>{pause();o.buzz("light")};$("cf").onclick=()=>o.share(t.share);
 const mu=()=>$("mu").classList.toggle("off",!o.sound());mu();$("mu").onclick=()=>{o.toggleSound();mu();audio()};
 let sx=0,sy=0,dn=false;const inp=k=>{E.input(k);if(E.s.mode=="play")snd({u:"jump",d:"duck"}[k]||"side",{u:.4,d:.35}[k]||.18)};
 fullEl.addEventListener("pointerdown",e=>{if(e.target.closest("button,#qd-cd"))return;sx=e.clientX;sy=e.clientY;dn=true});
 fullEl.addEventListener("pointermove",e=>{if(!dn)return;const x=e.clientX-sx,y=e.clientY-sy;if(Math.max(Math.abs(x),Math.abs(y))<24)return;dn=false;inp(Math.abs(x)>Math.abs(y)?(x<0?"l":"r"):(y<0?"u":"d"))});
 const off=()=>dn=false;addEventListener("pointerup",off);addEventListener("pointercancel",off);
 const key=e=>{const k={ArrowLeft:"l",ArrowRight:"r",ArrowUp:"u",ArrowDown:"d"}[e.key];if(full&&k){e.preventDefault();inp(k)}};addEventListener("keydown",key);
-const hid=()=>{if(document.hidden&&full)pause()};document.addEventListener("visibilitychange",hid);
+const hid=()=>{if(document.hidden&&full){if(D)E.pause();else pause()}};document.addEventListener("visibilitychange",hid);
 const ro=new ResizeObserver(fit);ro.observe(root);
-function hud(d){const s=E.s;$("tm").textContent=Math.ceil(s.left);$("pt").textContent=points()+" "+t.pts;$("bn").style.left=$("bf").style.width=6+s.gap*88+"%";PK.forEach((k,i)=>{const v=s.pw[k],el=$("pw").children[i];el.hidden=!(v>0);if(v>0)el.querySelector("b").style.width=v*100+"%"});if(s.mode!="play")return;sayAt-=d;if(sayAt<0){sayAt=7;const L=rd==1?t.srun:t.schase;say(L[Math.random()*L.length|0])}}
+function hud(d){const s=E.s;$("tm").textContent=Math.floor(s.dist)+(o.lang=="ru"?" м":" m");$("pt").textContent=D?D.s.sc.join(" : "):points()+" "+t.pts;$("bn").style.left=$("bf").style.width=6+s.gap*88+"%";PK.forEach((k,i)=>{const v=s.pw[k],el=$("pw").children[i];el.hidden=!(v>0);if(v>0)el.querySelector("b").style.width=v*100+"%"});if(s.mode!="play")return;sayAt-=d;if(sayAt<0){sayAt=7;const L=role()=="run"?t.srun:t.schase;say(L[Math.random()*L.length|0])}}
 E.setWorld(st.w);E.setFit(st.f);E.seed();fit();paint();
 const still=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;let last=0,raf=0,slow=0,cnt=0;
 function loop(n){if(!alive)return;raf=requestAnimationFrame(loop);const ms=n-last,d=Math.min(.05,ms/1000||0);last=n;if(document.hidden||(!full&&(still||$("set").scrollTop>stage.offsetHeight)))return;
- E.step(d);if(full)hud(d);const s=E.s;E.render();
+ counter();if(D&&E.s.mode=="play")clock();else E.step(d);if(full)hud(d);const s=E.s;E.render();
  // sekin telefonda rasm aniqligi kamayadi, o'yin qotmaydi
  if(ms<250){cnt++;if(ms>27)slow++;if(cnt>=90){if(slow>45&&dp>1){dp=Math.max(1,dp-.4);fit()}cnt=slow=0}}}
 raf=requestAnimationFrame(loop);
-function back(){if($("sheet").classList.contains("on")){sheet(false);return}if(full){if(E.s.mode=="play")pause();else leave();return}o.close()}
-const stop=()=>{clearInterval(cdt);document.removeEventListener("visibilitychange",hid);alive=false;cancelAnimationFrame(raf);ro.disconnect();removeEventListener("pointerup",off);removeEventListener("pointercancel",off);removeEventListener("keydown",key);clearTimeout(sh);clearTimeout(th);if(ac)ac.close().catch(()=>{});E.dispose();root.remove()};
-return{stop,back,E,get s(){return{...E.s,full,rd,sc,coin,dp,snd:Object.keys(buf).length}}}}
+function back(){if($("sheet").classList.contains("on")){sheet(false);return}if(D){if(!full||D.s.state=="end")quit();else if($("cd").classList.contains("on")&&["count","play"].includes(D.s.state))$("cd").classList.remove("on");else if(D.s.state=="break"||D.s.state=="wait")quit();else pause();return}if(full){if(E.s.mode=="play")pause();else leave();return}o.close()}
+if(o.duel)join(o.duel);else if(saved())o.api("/duel/"+saved()).then(d=>{if(!alive||D)return;d.mine&&d.state!="end"?$("res").hidden=false:keep()}).catch(()=>keep());
+const stop=()=>{if(D&&D.c)D.c.close();clearInterval(cdt);document.removeEventListener("visibilitychange",hid);alive=false;cancelAnimationFrame(raf);ro.disconnect();removeEventListener("pointerup",off);removeEventListener("pointercancel",off);removeEventListener("keydown",key);clearTimeout(sh);clearTimeout(th);if(ac)ac.close().catch(()=>{});E.dispose();root.remove()};
+return{stop,back,E,get s(){return{...E.s,duel:D&&{code:D.code,state:D.s.state,leg:D.s.leg,sc:D.s.sc,res2:D.s.res,turn:D.turn},full,rd,sc,coin,dp,snd:Object.keys(buf).length}}}}
 window.Quvla2=Quvla;let cur=null;
 window.Qochdi={open(o){if(cur)cur.stop();cur=null;cur=start(o)},close(){if(cur)cur.stop();cur=null},back(){cur&&cur.back()},get state(){return cur&&cur.s},get engine(){return cur&&cur.E},CF};
 })();
