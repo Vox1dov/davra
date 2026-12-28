@@ -317,45 +317,18 @@ async def bal_top(game: str, user_id: int, limit: int) -> dict:
 
 
 async def user_stats(user_id: int) -> dict:
+    """Profildagi umumiy hisob: bot, do'st va online raqib bilan, hamma o'yinlar birga."""
     async with _connect() as db:
-        db.row_factory = aiosqlite.Row
-        cur = await db.execute(
-            """SELECT g.game, g.vs_bot, gp.result FROM game_players gp
-               JOIN games g ON g.id = gp.game_id WHERE gp.user_id = ?""",
-            (user_id,),
-        )
-        rows = await cur.fetchall()
-        per_game: dict[tuple[str, int], dict] = {}
-        for r in rows:
-            key = (r["game"], r["vs_bot"])
-            s = per_game.setdefault(key, {"game": r["game"], "vs_bot": bool(r["vs_bot"]), "played": 0, "won": 0, "lost": 0})
-            s["played"] += 1
-            s["won"] += r["result"] == "win"
-            s["lost"] += r["result"] == "loss"
-        people = [s for s in per_game.values() if not s["vs_bot"]]
-        bots = [s for s in per_game.values() if s["vs_bot"]]
-        played = sum(s["played"] for s in people)
-        won = sum(s["won"] for s in people)
-        lost = sum(s["lost"] for s in people)
-
-        cur = await db.execute(
-            """SELECT g.id, g.game, g.vs_bot, g.moves, g.finished_at FROM game_players gp
-               JOIN games g ON g.id = gp.game_id WHERE gp.user_id = ?
-               ORDER BY g.finished_at DESC LIMIT 20""",
-            (user_id,),
-        )
-        recent = []
-        for g in await cur.fetchall():
-            pc = await db.execute(
-                "SELECT user_id, name, is_bot, score, result FROM game_players WHERE game_id = ?", (g["id"],))
-            players = [dict(p) for p in await pc.fetchall()]
-            mine = next((p for p in players if p["user_id"] == user_id), None)
-            recent.append({
-                "game": g["game"], "vs_bot": bool(g["vs_bot"]), "moves": g["moves"],
-                "finished_at": g["finished_at"], "result": mine["result"] if mine else "",
-                "players": players,
-            })
-        return {"played": played, "won": won, "lost": lost, "people": people, "bots": bots, "recent": recent}
+        total = "COUNT(*), COALESCE(SUM(result = 'win'), 0), COALESCE(SUM(result = 'loss'), 0)"
+        cur = await db.execute(f"SELECT {total} FROM game_players WHERE user_id = ?", (user_id,))
+        played, won, lost = await cur.fetchone()
+        for game in ("minora", "qochdi"):  # xonasiz o'yinlar bal jurnalida
+            cur = await db.execute(f"SELECT {total} FROM bal_log WHERE game = ? AND user_id = ?", (game, user_id))
+            n, w, l = await cur.fetchone()
+            row = await (await db.execute(f"SELECT games FROM {game} WHERE user_id = ?", (user_id,))).fetchone()
+            played += max(n, row[0] if row else 0)  # jurnalgacha o'ynalganlarning soni bor, natijasi yo'q
+            won, lost = won + w, lost + l
+        return {"played": played, "won": won, "lost": lost}
 
 
 def _today_start() -> int:

@@ -85,8 +85,8 @@
       rating: "Reyting", today: "Bugun", overall: "Umumiy", best: "Eng yaxshilar",
      
       record: "Yutuq {w} · Durang {d} · Mag'lubiyat {l}", place: "{n}-o'rin",
-      played: "O'ynalgan", won: "Yutilgan", winrate: "Yutish foizi", by_game: "O'yinlar bo'yicha",
-      games_wins: "{p} ta o'yin, {w} ta yutuq · {r}%", recent: "So'nggi o'yinlar",
+      played: "O'ynalgan", won: "Yutilgan", winrate: "Yutish foizi",
+      recent: "So'nggi o'yinlar",
       win: "Yutdi", loss: "Yutqazdi", draw: "Durang", you: "Siz", moves: "{n} yurish", since: "{d} dan beri o'ynaydi",
       settings: "Sozlamalar", language: "Til", theme: "Mavzu", light: "Yorug'", dark: "Qorong'i", board: "Taxta rangi",
       b_green: "Yashil", b_wood: "Yog'och", b_blue: "Ko'k", b_marble: "Marmar", b_rishton: "Rishton", b_ruby: "Yoqut", c_pieces: "Shaxmat donalari", cp_cburnett: "Klassik", cp_fantasy: "Fantaziya", cp_celtic: "Kelt", cp_spatial: "Fazoviy", cp_chessnut: "Yumshoq", cp_rhosgfx: "Mis", sound: "Ovoz effektlari", on: "Yoqilgan", off: "O'chirilgan",
@@ -285,8 +285,8 @@
       rating: "Рейтинг", today: "Сегодня", overall: "Общий", best: "Лучшие",
      
       record: "Победы {w} · Ничьи {d} · Поражения {l}", place: "{n} место",
-      played: "Сыграно", won: "Побед", winrate: "Процент побед", by_game: "По играм",
-      games_wins: "{p} игр, {w} побед · {r}%", recent: "Последние игры",
+      played: "Сыграно", won: "Побед", winrate: "Процент побед",
+      recent: "Последние игры",
       win: "Победа", loss: "Поражение", draw: "Ничья", you: "Вы", moves: "{n} ходов", since: "играет с {d}",
       settings: "Настройки", language: "Язык", theme: "Тема", light: "Светлая", dark: "Тёмная", board: "Цвет доски",
       b_green: "Зелёная", b_wood: "Дерево", b_blue: "Синяя", b_marble: "Мрамор", b_rishton: "Риштан", b_ruby: "Рубин", c_pieces: "Шахматные фигуры", cp_cburnett: "Классика", cp_fantasy: "Фэнтези", cp_celtic: "Кельтские", cp_spatial: "Объёмные", cp_chessnut: "Мягкие", cp_rhosgfx: "Медные", sound: "Звуки", on: "Вкл", off: "Выкл",
@@ -2470,11 +2470,6 @@
     const stats = S.accData, u = S.me || {};
     const name = userName(u);
     const rate = stats.played ? Math.round((stats.won / stats.played) * 100) : 0;
-    const bars = (list) => list.map((st) => {
-      const r = st.played ? Math.round((st.won / st.played) * 100) : 0;
-      return `<div style="margin-top:12px"><b>${T("g_" + st.game)}</b>
-        <div class="small muted">${T("games_wins", { p: st.played, w: st.won, r })}</div><div class="bar"><i style="width:${r}%"></i></div></div>`;
-    }).join("");
     const sw = (id, on) => `<button class="switch ${on ? "on" : ""}" id="${id}" aria-pressed="${on}"></button>`;
     view.innerHTML = `
       <div class="card row" style="gap:14px">
@@ -2492,7 +2487,6 @@
           <div><div class="num">${stats.lost != null ? stats.lost : "—"}</div><div class="tiny muted">${T("losses")}</div></div>
         </div>
       </div>
-      ${stats.people.length ? `<h2>${T("by_game")}</h2><div class="card">${bars(stats.people)}</div>` : ""}
       <h2>${T("settings")}</h2>
       <div class="list">
         <div class="li" style="flex-wrap:wrap"><span class="ico">${SET_ICO.snd}</span><span class="t grow">${T("s_effects")}</span>${sw("set-sound", S.sound)}

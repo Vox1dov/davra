@@ -133,7 +133,7 @@ Loyiha tuzilishi va auditor (ChatGPT) qoidalari: `AGENTS.md`. Bu fayl — asosiy
 
 ## Profil
 
-- Foydalanuvchi qarori: Profilda "Bot bilan o'yinlar" statistikasi va "O'yinlar tarixi" ko'rsatilmaydi (natijalar bazada saqlanaveradi). Taxta, tosh, stol, karta va domino ko'rinishi ham Profilda yo'q: ular har o'yinga kirish oynasida tanlanadi. Umumiy hisob, ovoz, vibratsiya, xabar va til qoladi.
+- Foydalanuvchi qarori: Profilda umumiy hisob (O'ynalgan, G'alaba, Mag'lubiyat, foiz) bot, do'st va online raqib bilan o'ynalgan hamma 11 ta o'yinni birga sanaydi. "O'yinlar bo'yicha" qatori va "O'yinlar tarixi" ko'rsatilmaydi (natijalar bazada saqlanaveradi). Taxta, tosh, stol, karta va domino ko'rinishi ham Profilda yo'q: ular har o'yinga kirish oynasida tanlanadi. Umumiy hisob, ovoz, vibratsiya, xabar va til qoladi.
 
 ## Til (o'zbek / rus)
 
